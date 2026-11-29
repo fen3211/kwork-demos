@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>НДС 2027 — Онлайн-калькулятор расчёта налога</title>
+  <title>НДС 2027 — Калькулятор расчёта налога</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #F8F9FA;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --ink: #0F172A;
-      --ink-secondary: #334155;
-      --muted: #64748B;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --accent: #4F46E5;
-      --accent-hover: #4338CA;
-      --accent-soft: #EEF2FF;
-      --net: #10B981;
-      --net-soft: #ECFDF5;
-      --radius-lg: 12px;
-      --radius-md: 8px;
-      --radius-sm: 6px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shell-bg: #13181D;
+      --card-dark: #1C232B;
+      --card-dark-2: #242C36;
+      --card-dark-hover: #2A333F;
+      --border-dark: #2B3540;
+      --lime: #94F814;
+      --lime-hover: #A6FF33;
+      --lime-ink: #0E1318;
+      --white: #FFFFFF;
+      --surface-light: #F4F6F8;
+      --border-light: #E5E7EB;
+      --ink-dark: #11181F;
+      --ink-light: #F8FAFC;
+      --muted-dark: #8B97A4;
+      --muted-light: #64748B;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     *, *::before, *::after {
@@ -38,304 +38,549 @@
     html {
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      background-color: var(--bg-canvas);
-      color: var(--ink);
+      background: var(--shell-bg);
+      color: var(--ink-light);
       font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.45;
     }
 
     body {
       min-height: 100vh;
+      background: var(--shell-bg);
       display: flex;
       flex-direction: column;
     }
 
     .tabular {
-      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
     }
 
-    /* Header */
-    .topbar {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .topbar-inner {
-      max-width: 1140px;
+    .app-shell {
+      max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 18px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+    }
+
+    .nav-pill-bar {
+      background: var(--white);
+      border-radius: 999px;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--muted-light);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--ink-dark);
+    }
+
+    .nav-pill.active {
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-dark);
+      background: var(--card-dark);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-circle-btn:hover {
+      background: var(--card-dark-2);
+      border-color: #3D4A58;
+    }
+
+    /* Page Heading */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 0 2px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--muted-dark);
+      margin-top: 4px;
+    }
+
+    .header-cta {
+      border: 1px solid var(--border-dark);
+      background: var(--card-dark);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--card-dark-2);
+      border-color: var(--lime);
+    }
+
+    /* Top Dark KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .dark-panel {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .kpi-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-item-label {
+      font-size: 12px;
+      color: var(--muted-dark);
+      margin-bottom: 6px;
+    }
+
+    .kpi-item-value {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi-item-value .cur {
+      font-size: 16px;
+      color: var(--muted-dark);
+      font-weight: 400;
+      margin-right: 2px;
+    }
+
+    .kpi-item-value .unit {
+      font-size: 14px;
+      color: var(--muted-dark);
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    /* Segmented Proportional Bar (matches ref.jpg timeline bars) */
+    .ratio-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ratio-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted-dark);
+    }
+
+    .ratio-labels strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .ratio-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card-dark-2);
+      border: 1px solid var(--border-dark);
+      overflow: hidden;
+      display: flex;
+      padding: 1px;
+      gap: 2px;
+    }
+
+    .ratio-fill-net {
+      background: #475569;
+      border-radius: 999px;
+      height: 100%;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ratio-fill-vat {
+      background: var(--lime);
+      border-radius: 999px;
+      height: 100%;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Right Dark Panel: VAT Payout & Rate Selector */
+    .vat-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-canvas);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+    .vat-hero-label {
+      font-size: 12px;
+      color: var(--muted-dark);
+      margin-bottom: 4px;
     }
 
-    .brand-title {
+    .vat-hero-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand-name {
+    .vat-hero-num {
+      font-family: var(--font-display);
+      font-size: 28px;
       font-weight: 600;
-      font-size: 15px;
-      color: var(--ink);
-      letter-spacing: -0.015em;
+      color: var(--white);
+      letter-spacing: -0.02em;
     }
 
-    .brand-sub {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .compliance-anchors {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .anchor-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-canvas);
-      font-size: 12px;
+    .vat-mode-badge {
+      font-size: 11.5px;
       font-weight: 500;
-      color: var(--ink-secondary);
-      white-space: nowrap;
+      color: var(--muted-dark);
+      background: var(--card-dark-2);
+      border: 1px solid var(--border-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .anchor-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--net);
-    }
-
-    /* Main Workspace */
-    .workspace {
-      max-width: 1140px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 24px 40px;
-      flex: 1;
-    }
-
-    .workspace-intro {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .workspace-intro h1 {
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .workspace-intro p {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-    }
-
-    .sync-badge svg {
-      color: var(--accent);
-    }
-
-    .grid-2col {
+    .rate-cards-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-      gap: 20px;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+      gap: 8px;
       align-items: stretch;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
+    .rate-card {
+      background: var(--card-dark-2);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 10px 8px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+      min-height: 74px;
+      transition: all 0.15s ease;
+      text-align: left;
     }
 
-    .card-title {
-      font-size: 13px;
+    .rate-card:hover {
+      background: var(--card-dark-hover);
+      border-color: #3D4A58;
+    }
+
+    .rate-card.active {
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+
+    .rate-card-pct {
+      font-family: var(--font-mono);
+      font-size: 16px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      color: var(--white);
     }
 
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
+    .rate-card.active .rate-card-pct {
+      color: var(--lime-ink);
+    }
+
+    .rate-card-tag {
+      font-size: 11px;
+      color: var(--muted-dark);
+      line-height: 1.2;
+    }
+
+    .rate-card.active .rate-card-tag {
+      color: var(--lime-ink);
+      font-weight: 500;
+    }
+
+    .white-pill-cta {
+      background: var(--white);
+      color: var(--ink-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 0 16px;
       font-family: var(--font-sans);
       font-size: 12.5px;
-      font-weight: 500;
-      padding: 4px 8px;
-      border-radius: var(--radius-sm);
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      justify-content: center;
+      align-self: flex-end;
+      height: 36px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    .btn-ghost:hover {
-      color: var(--ink);
-      background: var(--bg-canvas);
-      border-color: var(--border);
+    .white-pill-cta:hover {
+      background: #E2E8F0;
     }
 
-    /* Field Groups */
-    .field-group {
-      margin-bottom: 22px;
+    /* Quick Filter / Input Strip */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .field-group:last-of-type {
-      margin-bottom: 0;
+    .filter-label {
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-right: 4px;
     }
 
-    .field-label-row {
+    .filter-count {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink-dark);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .filter-pill-btn {
+      border: 1px solid var(--border-dark);
+      background: var(--card-dark);
+      color: var(--ink-light);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill-btn:hover {
+      background: var(--card-dark-2);
+      border-color: #3D4A58;
+    }
+
+    .filter-pill-btn.active {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(148, 248, 20, 0.08);
+    }
+
+    /* Bottom White Master-Detail Sheet */
+    .white-sheet-wrap {
+      position: relative;
+      margin-top: 6px;
+    }
+
+    .sheet-notch {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--shell-bg);
+      padding: 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 5;
+      border: 1px solid var(--border-dark);
+    }
+
+    .notch-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted-dark);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .notch-tab:hover {
+      color: var(--white);
+    }
+
+    .notch-tab.active {
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 600;
+    }
+
+    .notch-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+    }
+
+    .notch-tab.active .notch-badge {
+      background: rgba(14, 19, 24, 0.15);
+    }
+
+    .white-sheet {
+      background: var(--white);
+      color: var(--ink-dark);
+      border-radius: 22px;
+      padding: 28px 24px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+      gap: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Left White Column: Input + Journal List */
+    .master-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .master-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 10px;
     }
 
-    .field-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-secondary);
+    .master-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      letter-spacing: -0.015em;
     }
 
-    .field-hint {
+    .master-hint {
       font-size: 12px;
-      color: var(--muted);
-      font-family: var(--font-mono);
+      color: var(--muted-light);
     }
 
-    /* Segmented Pill Toggle */
-    .segmented-control {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: all 0.16s ease;
-    }
-
-    .seg-btn:hover {
-      color: var(--ink);
-    }
-
-    .seg-btn.active {
-      background: var(--bg-card);
-      color: var(--ink);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 0 1px var(--border);
-    }
-
-    .seg-btn .op-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--bg-subtle);
-      color: var(--muted);
-    }
-
-    .seg-btn.active .op-badge {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Amount Input */
-    .amount-box {
+    .amount-input-box {
       position: relative;
       display: flex;
       align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: var(--surface-light);
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .amount-box:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    .amount-input-box:focus-within {
+      background: var(--white);
+      border-color: var(--ink-dark);
     }
 
     .amount-input {
@@ -343,43 +588,36 @@
       border: none;
       outline: none;
       background: transparent;
-      padding: 13px 72px 13px 16px;
+      padding: 12px 66px 12px 14px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
+      color: var(--ink-dark);
     }
 
-    .amount-input::placeholder {
-      color: #CBD5E1;
-      font-weight: 400;
-    }
-
-    .amount-actions {
+    .amount-controls {
       position: absolute;
       right: 12px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .clear-btn {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       border: none;
-      background: var(--bg-subtle);
-      color: var(--muted);
+      background: #E2E8F0;
+      color: var(--muted-light);
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 14px;
-      line-height: 1;
+      font-size: 13px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+      transition: opacity 0.14s ease;
     }
 
     .clear-btn.visible {
@@ -388,563 +626,320 @@
     }
 
     .clear-btn:hover {
-      background: var(--border);
-      color: var(--ink);
+      background: #CBD5E1;
+      color: var(--ink-dark);
     }
 
-    .currency-tag {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--muted);
-      user-select: none;
-    }
-
-    /* Quick Presets */
-    .presets-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .preset-chip {
-      border: 1px solid var(--border);
-      background: var(--bg-canvas);
-      color: var(--ink-secondary);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .preset-chip:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-card);
-      color: var(--ink);
-    }
-
-    .preset-chip.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Rate Selector */
-    .rates-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-    }
-
-    .rate-btn {
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      border-radius: var(--radius-md);
-      padding: 10px 6px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: all 0.15s ease;
-    }
-
-    .rate-btn:hover {
-      border-color: var(--border-strong);
-      background: var(--bg-canvas);
-    }
-
-    .rate-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .rate-val {
+    .rub-suffix {
       font-family: var(--font-mono);
       font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
+      font-weight: 500;
+      color: var(--muted-light);
     }
 
-    .rate-btn.active .rate-val {
-      color: var(--accent);
-    }
-
-    .rate-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .rate-btn.active .rate-sub {
-      color: var(--accent-hover);
-    }
-
-    .rate-note {
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--ink-secondary);
+    .calc-list {
       display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .calc-list-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
       align-items: center;
-      gap: 8px;
-    }
-
-    .rate-note svg {
-      flex-shrink: 0;
-      color: var(--muted);
-    }
-
-    /* Formula Strip */
-    .formula-strip {
-      margin-top: auto;
-      padding-top: 18px;
-    }
-
-    .formula-box {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      background: transparent;
     }
 
-    .formula-label {
-      font-size: 12px;
-      color: var(--muted);
+    .calc-list-item:hover {
+      background: var(--surface-light);
     }
 
-    .formula-code {
+    .calc-list-item.active {
+      background: var(--shell-bg);
+      color: var(--white);
+    }
+
+    .cli-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: inherit;
+    }
+
+    .cli-sub {
+      font-size: 11.5px;
+      color: var(--muted-light);
+    }
+
+    .calc-list-item.active .cli-sub {
+      color: var(--muted-dark);
+    }
+
+    .cli-pill {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-light);
+      color: var(--muted-light);
+    }
+
+    .calc-list-item.active .cli-pill {
+      background: var(--white);
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .cli-amount {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-secondary);
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-      padding: 4px 9px;
-      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: inherit;
     }
 
-    /* Right Column: Ledger Output */
-    .ledger-hero {
+    /* Right Dark Detail Card inside White Sheet */
+    .detail-dark-card {
+      background: var(--shell-bg);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 20px 22px;
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
     }
 
-    .ledger-primary-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
+    .detail-header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .detail-kicker {
+      font-size: 11.5px;
+      color: var(--muted-dark);
       margin-bottom: 4px;
     }
 
-    .ledger-primary-value {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 34px;
+    .detail-main-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 20px;
       font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      color: var(--white);
     }
 
-    .ledger-vat-pill {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-end;
-      padding: 8px 12px;
-      border-radius: var(--radius-md);
-      background: var(--accent-soft);
-      border: 1px solid rgba(79, 70, 229, 0.18);
-    }
-
-    .ledger-vat-pill span:first-child {
+    .detail-status-pill {
+      font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 500;
-      color: var(--accent-hover);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card-dark-2);
+      color: var(--muted-dark);
+      border: 1px solid var(--border-dark);
     }
 
-    .ledger-vat-pill span:last-child {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--accent);
+    .detail-meta-val {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .detail-meta-sub {
+      font-size: 11.5px;
+      color: var(--muted-dark);
       margin-top: 2px;
     }
 
-    /* Proportional Stacked Bar */
-    .ratio-block {
-      margin-bottom: 20px;
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-    }
-
-    .ratio-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .ratio-bar-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .ratio-bar-net {
-      background: var(--net);
-      height: 100%;
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ratio-bar-vat {
-      background: var(--accent);
-      height: 100%;
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ratio-legend {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--ink-secondary);
-    }
-
-    .legend-swatch {
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-    }
-
-    .legend-pct {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      font-size: 11.5px;
-    }
-
-    /* Breakdown Table */
-    .ledger-table {
-      border-top: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .ledger-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-
-    .ledger-row-key {
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ledger-row-val {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ledger-num {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .ledger-row.is-vat .ledger-num {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .ledger-row.is-total .ledger-row-key {
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .ledger-row.is-total .ledger-num {
-      font-weight: 700;
-      font-size: 15.5px;
-    }
-
-    .copy-mini {
-      width: 26px;
-      height: 26px;
-      border-radius: 5px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
+    /* 3 Sub-Cards inside Detail Card (matches ref.jpg) */
+    .subcards-row {
       display: grid;
-      place-items: center;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .subcard {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 13px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
       transition: all 0.14s ease;
     }
 
-    .copy-mini:hover {
-      background: var(--bg-canvas);
-      border-color: var(--border);
-      color: var(--ink);
+    .subcard:hover {
+      background: var(--card-dark-2);
+      border-color: #3D4A58;
     }
 
-    .copy-mini.copied {
-      color: var(--net);
-      background: var(--net-soft);
-      border-color: rgba(16, 185, 129, 0.25);
-    }
-
-    /* Sum in words */
-    .words-box {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
+    .subcard-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 6px;
+    }
+
+    .subcard-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .subcard.is-vat .subcard-val {
+      color: var(--lime);
+    }
+
+    .subcard-copy {
+      color: var(--muted-dark);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .subcard-label {
+      font-size: 11.5px;
+      color: var(--muted-dark);
+    }
+
+    /* Sum in words bar */
+    .words-bar {
+      background: var(--card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .words-label {
       font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 3px;
+      color: var(--muted-dark);
+      margin-bottom: 2px;
     }
 
     .words-text {
       font-size: 12.5px;
-      color: var(--ink-secondary);
-      line-height: 1.4;
+      color: var(--ink-light);
     }
 
-    /* Action Bar */
-    .ledger-actions {
-      margin-top: auto;
+    .copy-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+      background: var(--card-dark-2);
+      color: var(--ink-light);
+      cursor: pointer;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 10px 16px;
+    .copy-icon-btn:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Detail Footer */
+    .detail-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .detail-totals {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .dt-item-label {
+      font-size: 11px;
+      color: var(--muted-dark);
+      margin-bottom: 2px;
+    }
+
+    .dt-item-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .detail-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lime-cta {
+      background: var(--lime);
+      color: var(--lime-ink);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
       font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
+    .lime-cta:hover {
+      background: var(--lime-hover);
     }
 
-    .btn-primary:active {
+    .lime-cta:active {
       transform: translateY(1px);
-    }
-
-    .btn-primary.copied {
-      background: var(--net);
-      border-color: var(--net);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--ink-secondary);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: all 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-canvas);
-      color: var(--ink);
-      border-color: var(--muted);
-    }
-
-    /* Session History */
-    .history-section {
-      margin-top: 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 24px;
-    }
-
-    .history-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .history-empty {
-      font-size: 13px;
-      color: var(--muted);
-      padding: 8px 0;
-    }
-
-    .history-item {
-      display: grid;
-      grid-template-columns: auto 1fr auto auto auto;
-      align-items: center;
-      gap: 16px;
-      padding: 9px 10px;
-      margin: 0 -10px;
-      border-radius: var(--radius-sm);
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      cursor: pointer;
-      transition: background-color 0.12s ease;
-    }
-
-    .history-item:last-child {
-      border-bottom: none;
-    }
-
-    .history-item:hover {
-      background: var(--bg-canvas);
-    }
-
-    .history-tag {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--bg-subtle);
-      color: var(--ink-secondary);
-      white-space: nowrap;
-    }
-
-    .history-tag.add {
-      background: var(--net-soft);
-      color: #047857;
-    }
-
-    .history-tag.extract {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .history-meta {
-      color: var(--muted);
-      font-size: 12.5px;
-    }
-
-    .history-num {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      font-weight: 500;
-      text-align: right;
-    }
-
-    /* Footer */
-    .footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg-card);
-      margin-top: auto;
-    }
-
-    .footer-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 12px;
-      color: var(--muted);
-      flex-wrap: wrap;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--ink);
-      color: #FFFFFF;
+      bottom: 22px;
+      right: 22px;
+      background: var(--white);
+      color: var(--ink-dark);
       padding: 10px 16px;
-      border-radius: var(--radius-md);
+      border-radius: 999px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: all 0.18s ease;
       z-index: 50;
     }
 
@@ -954,117 +949,191 @@
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
-      .grid-2col {
+    @media (max-width: 1040px) {
+      .kpi-grid, .white-sheet {
         grid-template-columns: 1fr;
       }
-      .ledger-primary-value {
-        font-size: 28px;
+      .sheet-notch {
+        position: static;
+        transform: none;
+        margin: 0 auto 12px;
+        display: flex;
+        width: fit-content;
+      }
+      .white-sheet {
+        padding-top: 22px;
       }
     }
 
-    @media (max-width: 560px) {
-      .topbar-inner, .workspace, .footer-inner {
-        padding-left: 16px;
-        padding-right: 16px;
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 14px 16px 24px;
       }
-      .card {
-        padding: 18px;
-      }
-      .rates-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .ledger-actions {
+      .kpi-metrics-row {
         grid-template-columns: 1fr;
       }
-      .history-item {
-        grid-template-columns: auto 1fr auto;
+      .rate-cards-row {
+        grid-template-columns: repeat(3, 1fr);
       }
-      .history-meta {
-        display: none;
+      .white-pill-cta {
+        grid-column: span 3;
+        width: 100%;
+      }
+      .detail-header, .subcards-row {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <rect x="2" y="2" width="14" height="14" rx="3" stroke="#0F172A" stroke-width="1.5"/>
-            <path d="M5.5 12.5L12.5 5.5" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="6" cy="6" r="1.15" fill="#10B981"/>
-            <circle cx="12" cy="12" r="1.15" fill="#0F172A"/>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64L5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="brand-title">
-          <span class="brand-name">НДС·2027</span>
-          <span class="brand-sub">Финансовый калькулятор налога</span>
-        </div>
+        <span>НДС·2027</span>
       </div>
 
-      <div class="compliance-anchors">
-        <span class="anchor-pill">
-          <span class="anchor-dot"></span>
-          НК РФ · Ставки 2027
-        </span>
-        <span class="anchor-pill tabular">RUB · ₽ · 0.01</span>
-      </div>
-    </div>
-  </header>
+      <nav class="nav-pill-bar" aria-label="Режим расчёта">
+        <button type="button" class="nav-pill active" data-mode="add">Начислить НДС</button>
+        <button type="button" class="nav-pill" data-mode="extract">Выделить НДС</button>
+        <button type="button" class="nav-pill" data-rate-shortcut="22">Ставка 22%</button>
+        <button type="button" class="nav-pill" data-rate-shortcut="7">УСН 7%</button>
+        <button type="button" class="nav-pill" data-rate-shortcut="5">УСН 5%</button>
+      </nav>
 
-  <main class="workspace">
-    <div class="workspace-intro">
+      <div class="topbar-actions">
+        <button type="button" class="icon-circle-btn" id="resetBtn" title="Сбросить параметры">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 2.75V6h3.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Сбросить
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Title -->
+    <div class="page-header">
       <div>
-        <h1>Расчёт и выделение НДС онлайн</h1>
-        <p>Мгновенный пересчёт суммы с учётом ставок 22%, 10%, 7%, 5% и 0% для счетов и актов.</p>
+        <h1 class="page-title">Калькулятор НДС</h1>
+        <p class="page-subtitle">Актуальные ставки НК РФ 2027 года: 22%, 10%, 7%, 5% и 0%</p>
       </div>
-      <div class="sync-badge">
+      <button type="button" class="header-cta" id="saveHistoryBtn">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.67" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M13.5 2.5v2.75H10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <span>LIVE SYNC</span>
-      </div>
+        Сохранить расчёт
+      </button>
     </div>
 
-    <div class="grid-2col">
-      <!-- Left Column: Controls -->
-      <section class="card" aria-label="Параметры расчёта">
-        <div class="card-header">
-          <span class="card-title">Параметры расчёта</span>
-          <button type="button" class="btn-ghost" id="resetBtn" title="Сбросить к значениям по умолчанию">
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-              <path d="M3 8a5 5 0 1 0 1.46-3.54L3 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M3 2.75V6h3.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Сбросить
+    <!-- Top Dark KPI Dashboard -->
+    <section class="kpi-grid" aria-label="Сводка показателей">
+      <div class="dark-panel">
+        <div class="kpi-metrics-row">
+          <div>
+            <div class="kpi-item-label">База без НДС</div>
+            <div class="kpi-item-value tabular" id="kpiNet"><span class="cur">₽</span>125 000,00</div>
+          </div>
+          <div>
+            <div class="kpi-item-label">Итого с НДС</div>
+            <div class="kpi-item-value tabular" id="kpiTotal"><span class="cur">₽</span>152 500,00</div>
+          </div>
+          <div>
+            <div class="kpi-item-label">Ставка НДС</div>
+            <div class="kpi-item-value tabular" id="kpiRate">22<span class="unit">%</span></div>
+          </div>
+        </div>
+
+        <div class="ratio-section">
+          <div class="ratio-labels">
+            <span>База без НДС <strong class="tabular" id="pctNet">81,97%</strong></span>
+            <span>Налог (НДС) <strong class="tabular" id="pctVat" style="color: var(--lime);">18,03%</strong></span>
+          </div>
+          <div class="ratio-track" aria-hidden="true">
+            <div class="ratio-fill-net" id="barNet" style="width: 81.97%;"></div>
+            <div class="ratio-fill-vat" id="barVat" style="width: 18.03%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dark-panel">
+        <div class="vat-hero-top">
+          <div>
+            <div class="vat-hero-label">Сумма НДС к расчёту</div>
+            <div class="vat-hero-row">
+              <div class="vat-hero-num tabular" id="kpiVat">₽27 500,00</div>
+              <span class="vat-mode-badge" id="vatModeBadge">+22% сверху</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rate-cards-row" role="radiogroup" aria-label="Ставка НДС 2027">
+          <button type="button" class="rate-card active" data-rate="22" role="radio" aria-checked="true">
+            <span class="rate-card-pct">22%</span>
+            <span class="rate-card-tag">Базовая</span>
           </button>
+          <button type="button" class="rate-card" data-rate="10" role="radio" aria-checked="false">
+            <span class="rate-card-pct">10%</span>
+            <span class="rate-card-tag">Льгота</span>
+          </button>
+          <button type="button" class="rate-card" data-rate="7" role="radio" aria-checked="false">
+            <span class="rate-card-pct">7%</span>
+            <span class="rate-card-tag">УСН 250м</span>
+          </button>
+          <button type="button" class="rate-card" data-rate="5" role="radio" aria-checked="false">
+            <span class="rate-card-pct">5%</span>
+            <span class="rate-card-tag">УСН 60м</span>
+          </button>
+          <button type="button" class="rate-card" data-rate="0" role="radio" aria-checked="false">
+            <span class="rate-card-pct">0%</span>
+            <span class="rate-card-tag">Экспорт</span>
+          </button>
+          <button type="button" class="white-pill-cta" id="quickCopyVatBtn">Скопировать НДС</button>
         </div>
+      </div>
+    </section>
 
-        <div class="field-group">
-          <div class="field-label-row">
-            <span class="field-label">Операция</span>
-          </div>
-          <div class="segmented-control" role="tablist" aria-label="Режим расчёта НДС">
-            <button type="button" class="seg-btn active" data-mode="add" role="tab" aria-selected="true">
-              <span>Начислить НДС</span>
-              <span class="op-badge">+%</span>
-            </button>
-            <button type="button" class="seg-btn" data-mode="extract" role="tab" aria-selected="false">
-              <span>Выделить НДС</span>
-              <span class="op-badge">−%</span>
-            </button>
-          </div>
-        </div>
+    <!-- Quick Presets Strip -->
+    <div class="filter-strip" aria-label="Быстрые суммы">
+      <span class="filter-label">
+        Быстрые суммы
+        <span class="filter-count">5</span>
+      </span>
+      <button type="button" class="filter-pill-btn" data-amount="10000">10 000 ₽</button>
+      <button type="button" class="filter-pill-btn" data-amount="50000">50 000 ₽</button>
+      <button type="button" class="filter-pill-btn active" data-amount="125000">125 000 ₽</button>
+      <button type="button" class="filter-pill-btn" data-amount="500000">500 000 ₽</button>
+      <button type="button" class="filter-pill-btn" data-amount="1000000">1 000 000 ₽</button>
+    </div>
 
-        <div class="field-group">
-          <div class="field-label-row">
-            <label for="amountInput" class="field-label" id="amountLabel">Сумма без НДС</label>
-            <span class="field-hint" id="amountModeHint">База для начисления</span>
+    <!-- Bottom White Master-Detail Sheet -->
+    <div class="white-sheet-wrap">
+      <div class="sheet-notch" role="tablist" aria-label="Операция расчёта">
+        <button type="button" class="notch-tab active" data-mode="add" role="tab" aria-selected="true">
+          Начислить НДС
+        </button>
+        <button type="button" class="notch-tab" data-mode="extract" role="tab" aria-selected="false">
+          Выделить НДС
+        </button>
+        <button type="button" class="notch-tab" id="historyCountTab" style="cursor: default;">
+          Журнал <span class="notch-badge" id="historyCountBadge">3</span>
+        </button>
+      </div>
+
+      <section class="white-sheet" aria-label="Рабочая область расчёта">
+        <!-- Left White Column: Input & Saved/Preset List -->
+        <div class="master-col">
+          <div class="master-head">
+            <h2 class="master-title" id="inputHeading">Сумма без НДС</h2>
+            <span class="master-hint" id="inputSubHint">Введите сумму</span>
           </div>
-          <div class="amount-box">
+
+          <div class="amount-input-box">
             <input
               id="amountInput"
               class="amount-input"
@@ -1073,262 +1142,179 @@
               autocomplete="off"
               value="125 000"
               placeholder="0"
-              aria-describedby="amountLabel"
+              aria-label="Сумма для расчёта НДС"
             />
-            <div class="amount-actions">
-              <button type="button" class="clear-btn visible" id="clearAmountBtn" aria-label="Очистить сумму">×</button>
-              <span class="currency-tag">₽</span>
+            <div class="amount-controls">
+              <button type="button" class="clear-btn visible" id="clearAmountBtn" aria-label="Очистить">×</button>
+              <span class="rub-suffix">₽</span>
             </div>
           </div>
-          <div class="presets-row" aria-label="Быстрые суммы">
-            <button type="button" class="preset-chip" data-amount="10000">10 000</button>
-            <button type="button" class="preset-chip" data-amount="50000">50 000</button>
-            <button type="button" class="preset-chip" data-amount="100000">100 000</button>
-            <button type="button" class="preset-chip" data-amount="500000">500 000</button>
-            <button type="button" class="preset-chip" data-amount="1000000">1 000 000</button>
+
+          <div class="calc-list" id="calcList" aria-label="Журнал расчётов">
+            <!-- Populated by JS -->
           </div>
         </div>
 
-        <div class="field-group">
-          <div class="field-label-row">
-            <span class="field-label">Ставка НДС (2027)</span>
-            <span class="field-hint" id="calcRateHint">Расчётная: 22/122</span>
+        <!-- Right Dark Detail Card -->
+        <div class="detail-dark-card">
+          <div class="detail-header">
+            <div>
+              <div class="detail-kicker">Параметры ведомости</div>
+              <div class="detail-main-id">
+                <span id="detailTitle"># НДС-2027</span>
+                <span class="detail-status-pill" id="detailModePill">Начисление</span>
+              </div>
+            </div>
+            <div>
+              <div class="detail-kicker">Налоговая ставка</div>
+              <div class="detail-meta-val" id="detailRateText">22% · Базовая</div>
+              <div class="detail-meta-sub" id="detailRateSub">Расчётная: 22/122</div>
+            </div>
+            <div>
+              <div class="detail-kicker">Формула расчёта</div>
+              <div class="detail-meta-val tabular" id="detailFormula">База × 22 / 100</div>
+              <div class="detail-meta-sub">Округление до 0,01 ₽</div>
+            </div>
           </div>
-          <div class="rates-grid" role="radiogroup" aria-label="Ставка НДС">
-            <button type="button" class="rate-btn active" data-rate="22" role="radio" aria-checked="true">
-              <span class="rate-val">22%</span>
-              <span class="rate-sub">Базовая</span>
-            </button>
-            <button type="button" class="rate-btn" data-rate="10" role="radio" aria-checked="false">
-              <span class="rate-val">10%</span>
-              <span class="rate-sub">Льготная</span>
-            </button>
-            <button type="button" class="rate-btn" data-rate="7" role="radio" aria-checked="false">
-              <span class="rate-val">7%</span>
-              <span class="rate-sub">УСН &gt;250м</span>
-            </button>
-            <button type="button" class="rate-btn" data-rate="5" role="radio" aria-checked="false">
-              <span class="rate-val">5%</span>
-              <span class="rate-sub">УСН &gt;60м</span>
-            </button>
-            <button type="button" class="rate-btn" data-rate="0" role="radio" aria-checked="false">
-              <span class="rate-val">0%</span>
-              <span class="rate-sub">Экспорт</span>
-            </button>
-          </div>
-          <div class="rate-note" id="rateNote">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-              <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/>
-              <path d="M8 7.25V11.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="8" cy="5" r="0.8" fill="currentColor"/>
-            </svg>
-            <span id="rateNoteText">Основная ставка НДС для большинства товаров, работ и услуг.</span>
-          </div>
-        </div>
 
-        <div class="formula-strip">
-          <div class="formula-box">
-            <span class="formula-label">Применяемая формула</span>
-            <code class="formula-code" id="formulaCode">НДС = База × 22 / 100</code>
+          <div class="subcards-row">
+            <div class="subcard" data-copy-target="net" role="button" tabindex="0" title="Нажмите, чтобы скопировать">
+              <div class="subcard-top">
+                <span class="subcard-val tabular" id="cardNet">125 000,00 ₽</span>
+                <span class="subcard-copy">↗</span>
+              </div>
+              <span class="subcard-label">Сумма без НДС</span>
+            </div>
+
+            <div class="subcard is-vat" data-copy-target="vat" role="button" tabindex="0" title="Нажмите, чтобы скопировать">
+              <div class="subcard-top">
+                <span class="subcard-val tabular" id="cardVat">27 500,00 ₽</span>
+                <span class="subcard-copy">↗</span>
+              </div>
+              <span class="subcard-label">Сумма НДС</span>
+            </div>
+
+            <div class="subcard" data-copy-target="total" role="button" tabindex="0" title="Нажмите, чтобы скопировать">
+              <div class="subcard-top">
+                <span class="subcard-val tabular" id="cardTotal">152 500,00 ₽</span>
+                <span class="subcard-copy">↗</span>
+              </div>
+              <span class="subcard-label">Итого с НДС</span>
+            </div>
+          </div>
+
+          <div class="words-bar">
+            <div>
+              <div class="words-label">Сумма прописью (с НДС)</div>
+              <div class="words-text" id="sumWords">Сто пятьдесят две тысячи пятьсот рублей 00 копеек</div>
+            </div>
+            <button type="button" class="copy-icon-btn" id="copyWordsBtn" title="Скопировать прописью" aria-label="Скопировать сумму прописью">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="detail-footer">
+            <div class="detail-totals">
+              <div>
+                <div class="dt-item-label">Без НДС</div>
+                <div class="dt-item-val tabular" id="footNet">125 000,00 ₽</div>
+              </div>
+              <div>
+                <div class="dt-item-label">НДС</div>
+                <div class="dt-item-val tabular" id="footVat" style="color: var(--lime);">27 500,00 ₽</div>
+              </div>
+              <div>
+                <div class="dt-item-label">Итого</div>
+                <div class="dt-item-val tabular" id="footTotal">152 500,00 ₽</div>
+              </div>
+            </div>
+
+            <div class="detail-cta-group">
+              <button type="button" class="lime-cta" id="copyAllBtn">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                Скопировать всё
+              </button>
+            </div>
           </div>
         </div>
       </section>
-
-      <!-- Right Column: Ledger Output -->
-      <section class="card" aria-label="Итоговая ведомость">
-        <div class="card-header">
-          <span class="card-title">Ведомость расчёта</span>
-          <span class="field-hint" id="ledgerModeTag">Режим: +22% сверху</span>
-        </div>
-
-        <div class="ledger-hero">
-          <div>
-            <div class="ledger-primary-label" id="heroResultLabel">Итого с НДС</div>
-            <div class="ledger-primary-value" id="heroResultValue">152 500,00 ₽</div>
-          </div>
-          <div class="ledger-vat-pill">
-            <span>Сумма НДС</span>
-            <span id="heroVatValue">27 500,00 ₽</span>
-          </div>
-        </div>
-
-        <div class="ratio-block">
-          <div class="ratio-header">
-            <span>Структура платежа</span>
-            <span class="tabular" id="ratioTotalText">100,00%</span>
-          </div>
-          <div class="ratio-bar-track" aria-hidden="true">
-            <div class="ratio-bar-net" id="barNet" style="width: 81.97%;"></div>
-            <div class="ratio-bar-vat" id="barVat" style="width: 18.03%;"></div>
-          </div>
-          <div class="ratio-legend">
-            <div class="legend-item">
-              <span class="legend-swatch" style="background: var(--net);"></span>
-              <span>База без НДС</span>
-              <span class="legend-pct" id="pctNet">81,97%</span>
-            </div>
-            <div class="legend-item">
-              <span class="legend-swatch" style="background: var(--accent);"></span>
-              <span>Налог (НДС)</span>
-              <span class="legend-pct" id="pctVat">18,03%</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="ledger-table">
-          <div class="ledger-row">
-            <span class="ledger-row-key">Сумма без НДС</span>
-            <div class="ledger-row-val">
-              <span class="ledger-num" id="rowNet">125 000,00 ₽</span>
-              <button type="button" class="copy-mini" data-copy-target="net" title="Скопировать сумму без НДС" aria-label="Скопировать сумму без НДС">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
-                  <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.3"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="ledger-row">
-            <span class="ledger-row-key">Ставка НДС</span>
-            <div class="ledger-row-val">
-              <span class="ledger-num" id="rowRate">22%</span>
-            </div>
-          </div>
-
-          <div class="ledger-row is-vat">
-            <span class="ledger-row-key">Сумма НДС</span>
-            <div class="ledger-row-val">
-              <span class="ledger-num" id="rowVat">27 500,00 ₽</span>
-              <button type="button" class="copy-mini" data-copy-target="vat" title="Скопировать сумму НДС" aria-label="Скопировать сумму НДС">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
-                  <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.3"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="ledger-row is-total">
-            <span class="ledger-row-key">Итого с НДС</span>
-            <div class="ledger-row-val">
-              <span class="ledger-num" id="rowTotal">152 500,00 ₽</span>
-              <button type="button" class="copy-mini" data-copy-target="total" title="Скопировать итоговую сумму" aria-label="Скопировать итоговую сумму">
-                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
-                  <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.3"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="words-box">
-          <div>
-            <div class="words-label">Итого прописью</div>
-            <div class="words-text" id="sumWords">Сто пятьдесят две тысячи пятьсот рублей 00 копеек</div>
-          </div>
-          <button type="button" class="copy-mini" data-copy-target="words" title="Скопировать сумму прописью" aria-label="Скопировать сумму прописью">
-            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-              <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
-              <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.3"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="ledger-actions">
-          <button type="button" class="btn-primary" id="copyAllBtn">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-              <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" stroke="currentColor" stroke-width="1.4"/>
-            </svg>
-            <span id="copyAllLabel">Скопировать расчёт</span>
-          </button>
-          <button type="button" class="btn-secondary" id="saveHistoryBtn">
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-              <path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            В журнал
-          </button>
-        </div>
-      </section>
     </div>
-
-    <!-- Compact Session History -->
-    <section class="history-section" aria-label="Журнал расчётов">
-      <div class="history-head">
-        <span class="card-title">Журнал сессии</span>
-        <button type="button" class="btn-ghost" id="clearHistoryBtn" style="display: none;">Очистить</button>
-      </div>
-      <div class="history-list" id="historyList">
-        <div class="history-empty">Нажмите «В журнал», чтобы зафиксировать текущий расчёт для быстрого сравнения.</div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>Калькулятор НДС 2027 · Справочный расчёт с округлением до 0,01 ₽</span>
-      <span class="tabular">Ст. 164 НК РФ · 22% / 10% / 7% / 5% / 0%</span>
-    </div>
-  </footer>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
     <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-      <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="8" cy="8" r="7" fill="#94F814"/>
+      <path d="M5 8.2L7 10.2L11 6" stroke="#0E1318" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span id="toastText">Скопировано в буфер обмена</span>
+    <span id="toastText">Скопировано в буфер</span>
   </div>
 
   <script>
     (function () {
       'use strict';
 
-      const RATE_INFO = {
-        22: 'Основная ставка НДС для большинства товаров, работ и услуг.',
-        10: 'Льготная ставка: продукты питания, детские и медицинские товары, книги.',
-        7: 'Специальная ставка для УСН при доходе от 250 до 450 млн ₽ (без вычета входного НДС).',
-        5: 'Специальная ставка для УСН при доходе от 60 до 250 млн ₽ (без вычета входного НДС).',
-        0: 'Нулевая ставка: экспорт товаров, международные перевозки и отдельные услуги.'
+      const RATE_LABELS = {
+        22: 'Базовая',
+        10: 'Льготная',
+        7: 'УСН >250м',
+        5: 'УСН >60м',
+        0: 'Экспорт'
       };
 
       const state = {
         mode: 'add', // 'add' | 'extract'
         rate: 22,
         amount: 125000,
-        history: []
+        activeJournalIdx: 0,
+        journal: [
+          { label: 'Счёт #404-002', mode: 'add', rate: 22, amount: 125000 },
+          { label: 'УСН поставка', mode: 'add', rate: 7, amount: 340000 },
+          { label: 'Выделение НДС', mode: 'extract', rate: 22, amount: 500000 }
+        ]
       };
 
       const els = {
-        modeBtns: document.querySelectorAll('.seg-btn'),
-        rateBtns: document.querySelectorAll('.rate-btn'),
-        presetBtns: document.querySelectorAll('.preset-chip'),
+        navPills: document.querySelectorAll('.nav-pill'),
+        notchTabs: document.querySelectorAll('.notch-tab[data-mode]'),
+        rateCards: document.querySelectorAll('.rate-card'),
+        presetBtns: document.querySelectorAll('.filter-pill-btn'),
         amountInput: document.getElementById('amountInput'),
-        amountLabel: document.getElementById('amountLabel'),
-        amountModeHint: document.getElementById('amountModeHint'),
         clearAmountBtn: document.getElementById('clearAmountBtn'),
-        calcRateHint: document.getElementById('calcRateHint'),
-        rateNoteText: document.getElementById('rateNoteText'),
-        formulaCode: document.getElementById('formulaCode'),
-        ledgerModeTag: document.getElementById('ledgerModeTag'),
-        heroResultLabel: document.getElementById('heroResultLabel'),
-        heroResultValue: document.getElementById('heroResultValue'),
-        heroVatValue: document.getElementById('heroVatValue'),
-        barNet: document.getElementById('barNet'),
-        barVat: document.getElementById('barVat'),
+        inputHeading: document.getElementById('inputHeading'),
+        inputSubHint: document.getElementById('inputSubHint'),
+        kpiNet: document.getElementById('kpiNet'),
+        kpiTotal: document.getElementById('kpiTotal'),
+        kpiRate: document.getElementById('kpiRate'),
+        kpiVat: document.getElementById('kpiVat'),
+        vatModeBadge: document.getElementById('vatModeBadge'),
         pctNet: document.getElementById('pctNet'),
         pctVat: document.getElementById('pctVat'),
-        rowNet: document.getElementById('rowNet'),
-        rowRate: document.getElementById('rowRate'),
-        rowVat: document.getElementById('rowVat'),
-        rowTotal: document.getElementById('rowTotal'),
+        barNet: document.getElementById('barNet'),
+        barVat: document.getElementById('barVat'),
+        detailModePill: document.getElementById('detailModePill'),
+        detailRateText: document.getElementById('detailRateText'),
+        detailRateSub: document.getElementById('detailRateSub'),
+        detailFormula: document.getElementById('detailFormula'),
+        cardNet: document.getElementById('cardNet'),
+        cardVat: document.getElementById('cardVat'),
+        cardTotal: document.getElementById('cardTotal'),
+        footNet: document.getElementById('footNet'),
+        footVat: document.getElementById('footVat'),
+        footTotal: document.getElementById('footTotal'),
         sumWords: document.getElementById('sumWords'),
-        copyAllBtn: document.getElementById('copyAllBtn'),
-        copyAllLabel: document.getElementById('copyAllLabel'),
-        saveHistoryBtn: document.getElementById('saveHistoryBtn'),
-        clearHistoryBtn: document.getElementById('clearHistoryBtn'),
-        historyList: document.getElementById('historyList'),
+        calcList: document.getElementById('calcList'),
+        historyCountBadge: document.getElementById('historyCountBadge'),
         resetBtn: document.getElementById('resetBtn'),
+        saveHistoryBtn: document.getElementById('saveHistoryBtn'),
+        quickCopyVatBtn: document.getElementById('quickCopyVatBtn'),
+        copyWordsBtn: document.getElementById('copyWordsBtn'),
+        copyAllBtn: document.getElementById('copyAllBtn'),
         toast: document.getElementById('toast'),
         toastText: document.getElementById('toastText')
       };
@@ -1336,79 +1322,76 @@
       let lastCalc = { net: 0, vat: 0, total: 0 };
       let toastTimer = null;
 
-      function round2(num) {
-        return Math.round((num + Number.EPSILON) * 100) / 100;
+      function round2(n) {
+        return Math.round((n + Number.EPSILON) * 100) / 100;
       }
 
-      function formatMoney(num, withCurrency = true) {
-        const parts = round2(num).toFixed(2).split('.');
+      function fmtMoney(n, withCur = true) {
+        const parts = round2(n).toFixed(2).split('.');
         const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        return withCurrency ? `${intPart},${parts[1]} ₽` : `${intPart},${parts[1]}`;
+        return withCur ? `${intPart},${parts[1]} ₽` : `${intPart},${parts[1]}`;
       }
 
-      function formatInputDisplay(num) {
-        if (!num && num !== 0) return '';
-        const str = String(num);
-        const [intPart, decPart] = str.split('.');
-        const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        return decPart !== undefined ? `${formattedInt},${decPart}` : formattedInt;
+      function fmtInput(n) {
+        if (!n && n !== 0) return '';
+        const [i, d] = String(n).split('.');
+        const fi = i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        return d !== undefined ? `${fi},${d}` : fi;
       }
 
       function parseAmount(raw) {
         if (!raw) return 0;
-        const cleaned = raw
-          .replace(/\s+/g, '')
-          .replace(',', '.')
-          .replace(/[^0-9.]/g, '');
-        const firstDot = cleaned.indexOf('.');
-        const normalized = firstDot !== -1
-          ? cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, '')
-          : cleaned;
-        const val = parseFloat(normalized);
-        if (!Number.isFinite(val) || val < 0) return 0;
-        return Math.min(val, 999999999999.99);
+        const cleaned = raw.replace(/\s+/g, '').replace(',', '.').replace(/[^0-9.]/g, '');
+        const dot = cleaned.indexOf('.');
+        const norm = dot !== -1 ? cleaned.slice(0, dot + 1) + cleaned.slice(dot + 1).replace(/\./g, '') : cleaned;
+        const v = parseFloat(norm);
+        return Number.isFinite(v) && v >= 0 ? Math.min(v, 999999999999.99) : 0;
       }
 
-      // Russian number to words (rubles + kopecks)
+      function compute(amount, rate, mode) {
+        if (mode === 'add') {
+          const net = round2(amount);
+          const vat = round2((net * rate) / 100);
+          return { net, vat, total: round2(net + vat) };
+        }
+        const total = round2(amount);
+        const vat = rate === 0 ? 0 : round2((total * rate) / (100 + rate));
+        return { net: round2(total - vat), vat, total };
+      }
+
       function sumInWords(amount) {
         const val = round2(amount);
         const rubles = Math.floor(val);
         const kopecks = Math.round((val - rubles) * 100);
 
         function plural(n, forms) {
-          const mod100 = n % 100;
-          const mod10 = n % 10;
-          if (mod100 > 10 && mod100 < 20) return forms[2];
-          if (mod10 > 1 && mod10 < 5) return forms[1];
-          if (mod10 === 1) return forms[0];
+          const m100 = n % 100, m10 = n % 10;
+          if (m100 > 10 && m100 < 20) return forms[2];
+          if (m10 > 1 && m10 < 5) return forms[1];
+          if (m10 === 1) return forms[0];
           return forms[2];
         }
 
-        const unitsM = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
-        const unitsF = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+        const uM = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+        const uF = ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
         const teens = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
         const tens = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
         const hundreds = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
-
         const orders = [
           { forms: ['рубль', 'рубля', 'рублей'], fem: false },
           { forms: ['тысяча', 'тысячи', 'тысяч'], fem: true },
           { forms: ['миллион', 'миллиона', 'миллионов'], fem: false },
-          { forms: ['миллиард', 'миллиарда', 'миллиардов'], fem: false },
-          { forms: ['триллион', 'триллиона', 'триллионов'], fem: false }
+          { forms: ['миллиард', 'миллиарда', 'миллиардов'], fem: false }
         ];
 
-        function triadToWords(n, fem) {
+        function triad(n, fem) {
           const out = [];
-          const h = Math.floor(n / 100);
-          const t = Math.floor((n % 100) / 10);
-          const u = n % 10;
+          const h = Math.floor(n / 100), t = Math.floor((n % 100) / 10), u = n % 10;
           if (h > 0) out.push(hundreds[h]);
-          if (t === 1) {
-            out.push(teens[u]);
-          } else {
+          if (t === 1) out.push(teens[u]);
+          else {
             if (t > 1) out.push(tens[t]);
-            if (u > 0) out.push(fem ? unitsF[u] : unitsM[u]);
+            if (u > 0) out.push(fem ? uF[u] : uM[u]);
           }
           return out.join(' ');
         }
@@ -1418,14 +1401,11 @@
           rubText = 'Ноль рублей';
         } else {
           const chunks = [];
-          let tmp = rubles;
-          let idx = 0;
+          let tmp = rubles, idx = 0;
           while (tmp > 0 && idx < orders.length) {
-            const triad = tmp % 1000;
-            if (triad > 0) {
-              const ord = orders[idx];
-              const words = triadToWords(triad, ord.fem);
-              chunks.unshift(`${words} ${plural(triad, ord.forms)}`);
+            const tr = tmp % 1000;
+            if (tr > 0) {
+              chunks.unshift(`${triad(tr, orders[idx].fem)} ${plural(tr, orders[idx].forms)}`);
             } else if (idx === 0) {
               chunks.unshift('рублей');
             }
@@ -1437,63 +1417,70 @@
         }
 
         const kopStr = String(kopecks).padStart(2, '0');
-        const kopWord = plural(kopecks, ['копейка', 'копейки', 'копеек']);
-        return `${rubText} ${kopStr} ${kopWord}`;
+        return `${rubText} ${kopStr} ${plural(kopecks, ['копейка', 'копейки', 'копеек'])}`;
       }
 
-      function calculate() {
-        const s = state.amount;
-        const r = state.rate;
-        let net = 0;
-        let vat = 0;
-        let total = 0;
-
-        if (state.mode === 'add') {
-          net = round2(s);
-          vat = round2((net * r) / 100);
-          total = round2(net + vat);
-        } else {
-          total = round2(s);
-          vat = r === 0 ? 0 : round2((total * r) / (100 + r));
-          net = round2(total - vat);
-        }
-
-        lastCalc = { net, vat, total };
-        render(net, vat, total);
+      function renderJournal() {
+        els.historyCountBadge.textContent = String(state.journal.length);
+        els.calcList.innerHTML = state.journal.map((item, idx) => {
+          const res = compute(item.amount, item.rate, item.mode);
+          const isActive = idx === state.activeJournalIdx;
+          const opText = item.mode === 'add' ? `+${item.rate}%` : `−${item.rate}%`;
+          return `
+            <div class="calc-list-item ${isActive ? 'active' : ''}" data-journal-idx="${idx}">
+              <div>
+                <div class="cli-title">${item.label}</div>
+                <div class="cli-sub">${item.mode === 'add' ? 'Начисление' : 'Выделение'} · НДС ${fmtMoney(res.vat)}</div>
+              </div>
+              <span class="cli-pill">${opText}</span>
+              <span class="cli-amount">${fmtMoney(res.total)}</span>
+            </div>
+          `;
+        }).join('');
       }
 
-      function render(net, vat, total) {
+      function updateAll() {
+        const res = compute(state.amount, state.rate, state.mode);
+        lastCalc = res;
         const r = state.rate;
         const isAdd = state.mode === 'add';
 
-        // Left column labels
-        els.amountLabel.textContent = isAdd ? 'Сумма без НДС' : 'Сумма с НДС';
-        els.amountModeHint.textContent = isAdd ? 'База для начисления' : 'Итоговая сумма';
-        els.calcRateHint.textContent = r === 0 ? 'Без налога' : `Расчётная: ${r}/${100 + r}`;
-        els.rateNoteText.textContent = RATE_INFO[r];
-        els.formulaCode.textContent = isAdd
-          ? `НДС = База × ${r} / 100`
-          : (r === 0 ? 'НДС = 0,00 ₽' : `НДС = Итого × ${r} / ${100 + r}`);
-
-        els.clearAmountBtn.classList.toggle('visible', state.amount > 0);
-
-        // Sync preset active state
-        els.presetBtns.forEach(btn => {
-          const val = Number(btn.dataset.amount);
-          btn.classList.toggle('active', val === state.amount);
+        // Sync top nav & notch mode tabs
+        els.navPills.forEach(p => {
+          if (p.dataset.mode) {
+            p.classList.toggle('active', p.dataset.mode === state.mode);
+          } else if (p.dataset.rateShortcut) {
+            p.classList.remove('active');
+          }
+        });
+        els.notchTabs.forEach(t => {
+          const active = t.dataset.mode === state.mode;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
         });
 
-        // Right column ledger
-        els.ledgerModeTag.textContent = isAdd ? `Режим: +${r}% сверху` : `Режим: выделить ${r}%`;
-        els.heroResultLabel.textContent = isAdd ? 'Итого с НДС' : 'Сумма без НДС';
-        els.heroResultValue.textContent = formatMoney(isAdd ? total : net);
-        els.heroVatValue.textContent = formatMoney(vat);
+        // Sync rate cards
+        els.rateCards.forEach(c => {
+          const active = Number(c.dataset.rate) === r;
+          c.classList.toggle('active', active);
+          c.setAttribute('aria-checked', String(active));
+        });
 
-        // Bar proportions
-        let netPct = 100;
-        let vatPct = 0;
-        if (total > 0) {
-          netPct = (net / total) * 100;
+        // Sync quick preset pills
+        els.presetBtns.forEach(b => {
+          b.classList.toggle('active', Number(b.dataset.amount) === state.amount);
+        });
+
+        // Top KPI cards
+        els.kpiNet.innerHTML = `<span class="cur">₽</span>${fmtMoney(res.net, false)}`;
+        els.kpiTotal.innerHTML = `<span class="cur">₽</span>${fmtMoney(res.total, false)}`;
+        els.kpiRate.innerHTML = `${r}<span class="unit">%</span>`;
+        els.kpiVat.textContent = `₽${fmtMoney(res.vat, false)}`;
+        els.vatModeBadge.textContent = isAdd ? `+${r}% сверху` : `выделено ${r}%`;
+
+        let netPct = 100, vatPct = 0;
+        if (res.total > 0) {
+          netPct = (res.net / res.total) * 100;
           vatPct = 100 - netPct;
         }
         els.barNet.style.width = `${netPct.toFixed(2)}%`;
@@ -1501,26 +1488,38 @@
         els.pctNet.textContent = `${netPct.toFixed(2).replace('.', ',')}%`;
         els.pctVat.textContent = `${vatPct.toFixed(2).replace('.', ',')}%`;
 
-        // Breakdown rows
-        els.rowNet.textContent = formatMoney(net);
-        els.rowRate.textContent = isAdd ? `${r}%` : (r === 0 ? '0%' : `${r}% (${r}/${100 + r})`);
-        els.rowVat.textContent = formatMoney(vat);
-        els.rowTotal.textContent = formatMoney(total);
+        // White sheet & dark detail card
+        els.inputHeading.textContent = isAdd ? 'Сумма без НДС' : 'Сумма с НДС';
+        els.inputSubHint.textContent = isAdd ? 'База для начисления' : 'Итоговая сумма';
+        els.clearAmountBtn.classList.toggle('visible', state.amount > 0);
 
-        // Sum in words
-        els.sumWords.textContent = sumInWords(total);
+        els.detailModePill.textContent = isAdd ? 'Начисление' : 'Выделение';
+        els.detailRateText.textContent = `${r}% · ${RATE_LABELS[r]}`;
+        els.detailRateSub.textContent = r === 0 ? 'Без налога' : `Расчётная: ${r}/${100 + r}`;
+        els.detailFormula.textContent = isAdd
+          ? `База × ${r} / 100`
+          : (r === 0 ? 'НДС = 0,00 ₽' : `Итого × ${r} / ${100 + r}`);
+
+        els.cardNet.textContent = fmtMoney(res.net);
+        els.cardVat.textContent = fmtMoney(res.vat);
+        els.cardTotal.textContent = fmtMoney(res.total);
+
+        els.footNet.textContent = fmtMoney(res.net);
+        els.footVat.textContent = fmtMoney(res.vat);
+        els.footTotal.textContent = fmtMoney(res.total);
+
+        els.sumWords.textContent = sumInWords(res.total);
+        renderJournal();
       }
 
       function showToast(msg) {
         els.toastText.textContent = msg;
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          els.toast.classList.remove('show');
-        }, 2000);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2000);
       }
 
-      async function copyText(text, triggerBtn, message) {
+      async function copyText(text, msg) {
         try {
           await navigator.clipboard.writeText(text);
         } catch {
@@ -1533,168 +1532,129 @@
           document.execCommand('copy');
           document.body.removeChild(ta);
         }
-        if (triggerBtn) {
-          triggerBtn.classList.add('copied');
-          setTimeout(() => triggerBtn.classList.remove('copied'), 1200);
-        }
-        showToast(message);
+        showToast(msg);
       }
 
-      function renderHistory() {
-        if (state.history.length === 0) {
-          els.clearHistoryBtn.style.display = 'none';
-          els.historyList.innerHTML = '<div class="history-empty">Нажмите «В журнал», чтобы зафиксировать текущий расчёт для быстрого сравнения.</div>';
-          return;
-        }
-        els.clearHistoryBtn.style.display = 'inline-flex';
-        els.historyList.innerHTML = state.history.map((item, idx) => `
-          <div class="history-item" data-history-idx="${idx}" title="Нажмите, чтобы загрузить в калькулятор">
-            <span class="history-tag ${item.mode}">${item.mode === 'add' ? `+${item.rate}%` : `−${item.rate}%`}</span>
-            <span class="history-meta">${item.mode === 'add' ? 'Начисление НДС' : 'Выделение НДС'}</span>
-            <span class="history-num">База: ${formatMoney(item.net)}</span>
-            <span class="history-num" style="color: var(--accent);">НДС: ${formatMoney(item.vat)}</span>
-            <span class="history-num">Итого: ${formatMoney(item.total)}</span>
-          </div>
-        `).join('');
-      }
-
-      // Event Listeners
-      els.modeBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.mode = btn.dataset.mode;
-          els.modeBtns.forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-          calculate();
+      // Listeners
+      els.navPills.forEach(p => {
+        p.addEventListener('click', () => {
+          if (p.dataset.mode) state.mode = p.dataset.mode;
+          if (p.dataset.rateShortcut) state.rate = Number(p.dataset.rateShortcut);
+          state.activeJournalIdx = -1;
+          updateAll();
         });
       });
 
-      els.rateBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.rate = Number(btn.dataset.rate);
-          els.rateBtns.forEach(b => {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-checked', String(active));
-          });
-          calculate();
+      els.notchTabs.forEach(t => {
+        t.addEventListener('click', () => {
+          state.mode = t.dataset.mode;
+          state.activeJournalIdx = -1;
+          updateAll();
         });
       });
 
-      els.presetBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.amount = Number(btn.dataset.amount);
-          els.amountInput.value = formatInputDisplay(state.amount);
-          calculate();
+      els.rateCards.forEach(c => {
+        c.addEventListener('click', () => {
+          state.rate = Number(c.dataset.rate);
+          state.activeJournalIdx = -1;
+          updateAll();
+        });
+      });
+
+      els.presetBtns.forEach(b => {
+        b.addEventListener('click', () => {
+          state.amount = Number(b.dataset.amount);
+          els.amountInput.value = fmtInput(state.amount);
+          state.activeJournalIdx = -1;
+          updateAll();
         });
       });
 
       els.amountInput.addEventListener('input', (e) => {
         state.amount = parseAmount(e.target.value);
-        calculate();
+        state.activeJournalIdx = -1;
+        updateAll();
       });
 
       els.amountInput.addEventListener('blur', () => {
-        els.amountInput.value = state.amount > 0 ? formatInputDisplay(state.amount) : '';
+        els.amountInput.value = state.amount > 0 ? fmtInput(state.amount) : '';
       });
 
       els.clearAmountBtn.addEventListener('click', () => {
         state.amount = 0;
         els.amountInput.value = '';
+        state.activeJournalIdx = -1;
         els.amountInput.focus();
-        calculate();
+        updateAll();
+      });
+
+      els.calcList.addEventListener('click', (e) => {
+        const row = e.target.closest('.calc-list-item');
+        if (!row) return;
+        const idx = Number(row.dataset.journalIdx);
+        const item = state.journal[idx];
+        if (!item) return;
+        state.activeJournalIdx = idx;
+        state.mode = item.mode;
+        state.rate = item.rate;
+        state.amount = item.amount;
+        els.amountInput.value = fmtInput(state.amount);
+        updateAll();
+      });
+
+      els.saveHistoryBtn.addEventListener('click', () => {
+        const num = state.journal.length + 1;
+        state.journal.unshift({
+          label: `Расчёт #${num}`,
+          mode: state.mode,
+          rate: state.rate,
+          amount: state.amount
+        });
+        if (state.journal.length > 5) state.journal.pop();
+        state.activeJournalIdx = 0;
+        updateAll();
+        showToast('Расчёт сохранён в журнал');
       });
 
       els.resetBtn.addEventListener('click', () => {
         state.mode = 'add';
         state.rate = 22;
         state.amount = 125000;
-        els.amountInput.value = formatInputDisplay(state.amount);
-        els.modeBtns.forEach(b => {
-          const active = b.dataset.mode === 'add';
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        els.rateBtns.forEach(b => {
-          const active = Number(b.dataset.rate) === 22;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-checked', String(active));
-        });
-        calculate();
-        showToast('Параметры сброшены');
+        state.activeJournalIdx = 0;
+        els.amountInput.value = fmtInput(state.amount);
+        updateAll();
+        showToast('Сброшено к базовым параметрам');
       });
 
-      document.querySelectorAll('.copy-mini').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.copyTarget;
-          if (target === 'net') copyText(formatMoney(lastCalc.net, false), btn, 'Сумма без НДС скопирована');
-          if (target === 'vat') copyText(formatMoney(lastCalc.vat, false), btn, 'Сумма НДС скопирована');
-          if (target === 'total') copyText(formatMoney(lastCalc.total, false), btn, 'Итоговая сумма скопирована');
-          if (target === 'words') copyText(els.sumWords.textContent, btn, 'Сумма прописью скопирована');
+      document.querySelectorAll('.subcard[data-copy-target]').forEach(card => {
+        card.addEventListener('click', () => {
+          const t = card.dataset.copyTarget;
+          if (t === 'net') copyText(fmtMoney(lastCalc.net, false), 'Сумма без НДС скопирована');
+          if (t === 'vat') copyText(fmtMoney(lastCalc.vat, false), 'Сумма НДС скопирована');
+          if (t === 'total') copyText(fmtMoney(lastCalc.total, false), 'Итого с НДС скопировано');
         });
+      });
+
+      els.quickCopyVatBtn.addEventListener('click', () => {
+        copyText(fmtMoney(lastCalc.vat, false), 'Сумма НДС скопирована');
+      });
+
+      els.copyWordsBtn.addEventListener('click', () => {
+        copyText(els.sumWords.textContent, 'Сумма прописью скопирована');
       });
 
       els.copyAllBtn.addEventListener('click', () => {
         const summary = [
-          `Сумма без НДС: ${formatMoney(lastCalc.net)}`,
+          `Сумма без НДС: ${fmtMoney(lastCalc.net)}`,
           `Ставка НДС: ${state.rate}%`,
-          `Сумма НДС: ${formatMoney(lastCalc.vat)}`,
-          `Итого с НДС: ${formatMoney(lastCalc.total)}`,
+          `Сумма НДС: ${fmtMoney(lastCalc.vat)}`,
+          `Итого с НДС: ${fmtMoney(lastCalc.total)}`,
           `Прописью: ${els.sumWords.textContent}`
         ].join('\n');
-        copyText(summary, els.copyAllBtn, 'Полная ведомость скопирована');
+        copyText(summary, 'Полная ведомость скопирована');
       });
 
-      els.saveHistoryBtn.addEventListener('click', () => {
-        state.history.unshift({
-          mode: state.mode,
-          rate: state.rate,
-          amount: state.amount,
-          net: lastCalc.net,
-          vat: lastCalc.vat,
-          total: lastCalc.total
-        });
-        if (state.history.length > 6) state.history.pop();
-        renderHistory();
-        showToast('Расчёт добавлен в журнал');
-      });
-
-      els.clearHistoryBtn.addEventListener('click', () => {
-        state.history = [];
-        renderHistory();
-      });
-
-      els.historyList.addEventListener('click', (e) => {
-        const row = e.target.closest('.history-item');
-        if (!row) return;
-        const idx = Number(row.dataset.historyIdx);
-        const item = state.history[idx];
-        if (!item) return;
-
-        state.mode = item.mode;
-        state.rate = item.rate;
-        state.amount = item.amount;
-        els.amountInput.value = formatInputDisplay(state.amount);
-
-        els.modeBtns.forEach(b => {
-          const active = b.dataset.mode === state.mode;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-selected', String(active));
-        });
-        els.rateBtns.forEach(b => {
-          const active = Number(b.dataset.rate) === state.rate;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-checked', String(active));
-        });
-
-        calculate();
-        showToast('Расчёт загружен из журнала');
-      });
-
-      // Init
-      calculate();
+      updateAll();
     })();
   </script>
 </body>

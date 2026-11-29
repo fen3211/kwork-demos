@@ -3,31 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>КВАДРАНТ — Институциональный консалтинг</title>
+  <title>КВАДРАНТ — Корпоративный консалтинг</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg-light: #F7F6F2;
-      --bg-dark: #121212;
-      --ink-light: #2C2C2A;
-      --ink-light-muted: rgba(44, 44, 42, 0.64);
-      --ink-dark: #EAE8E3;
-      --ink-dark-muted: rgba(234, 232, 227, 0.62);
-      --hairline-light: #DFDDD6;
-      --hairline-dark: #2A2A28;
-      --accent: #C5B358;
-      --accent-dim: rgba(197, 179, 88, 0.16);
-
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      --max-w: 1360px;
+      --bg: #FFFFFF;
+      --plate: #F2F2F0;
+      --ink: #111111;
+      --muted: #767676;
+      --hairline: #E5E5E5;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -38,12 +28,11 @@
     }
 
     html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-light);
-      color: var(--ink-light);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.55;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -52,7 +41,6 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
 
     button {
@@ -63,1521 +51,792 @@
       cursor: pointer;
     }
 
-    button:focus-visible,
-    a:focus-visible {
-      outline: 1px solid var(--accent);
-      outline-offset: 3px;
+    button:focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 4px;
     }
 
-    /* Structural Container */
-    .container {
+    .page-wrap {
       width: 100%;
-      max-width: var(--max-w);
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(247, 246, 242, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline-light);
-      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
-    }
-
-    .header-inner {
+    .topbar {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      height: 68px;
-      gap: 24px;
+      padding: 24px 0;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
+    .topbar-left {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       text-align: left;
     }
 
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
+    .topbar-right {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .brand-name {
-      font-family: var(--font-mono);
-      font-size: 12px;
+    .nav-group {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--ink-light);
+      color: var(--muted);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
     }
 
-    .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--ink-light-muted);
-      text-transform: uppercase;
+    .nav-link:hover {
+      color: var(--ink);
     }
 
-    /* 3-Page View Switcher */
-    .view-nav {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--hairline-light);
-      background: var(--bg-light);
+    .nav-link.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
 
-    .view-btn {
-      position: relative;
-      padding: 9px 20px;
-      font-family: var(--font-mono);
+    .topbar-city {
       font-size: 11px;
-      letter-spacing: 0.1em;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--ink-light-muted);
-      border-right: 1px solid var(--hairline-light);
-      transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
-      white-space: nowrap;
-    }
-
-    .view-btn:last-child {
-      border-right: none;
-    }
-
-    .view-btn:hover {
-      color: var(--ink-light);
-      background: rgba(44, 44, 42, 0.03);
-    }
-
-    .view-btn.is-active {
-      color: var(--ink-light);
-      background: rgba(197, 179, 88, 0.12);
-    }
-
-    .view-btn.is-active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    .header-meta {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--ink-light-muted);
-      text-transform: uppercase;
-    }
-
-    .meta-dot {
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      display: inline-block;
+      color: var(--muted);
     }
 
     /* Views */
-    .view-panel {
+    .view {
       display: none;
-      animation: viewFade 0.4s var(--ease);
+      animation: fadeIn 0.3s var(--ease);
     }
 
-    .view-panel.is-active {
+    .view.is-active {
       display: block;
     }
 
-    @keyframes viewFade {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Surface Alternation */
-    .surface-light {
-      background-color: var(--bg-light);
-      color: var(--ink-light);
-    }
-
-    .surface-dark {
-      background-color: var(--bg-dark);
-      color: var(--ink-dark);
-    }
-
-    /* Coordinate Strip */
-    .coord-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--hairline-light);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-light-muted);
-    }
-
-    .surface-dark .coord-bar {
-      border-bottom-color: var(--hairline-dark);
-      color: var(--ink-dark-muted);
-    }
-
-    .coord-accent {
-      color: var(--accent);
-    }
-
-    /* Hero Section */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
-      border-bottom: 1px solid var(--hairline-light);
-    }
-
-    .hero-main {
-      padding: 64px 48px 64px 0;
-      border-right: 1px solid var(--hairline-light);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 48px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-light-muted);
-      margin-bottom: 24px;
-    }
-
-    .eyebrow::before {
-      content: '';
-      width: 18px;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2.85rem, 4.9vw, 4.75rem);
-      line-height: 1.03;
-      letter-spacing: -0.02em;
-      color: var(--ink-light);
-      max-width: 15ch;
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--ink-light);
-    }
-
-    .hero-bottom {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .hero-lead {
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--ink-light-muted);
-      max-width: 54ch;
-      font-weight: 400;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .btn-hairline {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 22px;
-      border: 1px solid var(--ink-light);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      background: transparent;
-      transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
-    }
-
-    .btn-hairline:hover {
-      background: var(--ink-light);
-      color: var(--bg-light);
-    }
-
-    .btn-hairline.is-secondary {
-      border-color: var(--hairline-light);
-      color: var(--ink-light-muted);
-    }
-
-    .btn-hairline.is-secondary:hover {
-      border-color: var(--ink-light);
-      color: var(--ink-light);
-      background: transparent;
-    }
-
-    /* Hero Blueprint Column */
-    .hero-blueprint {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .blueprint-canvas {
-      padding: 32px 0 32px 40px;
-      border-bottom: 1px solid var(--hairline-light);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .blueprint-header {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-light-muted);
-    }
-
-    .blueprint-svg {
-      width: 100%;
-      height: auto;
-      max-height: 290px;
-      display: block;
-    }
-
-    /* SVG subtle animations */
-    .svg-rotate-slow {
-      transform-origin: 180px 140px;
-      animation: rotateSlow 48s linear infinite;
-    }
-
-    .svg-rotate-rev {
-      transform-origin: 180px 140px;
-      animation: rotateRev 36s linear infinite;
-    }
-
-    .svg-pulse {
-      animation: pulseGold 4s ease-in-out infinite;
-    }
-
-    @keyframes rotateSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes rotateRev {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    @keyframes pulseGold {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
-
-    .metrics-stack {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .metric-row {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      align-items: baseline;
-      padding: 18px 0 18px 40px;
-      border-bottom: 1px solid var(--hairline-light);
-      gap: 12px;
-    }
-
-    .metric-row:last-child {
-      border-bottom: none;
-    }
-
-    .metric-idx {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-    }
-
-    .metric-val {
-      font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 500;
-      line-height: 1.1;
-      color: var(--ink-light);
-      margin-bottom: 4px;
-    }
-
-    .metric-desc {
-      font-size: 13px;
-      color: var(--ink-light-muted);
-    }
-
-    /* Dark Section: Expandable Hairline Service Matrix */
-    .section-pad {
-      padding: 72px 0;
-    }
-
-    .section-head {
+    /* Swiss 50/50 Grid */
+    .split-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: end;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--hairline-dark);
+      align-items: start;
     }
 
-    .surface-light .section-head {
-      border-bottom-color: var(--hairline-light);
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2rem, 3.4vw, 3rem);
-      line-height: 1.08;
-      letter-spacing: -0.015em;
-    }
-
-    .section-note {
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--ink-dark-muted);
-      max-width: 48ch;
-      justify-self: end;
-    }
-
-    .surface-light .section-note {
-      color: var(--ink-light-muted);
-    }
-
-    /* Accordion Matrix */
-    .matrix-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .matrix-item {
-      border-bottom: 1px solid var(--hairline-dark);
-      transition: background-color 0.25s var(--ease);
-    }
-
-    .surface-light .matrix-item {
-      border-bottom-color: var(--hairline-light);
-    }
-
-    .matrix-trigger {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 72px minmax(0, 1.2fr) minmax(0, 1.3fr) 40px;
-      align-items: center;
-      gap: 24px;
-      padding: 28px 0;
-      text-align: left;
-      transition: padding-left 0.3s var(--ease);
-    }
-
-    .matrix-trigger:hover {
-      padding-left: 10px;
-    }
-
-    .matrix-item.is-open .matrix-trigger {
-      padding-left: 10px;
-    }
-
-    .matrix-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-    }
-
-    .matrix-name {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 400;
-      line-height: 1.15;
-    }
-
-    .matrix-summary {
-      font-size: 14px;
-      color: var(--ink-dark-muted);
-      line-height: 1.5;
-    }
-
-    .surface-light .matrix-summary {
-      color: var(--ink-light-muted);
-    }
-
-    .matrix-toggle {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--hairline-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 16px;
-      justify-self: end;
-      transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
-    }
-
-    .surface-light .matrix-toggle {
-      border-color: var(--hairline-light);
-    }
-
-    .matrix-item.is-open .matrix-toggle {
-      transform: rotate(45deg);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .matrix-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.38s var(--ease);
-    }
-
-    .matrix-item.is-open .matrix-body {
-      grid-template-rows: 1fr;
-    }
-
-    .matrix-body-inner {
-      overflow: hidden;
-    }
-
-    .matrix-detail-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--hairline-dark);
-      margin-left: 72px;
-      margin-bottom: 28px;
-      border-left: 2px solid var(--accent);
-    }
-
-    .surface-light .matrix-detail-grid {
-      border-top-color: var(--hairline-light);
-    }
-
-    .detail-cell {
-      padding: 20px 24px;
-      border-right: 1px solid var(--hairline-dark);
-      border-bottom: 1px solid var(--hairline-dark);
-    }
-
-    .surface-light .detail-cell {
-      border-right-color: var(--hairline-light);
-      border-bottom-color: var(--hairline-light);
-    }
-
-    .detail-cell:last-child {
-      border-right: none;
-    }
-
-    .detail-label {
-      font-family: var(--font-mono);
+    .micro-label {
       font-size: 10px;
-      letter-spacing: 0.12em;
+      font-weight: 500;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
+      color: var(--muted);
     }
 
-    .detail-text {
+    /* Hero */
+    .hero-block {
+      padding: 56px 0 88px;
+    }
+
+    .hero-headline {
+      font-size: clamp(44px, 5.4vw, 76px);
+      font-weight: 600;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .about-block {
+      padding-bottom: 56px;
+    }
+
+    .about-copy {
       font-size: 14px;
       line-height: 1.55;
-      color: var(--ink-dark);
+      color: var(--ink);
+      max-width: 44ch;
     }
 
-    .surface-light .detail-text {
-      color: var(--ink-light);
+    /* Hairline */
+    .rule {
+      width: 100%;
+      height: 1px;
+      background: var(--hairline);
     }
 
-    /* Editorial Statement Section */
-    .statement-grid {
+    /* 3-Column Vector Strip */
+    .plates-section {
+      padding: 20px 0 56px;
+    }
+
+    .plates-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 48px;
-      padding: 72px 0;
-      border-bottom: 1px solid var(--hairline-light);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
     }
 
-    .statement-quote {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.2vw, 2.9rem);
-      line-height: 1.15;
-      font-weight: 400;
-      color: var(--ink-light);
-    }
-
-    .statement-prose {
+    .plate-card {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--ink-light-muted);
-      border-left: 1px solid var(--hairline-light);
-      padding-left: 36px;
-    }
-
-    /* Practice View: Filterable Case Ledger */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--hairline-light);
-    }
-
-    .filter-btn {
-      padding: 8px 16px;
-      border: 1px solid var(--hairline-light);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-light-muted);
-      transition: all 0.2s var(--ease);
-    }
-
-    .filter-btn:hover {
-      border-color: var(--ink-light);
-      color: var(--ink-light);
-    }
-
-    .filter-btn.is-active {
-      background: var(--ink-light);
-      color: var(--bg-light);
-      border-color: var(--ink-light);
-    }
-
-    .case-ledger {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .case-row {
-      display: grid;
-      grid-template-columns: 90px 1.2fr 1fr 160px;
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--hairline-light);
-      align-items: center;
-    }
-
-    .case-row.is-hidden {
-      display: none;
-    }
-
-    .case-year {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-    }
-
-    .case-title {
-      font-family: var(--font-display);
-      font-size: 24px;
-      line-height: 1.18;
-      color: var(--ink-light);
-    }
-
-    .case-sector {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-light-muted);
-      margin-top: 6px;
-    }
-
-    .case-outcome {
-      font-size: 14px;
-      color: var(--ink-light-muted);
-      line-height: 1.5;
-    }
-
-    .case-metric {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 500;
-      text-align: right;
-      color: var(--ink-light);
-    }
-
-    /* Methodology View: Interactive 4-Stage Protocol */
-    .protocol-layout {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      border-bottom: 1px solid var(--hairline-dark);
-    }
-
-    .protocol-tabs {
-      border-right: 1px solid var(--hairline-dark);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .protocol-tab {
-      padding: 26px 28px;
-      border-bottom: 1px solid var(--hairline-dark);
+      gap: 10px;
       text-align: left;
+      group: true;
+    }
+
+    .plate-visual {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--plate);
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       transition: background-color 0.25s var(--ease);
     }
 
-    .protocol-tab:last-child {
-      border-bottom: none;
+    .plate-card:hover .plate-visual {
+      background: #EAEAE6;
     }
 
-    .protocol-tab:hover {
-      background: rgba(234, 232, 227, 0.03);
+    .plate-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .protocol-tab.is-active {
-      background: rgba(197, 179, 88, 0.1);
-      border-left: 2px solid var(--accent);
-    }
-
-    .protocol-step-code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-    }
-
-    .protocol-step-title {
-      font-family: var(--font-display);
-      font-size: 24px;
-      color: var(--ink-dark);
-    }
-
-    .protocol-stage {
-      padding: 44px 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 32px;
-    }
-
-    .protocol-stage-top {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .protocol-stage-desc {
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--ink-dark-muted);
-      margin-top: 16px;
-    }
-
-    .protocol-deliverables {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--hairline-dark);
-      padding-top: 24px;
-      gap: 24px;
-    }
-
-    .deliv-label {
-      font-family: var(--font-mono);
+    .plate-caption {
       font-size: 10px;
-      letter-spacing: 0.12em;
+      font-weight: 500;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .deliv-val {
-      font-size: 14px;
-      color: var(--ink-dark);
-      line-height: 1.5;
-    }
-
-    /* Footer */
-    .site-footer {
-      margin-top: auto;
-      background: var(--bg-dark);
-      color: var(--ink-dark);
-      border-top: 1px solid var(--hairline-dark);
-    }
-
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 28px 0;
-      gap: 24px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-dark-muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .footer-link {
+      color: var(--muted);
       transition: color 0.2s var(--ease);
     }
 
-    .footer-link:hover {
-      color: var(--accent);
+    .plate-card:hover .plate-caption {
+      color: var(--ink);
     }
 
-    .footer-right {
-      text-align: right;
+    /* Bottom Stacked Directory (matching EMAIL / BEHANCE / ARE.NA rhythm) */
+    .directory-block {
+      padding: 56px 0 80px;
     }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .header-inner {
-        grid-template-columns: 1fr auto;
+    .directory-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .directory-item {
+      font-size: clamp(36px, 4.4vw, 62px);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-align: left;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .directory-item:hover {
+      opacity: 0.55;
+      transform: translateX(6px);
+    }
+
+    /* Page 2: Competencies (Accordion) */
+    .page-intro {
+      padding: 48px 0 56px;
+    }
+
+    .page-title {
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 600;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .accordion-list {
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 64px;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 28px 0;
+      text-align: left;
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .accordion-title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .accordion-plus {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--muted);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .accordion-item.is-open .accordion-plus {
+      transform: rotate(45deg);
+      color: var(--ink);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s var(--ease);
+    }
+
+    .accordion-item.is-open .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-bottom: 28px;
+    }
+
+    .accordion-details {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .detail-heading {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .detail-copy {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Page 3: Projects */
+    .filter-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+    }
+
+    .filter-pill {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .filter-pill:hover {
+      color: var(--ink);
+    }
+
+    .filter-pill.is-active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .projects-table {
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 64px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: start;
+    }
+
+    .project-row.is-hidden {
+      display: none;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .project-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+    }
+
+    .project-name {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 46ch;
+    }
+
+    .project-result {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      padding: 24px 0;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .topbar,
+      .split-row,
+      .accordion-trigger,
+      .accordion-content,
+      .project-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
-      .header-meta {
+      .accordion-details {
+        grid-column: 1;
+        grid-template-columns: 1fr;
+      }
+      .plates-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-city {
         display: none;
       }
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-main {
-        padding: 48px 0;
-        border-right: none;
-        border-bottom: 1px solid var(--hairline-light);
-      }
-      .blueprint-canvas,
-      .metric-row {
-        padding-left: 0;
-      }
-      .section-head,
-      .statement-grid,
-      .protocol-layout,
-      .protocol-stage-top {
-        grid-template-columns: 1fr;
-      }
-      .section-note {
-        justify-self: start;
-      }
-      .statement-prose {
-        border-left: none;
-        padding-left: 0;
-        border-top: 1px solid var(--hairline-light);
-        padding-top: 24px;
-      }
-      .matrix-trigger {
-        grid-template-columns: 48px 1fr 36px;
-      }
-      .matrix-summary {
-        display: none;
-      }
-      .matrix-detail-grid {
-        margin-left: 0;
-        grid-template-columns: 1fr;
-      }
-      .detail-cell {
-        border-right: none;
-      }
-      .case-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .case-metric {
-        text-align: left;
-      }
-      .protocol-tabs {
-        border-right: none;
-        border-bottom: 1px solid var(--hairline-dark);
-      }
-      .protocol-stage {
-        padding: 32px 0;
-      }
-      .protocol-deliverables {
-        grid-template-columns: 1fr;
-      }
-      .footer-inner {
-        grid-template-columns: 1fr;
-        text-align: left;
-      }
-      .footer-right {
-        text-align: left;
+      .project-body {
+        flex-direction: column;
+        gap: 8px;
       }
     }
 
-    @media (max-width: 640px) {
-      .container {
+    @media (max-width: 560px) {
+      .page-wrap {
         padding: 0 20px;
       }
-      .header-inner {
-        grid-template-columns: 1fr;
-        height: auto;
-        padding: 14px 0;
-        gap: 12px;
-      }
-      .view-nav {
-        width: 100%;
-      }
-      .view-btn {
-        flex: 1;
-        padding: 8px 10px;
-        font-size: 10px;
-        text-align: center;
+      .hero-block {
+        padding: 36px 0 48px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <button class="brand" data-nav="home" aria-label="На главную">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="29" height="29" stroke="#2C2C2A" stroke-width="1" />
-          <line x1="16" y1="1.5" x2="16" y2="30.5" stroke="#DFDDD6" stroke-width="1" />
-          <line x1="1.5" y1="16" x2="30.5" y2="16" stroke="#DFDDD6" stroke-width="1" />
-          <circle cx="16" cy="16" r="7.5" stroke="#2C2C2A" stroke-width="1" />
-          <rect x="14" y="14" width="4" height="4" fill="#C5B358" />
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">КВАДРАНТ</span>
-          <span class="brand-sub">Институциональный консалтинг</span>
-        </span>
-      </button>
-
-      <nav class="view-nav" aria-label="Переключение разделов">
-        <button class="view-btn is-active" data-nav="home">01 // Главная</button>
-        <button class="view-btn" data-nav="practice">02 // Практика</button>
-        <button class="view-btn" data-nav="methodology">03 // Методология</button>
-      </nav>
-
-      <div class="header-meta">
-        <span class="meta-dot" aria-hidden="true"></span>
-        <span id="header-coord">55°45′N 37°37′E // ГЛАВНАЯ</span>
+  <div class="page-wrap">
+    <header class="topbar">
+      <button class="topbar-left" data-view-target="home">КВАДРАНТ</button>
+      <div class="topbar-right">
+        <nav class="nav-group" aria-label="Навигация">
+          <button class="nav-link is-active" data-view-target="home">Главная</button>
+          <button class="nav-link" data-view-target="competencies">Компетенции</button>
+          <button class="nav-link" data-view-target="projects">Проекты</button>
+        </nav>
+        <span class="topbar-city">Москва</span>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <!-- VIEW 1: ГЛАВНАЯ -->
-    <section id="view-home" class="view-panel is-active">
-      <div class="surface-light">
-        <div class="container">
-          <div class="coord-bar">
-            <span>00 // ВВЕДЕНИЕ</span>
-            <span>КОРПОРАТИВНОЕ УПРАВЛЕНИЕ И СТРАТЕГИЯ</span>
-            <span class="coord-accent">ОСН. MMXVIII</span>
-          </div>
+    <main>
+      <!-- VIEW 1: ГЛАВНАЯ -->
+      <section id="view-home" class="view is-active">
+        <div class="split-row hero-block">
+          <div></div>
+          <h1 class="hero-headline">
+            КВАДРАНТ<br />
+            СТРАТЕГИЯ<br />
+            И КАПИТАЛ<br />
+            БИЗНЕСА
+          </h1>
+        </div>
 
-          <div class="hero-grid">
-            <div class="hero-main">
-              <div>
-                <div class="eyebrow">Стратегическое управление капиталом и структурой</div>
-                <h1 class="hero-title">
-                  Архитектура <em>устойчивых</em> решений для сложного бизнеса.
-                </h1>
-              </div>
+        <div class="split-row about-block">
+          <div class="micro-label">[ О КОМПАНИИ ]</div>
+          <p class="about-copy">
+            Проектируем корпоративные структуры, сопровождаем сделки слияний и выстраиваем операционную дисциплину для промышленных и финансовых групп на горизонте 5–10 лет.
+          </p>
+        </div>
 
-              <div class="hero-bottom">
-                <p class="hero-lead">
-                  Мы не продаём презентации. Мы проектируем корпоративные структуры, сопровождаем сделки слияний и выстраиваем операционную дисциплину на горизонте 5–10 лет.
-                </p>
-                <div class="hero-actions">
-                  <button class="btn-hairline" data-scroll="#home-matrix">
-                    Матрица компетенций <span>↓</span>
-                  </button>
-                  <button class="btn-hairline is-secondary" data-nav="practice">
-                    Реестр проектов <span>→</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+        <div class="rule"></div>
 
-            <div class="hero-blueprint">
-              <div class="blueprint-canvas">
-                <div class="blueprint-header">
-                  <span>FIG. 01 // СТРУКТУРНЫЙ КОНТУР</span>
-                  <span>φ = 1.618</span>
-                </div>
-                <svg class="blueprint-svg" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Геометрическая схема архитектуры управления">
-                  <!-- Orthogonal 1px Grid -->
-                  <line x1="20" y1="140" x2="340" y2="140" stroke="#DFDDD6" stroke-width="1" />
-                  <line x1="180" y1="16" x2="180" y2="264" stroke="#DFDDD6" stroke-width="1" />
-                  <rect x="44" y="28" width="272" height="224" stroke="#DFDDD6" stroke-width="1" />
-                  <line x1="44" y1="28" x2="316" y2="252" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="3 3" />
-                  <line x1="316" y1="28" x2="44" y2="252" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="3 3" />
-
-                  <!-- Rotating Outer Ring -->
-                  <g class="svg-rotate-slow">
-                    <circle cx="180" cy="140" r="96" stroke="#2C2C2A" stroke-width="1" stroke-dasharray="6 4" />
-                    <circle cx="180" cy="44" r="3" fill="#2C2C2A" />
-                    <circle cx="180" cy="236" r="3" fill="#2C2C2A" />
-                  </g>
-
-                  <!-- Counter-Rotating Inner Frame -->
-                  <g class="svg-rotate-rev">
-                    <rect x="122" y="82" width="116" height="116" stroke="#2C2C2A" stroke-width="1" />
-                    <circle cx="180" cy="140" r="58" stroke="#C5B358" stroke-width="1" />
-                  </g>
-
-                  <!-- Core Axis & Nodes -->
-                  <circle cx="180" cy="140" r="24" stroke="#2C2C2A" stroke-width="1" />
-                  <rect class="svg-pulse" x="176" y="136" width="8" height="8" fill="#C5B358" />
-
-                  <!-- Technical Markers -->
-                  <text x="50" y="42" fill="#2C2C2A" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1">NODE_A // АКТИВЫ</text>
-                  <text x="236" y="246" fill="#2C2C2A" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="1">NODE_B // КОНТРОЛЬ</text>
+        <div class="plates-section">
+          <div class="plates-grid">
+            <button class="plate-card" data-view-target="competencies" data-open-acc="0">
+              <div class="plate-visual">
+                <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <line x1="0" y1="100" x2="320" y2="100" stroke="#DCDCD8" stroke-width="1" />
+                  <line x1="160" y1="0" x2="160" y2="200" stroke="#DCDCD8" stroke-width="1" />
+                  <rect x="96" y="36" width="128" height="128" stroke="#111111" stroke-width="1.2" />
+                  <circle cx="160" cy="100" r="42" stroke="#111111" stroke-width="1.2" />
+                  <rect x="155" y="95" width="10" height="10" fill="#111111" />
                 </svg>
               </div>
+              <span class="plate-caption">[ СТРУКТУРА ВЛАДЕНИЯ ]</span>
+            </button>
 
-              <div class="metrics-stack">
-                <div class="metric-row">
-                  <span class="metric-idx">01</span>
-                  <div>
-                    <div class="metric-val">140+ млрд ₽</div>
-                    <div class="metric-desc">Совокупный объём структурированных активов</div>
-                  </div>
-                </div>
-                <div class="metric-row">
-                  <span class="metric-idx">02</span>
-                  <div>
-                    <div class="metric-val">28 сделок</div>
-                    <div class="metric-desc">Завершённых M&amp;A и корпоративных реорганизаций</div>
-                  </div>
-                </div>
-                <div class="metric-row">
-                  <span class="metric-idx">03</span>
-                  <div>
-                    <div class="metric-val">100%</div>
-                    <div class="metric-desc">Прямое участие управляющих партнёров в проекте</div>
+            <button class="plate-card" data-view-target="competencies" data-open-acc="1">
+              <div class="plate-visual">
+                <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <line x1="40" y1="152" x2="280" y2="152" stroke="#111111" stroke-width="1.2" />
+                  <rect x="76" y="102" width="36" height="50" stroke="#111111" stroke-width="1.2" />
+                  <rect x="142" y="72" width="36" height="80" stroke="#111111" stroke-width="1.2" />
+                  <rect x="208" y="42" width="36" height="110" fill="#111111" />
+                </svg>
+              </div>
+              <span class="plate-caption">[ СДЕЛКИ И КАПИТАЛ ]</span>
+            </button>
+
+            <button class="plate-card" data-view-target="competencies" data-open-acc="2">
+              <div class="plate-visual">
+                <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="124" cy="100" r="46" stroke="#111111" stroke-width="1.2" />
+                  <circle cx="196" cy="100" r="46" stroke="#111111" stroke-width="1.2" />
+                  <line x1="160" y1="36" x2="160" y2="164" stroke="#111111" stroke-width="1" stroke-dasharray="3 3" />
+                </svg>
+              </div>
+              <span class="plate-caption">[ СОВЕТ ДИРЕКТОРОВ ]</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="split-row directory-block">
+          <div class="micro-label">[ ПРАКТИКА ]</div>
+          <div class="directory-list">
+            <button class="directory-item" data-view-target="competencies">КОМПЕТЕНЦИИ</button>
+            <button class="directory-item" data-view-target="projects">ПРОЕКТЫ</button>
+            <button class="directory-item" data-view-target="competencies" data-open-acc="3">УПРАВЛЕНИЕ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: КОМПЕТЕНЦИИ -->
+      <section id="view-competencies" class="view">
+        <div class="split-row page-intro">
+          <div class="micro-label">[ КОМПЕТЕНЦИИ ]</div>
+          <h1 class="page-title">
+            АРХИТЕКТУРА<br />
+            КОРПОРАТИВНЫХ<br />
+            РЕШЕНИЙ
+          </h1>
+        </div>
+
+        <div class="accordion-list" id="competencies-accordion">
+          <article class="accordion-item is-open">
+            <button class="accordion-trigger" aria-expanded="true">
+              <span class="micro-label">[ НАПРАВЛЕНИЕ I ]</span>
+              <span class="accordion-title-wrap">
+                <span class="accordion-title">Корпоративное управление</span>
+                <span class="accordion-plus">+</span>
+              </span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <div class="accordion-details">
+                    <div>
+                      <div class="detail-heading">Состав работ</div>
+                      <div class="detail-copy">Проектирование уставов, акционерных соглашений, матриц полномочий и систем KPI для правления.</div>
+                    </div>
+                    <div>
+                      <div class="detail-heading">Горизонт и результат</div>
+                      <div class="detail-copy">8–12 недель. Предсказуемость капитальных решений и снятие конфликтов между долями.</div>
+                    </div>
                   </div>
                 </div>
               </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span class="micro-label">[ НАПРАВЛЕНИЕ II ]</span>
+              <span class="accordion-title-wrap">
+                <span class="accordion-title">Слияния и реструктуризация</span>
+                <span class="accordion-plus">+</span>
+              </span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <div class="accordion-details">
+                    <div>
+                      <div class="detail-heading">Состав работ</div>
+                      <div class="detail-copy">Структурирование периметра сделки, финансовый due diligence и план первых 100 дней интеграции.</div>
+                    </div>
+                    <div>
+                      <div class="detail-heading">Горизонт и результат</div>
+                      <div class="detail-copy">12–24 недели. Снижение дисконта при оценке актива и удержание операционной маржинальности.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span class="micro-label">[ НАПРАВЛЕНИЕ III ]</span>
+              <span class="accordion-title-wrap">
+                <span class="accordion-title">Операционная дисциплина</span>
+                <span class="accordion-plus">+</span>
+              </span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <div class="accordion-details">
+                    <div>
+                      <div class="detail-heading">Состав работ</div>
+                      <div class="detail-copy">Устранение дублирующих контуров, пересборка цепочек поставок и стандартов казначейского контроля.</div>
+                    </div>
+                    <div>
+                      <div class="detail-heading">Горизонт и результат</div>
+                      <div class="detail-copy">10–16 недель. Высвобождение оборотного капитала и сокращение издержек на 14–22%.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span class="micro-label">[ НАПРАВЛЕНИЕ IV ]</span>
+              <span class="accordion-title-wrap">
+                <span class="accordion-title">Защита и преемственность</span>
+                <span class="accordion-plus">+</span>
+              </span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <div class="accordion-details">
+                    <div>
+                      <div class="detail-heading">Состав работ</div>
+                      <div class="detail-copy">Аудит субсидиарных рисков, создание личных фондов и протоколов непрерывности контроля.</div>
+                    </div>
+                    <div>
+                      <div class="detail-heading">Горизонт и результат</div>
+                      <div class="detail-copy">6–10 недель. Юридическая устойчивость владения при внешних регуляторных изменениях.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ПРОЕКТЫ -->
+      <section id="view-projects" class="view">
+        <div class="split-row page-intro">
+          <div class="micro-label">[ РЕЕСТР ПРОЕКТОВ ]</div>
+          <div>
+            <h1 class="page-title" style="margin-bottom: 28px;">
+              ИЗБРАННЫЕ<br />
+              МАНДАТЫ
+            </h1>
+            <div class="filter-row" role="group" aria-label="Фильтр отраслей">
+              <button class="filter-pill is-active" data-sector-filter="all">Все отрасли</button>
+              <button class="filter-pill" data-sector-filter="industry">Промышленность</button>
+              <button class="filter-pill" data-sector-filter="finance">Финансы</button>
+              <button class="filter-pill" data-sector-filter="infra">Инфраструктура</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Dark Section: Expandable Hairline Service Matrix -->
-      <div id="home-matrix" class="surface-dark section-pad">
-        <div class="container">
-          <div class="coord-bar">
-            <span>01 // ПРАКТИКА</span>
-            <span>МАТРИЦА КОМПЕТЕНЦИЙ</span>
-            <span class="coord-accent">4 НАПРАВЛЕНИЯ</span>
+        <div class="projects-table">
+          <div class="project-row" data-sector="industry">
+            <div class="project-meta">
+              <span class="micro-label">[ 2026 · ПРОМЫШЛЕННОСТЬ ]</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-name">Металлургический холдинг</div>
+                <div class="project-desc">Консолидация 14 дочерних обществ в единую казначейскую систему и пересмотр полномочий.</div>
+              </div>
+              <div class="project-result">−18% OPEX</div>
+            </div>
           </div>
 
-          <div class="section-head" style="padding-top: 40px;">
-            <h2 class="section-title">Ключевые контуры работы с советом директоров</h2>
-            <p class="section-note">
-              Нажмите на любую строку матрицы, чтобы раскрыть состав артефактов, нормативный горизонт и измеримый результат внедрения.
-            </p>
+          <div class="project-row" data-sector="finance">
+            <div class="project-meta">
+              <span class="micro-label">[ 2025 · ФИНАНСЫ ]</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-name">Инвестиционная группа</div>
+                <div class="project-desc">Структурирование сделки по выкупу портфеля коммерческой недвижимости и выделение долга.</div>
+              </div>
+              <div class="project-result">34,5 МЛРД ₽</div>
+            </div>
           </div>
 
-          <div class="matrix-list" data-accordion>
-            <article class="matrix-item is-open">
-              <button class="matrix-trigger" aria-expanded="true">
-                <span class="matrix-num">01 //</span>
-                <span class="matrix-name">Корпоративное управление</span>
-                <span class="matrix-summary">Проектирование уставов, акционерных соглашений и систем KPI для топ-менеджмента.</span>
-                <span class="matrix-toggle" aria-hidden="true">+</span>
-              </button>
-              <div class="matrix-body">
-                <div class="matrix-body-inner">
-                  <div class="matrix-detail-grid">
-                    <div class="detail-cell">
-                      <div class="detail-label">Ключевые артефакты</div>
-                      <div class="detail-text">Матрица полномочий совета директоров, акционерное соглашение, регламент комитетов и каскадированная карта KPI.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Типовой горизонт</div>
-                      <div class="detail-text">8–12 недель от первичного аудита до утверждения регламентов на уровне собственников.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Институциональный эффект</div>
-                      <div class="detail-text">Устранение конфликта интересов в управлении и предсказуемость принятия капитальных решений.</div>
-                    </div>
-                  </div>
-                </div>
+          <div class="project-row" data-sector="infra">
+            <div class="project-meta">
+              <span class="micro-label">[ 2025 · ИНФРАСТРУКТУРА ]</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-name">Логистический оператор</div>
+                <div class="project-desc">Пересборка цепочек поставок и внедрение сквозного учёта оборотного капитала по терминалам.</div>
               </div>
-            </article>
-
-            <article class="matrix-item">
-              <button class="matrix-trigger" aria-expanded="false">
-                <span class="matrix-num">02 //</span>
-                <span class="matrix-name">M&amp;A и реструктуризация</span>
-                <span class="matrix-summary">Структурирование периметра сделки, финансовый due diligence и интеграция активов.</span>
-                <span class="matrix-toggle" aria-hidden="true">+</span>
-              </button>
-              <div class="matrix-body">
-                <div class="matrix-body-inner">
-                  <div class="matrix-detail-grid">
-                    <div class="detail-cell">
-                      <div class="detail-label">Ключевые артефакты</div>
-                      <div class="detail-text">Карта рисков периметра сделки, финансовая модель синергии, план первых 100 дней постинтеграции.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Типовой горизонт</div>
-                      <div class="detail-text">12–24 недели с сопровождением переговоров и закрытия ковенантных условий.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Институциональный эффект</div>
-                      <div class="detail-text">Снижение дисконта при оценке актива и удержание операционной маржинальности в переходный период.</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="matrix-item">
-              <button class="matrix-trigger" aria-expanded="false">
-                <span class="matrix-num">03 //</span>
-                <span class="matrix-name">Операционная архитектура</span>
-                <span class="matrix-summary">Устранение дублирующих контуров, пересборка цепочек поставок и юнит-экономики.</span>
-                <span class="matrix-toggle" aria-hidden="true">+</span>
-              </button>
-              <div class="matrix-body">
-                <div class="matrix-body-inner">
-                  <div class="matrix-detail-grid">
-                    <div class="detail-cell">
-                      <div class="detail-label">Ключевые артефакты</div>
-                      <div class="detail-text">Функционально-стоимостная карта процессов, целевая оргструктура, стандарты казначейского контроля.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Типовой горизонт</div>
-                      <div class="detail-text">10–16 недель с поэтапным переводом подразделений на новую модель отчётности.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Институциональный эффект</div>
-                      <div class="detail-text">Высвобождение оборотного капитала и сокращение административных издержек на 14–22%.</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="matrix-item">
-              <button class="matrix-trigger" aria-expanded="false">
-                <span class="matrix-num">04 //</span>
-                <span class="matrix-name">Защита и преемственность</span>
-                <span class="matrix-summary">Аудит корпоративных рисков, комплаенс-контуры и механизмы наследования владения.</span>
-                <span class="matrix-toggle" aria-hidden="true">+</span>
-              </button>
-              <div class="matrix-body">
-                <div class="matrix-body-inner">
-                  <div class="matrix-detail-grid">
-                    <div class="detail-cell">
-                      <div class="detail-label">Ключевые артефакты</div>
-                      <div class="detail-text">Личный фонд / трастовая архитектура, стресс-тест субсидиарных рисков, протокол кризисного управления.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Типовой горизонт</div>
-                      <div class="detail-text">6–10 недель до полного нотариального и корпоративного закрепления структуры.</div>
-                    </div>
-                    <div class="detail-cell">
-                      <div class="detail-label">Институциональный эффект</div>
-                      <div class="detail-text">Непрерывность операционного контроля при любых внешних регуляторных изменениях.</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
+              <div class="project-result">+22% EBITDA</div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Light Section: Editorial Statement -->
-      <div class="surface-light">
-        <div class="container">
-          <div class="coord-bar">
-            <span>02 // ПОЗИЦИЯ</span>
-            <span>ПРИНЦИПЫ ВЗАИМОДЕЙСТВИЯ</span>
-            <span>БЕЗ ПОСРЕДНИКОВ</span>
-          </div>
-          <div class="statement-grid">
-            <blockquote class="statement-quote">
-              «Сложность должна оставаться внутри архитектуры. Наружу выходит только ясность решения.»
-            </blockquote>
-            <div class="statement-prose">
-              <p>
-                Большинство консалтинговых отчётов оседают в архивах, потому что их авторы отделены от последствий внедрения. Мы работаем иначе: каждый проект ведут партнёры с опытом управления промышленными и финансовыми группами.
-              </p>
-              <p>
-                Мы принимаем не более шести мандатов одновременно, гарантируя полную конфиденциальность периметра и отсутствие шаблонных решений.
-              </p>
+          <div class="project-row" data-sector="industry">
+            <div class="project-meta">
+              <span class="micro-label">[ 2024 · ПРОМЫШЛЕННОСТЬ ]</span>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-name">Агропромышленный концерн</div>
+                <div class="project-desc">Создание личного фонда собственников, разработка акционерного соглашения и регламента совета.</div>
+              </div>
+              <div class="project-result">100% КОНТРОЛЬ</div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- VIEW 2: ПРАКТИКА -->
-    <section id="view-practice" class="view-panel">
-      <div class="surface-light">
-        <div class="container">
-          <div class="coord-bar">
-            <span>02 // РЕЕСТР МАНДАТОВ</span>
-            <span>ЗАВЕРШЁННЫЕ ПРОЕКТЫ 2022–2026</span>
-            <span class="coord-accent">АРХИВ ПРАКТИКИ</span>
-          </div>
-
-          <div class="section-head" style="padding-top: 48px;">
-            <h1 class="section-title">Избранные проекты и структура результатов</h1>
-            <p class="section-note">
-              Наименования доверителей обезличены в соответствии с соглашениями о неразглашении. Все количественные показатели подтверждены внутренним аудитом.
-            </p>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Фильтр по отраслям">
-            <button class="filter-btn is-active" data-filter="all">Все отрасли (05)</button>
-            <button class="filter-btn" data-filter="industry">Промышленность</button>
-            <button class="filter-btn" data-filter="finance">Финансы и капитал</button>
-            <button class="filter-btn" data-filter="infra">Инфраструктура</button>
-          </div>
-
-          <div class="case-ledger">
-            <div class="case-row" data-sector="industry">
-              <div class="case-year">2026 // 01</div>
-              <div>
-                <div class="case-title">Металлургический холдинг (Урал)</div>
-                <div class="case-sector">Промышленность · Реорганизация</div>
-              </div>
-              <div class="case-outcome">Консолидация 14 дочерних обществ в единую казначейскую систему и пересмотр матрицы полномочий.</div>
-              <div class="case-metric">−18% OPEX за 9 мес.</div>
-            </div>
-
-            <div class="case-row" data-sector="finance">
-              <div class="case-year">2025 // 02</div>
-              <div>
-                <div class="case-title">Инвестиционная группа (Москва)</div>
-                <div class="case-sector">Финансы и капитал · M&amp;A</div>
-              </div>
-              <div class="case-outcome">Структурирование сделки по выкупу портфеля коммерческой недвижимости и выделение непрофильных обязательств.</div>
-              <div class="case-metric">34,5 млрд ₽ объём</div>
-            </div>
-
-            <div class="case-row" data-sector="infra">
-              <div class="case-year">2025 // 03</div>
-              <div>
-                <div class="case-title">Логистический оператор (Северо-Запад)</div>
-                <div class="case-sector">Инфраструктура · Операции</div>
-              </div>
-              <div class="case-outcome">Пересборка цепочек поставок, внедрение сквозного учёта оборотного капитала по терминалам.</div>
-              <div class="case-metric">+22% EBITDA маржа</div>
-            </div>
-
-            <div class="case-row" data-sector="industry">
-              <div class="case-year">2024 // 04</div>
-              <div>
-                <div class="case-title">Агропромышленный концерн (Юг)</div>
-                <div class="case-sector">Промышленность · Преемственность</div>
-              </div>
-              <div class="case-outcome">Создание личного фонда собственников, разработка акционерного соглашения и регламента совета директоров.</div>
-              <div class="case-metric">100% защита контура</div>
-            </div>
-
-            <div class="case-row" data-sector="finance">
-              <div class="case-year">2024 // 05</div>
-              <div>
-                <div class="case-title">Технологический банк (Москва)</div>
-                <div class="case-sector">Финансы и капитал · Управление</div>
-              </div>
-              <div class="case-outcome">Разработка системы долгосрочной мотивации правления (LTI) и аудит комплаенс-процедур.</div>
-              <div class="case-metric">12 нед. внедрение</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: МЕТОДОЛОГИЯ -->
-    <section id="view-methodology" class="view-panel">
-      <div class="surface-dark">
-        <div class="container">
-          <div class="coord-bar">
-            <span>03 // ПРОТОКОЛ</span>
-            <span>ЧЕТЫРЁХЭТАПНАЯ АРХИТЕКТУРА ВНЕДРЕНИЯ</span>
-            <span class="coord-accent">МЕТОДОЛОГИЯ</span>
-          </div>
-
-          <div class="section-head" style="padding-top: 48px;">
-            <h1 class="section-title">Инженерный подход к корпоративным изменениям</h1>
-            <p class="section-note">
-              Каждый этап фиксируется формальным документом приёмки. Переход к следующему контуру невозможен без верификации гипотез на реальных данных.
-            </p>
-          </div>
-
-          <div class="protocol-layout">
-            <div class="protocol-tabs" role="tablist" aria-label="Этапы методологии">
-              <button class="protocol-tab is-active" data-stage="0" role="tab" aria-selected="true">
-                <span class="protocol-step-code">ЭТАП I // НЕДЕЛИ 1–3</span>
-                <span class="protocol-step-title">Диагностика контура</span>
-              </button>
-              <button class="protocol-tab" data-stage="1" role="tab" aria-selected="false">
-                <span class="protocol-step-code">ЭТАП II // НЕДЕЛИ 4–7</span>
-                <span class="protocol-step-title">Архитектурный проект</span>
-              </button>
-              <button class="protocol-tab" data-stage="2" role="tab" aria-selected="false">
-                <span class="protocol-step-code">ЭТАП III // НЕДЕЛИ 8–14</span>
-                <span class="protocol-step-title">Интеграция и регламенты</span>
-              </button>
-              <button class="protocol-tab" data-stage="3" role="tab" aria-selected="false">
-                <span class="protocol-step-code">ЭТАП IV // НЕДЕЛИ 15–16</span>
-                <span class="protocol-step-title">Аудит устойчивости</span>
-              </button>
-            </div>
-
-            <div class="protocol-stage" id="protocol-stage-panel">
-              <div class="protocol-stage-top">
-                <div>
-                  <div class="coord-accent" style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; margin-bottom: 10px;" id="stage-code">
-                    ЭТАП I // ДИАГНОСТИКА КОНТУРА
-                  </div>
-                  <h2 class="section-title" id="stage-title">Аудит управленческой и финансовой реальности</h2>
-                  <p class="protocol-stage-desc" id="stage-desc">
-                    Проводим глубокую инвентаризацию корпоративных связей, долговых обязательств и реального распределения полномочий. Отделяем формальную оргструктуру от фактических центров принятия решений.
-                  </p>
-                </div>
-                <div>
-                  <svg id="stage-svg" viewBox="0 0 240 180" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="10" y="10" width="220" height="160" stroke="#2A2A28" stroke-width="1" />
-                    <line x1="120" y1="10" x2="120" y2="170" stroke="#2A2A28" stroke-width="1" />
-                    <line x1="10" y1="90" x2="230" y2="90" stroke="#2A2A28" stroke-width="1" />
-                    <circle id="stage-circle" cx="120" cy="90" r="48" stroke="#C5B358" stroke-width="1" />
-                    <rect id="stage-rect" x="92" y="62" width="56" height="56" stroke="#EAE8E3" stroke-width="1" />
-                    <circle cx="120" cy="90" r="4" fill="#C5B358" />
-                  </svg>
-                </div>
-              </div>
-
-              <div class="protocol-deliverables">
-                <div>
-                  <div class="deliv-label">Входные данные</div>
-                  <div class="deliv-val" id="stage-input">Управленческая отчётность, уставы, реестр ковенантов, интервью с бенефициарами.</div>
-                </div>
-                <div>
-                  <div class="deliv-label">Выходной артефакт</div>
-                  <div class="deliv-val" id="stage-output">Карта системных уязвимостей и меморандум целевых ограничений.</div>
-                </div>
-                <div>
-                  <div class="deliv-label">Критерий приёмки</div>
-                  <div class="deliv-val" id="stage-gate">Верификация 100% ключевых узлов на совете собственников.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>КВАДРАНТ // ИНСТИТУЦИОНАЛЬНЫЙ КОНСАЛТИНГ</div>
-      <div class="footer-links">
-        <button class="footer-link" data-nav="home">Главная</button>
-        <button class="footer-link" data-nav="practice">Практика</button>
-        <button class="footer-link" data-nav="methodology">Методология</button>
-      </div>
-      <div class="footer-right">МОСКВА · САНКТ-ПЕТЕРБУРГ · © MMXXVI</div>
-    </div>
-  </footer>
+    <footer class="footer">
+      <span>КВАДРАНТ · 2026</span>
+      <span>ВСЕ ПРАВА ЗАЩИЩЕНЫ</span>
+    </footer>
+  </div>
 
   <script>
     (function () {
-      const viewNames = {
-        home: '55°45′N 37°37′E // ГЛАВНАЯ',
-        practice: '55°45′N 37°37′E // ПРАКТИКА',
-        methodology: '55°45′N 37°37′E // МЕТОДОЛОГИЯ'
+      const views = {
+        home: document.getElementById('view-home'),
+        competencies: document.getElementById('view-competencies'),
+        projects: document.getElementById('view-projects')
       };
 
-      const navButtons = document.querySelectorAll('[data-nav]');
-      const viewPanels = {
-        home: document.getElementById('view-home'),
-        practice: document.getElementById('view-practice'),
-        methodology: document.getElementById('view-methodology')
-      };
-      const headerCoord = document.getElementById('header-coord');
+      const accItems = document.querySelectorAll('#competencies-accordion .accordion-item');
+
+      function openAccordion(index) {
+        accItems.forEach((item, i) => {
+          const active = i === index;
+          item.classList.toggle('is-open', active);
+          item.querySelector('.accordion-trigger').setAttribute('aria-expanded', String(active));
+        });
+      }
 
       function switchView(target) {
-        if (!viewPanels[target]) return;
-        Object.keys(viewPanels).forEach((key) => {
-          viewPanels[key].classList.toggle('is-active', key === target);
+        if (!views[target]) return;
+        Object.keys(views).forEach((k) => {
+          views[k].classList.toggle('is-active', k === target);
         });
-        document.querySelectorAll('.view-btn').forEach((btn) => {
-          btn.classList.toggle('is-active', btn.dataset.nav === target);
+        document.querySelectorAll('.nav-link').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.viewTarget === target);
         });
-        if (headerCoord) {
-          headerCoord.textContent = viewNames[target];
-        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      navButtons.forEach((btn) => {
-        btn.addEventListener('click', () => switchView(btn.dataset.nav));
-      });
-
-      // Smooth scroll anchors
-      document.querySelectorAll('[data-scroll]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const el = document.querySelector(btn.dataset.scroll);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
+      document.querySelectorAll('[data-view-target]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.dataset.viewTarget;
+          switchView(target);
+          if (el.dataset.openAcc !== undefined) {
+            openAccordion(Number(el.dataset.openAcc));
+          }
         });
       });
 
-      // Expandable Hairline Service Matrix
-      document.querySelectorAll('[data-accordion] .matrix-trigger').forEach((trigger) => {
+      accItems.forEach((item) => {
+        const trigger = item.querySelector('.accordion-trigger');
         trigger.addEventListener('click', () => {
-          const item = trigger.closest('.matrix-item');
           const isOpen = item.classList.contains('is-open');
           item.classList.toggle('is-open', !isOpen);
           trigger.setAttribute('aria-expanded', String(!isOpen));
         });
       });
 
-      // Practice Case Ledger Filter
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const caseRows = document.querySelectorAll('.case-row');
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.dataset.filter;
-          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-          caseRows.forEach((row) => {
-            const match = filter === 'all' || row.dataset.sector === filter;
+      const filterPills = document.querySelectorAll('[data-sector-filter]');
+      const projectRows = document.querySelectorAll('.project-row');
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const sector = pill.dataset.sectorFilter;
+          filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+          projectRows.forEach((row) => {
+            const match = sector === 'all' || row.dataset.sector === sector;
             row.classList.toggle('is-hidden', !match);
           });
-        });
-      });
-
-      // Methodology 4-Stage Protocol Switcher
-      const stages = [
-        {
-          code: 'ЭТАП I // ДИАГНОСТИКА КОНТУРА',
-          title: 'Аудит управленческой и финансовой реальности',
-          desc: 'Проводим глубокую инвентаризацию корпоративных связей, долговых обязательств и реального распределения полномочий. Отделяем формальную оргструктуру от фактических центров принятия решений.',
-          input: 'Управленческая отчётность, уставы, реестр ковенантов, интервью с бенефициарами.',
-          output: 'Карта системных уязвимостей и меморандум целевых ограничений.',
-          gate: 'Верификация 100% ключевых узлов на совете собственников.',
-          r: 48,
-          rectSize: 56
-        },
-        {
-          code: 'ЭТАП II // АРХИТЕКТУРНЫЙ ПРОЕКТ',
-          title: 'Проектирование целевой структуры владения и KPI',
-          desc: 'Разрабатываем юридическую, финансовую и операционную модель группы. Определяем границы ответственности комитетов, механизмы защиты активов и точки казначейского контроля.',
-          input: 'Меморандум ограничений, стратегический горизонт 5–10 лет.',
-          output: 'Матрица полномочий, проект акционерного соглашения, финансовая модель.',
-          gate: 'Стресс-тест модели на трёх сценариях ликвидности.',
-          r: 62,
-          rectSize: 76
-        },
-        {
-          code: 'ЭТАП III // ИНТЕГРАЦИЯ И РЕГЛАМЕНТЫ',
-          title: 'Перевод подразделений на новую дисциплину',
-          desc: 'Сопровождаем нотариальное и корпоративное закрепление изменений, внедряем регламенты отчётности и проводим калибровку системы мотивации топ-менеджмента.',
-          input: 'Утверждённый архитектурный проект и дорожная карта изменений.',
-          output: 'Действующие регламенты, настроенные дашборды совета директоров.',
-          gate: 'Закрытие первых двух отчётных циклов без отклонений от регламента.',
-          r: 36,
-          rectSize: 96
-        },
-        {
-          code: 'ЭТАП IV // АУДИТ УСТОЙЧИВОСТИ',
-          title: 'Контроль автономности и передача мандата',
-          desc: 'Проверяем устойчивость обновлённой структуры без внешнего сопровождения. Фиксируем метрики эффективности и передаём полный комплект документации внутреннему корпоративному секретарю.',
-          input: 'Данные первых кварталов работы в новом контуре управления.',
-          output: 'Финальный отчёт о достижении целевых показателей и передача регламентов.',
-          gate: 'Подтверждение автономности управления советом директоров.',
-          r: 54,
-          rectSize: 44
-        }
-      ];
-
-      const stageTabs = document.querySelectorAll('.protocol-tab');
-      const stageCode = document.getElementById('stage-code');
-      const stageTitle = document.getElementById('stage-title');
-      const stageDesc = document.getElementById('stage-desc');
-      const stageInput = document.getElementById('stage-input');
-      const stageOutput = document.getElementById('stage-output');
-      const stageGate = document.getElementById('stage-gate');
-      const stageCircle = document.getElementById('stage-circle');
-      const stageRect = document.getElementById('stage-rect');
-
-      stageTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const idx = Number(tab.dataset.stage);
-          const data = stages[idx];
-          if (!data) return;
-
-          stageTabs.forEach((t) => {
-            const active = t === tab;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-
-          stageCode.textContent = data.code;
-          stageTitle.textContent = data.title;
-          stageDesc.textContent = data.desc;
-          stageInput.textContent = data.input;
-          stageOutput.textContent = data.output;
-          stageGate.textContent = data.gate;
-
-          if (stageCircle) stageCircle.setAttribute('r', String(data.r));
-          if (stageRect) {
-            const half = data.rectSize / 2;
-            stageRect.setAttribute('x', String(120 - half));
-            stageRect.setAttribute('y', String(90 - half));
-            stageRect.setAttribute('width', String(data.rectSize));
-            stageRect.setAttribute('height', String(data.rectSize));
-          }
         });
       });
     })();
