@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>УралГорМаш — Каталог дробильно-сортировочного оборудования</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #1C1E21;
+      --bg-dark-elevated: #25282C;
+      --bg-body: #FFFFFF;
+      --bg-well: #F5F6F8;
+      --ink-dark: #111827;
+      --ink-secondary: #4B5563;
+      --ink-muted: #6B7280;
+      --ink-light: #FFFFFF;
+      --ink-light-muted: #9CA3AF;
+      --border: #E5E7EB;
+      --border-dark: #2E3238;
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --accent-soft: rgba(249, 115, 22, 0.1);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--bg-body);
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Dark Hero Banner */
+    .hero-shell {
+      position: relative;
+      background-color: var(--bg-dark);
+      color: var(--ink-light);
+      overflow: hidden;
+      padding-bottom: 52px;
+    }
+
+    .hero-bg-art {
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--ink-light);
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-top: 44px;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+      margin-bottom: 8px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--ink-light-muted);
+    }
+
+    .breadcrumb span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Catalog Section */
+    .catalog-section {
+      padding: 48px 0 56px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Category Pills */
+    .cat-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cat-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Parametric B2B Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+
+    .filter-input, .filter-select {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--ink-dark);
+      outline: none;
+      width: 100%;
+    }
+
+    .filter-input:focus, .filter-select:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* 3-Column Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      border-color: #D1D5DB;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+    }
+
+    .card-well {
+      background: var(--bg-well);
+      border-radius: 10px;
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .sku-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-footer-row {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .price-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .add-rfq-btn {
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      color: var(--ink-dark);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .add-rfq-btn:hover, .add-rfq-btn.added {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .page-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .page-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    /* Bottom Inquiry + Dark Info Split */
+    .rfq-section {
+      padding: 16px 0 64px;
+    }
+
+    .rfq-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .rfq-form-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .form-control {
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .form-status {
+      font-size: 13px;
+      color: #16A34A;
+      font-weight: 500;
+    }
+
+    .dark-info-card {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .dark-info-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .dark-info-card p {
+      font-size: 13px;
+      color: var(--ink-light-muted);
+      line-height: 1.55;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .info-item-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-light-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-item-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .selected-skus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .selected-chip {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      color: var(--accent);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding: 44px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      color: var(--ink-light-muted);
+      margin: 12px 0 16px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--ink-light);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--ink-light-muted);
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      font-size: 12px;
+      color: var(--ink-light-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-well);
+      border-radius: 12px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 980px) {
+      .filter-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .rfq-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dark Hero Banner -->
+  <div class="hero-shell">
+    <div class="hero-bg-art" aria-hidden="true">
+      <svg width="900" height="280" viewBox="0 0 900 280" fill="none">
+        <path d="M40 240 L180 120 L290 120 L380 240 Z" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="330" y="90" width="240" height="110" rx="8" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="570" y1="145" x2="780" y2="65" stroke="#F97316" stroke-width="3"/>
+        <circle cx="380" cy="220" r="24" stroke="#FFFFFF" stroke-width="2"/>
+        <circle cx="520" cy="220" r="24" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M680 240 L780 150 L870 240 Z" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="container">
+      <header class="topbar">
+        <a href="#catalog" class="brand">
+          <span class="brand-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon></svg>
+          </span>
+          УралГорМаш
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#catalog" class="active">Каталог</a></li>
+          <li><a href="#rfq">Подбор линии</a></li>
+          <li><a href="#rfq">Запчасти</a></li>
+          <li><a href="#footer">Документация</a></li>
+        </ul>
+
+        <button type="button" class="nav-cta" onclick="document.getElementById('rfq').scrollIntoView({behavior:'smooth'})">
+          Запрос КП
+        </button>
+      </header>
+
+      <div class="hero-center">
+        <h1 class="hero-title">Каталог дробильного оборудования</h1>
+        <p class="breadcrumb">Главная / <span>Каталог оборудования</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Catalog -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Дробильно-сортировочные комплексы</h2>
+        <p class="section-sub">Промышленные агрегаты для карьеров, ГОК и переработки нерудных материалов · 348 позиций в базе</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="cat-pills" id="cat-pills">
+        <button type="button" class="cat-pill active" data-cat="all">Все модели</button>
+        <button type="button" class="cat-pill" data-cat="jaw">Щёковые</button>
+        <button type="button" class="cat-pill" data-cat="cone">Конусные</button>
+        <button type="button" class="cat-pill" data-cat="impact">Роторные</button>
+        <button type="button" class="cat-pill" data-cat="screen">Грохоты</button>
+        <button type="button" class="cat-pill" data-cat="feeder">Питатели</button>
+        <button type="button" class="cat-pill" data-cat="mobile">Мобильные ДСУ</button>
+      </div>
+
+      <!-- B2B Parametric Filter Strip -->
+      <div class="filter-bar">
+        <input type="search" class="filter-input" id="f-search" placeholder="Поиск по модели или артикулу..." />
+        <select class="filter-select" id="f-cap" aria-label="Производительность">
+          <option value="all">Произв.: любая</option>
+          <option value="low">До 120 т/ч</option>
+          <option value="mid">120 – 300 т/ч</option>
+          <option value="high">Свыше 300 т/ч</option>
+        </select>
+        <select class="filter-select" id="f-power" aria-label="Мощность">
+          <option value="all">Мощность: любая</option>
+          <option value="low">До 90 кВт</option>
+          <option value="mid">90 – 200 кВт</option>
+          <option value="high">Свыше 200 кВт</option>
+        </select>
+        <select class="filter-select" id="f-frac" aria-label="Фракция питания">
+          <option value="all">Фракция: любая</option>
+          <option value="fine">До 300 мм</option>
+          <option value="coarse">Свыше 300 мм</option>
+        </select>
+        <div class="filter-meta">
+          <span id="filter-count">12 моделей</span>
+          <button type="button" class="reset-link" id="f-reset">Сбросить</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Product Grid -->
+      <div class="product-grid" id="product-grid"></div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <!-- Bottom Inquiry + Dark Engineering Card -->
+  <section class="rfq-section" id="rfq">
+    <div class="container">
+      <div class="rfq-grid">
+        <form class="rfq-form-card" id="rfq-form">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="rfq-name">Контактное лицо</label>
+              <input type="text" class="form-control" id="rfq-name" placeholder="Иван Петров" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="rfq-org">Предприятие / ИНН</label>
+              <input type="text" class="form-control" id="rfq-org" placeholder="ООО «Карьер-Урал»" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label class="form-label" for="rfq-cap">Требуемая мощность (т/ч)</label>
+              <input type="text" class="form-control" id="rfq-cap" placeholder="Например: 200–250 т/ч" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="rfq-models">Выбранные модели</label>
+              <input type="text" class="form-control" id="rfq-models" placeholder="ЩД-900×1200, КСД-1750Т" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="rfq-msg">Порода, входная/выходная фракция, условия</label>
+            <textarea class="form-control" id="rfq-msg" placeholder="Опишите материал (гранит, базальт, известняк), максимальный кусок и целевую фракцию..."></textarea>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <button type="submit" class="submit-btn">Отправить запрос КП</button>
+            <span class="form-status" id="rfq-status"></span>
+          </div>
+        </form>
+
+        <aside class="dark-info-card">
+          <div>
+            <h3>Инжиниринг и расчёт ТКП</h3>
+            <p>Подберём дробильно-сортировочную линию под физико-механические свойства породы, рассчитаем компоновку и сроки поставки со склада или под заказ.</p>
+          </div>
+
+          <div class="info-list">
+            <div>
+              <div class="info-item-label">Срок подготовки ТКП</div>
+              <div class="info-item-val">В течение 4 рабочих часов</div>
+            </div>
+            <div>
+              <div class="info-item-label">Складская программа</div>
+              <div class="info-item-val">348 позиций оборудования и ЗИП</div>
+            </div>
+            <div>
+              <div class="info-item-label">Спецификация для КП</div>
+              <div class="selected-skus" id="selected-skus">
+                <span class="selected-chip">Добавьте модели из каталога</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Footer -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <span class="brand-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon></svg>
+            </span>
+            УралГорМаш
+          </div>
+          <p class="footer-desc">Проектирование, поставка и сервисное обслуживание дробильно-сортировочных комплексов.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Оборудование</h4>
+          <ul>
+            <li><a href="#catalog">Щёковые дробилки</a></li>
+            <li><a href="#catalog">Конусные дробилки</a></li>
+            <li><a href="#catalog">Роторные дробилки</a></li>
+            <li><a href="#catalog">Инерционные грохоты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Инжиниринг</h4>
+          <ul>
+            <li><a href="#rfq">Технологический расчёт</a></li>
+            <li><a href="#rfq">Шеф-монтаж и ПНР</a></li>
+            <li><a href="#rfq">Модернизация линий</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Документация</h4>
+          <ul>
+            <li><a href="#rfq">Опросный лист</a></li>
+            <li><a href="#rfq">Каталог запчастей</a></li>
+            <li><a href="#rfq">Сертификаты ТР ТС</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© УралГорМаш · Промышленное оборудование</span>
+        <span>Екатеринбург · Доставка по РФ и СНГ</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Custom crisp isometric/technical SVGs per machine category
+      function getMachineSVG(cat) {
+        if (cat === 'jaw') {
+          return `<svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+            <rect x="25" y="65" width="100" height="24" rx="3" fill="#27272A"/>
+            <polygon points="35,20 115,20 98,65 52,65" fill="#F97316"/>
+            <rect x="44" y="28" width="62" height="30" fill="#1C1E21"/>
+            <circle cx="112" cy="48" r="18" fill="#4B5563" stroke="#1C1E21" stroke-width="3"/>
+            <circle cx="112" cy="48" r="6" fill="#F97316"/>
+            <rect x="18" y="89" width="114" height="8" rx="2" fill="#64748B"/>
+          </svg>`;
+        }
+        if (cat === 'cone') {
+          return `<svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+            <rect x="30" y="72" width="90" height="20" rx="3" fill="#27272A"/>
+            <path d="M38 72 L50 32 L100 32 L112 72 Z" fill="#F97316"/>
+            <polygon points="44,16 106,16 96,32 54,32" fill="#4B5563"/>
+            <rect x="64" y="42" width="22" height="24" rx="2" fill="#1C1E21"/>
+            <rect x="22" y="92" width="106" height="7" rx="2" fill="#64748B"/>
+          </svg>`;
+        }
+        if (cat === 'impact') {
+          return `<svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+            <rect x="24" y="68" width="102" height="22" rx="3" fill="#27272A"/>
+            <rect x="36" y="26" width="78" height="44" rx="6" fill="#F97316"/>
+            <circle cx="75" cy="48" r="15" fill="#1C1E21"/>
+            <circle cx="75" cy="48" r="5" fill="#FFFFFF"/>
+            <polygon points="24,22 50,22 50,42 36,42" fill="#4B5563"/>
+            <rect x="18" y="90" width="114" height="7" rx="2" fill="#64748B"/>
+          </svg>`;
+        }
+        if (cat === 'screen') {
+          return `<svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+            <g transform="rotate(-10 75 55)">
+              <rect x="20" y="34" width="110" height="34" rx="4" fill="#F97316"/>
+              <line x1="26" y1="45" x2="124" y2="45" stroke="#1C1E21" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="26" y1="56" x2="124" y2="56" stroke="#1C1E21" stroke-width="2" stroke-dasharray="4 3"/>
+            </g>
+            <rect x="34" y="74" width="10" height="22" fill="#27272A"/>
+            <rect x="106" y="64" width="10" height="32" fill="#27272A"/>
+            <rect x="22" y="94" width="106" height="6" rx="2" fill="#64748B"/>
+          </svg>`;
+        }
+        if (cat === 'feeder') {
+          return `<svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+            <polygon points="20,24 84,24 72,56 32,56" fill="#4B5563"/>
+            <rect x="28" y="56" width="98" height="18" rx="3" fill="#F97316"/>
+            <rect x="36" y="74" width="12" height="18" fill="#27272A"/>
+            <rect x="104" y="74" width="12" height="18" fill="#27272A"/>
+            <rect x="22" y="92" width="106" height="6" rx="2" fill="#64748B"/>
+          </svg>`;
+        }
+        return `<svg width="150" height="110" viewBox="0 0 150 110" fill="none">
+          <rect x="20" y="74" width="110" height="18" rx="9" fill="#27272A"/>
+          <circle cx="32" cy="83" r="6" fill="#64748B"/>
+          <circle cx="75" cy="83" r="6" fill="#64748B"/>
+          <circle cx="118" cy="83" r="6" fill="#64748B"/>
+          <rect x="36" y="40" width="68" height="34" rx="4" fill="#F97316"/>
+          <polygon points="22,24 56,24 50,42 28,42" fill="#4B5563"/>
+          <line x1="104" y1="54" x2="136" y2="30" stroke="#4B5563" stroke-width="6" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      const CATALOG = [
+        { id: 'UGM-J900', name: 'ЩД-900×1200', cat: 'jaw', catName: 'Щёковая', power: 132, capMin: 180, capMax: 320, frac: 750, price: '4,8 млн ₽' },
+        { id: 'UGM-C1750', name: 'КСД-1750Т', cat: 'cone', catName: 'Конусная', power: 160, capMin: 140, capMax: 280, frac: 210, price: '6,2 млн ₽' },
+        { id: 'UGM-I1315', name: 'ДРО-650 Ротор', cat: 'impact', catName: 'Роторная', power: 200, capMin: 220, capMax: 360, frac: 450, price: '5,4 млн ₽' },
+        { id: 'UGM-S62', name: 'ГИТ-62М Грохот', cat: 'screen', catName: 'Грохот', power: 37, capMin: 250, capMax: 420, frac: 300, price: '2,9 млн ₽' },
+        { id: 'UGM-F1240', name: 'ПТ-1200×4000', cat: 'feeder', catName: 'Питатель', power: 22, capMin: 150, capMax: 350, frac: 800, price: '1,85 млн ₽' },
+        { id: 'UGM-M300', name: 'МДСУ-300 Гус.', cat: 'mobile', catName: 'Мобильная ДСУ', power: 265, capMin: 240, capMax: 380, frac: 650, price: '18,5 млн ₽' },
+        { id: 'UGM-J600', name: 'ЩД-600×900', cat: 'jaw', catName: 'Щёковая', power: 75, capMin: 65, capMax: 130, frac: 500, price: '2,7 млн ₽' },
+        { id: 'UGM-C1200', name: 'КМД-1200Гр', cat: 'cone', catName: 'Конусная', power: 110, capMin: 80, capMax: 150, frac: 140, price: '4,1 млн ₽' },
+        { id: 'UGM-S52', name: 'ГИС-52', cat: 'screen', catName: 'Грохот', power: 18, capMin: 90, capMax: 180, frac: 180, price: '1,65 млн ₽' },
+        { id: 'UGM-I1010', name: 'ДРО-500 Ротор', cat: 'impact', catName: 'Роторная', power: 110, capMin: 100, capMax: 180, frac: 320, price: '3,6 млн ₽' },
+        { id: 'UGM-M200', name: 'МДСУ-200 Конус', cat: 'mobile', catName: 'Мобильная ДСУ', power: 220, capMin: 160, capMax: 260, frac: 220, price: '16,2 млн ₽' },
+        { id: 'UGM-F900', name: 'ПТ-900×3200', cat: 'feeder', catName: 'Питатель', power: 15, capMin: 80, capMax: 160, frac: 550, price: '1,25 млн ₽' }
+      ];
+
+      const PER_PAGE = 6;
+      const state = {
+        cat: 'all',
+        search: '',
+        cap: 'all',
+        power: 'all',
+        frac: 'all',
+        page: 1,
+        selectedSkus: []
+      };
+
+      const elGrid = document.getElementById('product-grid');
+      const elPag = document.getElementById('pagination');
+      const elCount = document.getElementById('filter-count');
+      const elSelected = document.getElementById('selected-skus');
+      const elRfqModels = document.getElementById('rfq-models');
+
+      function filterItems() {
+        return CATALOG.filter(item => {
+          if (state.cat !== 'all' && item.cat !== state.cat) return false;
+          if (state.search) {
+            const q = state.search.toLowerCase();
+            if (!item.name.toLowerCase().includes(q) && !item.id.toLowerCase().includes(q) && !item.catName.toLowerCase().includes(q)) {
+              return false;
+            }
+          }
+          if (state.cap === 'low' && item.capMax > 150) return false;
+          if (state.cap === 'mid' && (item.capMax < 120 || item.capMin > 300)) return false;
+          if (state.cap === 'high' && item.capMax < 300) return false;
+
+          if (state.power === 'low' && item.power > 90) return false;
+          if (state.power === 'mid' && (item.power < 90 || item.power > 200)) return false;
+          if (state.power === 'high' && item.power <= 200) return false;
+
+          if (state.frac === 'fine' && item.frac > 300) return false;
+          if (state.frac === 'coarse' && item.frac <= 300) return false;
+
+          return true;
+        });
+      }
+
+      function render() {
+        const items = filterItems();
+        const totalPages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+        if (state.page > totalPages) state.page = 1;
+
+        const slice = items.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
+        elCount.textContent = `Найдено: ${items.length}`;
+
+        if (slice.length === 0) {
+          elGrid.innerHTML = `<div class="empty-state">По заданным параметрам модели не найдены. Попробуйте сбросить фильтры.</div>`;
+        } else {
+          elGrid.innerHTML = slice.map(item => {
+            const isAdded = state.selectedSkus.includes(item.name);
+            return `
+              <article class="product-card">
+                <div class="card-well">
+                  <span class="sku-tag">${item.id}</span>
+                  ${getMachineSVG(item.cat)}
+                </div>
+                <h3 class="card-title">${item.name}</h3>
+                <div class="card-specs">
+                  <span>Мощность: ${item.power} кВт · ${item.catName}</span>
+                  <span>Производительность: ${item.capMin}–${item.capMax} т/ч</span>
+                  <span>Входная фракция: до ${item.frac} мм</span>
+                </div>
+                <div class="card-footer-row">
+                  <div>
+                    <div class="price-label">Ориентир</div>
+                    <div class="price-val">от ${item.price}</div>
+                  </div>
+                  <button type="button" class="add-rfq-btn ${isAdded ? 'added' : ''}" data-add-sku="${item.name}">
+                    ${isAdded ? 'В запросе ✓' : '+ В КП'}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        // Bind "+ В КП"
+        elGrid.querySelectorAll('[data-add-sku]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sku = btn.dataset.addSku;
+            if (state.selectedSkus.includes(sku)) {
+              state.selectedSkus = state.selectedSkus.filter(s => s !== sku);
+            } else {
+              state.selectedSkus.push(sku);
+            }
+            updateSelectedChips();
+            render();
+          });
+        });
+
+        // Render pagination
+        elPag.innerHTML = '';
+        const prev = document.createElement('button');
+        prev.className = 'page-btn';
+        prev.textContent = '‹';
+        prev.disabled = state.page === 1;
+        prev.onclick = () => { state.page--; render(); };
+        elPag.appendChild(prev);
+
+        for (let p = 1; p <= totalPages; p++) {
+          const b = document.createElement('button');
+          b.className = `page-btn ${p === state.page ? 'active' : ''}`;
+          b.textContent = p;
+          b.onclick = () => { state.page = p; render(); };
+          elPag.appendChild(b);
+        }
+
+        const next = document.createElement('button');
+        next.className = 'page-btn';
+        next.textContent = '›';
+        next.disabled = state.page === totalPages;
+        next.onclick = () => { state.page++; render(); };
+        elPag.appendChild(next);
+      }
+
+      function updateSelectedChips() {
+        if (state.selectedSkus.length === 0) {
+          elSelected.innerHTML = `<span class="selected-chip">Добавьте модели из каталога</span>`;
+        } else {
+          elSelected.innerHTML = state.selectedSkus.map(s => `<span class="selected-chip">${s}</span>`).join('');
+          elRfqModels.value = state.selectedSkus.join(', ');
+        }
+      }
+
+      // Filter listeners
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          state.cat = pill.dataset.cat;
+          state.page = 1;
+          render();
+        });
+      });
+
+      document.getElementById('f-search').addEventListener('input', (e) => {
+        state.search = e.target.value.trim();
+        state.page = 1;
+        render();
+      });
+
+      document.getElementById('f-cap').addEventListener('change', (e) => {
+        state.cap = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      document.getElementById('f-power').addEventListener('change', (e) => {
+        state.power = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      document.getElementById('f-frac').addEventListener('change', (e) => {
+        state.frac = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      document.getElementById('f-reset').addEventListener('click', () => {
+        state.cat = 'all';
+        state.search = '';
+        state.cap = 'all';
+        state.power = 'all';
+        state.frac = 'all';
+        state.page = 1;
+        document.getElementById('f-search').value = '';
+        document.getElementById('f-cap').value = 'all';
+        document.getElementById('f-power').value = 'all';
+        document.getElementById('f-frac').value = 'all';
+        document.querySelectorAll('.cat-pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+        render();
+      });
+
+      document.getElementById('rfq-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('rfq-status').textContent = 'Запрос принят! Техническое предложение будет подготовлено в течение 4 часов.';
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

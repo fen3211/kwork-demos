@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КРОНА — Ремесленный шоколад Bean-to-Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #211A16;
+      --espresso-soft: #2D241F;
+      --espresso-pill: #3D322B;
+      --cream: #F7F3EF;
+      --cream-card: #FFFFFF;
+      --ink-light: #FFFFFF;
+      --ink-cream: #E8DFD6;
+      --ink-muted-dark: #B5A79B;
+      --ink-dark: #211A16;
+      --ink-muted: #6E6057;
+      --hairline-light: #E4DCD4;
+      --hairline-dark: rgba(232, 223, 214, 0.18);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--espresso);
+      color: var(--ink-light);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* Header */
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 24px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink-light);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 0.56rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted-dark);
+      margin-top: 4px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav a {
+      font-size: 0.84rem;
+      color: var(--ink-cream);
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.18s ease;
+    }
+
+    .nav a:hover {
+      opacity: 1;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--espresso-pill);
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.18s ease;
+    }
+
+    .header-cta:hover {
+      background: #4C3E36;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 110px;
+      background: var(--espresso);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(33, 26, 22, 0.94) 0%,
+        rgba(33, 26, 22, 0.84) 42%,
+        rgba(33, 26, 22, 0.35) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      width: 100%;
+    }
+
+    .hero-left {
+      max-width: 540px;
+    }
+
+    .eyebrow-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted-dark);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-line::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: rgba(232, 223, 214, 0.35);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(3.3rem, 6.2vw, 5.1rem);
+      line-height: 0.96;
+      color: var(--ink-light);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink-cream);
+      padding-left: 8px;
+    }
+
+    .hero-desc {
+      font-size: 0.96rem;
+      color: var(--ink-cream);
+      opacity: 0.88;
+      max-width: 410px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cream {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink-light);
+      color: var(--ink-dark);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-cream:hover {
+      background: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink-light);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      text-decoration: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--ink-light);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-shipping {
+      font-size: 0.78rem;
+      color: var(--ink-muted-dark);
+    }
+
+    .hero-callout {
+      text-align: right;
+      max-width: 240px;
+      padding-bottom: 12px;
+    }
+
+    .hero-callout-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-cream);
+      margin-bottom: 4px;
+    }
+
+    .hero-callout-val {
+      font-size: 0.82rem;
+      color: var(--ink-light);
+      opacity: 0.9;
+    }
+
+    /* Cream Editorial Sheet */
+    .cream-sheet {
+      position: relative;
+      z-index: 3;
+      margin-top: -36px;
+      background: var(--cream);
+      color: var(--ink-dark);
+      border-radius: 32px 32px 0 0;
+      padding: 52px 0 88px;
+    }
+
+    /* 3-Column Numbered Craft Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--hairline-light);
+      padding-bottom: 44px;
+      margin-bottom: 64px;
+    }
+
+    .pillar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 28px;
+    }
+
+    .pillar:first-child {
+      padding-left: 0;
+    }
+
+    .pillar:last-child {
+      padding-right: 0;
+    }
+
+    .pillar:not(:last-child) {
+      border-right: 1px solid var(--hairline-light);
+    }
+
+    .pillar-num {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .pillar h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+      line-height: 1.15;
+    }
+
+    .pillar p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Signature Collection & 4-Flavor Switcher */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 88px;
+    }
+
+    .photo-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--espresso);
+      aspect-ratio: 4 / 3;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: rgba(33, 26, 22, 0.84);
+      backdrop-filter: blur(8px);
+      color: var(--ink-light);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .section-eyebrow::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: var(--hairline-light);
+    }
+
+    .section-serif {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      line-height: 1.08;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+    }
+
+    .flavor-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .flavor-tab {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline-light);
+      background: var(--cream-card);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .flavor-tab:hover {
+      border-color: var(--ink-muted);
+    }
+
+    .flavor-tab.active {
+      background: var(--espresso);
+      color: var(--ink-light);
+      border-color: var(--espresso);
+    }
+
+    .flavor-tab-num {
+      font-size: 0.68rem;
+      opacity: 0.65;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .flavor-tab-name {
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .flavor-detail-box {
+      background: var(--cream-card);
+      border: 1px solid var(--hairline-light);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .flavor-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline-light);
+    }
+
+    .flavor-meta h4 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .flavor-price {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .flavor-notes {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .flavor-specs {
+      display: flex;
+      gap: 24px;
+      font-size: 0.8rem;
+      color: var(--ink-dark);
+      margin-bottom: 20px;
+    }
+
+    .market-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .market-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--espresso);
+      background: transparent;
+      color: var(--espresso);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .market-btn:hover {
+      background: var(--espresso);
+      color: var(--ink-light);
+    }
+
+    .market-notice {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: none;
+    }
+
+    .market-notice.show {
+      display: block;
+    }
+
+    /* Brand Story */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 88px;
+    }
+
+    .story-steps {
+      margin-top: 24px;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .story-step {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline-light);
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+    }
+
+    .story-step span {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+    }
+
+    .story-step strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .story-step p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* B2B Wholesale Card */
+    .b2b-card {
+      background: var(--espresso);
+      color: var(--ink-light);
+      border-radius: 24px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .b2b-card .section-serif {
+      color: var(--ink-light);
+      margin-bottom: 12px;
+    }
+
+    .b2b-card p {
+      color: var(--ink-cream);
+      opacity: 0.85;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .tier-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tier-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 223, 214, 0.25);
+      background: transparent;
+      color: var(--ink-cream);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tier-pill.active {
+      background: var(--ink-light);
+      color: var(--espresso);
+      border-color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    .b2b-quote-box {
+      background: var(--espresso-soft);
+      border: 1px solid var(--hairline-dark);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .b2b-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--hairline-dark);
+      font-size: 0.86rem;
+    }
+
+    .b2b-row span {
+      color: var(--ink-muted-dark);
+    }
+
+    .b2b-row strong {
+      color: var(--ink-light);
+    }
+
+    .b2b-confirm {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-cream);
+      display: none;
+    }
+
+    .b2b-confirm.show {
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--espresso);
+      color: var(--ink-muted-dark);
+      padding: 36px 0;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted-dark);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-light);
+    }
+
+    @media (max-width: 960px) {
+      .pillars,
+      .collection-grid,
+      .story-grid,
+      .b2b-card {
+        grid-template-columns: 1fr;
+      }
+      .pillar {
+        padding: 18px 0;
+        border-right: none !important;
+        border-bottom: 1px solid var(--hairline-light);
+      }
+      .pillar:last-child {
+        border-bottom: none;
+      }
+      .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-callout {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .nav { display: none; }
+      .flavor-tabs { grid-template-columns: 1fr; }
+      .b2b-card { padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">КРОНА</span>
+        <span class="brand-sub">Ремесленный шоколад</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#top">Главная</a>
+        <a href="#collection">Коллекция</a>
+        <a href="#story">История</a>
+        <a href="#b2b">Опт и B2B</a>
+      </nav>
+      <a href="#collection" class="header-cta">Выбрать вкус →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="./hero-macro.jpg" alt="Плитки ремесленного шоколада с крупным разломом" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-left">
+          <div class="eyebrow-line">Bean to Bar</div>
+          <h1>Неожиданные <em>сочетания.</em></h1>
+          <p class="hero-desc">
+            Ремесленный шоколад на каменных жерновах с авторскими начинками, ягодами и специями.
+          </p>
+          <div class="hero-actions">
+            <a href="#collection" class="btn-cream">Открыть вкусы →</a>
+            <a href="#story" class="btn-outline-light">О мануфактуре</a>
+          </div>
+          <div class="hero-shipping">Доступно на маркетплейсах и для корпоративных заказов</div>
+        </div>
+
+        <div class="hero-callout">
+          <div class="hero-callout-label">Вкус сезона</div>
+          <div class="hero-callout-val">Тёмный 72%, сублимированная малина и морская соль</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cream Editorial Sheet -->
+    <div class="cream-sheet">
+      <div class="container">
+        <!-- 3-Column Numbered Craft Pillars -->
+        <section class="pillars" aria-label="Принципы производства">
+          <div class="pillar">
+            <div>
+              <span class="pillar-num">(01)</span>
+              <h3>Малые партии</h3>
+              <p>Конширование в меланжере 48 часов.</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M8 20C8 26.6274 12.4772 31 18 31C23.5228 31 28 26.6274 28 20H8Z" stroke="#6E6057" stroke-width="1.3"/>
+              <path d="M23 18L29 7" stroke="#6E6057" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="pillar">
+            <div>
+              <span class="pillar-num">(02)</span>
+              <h3>Смелые вкусы</h3>
+              <p>Неочевидные пары ягод, чая и специй.</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <ellipse cx="18" cy="18" rx="6.5" ry="12" transform="rotate(24 18 18)" stroke="#6E6057" stroke-width="1.3"/>
+              <path d="M18 8C19.5 14 19.5 22 18 28" stroke="#6E6057" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <div class="pillar">
+            <div>
+              <span class="pillar-num">(03)</span>
+              <h3>Чистый состав</h3>
+              <p>Отборные бобы без пальмовых масел.</p>
+            </div>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 29V11" stroke="#6E6057" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M18 19C13 19 10 15.5 10 11C14.5 11 18 14 18 19Z" stroke="#6E6057" stroke-width="1.3"/>
+              <path d="M18 15C22.5 15 25.5 12 25.5 7.5C21 7.5 18 10.5 18 15Z" stroke="#6E6057" stroke-width="1.3"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Signature Collection + 4 Flavors Switcher -->
+        <section class="collection-grid" id="collection">
+          <div class="photo-frame">
+            <img src="./collection.jpg" alt="Коллекция из четырёх вкусов ремесленного шоколада" id="collectionImg" />
+            <span class="photo-caption" id="photoCaption">Тёмный 72% · Малина и морская соль</span>
+          </div>
+
+          <div>
+            <div class="section-eyebrow">Авторская коллекция</div>
+            <h2 class="section-serif">Четыре вкуса в серии</h2>
+
+            <div class="flavor-tabs" role="tablist" aria-label="Выбор вкуса">
+              <button type="button" class="flavor-tab active" data-flavor="raspberry">
+                <span class="flavor-tab-num">01</span>
+                <span class="flavor-tab-name">Тёмный 72% и малина</span>
+              </button>
+              <button type="button" class="flavor-tab" data-flavor="pistachio">
+                <span class="flavor-tab-num">02</span>
+                <span class="flavor-tab-name">Фисташка и инжир</span>
+              </button>
+              <button type="button" class="flavor-tab" data-flavor="caramel">
+                <span class="flavor-tab-num">03</span>
+                <span class="flavor-tab-name">Солёная карамель</span>
+              </button>
+              <button type="button" class="flavor-tab" data-flavor="matcha">
+                <span class="flavor-tab-num">04</span>
+                <span class="flavor-tab-name">Матча и юдзу</span>
+              </button>
+            </div>
+
+            <div class="flavor-detail-box">
+              <div class="flavor-meta">
+                <h4 id="flavorTitle">Тёмный 72% и малина</h4>
+                <span class="flavor-price" id="flavorPrice">690 ₽</span>
+              </div>
+              <p class="flavor-notes" id="flavorNotes">
+                Глубокий профиль перуанских какао-бобов с яркой кислинкой сублимированной лесной малины и кристаллами крымской морской соли.
+              </p>
+              <div class="flavor-specs">
+                <span id="flavorCacao">Какао: 72%</span>
+                <span id="flavorWeight">Вес: 90 г</span>
+                <span id="flavorOrigin">Происхождение: Перу</span>
+              </div>
+              <div class="market-row">
+                <button type="button" class="market-btn" data-mp="Wildberries">Wildberries</button>
+                <button type="button" class="market-btn" data-mp="Ozon">Ozon</button>
+                <button type="button" class="market-btn" data-mp="Яндекс Маркет">Яндекс Маркет</button>
+              </div>
+              <div class="market-notice" id="marketNotice"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Brand Story & Packaging -->
+        <section class="story-grid" id="story">
+          <div>
+            <div class="section-eyebrow">История мануфактуры</div>
+            <h2 class="section-serif">От какао-боба до плитки без спешки</h2>
+            <p style="color: var(--ink-muted); font-size: 0.94rem;">
+              Мы обжариваем бобы небольшими партиями, перетираем их на гранитных жерновах двое суток и отливаем каждую плитку вручную.
+            </p>
+            <div class="story-steps">
+              <div class="story-step">
+                <span>01</span>
+                <div>
+                  <strong>Бережная обжарка</strong>
+                  <p>Раскрываем фруктовые и ореховые ноты конкретного урожая без горечи.</p>
+                </div>
+              </div>
+              <div class="story-step">
+                <span>02</span>
+                <div>
+                  <strong>Гранитный меланжер</strong>
+                  <p>48 часов конширования дают бархатную текстуру без добавления лецитина.</p>
+                </div>
+              </div>
+              <div class="story-step">
+                <span>03</span>
+                <div>
+                  <strong>Фольга и тактильный картон</strong>
+                  <p>Упаковка сохраняет аромат специй и готова к подарочному вручению.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-frame">
+            <img src="./packaging.jpg" alt="Подарочная упаковка ремесленного шоколада КРОНА" />
+          </div>
+        </section>
+
+        <!-- B2B Wholesale Calculator -->
+        <section class="b2b-card" id="b2b">
+          <div>
+            <div class="section-eyebrow" style="color: var(--ink-muted-dark);">Для бизнеса и кофеен</div>
+            <h2 class="section-serif">Оптовые поставки и корпоративные наборы</h2>
+            <p>
+              Поставляем шоколад в спешелти-кофейни, отели и брендируем тиражи под корпоративные подарки от 50 плиток.
+            </p>
+            <div class="tier-pills" role="group" aria-label="Объём партии">
+              <button type="button" class="tier-pill active" data-qty="50">От 50 плиток</button>
+              <button type="button" class="tier-pill" data-qty="200">От 200 плиток</button>
+              <button type="button" class="tier-pill" data-qty="500">От 500 плиток</button>
+            </div>
+          </div>
+
+          <div class="b2b-quote-box">
+            <div class="b2b-row">
+              <span>Объём партии</span>
+              <strong id="b2bQty">50 – 199 шт.</strong>
+            </div>
+            <div class="b2b-row">
+              <span>Оптовая цена за плитку</span>
+              <strong id="b2bUnit">450 ₽</strong>
+            </div>
+            <div class="b2b-row">
+              <span>Срок производства</span>
+              <strong id="b2bLead">3 рабочих дня</strong>
+            </div>
+            <div class="b2b-row" style="border-bottom: none; margin-bottom: 14px;">
+              <span>Персонализация обечайки</span>
+              <strong id="b2bBrand">Опционально</strong>
+            </div>
+            <button type="button" class="btn-cream" style="width: 100%; justify-content: center;" id="b2bBtn">
+              Сформировать расчёт партии
+            </button>
+            <div class="b2b-confirm" id="b2bConfirm"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 КРОНА. Ремесленный шоколад Bean-to-Bar.</span>
+      <div class="footer-links">
+        <a href="#collection">Коллекция</a>
+        <a href="#story">Мануфактура</a>
+        <a href="#b2b">Опт B2B</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const flavors = {
+        raspberry: {
+          title: 'Тёмный 72% и малина',
+          caption: 'Тёмный 72% · Малина и морская соль',
+          price: '690 ₽',
+          notes: 'Глубокий профиль перуанских какао-бобов с яркой кислинкой сублимированной лесной малины и кристаллами крымской морской соли.',
+          cacao: 'Какао: 72%',
+          weight: 'Вес: 90 г',
+          origin: 'Происхождение: Перу'
+        },
+        pistachio: {
+          title: 'Фисташка и инжир',
+          caption: 'Молочный 46% · Жареная фисташка и инжир',
+          price: '740 ₽',
+          notes: 'Сливочный тёмно-молочный шоколад с цельной дроблёной фисташкой, кусочками вяленого инжира и щепоткой кардамона.',
+          cacao: 'Какао: 46%',
+          weight: 'Вес: 90 г',
+          origin: 'Происхождение: Мадагаскар'
+        },
+        caramel: {
+          title: 'Солёная карамель и пекан',
+          caption: 'Карамельный 38% · Пекан и хлопья соли',
+          price: '690 ₽',
+          notes: 'Медленно карамелизованное какао-масло с поджаренным орехом пекан, ванилью Мадагаскара и лёгким солоноватым послевкусием.',
+          cacao: 'Какао: 38%',
+          weight: 'Вес: 90 г',
+          origin: 'Происхождение: Колумбия'
+        },
+        matcha: {
+          title: 'Матча и юдзу',
+          caption: 'Белый 35% · Церемониальный чай и цитрус',
+          price: '760 ₽',
+          notes: 'Нежный шоколад на нерафинированном какао-масле с японским зелёным чаем матча и яркой цедрой юдзу.',
+          cacao: 'Какао-масло: 35%',
+          weight: 'Вес: 85 г',
+          origin: 'Происхождение: Эквадор'
+        }
+      };
+
+      const flavorTabs = document.querySelectorAll('.flavor-tab');
+      const marketNotice = document.getElementById('marketNotice');
+      let currentFlavorName = flavors.raspberry.title;
+
+      flavorTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          flavorTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const f = flavors[tab.dataset.flavor];
+          currentFlavorName = f.title;
+          document.getElementById('flavorTitle').textContent = f.title;
+          document.getElementById('photoCaption').textContent = f.caption;
+          document.getElementById('flavorPrice').textContent = f.price;
+          document.getElementById('flavorNotes').textContent = f.notes;
+          document.getElementById('flavorCacao').textContent = f.cacao;
+          document.getElementById('flavorWeight').textContent = f.weight;
+          document.getElementById('flavorOrigin').textContent = f.origin;
+          marketNotice.classList.remove('show');
+        });
+      });
+
+      document.querySelectorAll('.market-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          marketNotice.textContent = `Вкус «${currentFlavorName}» в наличии на площадке ${btn.dataset.mp} — быстрая доставка со склада.`;
+          marketNotice.classList.add('show');
+        });
+      });
+
+      const tiers = {
+        50: { qty: '50 – 199 шт.', unit: '450 ₽', lead: '3 рабочих дня', brand: 'От 100 шт.' },
+        200: { qty: '200 – 499 шт.', unit: '390 ₽', lead: '5 рабочих дней', brand: 'Включена в тираж' },
+        500: { qty: '500+ шт.', unit: '340 ₽', lead: '7 рабочих дней', brand: 'Индивидуальный штамп' }
+      };
+
+      const tierPills = document.querySelectorAll('.tier-pill');
+      const b2bConfirm = document.getElementById('b2bConfirm');
+      let currentTier = 50;
+
+      tierPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          tierPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          currentTier = parseInt(pill.dataset.qty, 10);
+          const t = tiers[currentTier];
+          document.getElementById('b2bQty').textContent = t.qty;
+          document.getElementById('b2bUnit').textContent = t.unit;
+          document.getElementById('b2bLead').textContent = t.lead;
+          document.getElementById('b2bBrand').textContent = t.brand;
+          b2bConfirm.classList.remove('show');
+        });
+      });
+
+      document.getElementById('b2bBtn').addEventListener('click', () => {
+        const t = tiers[currentTier];
+        b2bConfirm.textContent = `Предварительный расчёт сформирован: партия ${t.qty} по ${t.unit}/шт., готовность — ${t.lead}.`;
+        b2bConfirm.classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>

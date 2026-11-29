@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сфера·Dev — Платформа экосистемы разработки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --outer-bg: #C8CDC3;
+      --shell-bg: #EAEDE7;
+      --card-bg: #FFFFFF;
+      --card-soft: #F5F7F3;
+      --border: #E1E5DC;
+      --border-strong: #CFD5C9;
+      --ink: #1A1D1A;
+      --ink-secondary: #484F47;
+      --muted: #767E74;
+      --olive: #6E8B5E;
+      --olive-soft: #EDF2EA;
+      --terracotta: #D97757;
+      --terracotta-soft: #FDF1EC;
+      --amber: #C88A2E;
+      --amber-soft: #FCF5E8;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--outer-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main App Frame (matches ref.jpg soft rounded platform container) */
+    .platform-frame {
+      width: 100%;
+      max-width: 1360px;
+      background: var(--shell-bg);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 22px;
+      padding: 16px 20px 20px;
+      box-shadow: 0 20px 50px rgba(26, 29, 26, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+
+    .nav-tabs {
+      background: #DFE3DA;
+      border-radius: 999px;
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab.active {
+      background: var(--card-bg);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(26, 29, 26, 0.08);
+    }
+
+    .tab-count {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(26, 29, 26, 0.08);
+      color: var(--ink-secondary);
+    }
+
+    .tab-count.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-action {
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-action:hover {
+      border-color: var(--ink);
+    }
+
+    .circle-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .circle-icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .avatar-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--olive);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+
+    /* Subheader */
+    .subheader {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .greeting {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .meta-chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .subheader-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .env-pill {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    /* Views */
+    .view-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-panel.active {
+      display: flex;
+    }
+
+    /* Hero Bento Container */
+    .hero-bento {
+      position: relative;
+      background: linear-gradient(135deg, #D5DAD0 0%, #C5CBC0 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 290px 1fr 240px;
+      gap: 14px;
+      align-items: stretch;
+      min-height: 310px;
+    }
+
+    .bento-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(26, 29, 26, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title-sm {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link {
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    .card-link:hover {
+      color: var(--ink);
+    }
+
+    .brief-text {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .sub-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .alert-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .alert-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: left;
+      transition: transform 0.12s ease;
+    }
+
+    .alert-pill:hover {
+      transform: translateX(2px);
+    }
+
+    .alert-pill.terra {
+      background: var(--terracotta-soft);
+      color: #8F3B22;
+      border-color: rgba(217, 119, 87, 0.25);
+    }
+
+    .alert-pill.amber {
+      background: var(--amber-soft);
+      color: #7D5312;
+      border-color: rgba(200, 138, 46, 0.25);
+    }
+
+    .health-bars {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hb-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .hb-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .hb-track {
+      height: 5px;
+      border-radius: 999px;
+      background: #EAECE7;
+      overflow: hidden;
+    }
+
+    .hb-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--olive);
+    }
+
+    .hb-fill.amber {
+      background: var(--amber);
+    }
+
+    /* Center Isometric Topology Map */
+    .topology-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+    }
+
+    .topo-callout {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      box-shadow: 0 4px 12px rgba(26, 29, 26, 0.08);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      z-index: 2;
+    }
+
+    .topo-callout:hover, .topo-callout.active {
+      border-color: var(--olive);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(26, 29, 26, 0.12);
+    }
+
+    .topo-callout-title {
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .topo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--olive);
+    }
+
+    .topo-dot.terra {
+      background: var(--terracotta);
+    }
+
+    .topo-callout-sub {
+      color: var(--muted);
+      font-size: 10.5px;
+      margin-top: 1px;
+    }
+
+    /* Right Gauge Card */
+    .gauge-card {
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .gauge-wrap {
+      position: relative;
+      width: 156px;
+      height: 110px;
+      margin: 4px auto;
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 12px;
+    }
+
+    .gauge-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .gauge-unit {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .gauge-cap {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .gauge-mini-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .gm-label {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .gm-val {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* 4-Column KPI Row */
+    .kpi-4-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-big {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .kpi-big span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+
+    .kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .delta-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .delta-pill.olive {
+      background: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .delta-pill.terra {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    .delta-pill.amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .kpi-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .kpi-foot {
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Bottom 3:2 Split */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .approval-card-featured {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    .app-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .status-badge.amber {
+      background: var(--amber-soft);
+      color: #8A5A10;
+    }
+
+    .status-badge.olive {
+      background: var(--olive-soft);
+      color: #466138;
+    }
+
+    .status-badge.terra {
+      background: var(--terracotta-soft);
+      color: #9A3B1E;
+    }
+
+    .app-title {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .app-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+    }
+
+    .am-label {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .am-val {
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+
+    .app-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .micro-tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .btn-dark:hover {
+      opacity: 0.88;
+    }
+
+    .btn-outline {
+      background: var(--card-bg);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+
+    .approval-compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      margin-bottom: 6px;
+    }
+
+    .approval-compact-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Active Services List */
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .service-row:hover {
+      background: var(--card-soft);
+    }
+
+    .sr-name {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .sr-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Secondary Views (Services Catalog & API Sandbox) */
+    .services-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .f-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .f-chip.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .api-workspace {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 14px;
+    }
+
+    .code-box {
+      background: #1A1D1A;
+      color: #E7EAE4;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-bento {
+        grid-template-columns: 1fr;
+      }
+      .kpi-4-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bottom-split, .services-grid, .api-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+      }
+      .kpi-4-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="platform-frame">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path d="M4 3v10M4 8l6-5M6.5 6L12 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span>Сфера·Dev</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Разделы платформы">
+        <button type="button" class="nav-tab active" data-view="overview" role="tab" aria-selected="true">Обзор</button>
+        <button type="button" class="nav-tab" data-view="services" role="tab" aria-selected="false">
+          Сервисы <span class="tab-count">9</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="api" role="tab" aria-selected="false">
+          API Шлюз <span class="tab-count">4</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="approvals" role="tab" aria-selected="false">
+          Согласования <span class="tab-count amber" id="navPendingCount">3</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="pill-action" id="quickDeployBtn">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Новый сервис
+        </button>
+        <button type="button" class="circle-icon-btn" id="openApiBtn" title="Тест API">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="avatar-pill" title="Архитектор платформы">АП</div>
+      </div>
+    </header>
+
+    <!-- Subheader -->
+    <div class="subheader">
+      <div>
+        <div class="greeting">Рабочее пространство команды</div>
+        <div class="page-title-row">
+          <h1 class="page-title" id="viewTitle">Центр управления</h1>
+          <span class="meta-chip">Экосистема v2.4</span>
+        </div>
+      </div>
+      <div class="subheader-pills">
+        <span class="env-pill">Контур: Продакшн</span>
+        <span class="env-pill tabular">Октябрь · 1–30</span>
+      </div>
+    </div>
+
+    <!-- VIEW 1: OVERVIEW (Default) -->
+    <div class="view-panel active" id="view-overview">
+      <!-- Hero Bento -->
+      <section class="hero-bento" aria-label="Архитектура и нагрузка">
+        <!-- Left Briefing Card -->
+        <div class="bento-card">
+          <div class="card-head">
+            <span class="card-title-sm">Сводка платформы</span>
+            <button type="button" class="card-link" data-jump="services">Все сервисы →</button>
+          </div>
+          <p class="brief-text">
+            Доступность контура держится на уровне 99,94%. Шлюз платежей требует проверки задержки, а 3 релиза ожидают подтверждения.
+          </p>
+
+          <div class="sub-section-label">
+            <span>Требуют внимания</span>
+            <span>Детали</span>
+          </div>
+          <div class="alert-stack">
+            <button type="button" class="alert-pill terra" data-jump="api">
+              <span>API Шлюз: p99 вырос до 240 мс</span>
+              <span>→</span>
+            </button>
+            <button type="button" class="alert-pill amber" data-jump="approvals">
+              <span id="briefPendingText">3 релиза ожидают согласования</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="health-bars">
+            <div class="sub-section-label"><span>Здоровье контуров</span></div>
+            <div class="hb-row">
+              <div class="hb-top"><span>Доступность SLA</span><strong class="tabular">99,9%</strong></div>
+              <div class="hb-track"><div class="hb-fill" style="width: 99%;"></div></div>
+            </div>
+            <div class="hb-row">
+              <div class="hb-top"><span>Пропускная способность</span><strong class="tabular">94,2%</strong></div>
+              <div class="hb-track"><div class="hb-fill amber" style="width: 94%;"></div></div>
+            </div>
+            <div class="hb-row">
+              <div class="hb-top"><span>Покрытие тестами</span><strong class="tabular">87,5%</strong></div>
+              <div class="hb-track"><div class="hb-fill" style="width: 87.5%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Interactive Isometric Topology -->
+        <div class="topology-stage">
+          <button type="button" class="topo-callout active" style="top: 12px; left: 14px;" data-topo="gateway">
+            <div class="topo-callout-title"><span class="topo-dot terra"></span> API ШЛЮЗ · 4 УЗЛА</div>
+            <div class="topo-callout-sub">2 410 RPS · Задержка 240 мс</div>
+          </button>
+
+          <button type="button" class="topo-callout" style="top: 48px; right: 14px;" data-topo="auth">
+            <div class="topo-callout-title"><span class="topo-dot"></span> AUTH &amp; SSO · 2 УЗЛА</div>
+            <div class="topo-callout-sub">1 120 RPS · Стабильно</div>
+          </button>
+
+          <button type="button" class="topo-callout" style="bottom: 14px; left: 28px;" data-topo="storage">
+            <div class="topo-callout-title"><span class="topo-dot"></span> КЛАСТЕР БД · ОСНОВНОЙ</div>
+            <div class="topo-callout-sub">750 транз/с · Репликация 100%</div>
+          </button>
+
+          <!-- Clean Isometric Platform SVG -->
+          <svg width="360" height="230" viewBox="0 0 360 230" fill="none" aria-hidden="true">
+            <!-- Base Isometric Platform -->
+            <path d="M180 35L325 110L180 185L35 110L180 35Z" fill="#B5BCB0" stroke="#9BA395" stroke-width="1.5"/>
+            <path d="M35 110L180 185V202L35 127V110Z" fill="#9AA294"/>
+            <path d="M325 110L180 185V202L325 127V110Z" fill="#889082"/>
+
+            <!-- Grid lines -->
+            <path d="M107 72.5L252 147.5M143 54L288 129M71 91L216 166" stroke="#A6AEA2" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M252 72.5L107 147.5M216 54L71 129M288 91L143 166" stroke="#A6AEA2" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Block 1: API Gateway (Left-Top) -->
+            <path d="M125 65L165 86L125 107L85 86L125 65Z" fill="#FFFFFF" stroke="#6E8B5E" stroke-width="1.5"/>
+            <path d="M85 86L125 107V128L85 107V86Z" fill="#DDE2D8"/>
+            <path d="M165 86L125 107V128L165 107V86Z" fill="#C7CEC1"/>
+            <circle cx="125" cy="86" r="5" fill="#D97757"/>
+
+            <!-- Block 2: Auth & SSO (Right) -->
+            <path d="M230 78L268 98L230 118L192 98L230 78Z" fill="#FFFFFF" stroke="#6E8B5E" stroke-width="1.5"/>
+            <path d="M192 98L230 118V136L192 116V98Z" fill="#DDE2D8"/>
+            <path d="M268 98L230 118V136L268 116V98Z" fill="#C7CEC1"/>
+            <circle cx="230" cy="98" r="5" fill="#6E8B5E"/>
+
+            <!-- Block 3: Core DB (Bottom) -->
+            <path d="M178 115L218 136L178 157L138 136L178 115Z" fill="#1A1D1A"/>
+            <path d="M138 136L178 157V176L138 155V136Z" fill="#2F352F"/>
+            <path d="M218 136L178 157V176L218 155V136Z" fill="#111311"/>
+            <circle cx="178" cy="136" r="5" fill="#6E8B5E"/>
+
+            <!-- Connections -->
+            <path d="M145 96L198 100" stroke="#6E8B5E" stroke-width="2" stroke-linecap="round"/>
+            <path d="M145 110L165 124" stroke="#D97757" stroke-width="2" stroke-linecap="round"/>
+            <path d="M210 118L192 128" stroke="#6E8B5E" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Right Gauge Card -->
+        <div class="bento-card gauge-card">
+          <div class="card-head" style="width: 100%;">
+            <span class="card-title-sm">Текущая нагрузка</span>
+            <button type="button" class="card-link" data-jump="api">↗</button>
+          </div>
+
+          <div class="gauge-wrap">
+            <svg width="156" height="106" viewBox="0 0 156 106" fill="none">
+              <path d="M 20 90 A 58 58 0 1 1 136 90" stroke="#EAECE7" stroke-width="12" stroke-linecap="round"/>
+              <path d="M 20 90 A 58 58 0 0 1 118 42" stroke="#6E8B5E" stroke-width="12" stroke-linecap="round"/>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-val tabular" id="gaugeRps">4 280</div>
+              <div class="gauge-unit">RPS сейчас</div>
+            </div>
+          </div>
+
+          <div class="gauge-cap tabular">68,4% от 6 250 RPS квоты</div>
+
+          <div class="gauge-mini-grid">
+            <div>
+              <div class="gm-label">API</div>
+              <div class="gm-val tabular">2 410</div>
+            </div>
+            <div>
+              <div class="gm-label">Auth</div>
+              <div class="gm-val tabular">1 120</div>
+            </div>
+            <div>
+              <div class="gm-label">Очереди</div>
+              <div class="gm-val tabular">750/с</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Column KPI Row -->
+      <section class="kpi-4-grid" aria-label="Ключевые метрики">
+        <div class="kpi-card">
+          <div class="card-head" style="margin-bottom: 0;">
+            <span class="card-title-sm">Запросы к API</span>
+            <button type="button" class="card-link" data-jump="api">↗</button>
+          </div>
+          <div>
+            <div class="kpi-big tabular">86,4<span>млн</span></div>
+            <div class="kpi-delta" style="margin-top: 6px;">
+              <span class="delta-pill olive">+12,4%</span>
+              <span>к прошлому месяцу</span>
+            </div>
+          </div>
+          <div class="kpi-breakdown tabular">
+            <div class="kb-row"><span>REST v2</span><strong>62,1 млн (72%)</strong></div>
+            <div class="kb-row"><span>GraphQL</span><strong>24,3 млн (28%)</strong></div>
+          </div>
+          <div class="kpi-foot">Основной трафик: веб-клиент и SDK</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="card-head" style="margin-bottom: 0;">
+            <span class="card-title-sm">Ошибки по причинам</span>
+            <button type="button" class="card-link" data-jump="services">↗</button>
+          </div>
+          <div>
+            <div class="kpi-big tabular">4,2<span>тыс.</span></div>
+            <div class="kpi-delta" style="margin-top: 6px;">
+              <span class="delta-pill amber">0,04%</span>
+              <span>от общего потока</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <svg width="52" height="52" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#EAECE7" stroke-width="5"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#D97757" stroke-width="5" stroke-dasharray="44 88" stroke-dashoffset="0"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#C88A2E" stroke-width="5" stroke-dasharray="28 88" stroke-dashoffset="-44"/>
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#6E8B5E" stroke-width="5" stroke-dasharray="16 88" stroke-dashoffset="-72"/>
+            </svg>
+            <div class="kpi-breakdown tabular" style="flex: 1;">
+              <div class="kb-row"><span>Таймауты</span><strong>2.1k</strong></div>
+              <div class="kb-row"><span>Валидация</span><strong>1.3k</strong></div>
+              <div class="kb-row"><span>Лимиты</span><strong>0.8k</strong></div>
+            </div>
+          </div>
+          <div class="kpi-foot">Таймауты снизились на 18%</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="card-head" style="margin-bottom: 0;">
+            <span class="card-title-sm">SLA: факт и цель</span>
+            <button type="button" class="card-link" data-jump="services">↗</button>
+          </div>
+          <div>
+            <div class="kpi-big tabular">99,94%<span>индекс</span></div>
+            <div class="kpi-delta" style="margin-top: 6px;">
+              <span class="delta-pill olive">+0,04 п.п.</span>
+              <span>цель 99,90%</span>
+            </div>
+          </div>
+          <svg width="100%" height="44" viewBox="0 0 220 44" fill="none">
+            <line x1="0" y1="14" x2="220" y2="14" stroke="#CFD5C9" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M4 26 L36 20 L68 23 L100 16 L132 22 L164 12 L196 15 L216 10" stroke="#8C3B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="164" cy="12" r="3" fill="#D97757"/>
+          </svg>
+          <div class="kpi-foot">Стабильно выше целевого порога</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="card-head" style="margin-bottom: 0;">
+            <span class="card-title-sm">Пайплайн сборок</span>
+            <button type="button" class="card-link" data-jump="approvals">↗</button>
+          </div>
+          <div>
+            <div class="kpi-big tabular">7<span>активных</span></div>
+            <div class="kpi-delta" style="margin-top: 6px;">
+              <span class="delta-pill terra">1 задержка</span>
+              <span>6 по расписанию</span>
+            </div>
+          </div>
+          <div class="kpi-breakdown tabular">
+            <div class="kb-row"><span>В тестировании</span><strong>3</strong></div>
+            <div class="kb-row"><span>Готовы к выкатке</span><strong>2</strong></div>
+            <div class="kb-row"><span>Ожидают ревью</span><strong>2</strong></div>
+          </div>
+          <div class="kpi-foot">Среднее время сборки: 3м 14с</div>
+        </div>
+      </section>
+
+      <!-- Bottom 3:2 Split -->
+      <section class="bottom-split">
+        <!-- Pending Approvals -->
+        <div class="bento-card">
+          <div class="card-head">
+            <span class="card-title-sm">Ожидают согласования</span>
+            <span class="card-link" id="pendingLabel">3 задачи</span>
+          </div>
+
+          <div id="approvalsContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Active Services -->
+        <div class="bento-card">
+          <div class="card-head">
+            <span class="card-title-sm">Активные сервисы</span>
+            <button type="button" class="card-link" data-jump="services">9 в работе →</button>
+          </div>
+
+          <div class="service-list" id="overviewServicesList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: SERVICES CATALOG -->
+    <div class="view-panel" id="view-services">
+      <div class="services-toolbar">
+        <div class="filter-chips" id="serviceFilterChips">
+          <button type="button" class="f-chip active" data-filter="all">Все сервисы (9)</button>
+          <button type="button" class="f-chip" data-filter="core">Ядро</button>
+          <button type="button" class="f-chip" data-filter="data">Данные</button>
+          <button type="button" class="f-chip" data-filter="warning">Требуют внимания</button>
+        </div>
+      </div>
+      <div class="services-grid" id="servicesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- VIEW 3: API GATEWAY SANDBOX -->
+    <div class="view-panel" id="view-api">
+      <div class="api-workspace">
+        <div class="bento-card" style="gap: 8px;">
+          <div class="card-head">
+            <span class="card-title-sm">Эндпоинты шлюза</span>
+          </div>
+          <div class="service-list" id="apiEndpointList">
+            <div class="service-row active-ep" data-ep="health">
+              <div>
+                <div class="sr-name">GET /v2/cluster/health</div>
+                <div class="sr-sub">Статус всех микросервисов</div>
+              </div>
+              <span class="status-badge olive">200 OK</span>
+            </div>
+            <div class="service-row" data-ep="tokens">
+              <div>
+                <div class="sr-name">POST /v2/auth/token</div>
+                <div class="sr-sub">Выпуск JWT и ротация ключей</div>
+              </div>
+              <span class="status-badge olive">201</span>
+            </div>
+            <div class="service-row" data-ep="billing">
+              <div>
+                <div class="sr-name">GET /v2/billing/usage</div>
+                <div class="sr-sub">Квоты и биллинг проектов</div>
+              </div>
+              <span class="status-badge amber">240 мс</span>
+            </div>
+            <div class="service-row" data-ep="deploy">
+              <div>
+                <div class="sr-name">POST /v2/deploy/trigger</div>
+                <div class="sr-sub">Запуск CI/CD пайплайна</div>
+              </div>
+              <span class="status-badge olive">202</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card" style="gap: 12px;">
+          <div class="card-head">
+            <span class="card-title-sm" id="apiSelectedTitle">GET /v2/cluster/health</span>
+            <button type="button" class="btn-dark" id="runApiTestBtn">Выполнить запрос</button>
+          </div>
+          <div class="code-box" id="apiResponseBox">{
+  "status": "healthy",
+  "version": "2.4.1",
+  "uptime_pct": 99.94,
+  "active_nodes": 12,
+  "latency_p99_ms": 42
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: APPROVALS -->
+    <div class="view-panel" id="view-approvals">
+      <div class="bento-card">
+        <div class="card-head">
+          <span class="card-title-sm">Очередь согласований релизов</span>
+          <span class="card-link" id="approvalsTabHint">Нажмите «Одобрить» для подтверждения выкатки</span>
+        </div>
+        <div id="approvalsFullContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Готово</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        view: 'overview',
+        serviceFilter: 'all',
+        approvals: [
+          {
+            id: 'REL-241',
+            title: 'Обновить маршрутизацию API-шлюза до v2.4.1',
+            impact: '+18% RPS',
+            risk: 'Низкий, откат 30с',
+            confidence: '94%',
+            owner: 'Шлюз и балансировка',
+            tags: ['Кеш маршрутов', 'TLS 1.3', 'Без простоя'],
+            status: 'pending'
+          },
+          {
+            id: 'REL-238',
+            title: 'Индексация партиций таблицы транзакций',
+            impact: '−45 мс чтение',
+            risk: 'Средний',
+            confidence: '89%',
+            owner: 'Кластер БД',
+            tags: ['PostgreSQL 16', 'Миграция'],
+            status: 'pending'
+          },
+          {
+            id: 'REL-235',
+            title: 'Подключение вебхука событий биллинга',
+            impact: 'Новый триггер',
+            risk: 'Низкий',
+            confidence: '98%',
+            owner: 'Биллинг SDK',
+            tags: ['Webhooks', 'Очереди'],
+            status: 'pending'
+          }
+        ],
+        services: [
+          { name: 'API Шлюз v2', desc: 'Маршрутизация и лимиты · 2 410 RPS', cat: 'core', status: 'Внимание', badge: 'terra' },
+          { name: 'Auth & SSO', desc: 'OAuth 2.1 и JWT токены · 1 120 RPS', cat: 'core', status: 'Стабильно', badge: 'olive' },
+          { name: 'Кластер БД', desc: 'Основное хранилище · 750 транз/с', cat: 'data', status: 'Стабильно', badge: 'olive' },
+          { name: 'Очереди событий', desc: 'Асинхронные задачи · 12 воркеров', cat: 'data', status: 'Стабильно', badge: 'olive' },
+          { name: 'SDK Биллинга', desc: 'Подписки и квоты · v1.9', cat: 'core', status: 'На проверке', badge: 'amber' },
+          { name: 'Аналитика логов', desc: 'Сбор метрик и трассировка', cat: 'data', status: 'Стабильно', badge: 'olive' },
+          { name: 'CDN Статики', desc: 'Раздача ассетов и бандлов', cat: 'core', status: 'Стабильно', badge: 'olive' },
+          { name: 'Реестр схем', desc: 'OpenAPI 3.1 и GraphQL контракты', cat: 'data', status: 'Стабильно', badge: 'olive' },
+          { name: 'CI/CD Раннеры', desc: 'Сборка и автотесты · 7 активных', cat: 'core', status: 'В работе', badge: 'amber' }
+        ]
+      };
+
+      const API_MOCKS = {
+        health: {
+          title: 'GET /v2/cluster/health',
+          json: '{\n  "status": "healthy",\n  "version": "2.4.1",\n  "uptime_pct": 99.94,\n  "active_nodes": 12,\n  "latency_p99_ms": 42\n}'
+        },
+        tokens: {
+          title: 'POST /v2/auth/token',
+          json: '{\n  "token_type": "Bearer",\n  "expires_in": 3600,\n  "scope": "services:read deploy:write",\n  "key_id": "k_2027_rot_04"\n}'
+        },
+        billing: {
+          title: 'GET /v2/billing/usage',
+          json: '{\n  "period": "2027-10",\n  "requests_used": 86400120,\n  "quota_limit": 120000000,\n  "latency_ms": 240\n}'
+        },
+        deploy: {
+          title: 'POST /v2/deploy/trigger',
+          json: '{\n  "pipeline_id": "pl_88412",\n  "stage": "canary_rollout",\n  "progress_pct": 35,\n  "eta_seconds": 48\n}'
+        }
+      };
+
+      const VIEW_TITLES = {
+        overview: 'Центр управления',
+        services: 'Каталог сервисов',
+        api: 'Песочница API Шлюза',
+        approvals: 'Согласование релизов'
+      };
+
+      const els = {
+        navTabs: document.querySelectorAll('.nav-tab'),
+        views: document.querySelectorAll('.view-panel'),
+        viewTitle: document.getElementById('viewTitle'),
+        navPendingCount: document.getElementById('navPendingCount'),
+        briefPendingText: document.getElementById('briefPendingText'),
+        pendingLabel: document.getElementById('pendingLabel'),
+        approvalsContainer: document.getElementById('approvalsContainer'),
+        approvalsFullContainer: document.getElementById('approvalsFullContainer'),
+        overviewServicesList: document.getElementById('overviewServicesList'),
+        servicesGrid: document.getElementById('servicesGrid'),
+        serviceFilterChips: document.querySelectorAll('#serviceFilterChips .f-chip'),
+        apiEndpointList: document.getElementById('apiEndpointList'),
+        apiSelectedTitle: document.getElementById('apiSelectedTitle'),
+        apiResponseBox: document.getElementById('apiResponseBox'),
+        runApiTestBtn: document.getElementById('runApiTestBtn'),
+        quickDeployBtn: document.getElementById('quickDeployBtn'),
+        openApiBtn: document.getElementById('openApiBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+      let currentEp = 'health';
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2000);
+      }
+
+      function switchView(viewName) {
+        state.view = viewName;
+        els.viewTitle.textContent = VIEW_TITLES[viewName] || 'Центр управления';
+        els.navTabs.forEach(t => {
+          const active = t.dataset.view === viewName;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        els.views.forEach(v => {
+          v.classList.toggle('active', v.id === `view-${viewName}`);
+        });
+      }
+
+      function renderApprovals() {
+        const pending = state.approvals.filter(a => a.status === 'pending');
+        els.navPendingCount.textContent = String(pending.length);
+        els.briefPendingText.textContent = `${pending.length} релиза ожидают согласования`;
+        els.pendingLabel.textContent = `${pending.length} в очереди`;
+
+        const renderList = (targetEl, limit) => {
+          if (pending.length === 0) {
+            targetEl.innerHTML = '<div class="approval-compact-row"><span>Все релизы согласованы и переданы в деплой.</span><span class="status-badge olive">Готово</span></div>';
+            return;
+          }
+          const first = pending[0];
+          const rest = limit ? pending.slice(1, limit) : pending.slice(1);
+          const tagsHtml = first.tags.map(t => `<span class="micro-tag">${t}</span>`).join('');
+          let html = `
+            <div class="approval-card-featured">
+              <div class="app-meta-top">
+                <span class="status-badge amber">Ожидает подтверждения · ${first.id}</span>
+                <span style="color: var(--muted);">${first.owner}</span>
+              </div>
+              <div class="app-title">${first.title}</div>
+              <div class="app-metrics">
+                <div><div class="am-label">Эффект</div><div class="am-val">${first.impact}</div></div>
+                <div><div class="am-label">Риск</div><div class="am-val">${first.risk}</div></div>
+                <div><div class="am-label">Точность</div><div class="am-val tabular">${first.confidence}</div></div>
+                <div><div class="am-label">Контур</div><div class="am-val">Продакшн</div></div>
+              </div>
+              <div class="app-actions">
+                <div class="tag-row">${tagsHtml}</div>
+                <button type="button" class="btn-dark" data-approve-id="${first.id}">Одобрить и выкатить</button>
+              </div>
+            </div>
+          `;
+          rest.forEach(item => {
+            html += `
+              <div class="approval-compact-row">
+                <div>
+                  <div class="sr-name">${item.title}</div>
+                  <div class="sr-sub">${item.id} · ${item.owner} · ${item.impact}</div>
+                </div>
+                <button type="button" class="btn-outline" data-approve-id="${item.id}">Одобрить</button>
+              </div>
+            `;
+          });
+          targetEl.innerHTML = html;
+        };
+
+        renderList(els.approvalsContainer, 3);
+        renderList(els.approvalsFullContainer, 0);
+      }
+
+      function renderServices() {
+        // Overview compact list (top 6)
+        els.overviewServicesList.innerHTML = state.services.slice(0, 6).map(s => `
+          <div class="service-row" data-jump="services">
+            <div>
+              <div class="sr-name">${s.name}</div>
+              <div class="sr-sub">${s.desc}</div>
+            </div>
+            <span class="status-badge ${s.badge}">${s.status}</span>
+          </div>
+        `).join('');
+
+        // Full services grid
+        const filtered = state.services.filter(s => {
+          if (state.serviceFilter === 'all') return true;
+          if (state.serviceFilter === 'warning') return s.badge !== 'olive';
+          return s.cat === state.serviceFilter;
+        });
+
+        els.servicesGrid.innerHTML = filtered.map(s => `
+          <div class="kpi-card">
+            <div class="card-head" style="margin-bottom: 0;">
+              <span class="card-title-sm">${s.name}</span>
+              <span class="status-badge ${s.badge}">${s.status}</span>
+            </div>
+            <p class="brief-text" style="margin-bottom: 0;">${s.desc}</p>
+            <div class="app-actions">
+              <span class="micro-tag">${s.cat === 'core' ? 'Ядро' : 'Данные'}</span>
+              <button type="button" class="btn-outline" data-jump="api">Открыть API</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Event bindings
+      els.navTabs.forEach(tab => {
+        tab.addEventListener('click', () => switchView(tab.dataset.view));
+      });
+
+      document.addEventListener('click', (e) => {
+        const jump = e.target.closest('[data-jump]');
+        if (jump) {
+          switchView(jump.dataset.jump);
+          return;
+        }
+        const approveBtn = e.target.closest('[data-approve-id]');
+        if (approveBtn) {
+          const id = approveBtn.dataset.approveId;
+          const item = state.approvals.find(a => a.id === id);
+          if (item) {
+            item.status = 'approved';
+            renderApprovals();
+            showToast(`Релиз ${id} одобрен и запущен`);
+          }
+        }
+      });
+
+      document.querySelectorAll('.topo-callout').forEach(node => {
+        node.addEventListener('click', () => {
+          document.querySelectorAll('.topo-callout').forEach(n => n.classList.remove('active'));
+          node.classList.add('active');
+          const key = node.dataset.topo;
+          if (key === 'gateway') showToast('Выбран узел: API Шлюз (2 410 RPS)');
+          if (key === 'auth') showToast('Выбран узел: Auth & SSO (1 120 RPS)');
+          if (key === 'storage') showToast('Выбран узел: Кластер БД (750 транз/с)');
+        });
+      });
+
+      els.serviceFilterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.serviceFilter = chip.dataset.filter;
+          els.serviceFilterChips.forEach(c => c.classList.toggle('active', c === chip));
+          renderServices();
+        });
+      });
+
+      els.apiEndpointList.addEventListener('click', (e) => {
+        const row = e.target.closest('.service-row');
+        if (!row) return;
+        currentEp = row.dataset.ep;
+        const mock = API_MOCKS[currentEp];
+        els.apiSelectedTitle.textContent = mock.title;
+        els.apiResponseBox.textContent = mock.json;
+      });
+
+      els.runApiTestBtn.addEventListener('click', () => {
+        const mock = API_MOCKS[currentEp];
+        els.apiResponseBox.textContent = mock.json;
+        showToast(`Запрос ${mock.title} выполнен (200 OK)`);
+      });
+
+      els.quickDeployBtn.addEventListener('click', () => {
+        switchView('services');
+        showToast('Каталог сервисов открыт');
+      });
+
+      els.openApiBtn.addEventListener('click', () => {
+        switchView('api');
+      });
+
+      renderApprovals();
+      renderServices();
+    })();
+  </script>
+</body>
+</html>
