@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ХРОНОС — Калькулятор дат и рабочих дней</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0B0B0D;
+      --bg-surface: #141418;
+      --bg-elevated: #1A1A20;
+      --bg-hover: #1F1F26;
+      --ink: #F4F4F5;
+      --ink-secondary: #A1A1AA;
+      --muted: #71717A;
+      --border: #27272A;
+      --border-strong: #3F3F46;
+      --accent: #FF5416;
+      --accent-dim: rgba(255, 84, 22, 0.14);
+      --accent-border: rgba(255, 84, 22, 0.45);
+      --emerald: #22C55E;
+      --amber: #F59E0B;
+      --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Subtle architectural dot grid background */
+    body {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px 32px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Utility Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 60px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand-sep {
+      color: var(--border-strong);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Segmented Mode Switcher */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 6px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .seg-btn.active .dot-accent {
+      background: var(--accent);
+    }
+
+    .live-clock {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Smart Presets Strip */
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .presets-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .preset-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--bg-elevated);
+    }
+
+    .preset-chip.active {
+      border-color: var(--accent-border);
+      background: var(--accent-dim);
+      color: var(--ink);
+    }
+
+    .preset-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    /* Controls Left Panel */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .field-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .date-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-input, .num-input, .select-input {
+      width: 100%;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+      color-scheme: dark;
+    }
+
+    .date-input:focus, .num-input:focus, .select-input:focus {
+      border-color: var(--accent);
+    }
+
+    .quick-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .swap-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 2px 0;
+    }
+
+    .swap-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .swap-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .swap-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Checkboxes / Switches */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-text {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .toggle-row input {
+      display: none;
+    }
+
+    .toggle-row input:checked + .switch {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    .toggle-row input:checked + .switch::after {
+      transform: translateX(16px);
+      background: var(--accent);
+    }
+
+    /* Mode 2 specific controls */
+    .op-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .op-btn {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .op-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--ink);
+    }
+
+    .amount-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 8px;
+    }
+
+    /* Output Right Panel */
+    .output-hero {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .delta-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .delta-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .delta-main {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .delta-number {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.2vw, 68px);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .delta-unit {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .delta-sub {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .copy-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-hover);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* 4-Cell Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tele-cell {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tele-cell:last-child {
+      border-right: none;
+    }
+
+    .tele-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tele-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .tele-val.accent {
+      color: var(--accent);
+    }
+
+    .tele-note {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Visual Timeline Section */
+    .timeline-section {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+    }
+
+    .timeline-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .timeline-track-wrap {
+      position: relative;
+      padding: 28px 0 32px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: visible;
+      display: flex;
+    }
+
+    .timeline-fill {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 84, 22, 0.22) 0px,
+        rgba(255, 84, 22, 0.22) 3px,
+        transparent 3px,
+        transparent 6px
+      );
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .tl-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 22px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      z-index: 2;
+    }
+
+    .tl-marker:hover, .tl-marker.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      transform: translate(-50%, -50%) scale(1.15);
+      z-index: 4;
+    }
+
+    .tl-marker.endpoint {
+      width: 14px;
+      height: 26px;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .tl-marker.endpoint.end {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tl-marker.today-pin {
+      width: 2px;
+      height: 32px;
+      background: var(--emerald);
+      border: none;
+      border-radius: 1px;
+      z-index: 3;
+    }
+
+    .tl-marker-label {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .tl-marker.endpoint .tl-marker-label {
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .tl-marker-bottom {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Timeline Inspector Bar */
+    .timeline-inspector {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .inspector-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .inspector-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Secondary Breakdown Row */
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .sec-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sec-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .sec-v {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Holidays list pill */
+    .holidays-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .holiday-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--ink-secondary);
+    }
+
+    .holiday-tag span {
+      color: var(--amber);
+      margin-right: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .telemetry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tele-cell:nth-child(2) {
+        border-right: none;
+      }
+      .tele-cell:nth-child(1), .tele-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 0 14px 24px;
+      }
+      .topbar {
+        height: auto;
+        padding: 12px 0;
+      }
+      .secondary-grid {
+        grid-template-columns: 1fr;
+      }
+      .live-clock {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Utility Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-title">ХРОНОС</span>
+        <span class="brand-sep">//</span>
+        <span class="brand-sub">КАЛЬКУЛЯТОР ДАТ И РАБОЧИХ ДНЕЙ</span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="segmented" role="tablist" aria-label="Режим калькулятора">
+          <button class="seg-btn active" id="tab-diff" role="tab" aria-selected="true">Разница дат</button>
+          <button class="seg-btn" id="tab-add" role="tab" aria-selected="false">Прибавить дни</button>
+        </div>
+
+        <div class="live-clock" title="Текущее локальное время">
+          <span class="live-dot"></span>
+          <span id="clock-readout">--:--:--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Smart Presets Bar -->
+    <div class="presets-bar">
+      <span class="presets-label">Сценарии:</span>
+      <button class="preset-chip" data-preset="workdays-month">
+        <span class="preset-code">ТК РФ</span> Рабочие дни месяца
+      </button>
+      <button class="preset-chip" data-preset="deadline-14">
+        <span class="preset-code">+14</span> Дедлайн 14 дн.
+      </button>
+      <button class="preset-chip" data-preset="deadline-30">
+        <span class="preset-code">+30</span> Дедлайн 30 дн.
+      </button>
+      <button class="preset-chip" data-preset="deadline-90">
+        <span class="preset-code">+90</span> Квартал 90 дн.
+      </button>
+      <button class="preset-chip" data-preset="new-year">
+        <span class="preset-code">01.01</span> До Нового года
+      </button>
+      <button class="preset-chip" data-preset="age">
+        <span class="preset-code">ВОЗР</span> Возраст / Стаж
+      </button>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Control Panel -->
+      <section class="panel" aria-label="Параметры расчёта">
+        <div class="panel-header">
+          <span class="panel-title">01 // ПАРАМЕТРЫ</span>
+          <button class="mini-btn" id="btn-reset">Сбросить на сегодня</button>
+        </div>
+
+        <!-- MODE 1: Date Diff -->
+        <div class="panel-body" id="controls-diff">
+          <div class="field-group">
+            <div class="field-top">
+              <label class="field-label" for="start-date">Дата начала</label>
+              <span class="field-meta" id="start-meta">—</span>
+            </div>
+            <div class="date-input-wrap">
+              <input type="date" class="date-input" id="start-date" />
+            </div>
+            <div class="quick-row">
+              <button class="mini-btn" data-set-start="today">Сегодня</button>
+              <button class="mini-btn" data-set-start="month-start">1-е число</button>
+              <button class="mini-btn" data-set-start="year-start">Начало года</button>
+            </div>
+          </div>
+
+          <div class="swap-divider">
+            <div class="swap-line"></div>
+            <button class="swap-btn" id="btn-swap" title="Поменять даты местами" aria-label="Поменять даты местами">⇅</button>
+            <div class="swap-line"></div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-top">
+              <label class="field-label" for="end-date">Дата окончания</label>
+              <span class="field-meta" id="end-meta">—</span>
+            </div>
+            <div class="date-input-wrap">
+              <input type="date" class="date-input" id="end-date" />
+            </div>
+            <div class="quick-row">
+              <button class="mini-btn" data-set-end="today">Сегодня</button>
+              <button class="mini-btn" data-set-end="month-end">Конец месяца</button>
+              <button class="mini-btn" data-set-end="year-end">31 декабря</button>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span class="toggle-text">Включая конечную дату (+1 день)</span>
+              <input type="checkbox" id="opt-inclusive" />
+              <span class="switch"></span>
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-text">Учитывать праздники РФ (ТК РФ)</span>
+              <input type="checkbox" id="opt-holidays" checked />
+              <span class="switch"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- MODE 2: Add / Subtract Days -->
+        <div class="panel-body hidden" id="controls-add">
+          <div class="field-group">
+            <div class="field-top">
+              <label class="field-label" for="base-date">Исходная дата</label>
+              <span class="field-meta" id="base-meta">—</span>
+            </div>
+            <input type="date" class="date-input" id="base-date" />
+            <div class="quick-row">
+              <button class="mini-btn" id="btn-base-today">Сегодня</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Операция</span>
+            <div class="op-grid">
+              <button class="op-btn active" id="op-plus">+ Прибавить</button>
+              <button class="op-btn" id="op-minus">− Вычесть</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="add-amount">Смещение</label>
+            <div class="amount-row">
+              <input type="number" class="num-input" id="add-amount" value="14" min="0" max="36500" />
+              <select class="select-input" id="add-unit">
+                <option value="days">Календарные дни</option>
+                <option value="workdays">Рабочие дни (РФ)</option>
+                <option value="weeks">Недели</option>
+                <option value="months">Месяцы</option>
+                <option value="years">Годы</option>
+              </select>
+            </div>
+            <div class="quick-row">
+              <button class="mini-btn" data-add-val="7">7</button>
+              <button class="mini-btn" data-add-val="14">14</button>
+              <button class="mini-btn" data-add-val="30">30</button>
+              <button class="mini-btn" data-add-val="45">45</button>
+              <button class="mini-btn" data-add-val="90">90</button>
+              <button class="mini-btn" data-add-val="180">180</button>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span class="toggle-text">Учитывать праздники РФ (ТК РФ)</span>
+              <input type="checkbox" id="opt-holidays-add" checked />
+              <span class="switch"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Output Panel -->
+      <section class="panel" aria-label="Результаты расчёта">
+        <div class="panel-header">
+          <span class="panel-title">02 // РЕЗУЛЬТАТ И ТАЙМЛАЙН</span>
+          <span class="field-meta" id="range-badge">ISO-8601</span>
+        </div>
+
+        <!-- Giant Live Counter -->
+        <div class="output-hero">
+          <div class="delta-block">
+            <div class="delta-eyebrow" id="output-eyebrow">ИНТЕРВАЛ ВРЕМЕНИ</div>
+            <div class="delta-main">
+              <span class="delta-number" id="hero-number">0</span>
+              <span class="delta-unit" id="hero-unit">дней</span>
+            </div>
+            <div class="delta-sub" id="hero-sub">—</div>
+          </div>
+
+          <button class="copy-btn" id="btn-copy">
+            <span>Копировать сводку</span>
+          </button>
+        </div>
+
+        <!-- 4-Cell Temporal Telemetry -->
+        <div class="telemetry-grid">
+          <div class="tele-cell">
+            <span class="tele-label">Рабочих (РФ)</span>
+            <span class="tele-val accent" id="stat-workdays">0</span>
+            <span class="tele-note" id="stat-workdays-note">Пн–Пт без праздников</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-label">Выходных</span>
+            <span class="tele-val" id="stat-weekends">0</span>
+            <span class="tele-note">Субботы и воскресенья</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-label">Праздников ТК</span>
+            <span class="tele-val" id="stat-holidays">0</span>
+            <span class="tele-note" id="stat-holidays-note">В выбранном периоде</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-label">Доля года</span>
+            <span class="tele-val" id="stat-year-pct">0%</span>
+            <span class="tele-note" id="stat-weeks-note">0 нед.</span>
+          </div>
+        </div>
+
+        <!-- Interactive Visual Timeline -->
+        <div class="timeline-section">
+          <div class="timeline-head">
+            <span class="timeline-title">Визуальный таймлайн (нажмите на маркер для деталей)</span>
+            <div class="timeline-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--ink);"></span>Начало</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--accent);"></span>Финиш</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--emerald);"></span>Сегодня</span>
+            </div>
+          </div>
+
+          <div class="timeline-track-wrap">
+            <div class="timeline-track" id="timeline-track">
+              <div class="timeline-fill"></div>
+              <!-- Markers injected by JS -->
+            </div>
+          </div>
+
+          <div class="timeline-inspector" id="timeline-inspector">
+            <div class="inspector-main">
+              <span class="inspector-badge" id="insp-badge">ЭКВАТОР 50%</span>
+              <span class="inspector-date" id="insp-date">—</span>
+              <span class="inspector-desc" id="insp-desc">Выберите точку на шкале времени</span>
+            </div>
+            <span class="field-meta" id="insp-meta">—</span>
+          </div>
+
+          <!-- Holidays found in range -->
+          <div class="holidays-strip" id="holidays-strip"></div>
+
+          <!-- Secondary Precision Breakdown -->
+          <div class="secondary-grid">
+            <div class="sec-box">
+              <span class="sec-k">ТОЧНЫЙ РАЗБОР</span>
+              <span class="sec-v" id="sec-ymd">—</span>
+            </div>
+            <div class="sec-box">
+              <span class="sec-k">В ЧАСАХ</span>
+              <span class="sec-v" id="sec-hours">—</span>
+            </div>
+            <div class="sec-box">
+              <span class="sec-k">В МИНУТАХ</span>
+              <span class="sec-v" id="sec-minutes">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>ХРОНОС // МГНОВЕННЫЙ РАСЧЁТ БЕЗ ПЕРЕЗАГРУЗКИ</span>
+      <span>ПРОИЗВОДСТВЕННЫЙ КАЛЕНДАРЬ РФ (ТК РФ СТ. 112) · ЛОКАЛЬНО В БРАУЗЕРЕ</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // --- Utilities (UTC-safe date math) ---
+      const MS_PER_DAY = 86400000;
+      const DAYS_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const DAYS_FULL = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+      const MONTHS_GEN = [
+        'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+        'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+      ];
+      const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+
+      function declOfNum(n, titles) {
+        const abs = Math.abs(n);
+        const cases = [2, 0, 1, 1, 1, 2];
+        return titles[(abs % 100 > 4 && abs % 100 < 20) ? 2 : cases[(abs % 10 < 5) ? abs % 10 : 5]];
+      }
+
+      function toUTC(y, m, d) {
+        return new Date(Date.UTC(y, m, d));
+      }
+
+      function parseISO(str) {
+        if (!str) return null;
+        const [y, m, d] = str.split('-').map(Number);
+        if (!y || !m || !d) return null;
+        return toUTC(y, m - 1, d);
+      }
+
+      function formatISO(date) {
+        const y = date.getUTCFullYear();
+        const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(date.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatRuFull(date) {
+        const d = date.getUTCDate();
+        const m = MONTHS_GEN[date.getUTCMonth()];
+        const y = date.getUTCFullYear();
+        return `${d} ${m} ${y}`;
+      }
+
+      function formatRuShort(date) {
+        const d = date.getUTCDate();
+        const m = MONTHS_SHORT[date.getUTCMonth()];
+        return `${d} ${m}`;
+      }
+
+      function getTodayUTC() {
+        const now = new Date();
+        return toUTC(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      function getISOWeek(date) {
+        const d = new Date(date.getTime());
+        d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+        const yearStart = toUTC(d.getUTCFullYear(), 0, 1);
+        return Math.ceil((((d - yearStart) / MS_PER_DAY) + 1) / 7);
+      }
+
+      function getDayOfYear(date) {
+        const start = toUTC(date.getUTCFullYear(), 0, 0);
+        return Math.floor((date - start) / MS_PER_DAY);
+      }
+
+      // Official RF Holidays (Art. 112 Labor Code)
+      function getRuHolidayName(date) {
+        const m = date.getUTCMonth() + 1;
+        const d = date.getUTCDate();
+        if (m === 1 && d >= 1 && d <= 6) return 'Новогодние каникулы';
+        if (m === 1 && d === 7) return 'Рождество Христово';
+        if (m === 1 && d === 8) return 'Новогодние каникулы';
+        if (m === 2 && d === 23) return 'День защитника Отечества';
+        if (m === 3 && d === 8) return 'Международный женский день';
+        if (m === 5 && d === 1) return 'Праздник Весны и Труда';
+        if (m === 5 && d === 9) return 'День Победы';
+        if (m === 6 && d === 12) return 'День России';
+        if (m === 11 && d === 4) return 'День народного единства';
+        return null;
+      }
+
+      function isWeekend(date) {
+        const day = date.getUTCDay();
+        return day === 0 || day === 6;
+      }
+
+      function isWorkday(date, useHolidays) {
+        if (isWeekend(date)) return false;
+        if (useHolidays && getRuHolidayName(date)) return false;
+        return true;
+      }
+
+      function diffYMD(d1, d2) {
+        let start = d1 <= d2 ? d1 : d2;
+        let end = d1 <= d2 ? d2 : d1;
+        let years = end.getUTCFullYear() - start.getUTCFullYear();
+        let months = end.getUTCMonth() - start.getUTCMonth();
+        let days = end.getUTCDate() - start.getUTCDate();
+
+        if (days < 0) {
+          months -= 1;
+          const prevMonth = toUTC(end.getUTCFullYear(), end.getUTCMonth(), 0);
+          days += prevMonth.getUTCDate();
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+        return { years, months, days };
+      }
+
+      function addDaysUTC(date, days) {
+        return new Date(date.getTime() + days * MS_PER_DAY);
+      }
+
+      function addMonthsUTC(date, months) {
+        const y = date.getUTCFullYear();
+        const m = date.getUTCMonth();
+        const d = date.getUTCDate();
+        const targetMonthDate = toUTC(y, m + months, 1);
+        const daysInTarget = toUTC(targetMonthDate.getUTCFullYear(), targetMonthDate.getUTCMonth() + 1, 0).getUTCDate();
+        return toUTC(targetMonthDate.getUTCFullYear(), targetMonthDate.getUTCMonth(), Math.min(d, daysInTarget));
+      }
+
+      function addWorkdaysUTC(date, count, useHolidays) {
+        let cur = new Date(date.getTime());
+        const step = count >= 0 ? 1 : -1;
+        let remaining = Math.abs(count);
+        while (remaining > 0) {
+          cur = addDaysUTC(cur, step);
+          if (isWorkday(cur, useHolidays)) {
+            remaining--;
+          }
+        }
+        return cur;
+      }
+
+      // --- State ---
+      const today = getTodayUTC();
+      const state = {
+        mode: 'diff', // 'diff' | 'add'
+        startDate: today,
+        endDate: addDaysUTC(today, 30),
+        inclusive: false,
+        useHolidays: true,
+        baseDate: today,
+        addOp: 1, // 1 or -1
+        addAmount: 14,
+        addUnit: 'days',
+        selectedMilestoneIdx: 1
+      };
+
+      // --- DOM Refs ---
+      const els = {
+        tabDiff: document.getElementById('tab-diff'),
+        tabAdd: document.getElementById('tab-add'),
+        controlsDiff: document.getElementById('controls-diff'),
+        controlsAdd: document.getElementById('controls-add'),
+        startDate: document.getElementById('start-date'),
+        endDate: document.getElementById('end-date'),
+        startMeta: document.getElementById('start-meta'),
+        endMeta: document.getElementById('end-meta'),
+        optInclusive: document.getElementById('opt-inclusive'),
+        optHolidays: document.getElementById('opt-holidays'),
+        baseDate: document.getElementById('base-date'),
+        baseMeta: document.getElementById('base-meta'),
+        opPlus: document.getElementById('op-plus'),
+        opMinus: document.getElementById('op-minus'),
+        addAmount: document.getElementById('add-amount'),
+        addUnit: document.getElementById('add-unit'),
+        optHolidaysAdd: document.getElementById('opt-holidays-add'),
+        outputEyebrow: document.getElementById('output-eyebrow'),
+        heroNumber: document.getElementById('hero-number'),
+        heroUnit: document.getElementById('hero-unit'),
+        heroSub: document.getElementById('hero-sub'),
+        rangeBadge: document.getElementById('range-badge'),
+        statWorkdays: document.getElementById('stat-workdays'),
+        statWorkdaysNote: document.getElementById('stat-workdays-note'),
+        statWeekends: document.getElementById('stat-weekends'),
+        statHolidays: document.getElementById('stat-holidays'),
+        statHolidaysNote: document.getElementById('stat-holidays-note'),
+        statYearPct: document.getElementById('stat-year-pct'),
+        statWeeksNote: document.getElementById('stat-weeks-note'),
+        timelineTrack: document.getElementById('timeline-track'),
+        inspBadge: document.getElementById('insp-badge'),
+        inspDate: document.getElementById('insp-date'),
+        inspDesc: document.getElementById('insp-desc'),
+        inspMeta: document.getElementById('insp-meta'),
+        holidaysStrip: document.getElementById('holidays-strip'),
+        secYmd: document.getElementById('sec-ymd'),
+        secHours: document.getElementById('sec-hours'),
+        secMinutes: document.getElementById('sec-minutes'),
+        btnCopy: document.getElementById('btn-copy'),
+        clockReadout: document.getElementById('clock-readout')
+      };
+
+      // --- Live Clock (time.is style) ---
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        els.clockReadout.textContent = `${hh}:${mm}:${ss}`;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // --- Core Calculation & Render ---
+      function syncInputsFromState() {
+        els.startDate.value = formatISO(state.startDate);
+        els.endDate.value = formatISO(state.endDate);
+        els.optInclusive.checked = state.inclusive;
+        els.optHolidays.checked = state.useHolidays;
+        els.baseDate.value = formatISO(state.baseDate);
+        els.addAmount.value = state.addAmount;
+        els.addUnit.value = state.addUnit;
+        els.optHolidaysAdd.checked = state.useHolidays;
+
+        els.opPlus.classList.toggle('active', state.addOp === 1);
+        els.opMinus.classList.toggle('active', state.addOp === -1);
+
+        els.tabDiff.classList.toggle('active', state.mode === 'diff');
+        els.tabAdd.classList.toggle('active', state.mode === 'add');
+        els.controlsDiff.classList.toggle('hidden', state.mode !== 'diff');
+        els.controlsAdd.classList.toggle('hidden', state.mode !== 'add');
+      }
+
+      function analyzeRange(dStart, dEnd, inclusive, useHolidays) {
+        const reversed = dEnd < dStart;
+        const from = reversed ? dEnd : dStart;
+        const to = reversed ? dStart : dEnd;
+
+        const rawDays = Math.round((to - from) / MS_PER_DAY);
+        const totalDays = rawDays + (inclusive ? 1 : 0);
+
+        let workdays = 0;
+        let weekends = 0;
+        let holidayCount = 0;
+        const holidaysFound = [];
+
+        // Cap loop at 50 years for instant UI safety
+        const loopEnd = inclusive ? to : addDaysUTC(to, -1);
+        if (rawDays <= 18500) {
+          for (let cur = new Date(from.getTime()); cur <= loopEnd; cur = addDaysUTC(cur, 1)) {
+            const hName = getRuHolidayName(cur);
+            const wknd = isWeekend(cur);
+            if (hName) {
+              holidayCount++;
+              if (holidaysFound.length < 6) {
+                holidaysFound.push({ date: formatRuShort(cur), name: hName });
+              }
+            }
+            if (wknd) {
+              weekends++;
+            } else if (!useHolidays || !hName) {
+              workdays++;
+            }
+          }
+        } else {
+          workdays = Math.round(totalDays * (5 / 7));
+          weekends = totalDays - workdays;
+        }
+
+        const ymd = diffYMD(from, inclusive ? addDaysUTC(to, 1) : to);
+        return { from, to, reversed, rawDays, totalDays, workdays, weekends, holidayCount, holidaysFound, ymd };
+      }
+
+      let lastSummaryText = '';
+
+      function render() {
+        syncInputsFromState();
+
+        // Update input meta labels
+        els.startMeta.textContent = `${DAYS_SHORT[state.startDate.getUTCDay()]} · Нед. ${getISOWeek(state.startDate)}`;
+        els.endMeta.textContent = `${DAYS_SHORT[state.endDate.getUTCDay()]} · Нед. ${getISOWeek(state.endDate)}`;
+        els.baseMeta.textContent = `${DAYS_SHORT[state.baseDate.getUTCDay()]} · Нед. ${getISOWeek(state.baseDate)}`;
+
+        let rangeStart, rangeEnd;
+
+        if (state.mode === 'diff') {
+          rangeStart = state.startDate;
+          rangeEnd = state.endDate;
+          const info = analyzeRange(rangeStart, rangeEnd, state.inclusive, state.useHolidays);
+
+          els.outputEyebrow.textContent = info.reversed ? 'ОБРАТНЫЙ ИНТЕРВАЛ (ДАТА В ПРОШЛОМ)' : 'КАЛЕНДАРНЫЙ ИНТЕРВАЛ';
+          els.heroNumber.textContent = info.totalDays.toLocaleString('ru-RU');
+          els.heroUnit.textContent = declOfNum(info.totalDays, ['день', 'дня', 'дней']);
+          els.heroSub.textContent = `${formatRuFull(info.from)} — ${formatRuFull(info.to)}${state.inclusive ? ' (включительно)' : ''}`;
+          els.rangeBadge.textContent = `${formatISO(info.from)} → ${formatISO(info.to)}`;
+
+          updateStatsAndTimeline(info);
+
+          lastSummaryText = `ХРОНОС: ${formatRuFull(info.from)} — ${formatRuFull(info.to)} = ${info.totalDays} ${declOfNum(info.totalDays, ['день', 'дня', 'дней'])} (Рабочих РФ: ${info.workdays}, Выходных: ${info.weekends})`;
+        } else {
+          // Mode 2: Add / Subtract
+          const amt = Math.max(0, Number(state.addAmount) || 0) * state.addOp;
+          let targetDate;
+          if (state.addUnit === 'days') {
+            targetDate = addDaysUTC(state.baseDate, amt);
+          } else if (state.addUnit === 'workdays') {
+            targetDate = addWorkdaysUTC(state.baseDate, amt, state.useHolidays);
+          } else if (state.addUnit === 'weeks') {
+            targetDate = addDaysUTC(state.baseDate, amt * 7);
+          } else if (state.addUnit === 'months') {
+            targetDate = addMonthsUTC(state.baseDate, amt);
+          } else {
+            targetDate = addMonthsUTC(state.baseDate, amt * 12);
+          }
+
+          rangeStart = state.baseDate;
+          rangeEnd = targetDate;
+          const info = analyzeRange(rangeStart, rangeEnd, false, state.useHolidays);
+
+          els.outputEyebrow.textContent = state.addOp === 1 ? 'ЦЕЛЕВАЯ ДАТА (+)' : 'ЦЕЛЕВАЯ ДАТА (−)';
+          els.heroNumber.textContent = formatRuShort(targetDate);
+          els.heroUnit.textContent = `${targetDate.getUTCFullYear()} г.`;
+          els.heroSub.textContent = `${DAYS_FULL[targetDate.getUTCDay()]} · Неделя #${getISOWeek(targetDate)} · День года #${getDayOfYear(targetDate)}`;
+          els.rangeBadge.textContent = `${formatISO(state.baseDate)} → ${formatISO(targetDate)}`;
+
+          updateStatsAndTimeline(info);
+
+          lastSummaryText = `ХРОНОС: ${formatRuFull(state.baseDate)} ${state.addOp === 1 ? '+' : '−'} ${Math.abs(amt)} (${state.addUnit}) = ${formatRuFull(targetDate)} (${DAYS_FULL[targetDate.getUTCDay()]})`;
+        }
+      }
+
+      function updateStatsAndTimeline(info) {
+        els.statWorkdays.textContent = info.workdays.toLocaleString('ru-RU');
+        els.statWorkdaysNote.textContent = state.useHolidays ? 'С учётом праздников ТК РФ' : 'Только Пн–Пт';
+        els.statWeekends.textContent = info.weekends.toLocaleString('ru-RU');
+        els.statHolidays.textContent = info.holidayCount.toLocaleString('ru-RU');
+        els.statHolidaysNote.textContent = info.holidayCount > 0 ? 'Официальные даты РФ' : 'Праздников нет';
+
+        const yearPct = ((info.totalDays / 365) * 100).toFixed(1);
+        els.statYearPct.textContent = `${yearPct}%`;
+        const fullWeeks = Math.floor(info.totalDays / 7);
+        const remDays = info.totalDays % 7;
+        els.statWeeksNote.textContent = `${fullWeeks} нед. ${remDays} дн.`;
+
+        // Secondary precision
+        const parts = [];
+        if (info.ymd.years) parts.push(`${info.ymd.years} ${declOfNum(info.ymd.years, ['год', 'года', 'лет'])}`);
+        if (info.ymd.months) parts.push(`${info.ymd.months} ${declOfNum(info.ymd.months, ['мес.', 'мес.', 'мес.'])}`);
+        parts.push(`${info.ymd.days} ${declOfNum(info.ymd.days, ['день', 'дня', 'дней'])}`);
+        els.secYmd.textContent = parts.join(' ');
+        els.secHours.textContent = (info.totalDays * 24).toLocaleString('ru-RU') + ' ч';
+        els.secMinutes.textContent = (info.totalDays * 1440).toLocaleString('ru-RU') + ' мин';
+
+        // Holidays strip
+        if (info.holidaysFound.length > 0 && state.useHolidays) {
+          els.holidaysStrip.innerHTML = info.holidaysFound
+            .map(h => `<span class="holiday-tag"><span>◆</span>${h.date}: ${h.name}</span>`)
+            .join('') + (info.holidayCount > info.holidaysFound.length ? `<span class="field-meta">+ ещё ${info.holidayCount - info.holidaysFound.length}</span>` : '');
+        } else {
+          els.holidaysStrip.innerHTML = `<span class="field-meta">В данном диапазоне официальные праздники РФ не выпадают или отключены.</span>`;
+        }
+
+        renderTimeline(info.from, info.to, info.rawDays);
+      }
+
+      function renderTimeline(from, to, spanDays) {
+        // Clear old markers
+        els.timelineTrack.querySelectorAll('.tl-marker').forEach(el => el.remove());
+
+        const milestones = [
+          { pct: 0, label: 'СТАРТ', date: from, type: 'endpoint start' },
+          { pct: 25, label: '25%', date: addDaysUTC(from, Math.round(spanDays * 0.25)), type: 'mid' },
+          { pct: 50, label: 'ЭКВАТОР', date: addDaysUTC(from, Math.round(spanDays * 0.5)), type: 'mid' },
+          { pct: 75, label: '75%', date: addDaysUTC(from, Math.round(spanDays * 0.75)), type: 'mid' },
+          { pct: 100, label: 'ФИНИШ', date: to, type: 'endpoint end' }
+        ];
+
+        milestones.forEach((m, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `tl-marker ${m.type} ${idx === state.selectedMilestoneIdx ? 'selected' : ''}`;
+          btn.style.left = `${m.pct}%`;
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `${m.label}: ${formatRuFull(m.date)}`);
+
+          const topLbl = document.createElement('span');
+          topLbl.className = 'tl-marker-label';
+          topLbl.textContent = m.label;
+          btn.appendChild(topLbl);
+
+          if (m.pct === 0 || m.pct === 50 || m.pct === 100) {
+            const botLbl = document.createElement('span');
+            botLbl.className = 'tl-marker-bottom';
+            botLbl.textContent = formatRuShort(m.date);
+            btn.appendChild(botLbl);
+          }
+
+          btn.addEventListener('click', () => {
+            state.selectedMilestoneIdx = idx;
+            updateInspector(m);
+            els.timelineTrack.querySelectorAll('.tl-marker').forEach((node, i) => {
+              if (!node.classList.contains('today-pin')) {
+                node.classList.toggle('selected', i === idx);
+              }
+            });
+          });
+
+          els.timelineTrack.appendChild(btn);
+        });
+
+        // Today marker if inside range
+        if (spanDays > 0 && today >= from && today <= to) {
+          const todayPct = ((today - from) / MS_PER_DAY / spanDays) * 100;
+          const pin = document.createElement('div');
+          pin.className = 'tl-marker today-pin';
+          pin.style.left = `${todayPct}%`;
+          pin.title = `Сегодня: ${formatRuFull(today)}`;
+          els.timelineTrack.appendChild(pin);
+        }
+
+        const activeM = milestones[state.selectedMilestoneIdx] || milestones[2];
+        updateInspector(activeM);
+      }
+
+      function updateInspector(m) {
+        const hName = getRuHolidayName(m.date);
+        const wknd = isWeekend(m.date);
+        const status = hName ? `Праздник: ${hName}` : (wknd ? 'Выходной день' : 'Рабочий день (РФ)');
+        els.inspBadge.textContent = `${m.label} · ${m.pct}%`;
+        els.inspDate.textContent = formatRuFull(m.date);
+        els.inspDesc.textContent = `${DAYS_FULL[m.date.getUTCDay()]} · ${status}`;
+        els.inspMeta.textContent = `Неделя #${getISOWeek(m.date)} · День #${getDayOfYear(m.date)}`;
+      }
+
+      // --- Event Listeners ---
+      els.tabDiff.addEventListener('click', () => { state.mode = 'diff'; render(); });
+      els.tabAdd.addEventListener('click', () => { state.mode = 'add'; render(); });
+
+      els.startDate.addEventListener('change', (e) => {
+        const d = parseISO(e.target.value);
+        if (d) { state.startDate = d; render(); }
+      });
+
+      els.endDate.addEventListener('change', (e) => {
+        const d = parseISO(e.target.value);
+        if (d) { state.endDate = d; render(); }
+      });
+
+      els.btnSwap = document.getElementById('btn-swap');
+      els.btnSwap.addEventListener('click', () => {
+        const tmp = state.startDate;
+        state.startDate = state.endDate;
+        state.endDate = tmp;
+        render();
+      });
+
+      els.optInclusive.addEventListener('change', (e) => {
+        state.inclusive = e.target.checked;
+        render();
+      });
+
+      els.optHolidays.addEventListener('change', (e) => {
+        state.useHolidays = e.target.checked;
+        render();
+      });
+
+      els.optHolidaysAdd.addEventListener('change', (e) => {
+        state.useHolidays = e.target.checked;
+        render();
+      });
+
+      els.baseDate.addEventListener('change', (e) => {
+        const d = parseISO(e.target.value);
+        if (d) { state.baseDate = d; render(); }
+      });
+
+      els.opPlus.addEventListener('click', () => { state.addOp = 1; render(); });
+      els.opMinus.addEventListener('click', () => { state.addOp = -1; render(); });
+      els.addAmount.addEventListener('input', (e) => {
+        state.addAmount = Math.max(0, parseInt(e.target.value || '0', 10));
+        render();
+      });
+      els.addUnit.addEventListener('change', (e) => {
+        state.addUnit = e.target.value;
+        render();
+      });
+
+      document.getElementById('btn-base-today').addEventListener('click', () => {
+        state.baseDate = getTodayUTC();
+        render();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state.startDate = getTodayUTC();
+        state.endDate = addDaysUTC(state.startDate, 30);
+        state.baseDate = getTodayUTC();
+        state.addAmount = 14;
+        state.addOp = 1;
+        state.addUnit = 'days';
+        document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+        render();
+      });
+
+      // Quick date buttons
+      document.querySelectorAll('[data-set-start]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = getTodayUTC();
+          const type = btn.dataset.setStart;
+          if (type === 'today') state.startDate = t;
+          if (type === 'month-start') state.startDate = toUTC(t.getUTCFullYear(), t.getUTCMonth(), 1);
+          if (type === 'year-start') state.startDate = toUTC(t.getUTCFullYear(), 0, 1);
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-set-end]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = getTodayUTC();
+          const type = btn.dataset.setEnd;
+          if (type === 'today') state.endDate = t;
+          if (type === 'month-end') state.endDate = toUTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0);
+          if (type === 'year-end') state.endDate = toUTC(t.getUTCFullYear(), 11, 31);
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-add-val]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.addAmount = parseInt(btn.dataset.addVal, 10);
+          render();
+        });
+      });
+
+      // Smart Presets
+      document.querySelectorAll('.preset-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.preset-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          const p = chip.dataset.preset;
+          const t = getTodayUTC();
+
+          if (p === 'workdays-month') {
+            state.mode = 'diff';
+            state.startDate = toUTC(t.getUTCFullYear(), t.getUTCMonth(), 1);
+            state.endDate = toUTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0);
+            state.inclusive = true;
+            state.useHolidays = true;
+          } else if (p === 'deadline-14' || p === 'deadline-30' || p === 'deadline-90') {
+            const days = parseInt(p.split('-')[1], 10);
+            state.mode = 'add';
+            state.baseDate = t;
+            state.addOp = 1;
+            state.addAmount = days;
+            state.addUnit = 'days';
+          } else if (p === 'new-year') {
+            state.mode = 'diff';
+            state.startDate = t;
+            state.endDate = toUTC(t.getUTCFullYear() + 1, 0, 1);
+            state.inclusive = false;
+          } else if (p === 'age') {
+            state.mode = 'diff';
+            state.startDate = toUTC(1995, 4, 15);
+            state.endDate = t;
+            state.inclusive = false;
+          }
+          render();
+        });
+      });
+
+      // Copy Summary
+      els.btnCopy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          els.btnCopy.classList.add('copied');
+          els.btnCopy.innerHTML = '<span>Скопировано ✓</span>';
+          setTimeout(() => {
+            els.btnCopy.classList.remove('copied');
+            els.btnCopy.innerHTML = '<span>Копировать сводку</span>';
+          }, 1800);
+        } catch {
+          // Fallback
+          els.btnCopy.innerHTML = '<span>Готово ✓</span>';
+        }
+      });
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>

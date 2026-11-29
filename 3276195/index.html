@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Миграция на чистый HTML/CSS/JS — PageSpeed 98–100</title>
+  <meta name="description" content="Перенос и редизайн сайтов с тяжёлых CMS и SPA на чистый HTML, CSS и Vanilla JS с показателем PageSpeed 98–100.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAFAFA;
+      --ink: #0D0D0D;
+      --concrete: #F0F0EE;
+      --rule: #1A1A1A;
+      --muted: #525250;
+      --cobalt: #0047FF;
+      --cobalt-dim: rgba(0, 71, 255, 0.08);
+      --danger: #C92A2A;
+      --danger-dim: rgba(201, 42, 42, 0.08);
+      --ok: #0F766E;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    /* Masthead / Top Broadsheet Strip */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 2px solid var(--rule);
+      background: var(--concrete);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .masthead-cell {
+      padding: 10px 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .masthead-cell.center {
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .masthead-cell.right {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* Navigation Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      background: var(--cobalt);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--cobalt);
+      border-bottom-color: var(--cobalt);
+      outline: none;
+    }
+
+    /* Hero Broadsheet Grid */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      border-bottom: 2px solid var(--rule);
+    }
+
+    .hero-main {
+      padding: 48px 32px 44px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow-tag {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2px 7px;
+      font-size: 11px;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4.2vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      max-width: 18ch;
+    }
+
+    h1 .accent {
+      color: var(--cobalt);
+      display: block;
+      margin-top: 6px;
+    }
+
+    .hero-lead {
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--ink);
+      border-color: var(--ink);
+      outline: none;
+    }
+
+    .btn-secondary {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: var(--concrete);
+      outline: none;
+    }
+
+    /* Hero Right: Live CWV Readout */
+    .hero-telemetry {
+      background: var(--concrete);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .telemetry-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--cobalt);
+      display: inline-block;
+    }
+
+    .cwv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cwv-cell {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cwv-cell:nth-child(odd) {
+      border-right: 1px solid var(--rule);
+    }
+
+    .cwv-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .cwv-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .cwv-val {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cwv-val.cobalt {
+      color: var(--cobalt);
+    }
+
+    .cwv-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .telemetry-footer {
+      padding: 18px 24px;
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .payload-bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .payload-track {
+      height: 12px;
+      width: 100%;
+      border: 1px solid var(--rule);
+      background: var(--concrete);
+      position: relative;
+      display: flex;
+    }
+
+    .payload-fill-pure {
+      height: 100%;
+      width: 4%;
+      background: var(--cobalt);
+    }
+
+    /* Section Header Bar */
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--concrete);
+    }
+
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Interactive Inspector Controls */
+    .inspector-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: stretch;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .control-group-label {
+      padding: 14px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      background: var(--concrete);
+    }
+
+    .seg-btn {
+      padding: 14px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--paper);
+      color: var(--ink);
+      border: none;
+      border-right: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      background: var(--concrete);
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: -2px;
+    }
+
+    .seg-btn.is-active[data-mode="after"] {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .seg-btn.is-active[data-mode="before"] {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .profile-btn {
+      padding: 14px 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--paper);
+      color: var(--muted);
+      border: none;
+      border-left: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .profile-btn:hover {
+      background: var(--concrete);
+      color: var(--ink);
+    }
+
+    .profile-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    /* Inspector Workspace */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      border-bottom: 2px solid var(--rule);
+    }
+
+    .inspector-left {
+      padding: 28px 24px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .score-block {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .score-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .score-number {
+      font-family: var(--font-mono);
+      font-size: 3.5rem;
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.2s ease;
+    }
+
+    .score-number.is-after { color: var(--cobalt); }
+    .score-number.is-before { color: var(--danger); }
+
+    .score-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border: 1px solid var(--rule);
+      text-transform: uppercase;
+    }
+
+    .score-badge.is-after {
+      background: var(--cobalt-dim);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    .score-badge.is-before {
+      background: var(--danger-dim);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .score-meter {
+      width: 100%;
+      height: 14px;
+      border: 1px solid var(--rule);
+      background: var(--concrete);
+      margin-top: 14px;
+    }
+
+    .score-meter-fill {
+      height: 100%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .inspector-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .metric-box {
+      background: var(--paper);
+      padding: 14px 16px;
+    }
+
+    .metric-box-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .metric-box-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .delta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .delta-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--concrete);
+      border: 1px solid var(--rule);
+    }
+
+    .delta-prefix {
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .delta-prefix.is-before {
+      color: var(--danger);
+    }
+
+    /* Inspector Right: HTTP Waterfall */
+    .inspector-right {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .waterfall-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .waterfall-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .waterfall-total {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .waterfall-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wf-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 78px 66px;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .wf-name {
+      color: var(--ink);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wf-track {
+      height: 18px;
+      background: var(--concrete);
+      border: 1px solid var(--rule);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wf-bar {
+      height: 100%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .wf-size,
+    .wf-time {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .wf-time {
+      color: var(--muted);
+    }
+
+    .waterfall-note {
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      background: var(--concrete);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-bottom: 2px solid var(--rule);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 14px 20px;
+      background: var(--paper);
+      border-bottom: 2px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+
+    thead th:last-child {
+      border-right: none;
+    }
+
+    tbody td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--concrete);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td:last-child {
+      border-right: none;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--cobalt);
+    }
+
+    .td-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4-Stage Protocol Grid */
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 2px solid var(--rule);
+    }
+
+    .protocol-cell {
+      padding: 26px 22px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .protocol-cell:last-child {
+      border-right: none;
+    }
+
+    .protocol-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cobalt);
+      letter-spacing: 0.05em;
+    }
+
+    .protocol-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .protocol-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Footer Colophon */
+    .colophon {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      background: var(--concrete);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero,
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-main,
+      .inspector-left {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .protocol-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .protocol-cell:nth-child(2) {
+        border-right: none;
+      }
+      .protocol-cell:nth-child(-n+2) {
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .masthead-cell.center {
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .masthead-cell.right {
+        text-align: left;
+      }
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .inspector-controls {
+        flex-direction: column;
+      }
+      .control-group {
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--rule);
+      }
+      .wf-row {
+        grid-template-columns: 120px 1fr 64px;
+      }
+      .wf-time {
+        display: none;
+      }
+      .protocol-grid {
+        grid-template-columns: 1fr;
+      }
+      .protocol-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .protocol-cell:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Broadsheet Ticker -->
+    <div class="masthead">
+      <div class="masthead-cell">АРХИТЕКТУРА БЕЗ ФРЕЙМВОРКОВ // ПРОТОТИП #3276195</div>
+      <div class="masthead-cell center">LCP 0.4 С · CLS 0.00 · 0 KB JS-ФРЕЙМВОРКОВ</div>
+      <div class="masthead-cell right" id="self-audit">DOM: — УЗЛОВ · HTML: — KB</div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>ЧИСТЫЙ СТЕК / МИГРАЦИЯ</span>
+      </div>
+      <nav aria-label="Разделы страницы">
+        <ul class="nav-links">
+          <li><a href="#inspector">Инспектор ДО/ПОСЛЕ</a></li>
+          <li><a href="#comparison">Таблица метрик</a></li>
+          <li><a href="#protocol">Протокол переноса</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-main">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-tag">01 // РЕДИЗАЙН И ОПТИМИЗАЦИЯ</span>
+            <span>HTML5 · CSS3 · VANILLA JS</span>
+          </div>
+          <h1 id="hero-heading">
+            Перенос сайта на чистый HTML, CSS и JS.
+            <span class="accent">PageSpeed 98–100.</span>
+          </h1>
+        </div>
+        <p class="hero-lead">
+          Убираем тяжёлые CMS-темы, блокирующие бандлы, лишние шрифты и клиентский рендеринг.
+          Вы получаете семантический код без сторонних зависимостей, мгновенную отрисовку первого
+          экрана и предсказуемую работу интерфейса на любом устройстве.
+        </p>
+        <div class="hero-actions">
+          <a href="#inspector" class="btn btn-primary">Открыть инспектор ДО / ПОСЛЕ ↓</a>
+          <a href="#comparison" class="btn btn-secondary">Сравнение архитектур →</a>
+        </div>
+      </div>
+
+      <aside class="hero-telemetry" aria-label="Целевые показатели Core Web Vitals">
+        <div>
+          <div class="telemetry-header">
+            <span>ЦЕЛЕВЫЕ CORE WEB VITALS</span>
+            <span class="status-dot">GREEN ZONE</span>
+          </div>
+          <div class="cwv-grid">
+            <div class="cwv-cell">
+              <div class="cwv-label">LCP (ОТРИСОВКА)</div>
+              <div class="cwv-val cobalt">0.4 с</div>
+              <div class="cwv-sub">Порог Google &le; 2.5 с</div>
+            </div>
+            <div class="cwv-cell">
+              <div class="cwv-label">CLS (СДВИГ МАКЕТА)</div>
+              <div class="cwv-val">0.00</div>
+              <div class="cwv-sub">Жёсткая сетка 0px-сдвигов</div>
+            </div>
+            <div class="cwv-cell">
+              <div class="cwv-label">INP (ОТКЛИК)</div>
+              <div class="cwv-val">12 мс</div>
+              <div class="cwv-sub">Без гидрации и виртуального DOM</div>
+            </div>
+            <div class="cwv-cell">
+              <div class="cwv-label">ФРЕЙМВОРКИ</div>
+              <div class="cwv-val cobalt">0 KB</div>
+              <div class="cwv-sub">Только нативный браузерный API</div>
+            </div>
+          </div>
+        </div>
+        <div class="telemetry-footer">
+          <div class="payload-bar-label">
+            <span>ВЕС СТРАНИЦЫ: 42 KB (ЧИСТЫЙ СТЕК) ПРОТИВ 3 420 KB (LEGACY)</span>
+            <strong>−98.7%</strong>
+          </div>
+          <div class="payload-track" aria-hidden="true">
+            <div class="payload-fill-pure"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Interactive Before / After Inspector -->
+    <section id="inspector" aria-labelledby="inspector-heading">
+      <div class="section-bar">
+        <h2 class="section-title" id="inspector-heading">02 // ИНСПЕКТОР НАГРУЗКИ И CORE WEB VITALS</h2>
+        <span class="section-meta">ПЕРЕКЛЮЧЕНИЕ В РЕАЛЬНОМ ВРЕМЕНИ</span>
+      </div>
+
+      <div class="inspector-controls">
+        <div class="control-group" role="group" aria-label="Режим состояния сайта">
+          <span class="control-group-label">СОСТОЯНИЕ</span>
+          <button type="button" class="seg-btn" data-mode="before" aria-pressed="false">ДО: Legacy CMS / SPA</button>
+          <button type="button" class="seg-btn is-active" data-mode="after" aria-pressed="true">ПОСЛЕ: Чистый HTML / CSS / JS</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Профиль проекта">
+          <span class="control-group-label">ТИП ПРОЕКТА</span>
+          <button type="button" class="profile-btn is-active" data-profile="corp" aria-pressed="true">Корпоративный сайт</button>
+          <button type="button" class="profile-btn" data-profile="landing" aria-pressed="false">Продуктовый лендинг</button>
+          <button type="button" class="profile-btn" data-profile="media" aria-pressed="false">Медиа-витрина</button>
+        </div>
+      </div>
+
+      <div class="inspector-grid">
+        <!-- Left: Score & Metrics -->
+        <div class="inspector-left">
+          <div>
+            <div class="score-block">
+              <div>
+                <div class="score-label">GOOGLE PAGESPEED INSIGHTS (MOBILE)</div>
+                <div class="score-number is-after" id="ins-score">99</div>
+              </div>
+              <span class="score-badge is-after" id="ins-badge">99 / 100 · БЫСТРО</span>
+            </div>
+            <div class="score-meter" aria-hidden="true">
+              <div class="score-meter-fill" id="ins-meter" style="width: 99%; background: var(--cobalt);"></div>
+            </div>
+          </div>
+
+          <div class="inspector-metrics">
+            <div class="metric-box">
+              <div class="metric-box-label">LCP</div>
+              <div class="metric-box-val" id="ins-lcp">0.4 с</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">TTFB</div>
+              <div class="metric-box-val" id="ins-ttfb">35 мс</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">ОБЩИЙ ВЕС</div>
+              <div class="metric-box-val" id="ins-weight">42 KB</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">HTTP-ЗАПРОСЫ</div>
+              <div class="metric-box-val" id="ins-req">5</div>
+            </div>
+          </div>
+
+          <ul class="delta-list" id="ins-notes" aria-live="polite"></ul>
+        </div>
+
+        <!-- Right: Waterfall -->
+        <div class="inspector-right">
+          <div>
+            <div class="waterfall-header">
+              <span class="waterfall-title">КАСКАД ЗАГРУЗКИ РЕСУРСОВ (WATERFALL)</span>
+              <span class="waterfall-total" id="wf-summary">DOM: 148 узлов · Парсинг JS: 4 мс</span>
+            </div>
+            <div class="waterfall-rows" id="wf-rows" style="margin-top: 18px;"></div>
+          </div>
+
+          <div class="waterfall-note" id="wf-verdict"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section id="comparison" aria-labelledby="comparison-heading">
+      <div class="section-bar">
+        <h2 class="section-title" id="comparison-heading">03 // СРАВНЕНИЕ АРХИТЕКТУР</h2>
+        <span class="section-meta">ФАКТИЧЕСКИЕ ПАРАМЕТРЫ ПРОДАКШЕНА</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Legacy (WordPress / Конструктор / SPA)</th>
+              <th>Чистый HTML / CSS / Vanilla JS</th>
+              <th>Изменение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Вес первой загрузки</td>
+              <td class="td-mono">2.4 — 4.8 MB</td>
+              <td class="td-mono">35 — 85 KB</td>
+              <td>−97% трафика</td>
+            </tr>
+            <tr>
+              <td>Количество HTTP-запросов</td>
+              <td class="td-mono">45 — 110 запросов</td>
+              <td class="td-mono">4 — 8 запросов</td>
+              <td>в 12× меньше</td>
+            </tr>
+            <tr>
+              <td>First Contentful Paint (FCP)</td>
+              <td class="td-mono">1.9 — 3.4 с</td>
+              <td class="td-mono">0.2 — 0.4 с</td>
+              <td>мгновенный старт</td>
+            </tr>
+            <tr>
+              <td>Total Blocking Time (TBT)</td>
+              <td class="td-mono">420 — 1 250 мс</td>
+              <td class="td-mono">0 — 15 мс</td>
+              <td>без лагов скролла</td>
+            </tr>
+            <tr>
+              <td>Уязвимости и обновления</td>
+              <td>Плагины, npm-дерево, база данных</td>
+              <td>Статика + нативный JS без зависимостей</td>
+              <td>0 уязвимостей CMS</td>
+            </tr>
+            <tr>
+              <td>Хостинг и отказоустойчивость</td>
+              <td>PHP/Node-сервер, кэш-плагины, БД</td>
+              <td>Любой CDN или простой Nginx за 0–300 ₽</td>
+              <td>выдерживает любой пик</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4-Stage Protocol -->
+    <section id="protocol" aria-labelledby="protocol-heading">
+      <div class="section-bar">
+        <h2 class="section-title" id="protocol-heading">04 // ПРОТОКОЛ ПЕРЕНОСА (4 ЭТАПА)</h2>
+        <span class="section-meta">ОТ АУДИТА ДО LIGHTHOUSE 98–100</span>
+      </div>
+      <div class="protocol-grid">
+        <article class="protocol-cell">
+          <div class="protocol-num">ЭТАП 01</div>
+          <h3 class="protocol-title">Аудит и очистка DOM</h3>
+          <p class="protocol-desc">
+            Фиксируем текущие метрики, извлекаем чистый контент и удаляем лишние обёртки,
+            неиспользуемые стили и сторонние трекеры.
+          </p>
+        </article>
+        <article class="protocol-cell">
+          <div class="protocol-num">ЭТАП 02</div>
+          <h3 class="protocol-title">Семантика и CSS-сетка</h3>
+          <p class="protocol-desc">
+            Собираем адаптивный макет на чистом CSS Grid/Flexbox с системными переменными,
+            жёсткими размерами медиа (CLS 0.00) и swap-шрифтами.
+          </p>
+        </article>
+        <article class="protocol-cell">
+          <div class="protocol-num">ЭТАП 03</div>
+          <h3 class="protocol-title">Интерактив на Vanilla JS</h3>
+          <p class="protocol-desc">
+            Заменяем тяжёлые слайдеры, модальные окна, фильтры и калькуляторы на компактные
+            модули без фреймворков и сборщиков.
+          </p>
+        </article>
+        <article class="protocol-cell">
+          <div class="protocol-num">ЭТАП 04</div>
+          <h3 class="protocol-title">Верификация 98–100</h3>
+          <p class="protocol-desc">
+            Проверяем адаптив, клавиатурную доступность, микроразметку и прогоняем итоговую
+            сборку через Google PageSpeed Insights.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Colophon -->
+    <footer class="colophon">
+      <span>ДЕМО-ПРОТОТИП #3276195 // СТАНДАРТ PURE HTML/CSS/JS</span>
+      <span>НУЛЕВОЙ БАЛЛАСТ · БЕЗ ВНЕШНИХ ФРЕЙМВОРКОВ</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Self-audit of this actual prototype page
+      var domCount = document.querySelectorAll('*').length;
+      var htmlBytes = new Blob([document.documentElement.outerHTML]).size;
+      var selfAuditEl = document.getElementById('self-audit');
+      if (selfAuditEl) {
+        selfAuditEl.textContent = 'DOM: ' + domCount + ' УЗЛОВ · HTML: ' + (htmlBytes / 1024).toFixed(1) + ' KB';
+      }
+
+      // Inspector dataset
+      var DATA = {
+        corp: {
+          before: {
+            score: 41,
+            badge: '41 / 100 · МЕДЛЕННО',
+            lcp: '3.6 с',
+            ttfb: '640 мс',
+            weight: '3 420 KB',
+            req: '74',
+            summary: 'DOM: 1 840 узлов · Парсинг JS: 980 мс',
+            verdict: 'Диагноз Legacy: главный поток заблокирован 1.4 MB скриптов темы и конструктора; первый экран ждёт загрузки 6 шрифтов и jQuery-плагинов.',
+            notes: [
+              '1.4 MB клиентского JS и legacy-полифиллов',
+              '14 блокирующих рендер CSS-файлов темы',
+              'Динамическая генерация HTML на сервере (TTFB 640 мс)'
+            ],
+            waterfall: [
+              { name: 'HTML + CMS ядро', size: '185 KB', time: '640 мс', pct: 34 },
+              { name: 'CSS темы и плагинов', size: '490 KB', time: '520 мс', pct: 58 },
+              { name: 'JS бандл + jQuery', size: '1 420 KB', time: '1 380 мс', pct: 95 },
+              { name: 'Шрифты (6 начертаний)', size: '415 KB', time: '480 мс', pct: 46 },
+              { name: 'Неоптимиз. графика', size: '910 KB', time: '890 мс', pct: 78 }
+            ]
+          },
+          after: {
+            score: 99,
+            badge: '99 / 100 · БЫСТРО',
+            lcp: '0.4 с',
+            ttfb: '35 мс',
+            weight: '42 KB',
+            req: '5',
+            summary: 'DOM: 148 узлов · Парсинг JS: 4 мс',
+            verdict: 'Результат Pure Stack: критический CSS встроен в документ, логика на 3 KB чистого JS без зависимостей. Мгновенная отрисовка без сдвигов макета.',
+            notes: [
+              '−3 378 KB лишнего трафика при первой загрузке',
+              '0 блокирующих скриптов — только нативный Vanilla JS',
+              'Статический HTML отдаётся за 35 мс без запросов к БД'
+            ],
+            waterfall: [
+              { name: 'Семантический HTML', size: '14 KB', time: '35 мс', pct: 12 },
+              { name: 'Чистый CSS (Grid)', size: '9 KB', time: '28 мс', pct: 9 },
+              { name: 'Vanilla JS модуль', size: '3 KB', time: '14 мс', pct: 5 },
+              { name: 'Шрифты (swap, 2 веса)', size: '12 KB', time: '45 мс', pct: 16 },
+              { name: 'SVG / WebP графика', size: '4 KB', time: '18 мс', pct: 6 }
+            ]
+          }
+        },
+        landing: {
+          before: {
+            score: 34,
+            badge: '34 / 100 · КРИТИЧНО',
+            lcp: '4.4 с',
+            ttfb: '510 мс',
+            weight: '4 850 KB',
+            req: '92',
+            summary: 'DOM: 2 310 узлов · Парсинг JS: 1 420 мс',
+            verdict: 'Диагноз Legacy: конструктор страниц грузит 3 библиотеки анимаций, тяжёлые фоновые видео и дублирующиеся стили для каждого блока.',
+            notes: [
+              '2.1 MB скриптов конструктора и аналитики',
+              'Сдвиг макета CLS 0.28 из-за поздней подгрузки баннеров',
+              '92 HTTP-запроса перегружают мобильный канал'
+            ],
+            waterfall: [
+              { name: 'HTML конструктора', size: '240 KB', time: '510 мс', pct: 32 },
+              { name: 'CSS всех виджетов', size: '680 KB', time: '610 мс', pct: 64 },
+              { name: 'JS анимации + SPA', size: '2 110 KB', time: '1 650 мс', pct: 100 },
+              { name: 'Шрифты и иконки', size: '520 KB', time: '540 мс', pct: 52 },
+              { name: 'Медиа без сжатия', size: '1 300 KB', time: '1 120 мс', pct: 86 }
+            ]
+          },
+          after: {
+            score: 100,
+            badge: '100 / 100 · ИДЕАЛЬНО',
+            lcp: '0.3 с',
+            ttfb: '28 мс',
+            weight: '36 KB',
+            req: '4',
+            summary: 'DOM: 112 узлов · Парсинг JS: 2 мс',
+            verdict: 'Результат Pure Stack: лендинг укладывается в 36 KB, переходы и калькулятор работают на CSS-трансформациях и 2 KB нативного JS.',
+            notes: [
+              '−4 814 KB трафика: страница открывается даже на 3G',
+              'CLS 0.00 — все размеры контейнеров зафиксированы',
+              '100 баллов в Lighthouse Mobile и Desktop'
+            ],
+            waterfall: [
+              { name: 'HTML5 документ', size: '12 KB', time: '28 мс', pct: 10 },
+              { name: 'Компактный CSS', size: '8 KB', time: '22 мс', pct: 8 },
+              { name: 'Vanilla JS логика', size: '2 KB', time: '10 мс', pct: 4 },
+              { name: 'Шрифты (swap)', size: '11 KB', time: '38 мс', pct: 14 },
+              { name: 'Векторный SVG', size: '3 KB', time: '12 мс', pct: 5 }
+            ]
+          }
+        },
+        media: {
+          before: {
+            score: 48,
+            badge: '48 / 100 · МЕДЛЕННО',
+            lcp: '3.1 с',
+            ttfb: '780 мс',
+            weight: '2 890 KB',
+            req: '68',
+            summary: 'DOM: 1 560 узлов · Парсинг JS: 790 мс',
+            verdict: 'Диагноз Legacy: клиентский роутинг и гидрация каталога задерживают интерактивность на 800 мс после отрисовки текста.',
+            notes: [
+              '980 KB SPA-рантайма ради фильтрации карточек',
+              'Тяжёлые SQL-запросы на каждый просмотр (TTFB 780 мс)',
+              'Отсутствует предзагрузка критических ресурсов'
+            ],
+            waterfall: [
+              { name: 'SSR + JSON данные', size: '310 KB', time: '780 мс', pct: 48 },
+              { name: 'CSS-in-JS + стили', size: '380 KB', time: '420 мс', pct: 44 },
+              { name: 'SPA фреймворк', size: '980 KB', time: '1 050 мс', pct: 84 },
+              { name: 'Шрифты', size: '340 KB', time: '390 мс', pct: 38 },
+              { name: 'Превью-изображения', size: '880 KB', time: '760 мс', pct: 70 }
+            ]
+          },
+          after: {
+            score: 98,
+            badge: '98 / 100 · БЫСТРО',
+            lcp: '0.5 с',
+            ttfb: '40 мс',
+            weight: '64 KB',
+            req: '6',
+            summary: 'DOM: 194 узла · Парсинг JS: 6 мс',
+            verdict: 'Результат Pure Stack: мгновенная фильтрация витрины на чистом JS с индексацией в памяти, оптимизированные WebP-превью с lazy-loading.',
+            notes: [
+              'Фильтрация и поиск работают за < 2 мс без перезагрузки',
+              '−62 HTTP-запроса за счёт объединения стилей и спрайтов',
+              'Стабильный PageSpeed 98+ даже при большом каталоге'
+            ],
+            waterfall: [
+              { name: 'Статический HTML', size: '18 KB', time: '40 мс', pct: 14 },
+              { name: 'Чистый CSS', size: '11 KB', time: '30 мс', pct: 10 },
+              { name: 'JS фильтр / поиск', size: '5 KB', time: '18 мс', pct: 6 },
+              { name: 'Шрифты (swap)', size: '12 KB', time: '42 мс', pct: 15 },
+              { name: 'WebP превью (lazy)', size: '18 KB', time: '48 мс', pct: 18 }
+            ]
+          }
+        }
+      };
+
+      var state = {
+        mode: 'after',
+        profile: 'corp'
+      };
+
+      var modeButtons = document.querySelectorAll('.seg-btn[data-mode]');
+      var profileButtons = document.querySelectorAll('.profile-btn[data-profile]');
+
+      var elScore = document.getElementById('ins-score');
+      var elBadge = document.getElementById('ins-badge');
+      var elMeter = document.getElementById('ins-meter');
+      var elLcp = document.getElementById('ins-lcp');
+      var elTtfb = document.getElementById('ins-ttfb');
+      var elWeight = document.getElementById('ins-weight');
+      var elReq = document.getElementById('ins-req');
+      var elNotes = document.getElementById('ins-notes');
+      var elWfSummary = document.getElementById('wf-summary');
+      var elWfRows = document.getElementById('wf-rows');
+      var elWfVerdict = document.getElementById('wf-verdict');
+
+      function renderInspector() {
+        var entry = DATA[state.profile][state.mode];
+        var isAfter = state.mode === 'after';
+
+        elScore.textContent = entry.score;
+        elScore.className = 'score-number ' + (isAfter ? 'is-after' : 'is-before');
+
+        elBadge.textContent = entry.badge;
+        elBadge.className = 'score-badge ' + (isAfter ? 'is-after' : 'is-before');
+
+        elMeter.style.width = entry.score + '%';
+        elMeter.style.backgroundColor = isAfter ? 'var(--cobalt)' : 'var(--danger)';
+
+        elLcp.textContent = entry.lcp;
+        elTtfb.textContent = entry.ttfb;
+        elWeight.textContent = entry.weight;
+        elReq.textContent = entry.req;
+        elWfSummary.textContent = entry.summary;
+        elWfVerdict.textContent = entry.verdict;
+
+        // Notes
+        elNotes.innerHTML = '';
+        entry.notes.forEach(function (note) {
+          var li = document.createElement('li');
+          var prefix = document.createElement('span');
+          prefix.className = 'delta-prefix' + (isAfter ? '' : ' is-before');
+          prefix.textContent = isAfter ? '[OK]' : '[!]';
+          li.appendChild(prefix);
+          li.appendChild(document.createTextNode(' ' + note));
+          elNotes.appendChild(li);
+        });
+
+        // Waterfall rows
+        elWfRows.innerHTML = '';
+        entry.waterfall.forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'wf-row';
+
+          var name = document.createElement('span');
+          name.className = 'wf-name';
+          name.textContent = item.name;
+
+          var track = document.createElement('div');
+          track.className = 'wf-track';
+          var bar = document.createElement('div');
+          bar.className = 'wf-bar';
+          bar.style.width = item.pct + '%';
+          bar.style.backgroundColor = isAfter ? 'var(--cobalt)' : 'var(--danger)';
+          track.appendChild(bar);
+
+          var size = document.createElement('span');
+          size.className = 'wf-size';
+          size.textContent = item.size;
+
+          var time = document.createElement('span');
+          time.className = 'wf-time';
+          time.textContent = item.time;
+
+          row.appendChild(name);
+          row.appendChild(track);
+          row.appendChild(size);
+          row.appendChild(time);
+          elWfRows.appendChild(row);
+        });
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.mode = btn.getAttribute('data-mode');
+          modeButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          renderInspector();
+        });
+      });
+
+      profileButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.profile = btn.getAttribute('data-profile');
+          profileButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          renderInspector();
+        });
+      });
+
+      renderInspector();
+    })();
+  </script>
+</body>
+</html>
