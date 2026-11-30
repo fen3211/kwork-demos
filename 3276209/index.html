@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЧЕПАЙ — Чипсы, напитки и снеки со смелым вкусом</title>
+  <meta name="description" content="Официальный сайт бренда ЧЕПАЙ: хрустящие чипсы, крафтовые напитки и снеки. Онлайн-заказ и оптовые поставки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #121315;
+      --dark-card: #1B1D21;
+      --light: #F4F4F2;
+      --white: #FFFFFF;
+      --lime: #C8F614;
+      --magenta: #FF2E8B;
+      --orange: #FF5E1A;
+      --cyan: #00D4FF;
+      --ink: #111214;
+      --muted: #6A6D75;
+      --border: #E2E2DE;
+      --font-display: 'Unbounded', 'Inter', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= TOP BAR ================= */
+    .topbar {
+      background: var(--dark);
+      color: var(--white);
+      padding: 18px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--lime);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--lime);
+      outline: none;
+    }
+
+    .cart-trigger {
+      background: var(--lime);
+      color: var(--ink);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cart-trigger:hover {
+      transform: translateY(-1px);
+      background: #D6FF38;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background:
+        radial-gradient(circle at 75% 40%, rgba(255, 46, 139, 0.16) 0%, rgba(18, 19, 21, 0) 52%),
+        radial-gradient(circle at 25% 75%, rgba(200, 246, 20, 0.12) 0%, rgba(18, 19, 21, 0) 48%),
+        var(--dark);
+      color: var(--white);
+      padding: 56px 44px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.4vw, 4.7rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .h1-lime {
+      color: var(--lime);
+      display: block;
+    }
+
+    .h1-magenta {
+      color: var(--magenta);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 42ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--ink);
+      border: none;
+      padding: 15px 28px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-lime:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 15px 26px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* CSS-crafted Product Stage (No primitive SVGs) */
+    .hero-stage {
+      position: relative;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tape-ribbon {
+      position: absolute;
+      padding: 8px 36px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+      z-index: 4;
+    }
+
+    .tape-1 {
+      background: var(--lime);
+      bottom: 34px;
+      left: -10px;
+      transform: rotate(-7deg);
+    }
+
+    .tape-2 {
+      background: var(--orange);
+      top: 24px;
+      right: -14px;
+      transform: rotate(11deg);
+    }
+
+    /* Expressive CSS Foil Pack & Can */
+    .pack-3d {
+      width: 210px;
+      height: 295px;
+      border-radius: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 18px;
+      color: var(--white);
+      box-shadow:
+        inset 0 12px 16px -8px rgba(255, 255, 255, 0.45),
+        inset 0 -14px 18px -8px rgba(0, 0, 0, 0.5),
+        inset 16px 0 28px rgba(255, 255, 255, 0.18),
+        0 28px 56px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .pack-3d::before,
+    .pack-3d::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.22) 0px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(255, 255, 255, 0.14) 3px,
+        rgba(255, 255, 255, 0.14) 6px
+      );
+    }
+
+    .pack-3d::before { top: 0; }
+    .pack-3d::after { bottom: 0; }
+
+    .hero-pack-main {
+      background: linear-gradient(145deg, #FF2E8B 0%, #C81364 100%);
+      transform: rotate(-6deg) translateX(-34px);
+      z-index: 2;
+    }
+
+    .hero-pack-side {
+      background: linear-gradient(145deg, #C8F614 0%, #8CB800 100%);
+      color: var(--ink);
+      transform: rotate(7deg) translateX(48px) translateY(20px) scale(0.9);
+      z-index: 1;
+    }
+
+    .pack-brand {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .pack-badge {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-pack-side .pack-badge {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .pack-flavor {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    /* ================= CATALOG SECTION ================= */
+    .catalog-section {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 68px 44px;
+    }
+
+    .catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .catalog-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--magenta);
+      margin-bottom: 8px;
+    }
+
+    .catalog-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: rgba(17, 18, 20, 0.08);
+    }
+
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.06);
+    }
+
+    .product-card.is-hidden {
+      display: none;
+    }
+
+    .product-visual {
+      height: 210px;
+      border-radius: 12px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-pack {
+      width: 118px;
+      height: 162px;
+      border-radius: 12px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+      box-shadow:
+        inset 10px 0 18px rgba(255, 255, 255, 0.22),
+        0 14px 28px rgba(0, 0, 0, 0.18);
+      position: relative;
+      transform: rotate(-4deg);
+    }
+
+    .mini-can {
+      width: 82px;
+      height: 162px;
+      border-radius: 14px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+      box-shadow:
+        inset 14px 0 20px rgba(255, 255, 255, 0.3),
+        inset -10px 0 16px rgba(0, 0, 0, 0.25),
+        0 16px 28px rgba(0, 0, 0, 0.2);
+      border-top: 6px solid #D1D5DB;
+      border-bottom: 5px solid #9CA3AF;
+    }
+
+    .mini-brand {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .mini-flavor {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .product-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .product-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .product-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .add-btn {
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    /* ================= BRAND SPLIT (LIME + MAGENTA) ================= */
+    .brand-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .split-lime {
+      background: var(--lime);
+      color: var(--ink);
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .split-magenta {
+      background: var(--magenta);
+      color: var(--white);
+      padding: 64px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .split-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .split-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .split-text {
+      font-size: 15.5px;
+      line-height: 1.6;
+      max-width: 44ch;
+    }
+
+    /* ================= WHOLESALE FORM ================= */
+    .wholesale-band {
+      background: var(--dark);
+      color: var(--white);
+      padding: 64px 44px;
+    }
+
+    .wholesale-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .wholesale-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.04;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .wholesale-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.55;
+      max-width: 40ch;
+    }
+
+    .wholesale-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ws-input {
+      height: 46px;
+      background: var(--dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 14px;
+      padding: 0 14px;
+    }
+
+    .ws-input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .ws-input:focus-visible {
+      outline: 2px solid var(--lime);
+      border-color: var(--lime);
+    }
+
+    .ws-submit {
+      grid-column: 1 / -1;
+      height: 48px;
+      background: var(--lime);
+      color: var(--ink);
+      border: none;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .ws-status {
+      grid-column: 1 / -1;
+      font-size: 13.5px;
+      color: var(--lime);
+      min-height: 20px;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background: #0B0C0E;
+      color: rgba(255, 255, 255, 0.55);
+      padding: 24px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    /* ================= CART DRAWER ================= */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .cart-overlay.is-open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 400px;
+      background: var(--white);
+      color: var(--ink);
+      height: 100%;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      background: var(--light);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--light);
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-total {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-inner,
+      .products-grid,
+      .brand-split,
+      .wholesale-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-stage {
+        height: 340px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar,
+      .hero,
+      .catalog-section,
+      .wholesale-band,
+      .footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .wholesale-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand">ЧЕПАЙ<span>.</span></a>
+    <nav aria-label="Навигация">
+      <ul class="nav-links">
+        <li><a href="#catalog">Продукция</a></li>
+        <li><a href="#about">О бренде</a></li>
+        <li><a href="#wholesale">Опт</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="cart-trigger" id="cart-open-btn">
+      Корзина (<span id="cart-count" class="tabular">0</span>)
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">Новый бренд снеков и напитков</span>
+        <h1>
+          <span class="h1-lime">Хруст</span>
+          <span class="h1-magenta">без правил.</span>
+        </h1>
+        <p class="hero-sub">
+          ЧЕПАЙ — линейка дерзких чипсов, крафтовых напитков и снеков с натуральными специями и ярким характером.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-lime">Выбрать вкус →</a>
+          <a href="#about" class="btn-outline">О бренде</a>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="tape-ribbon tape-2">ЧИСТЫЙ СОСТАВ</div>
+        <div class="pack-3d hero-pack-main">
+          <span class="pack-badge">ХИТ ПРОДАЖ</span>
+          <div class="pack-brand">ЧЕПАЙ</div>
+          <div class="pack-flavor">Острый чили<br>и лайм · 120 г</div>
+        </div>
+        <div class="pack-3d hero-pack-side">
+          <span class="pack-badge">НОВИНКА</span>
+          <div class="pack-brand">ЧЕПАЙ</div>
+          <div class="pack-flavor">Сметана<br>и лук · 120 г</div>
+        </div>
+        <div class="tape-ribbon tape-1">БОЛЬШЕ ВКУСА · МЕНЬШЕ СКУКИ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog-section" id="catalog">
+    <div class="catalog-head">
+      <div>
+        <div class="catalog-eyebrow">Продукция ЧЕПАЙ</div>
+        <h2 class="catalog-title">Яркие вкусы.<br>Честный состав.</h2>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Фильтр продукции">
+        <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+        <button type="button" class="filter-btn" data-filter="chips">Чипсы</button>
+        <button type="button" class="filter-btn" data-filter="drinks">Напитки</button>
+        <button type="button" class="filter-btn" data-filter="snacks">Снеки</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <article class="product-card" data-cat="chips">
+        <div class="product-visual">
+          <div class="mini-pack" style="background: linear-gradient(145deg, #FF2E8B 0%, #B8115B 100%);">
+            <span class="mini-brand">ЧЕПАЙ</span>
+            <span class="mini-flavor">Острый чили и лайм</span>
+          </div>
+        </div>
+        <div>
+          <div class="product-cat">Чипсы · 120 г</div>
+          <h3 class="product-name">Острый чили и лайм</h3>
+          <p class="product-desc">Рифлёный картофель с перцем чили и свежей кислинкой лайма.</p>
+        </div>
+        <div class="product-foot">
+          <span class="product-price tabular">149 ₽</span>
+          <button type="button" class="add-btn" data-id="chili" data-name="Чипсы Чили и лайм" data-price="149">В корзину</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-cat="chips">
+        <div class="product-visual">
+          <div class="mini-pack" style="background: linear-gradient(145deg, #C8F614 0%, #8BB800 100%); color: #111214;">
+            <span class="mini-brand">ЧЕПАЙ</span>
+            <span class="mini-flavor">Сметана и лук</span>
+          </div>
+        </div>
+        <div>
+          <div class="product-cat">Чипсы · 120 г</div>
+          <h3 class="product-name">Сметана и зелёный лук</h3>
+          <p class="product-desc">Классический сливочный вкус с натуральной сушёной зеленью.</p>
+        </div>
+        <div class="product-foot">
+          <span class="product-price tabular">149 ₽</span>
+          <button type="button" class="add-btn" data-id="cream" data-name="Чипсы Сметана и лук" data-price="149">В корзину</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-cat="chips">
+        <div class="product-visual">
+          <div class="mini-pack" style="background: linear-gradient(145deg, #FF5E1A 0%, #C73A00 100%);">
+            <span class="mini-brand">ЧЕПАЙ</span>
+            <span class="mini-flavor">Копчёный барбекю</span>
+          </div>
+        </div>
+        <div>
+          <div class="product-cat">Чипсы · 120 г</div>
+          <h3 class="product-name">Копчёный барбекю</h3>
+          <p class="product-desc">Насыщенный дымный аромат томатов, паприки и пряных специй.</p>
+        </div>
+        <div class="product-foot">
+          <span class="product-price tabular">159 ₽</span>
+          <button type="button" class="add-btn" data-id="bbq" data-name="Чипсы Копчёный барбекю" data-price="159">В корзину</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-cat="drinks">
+        <div class="product-visual">
+          <div class="mini-can" style="background: linear-gradient(160deg, #00D4FF 0%, #0082B8 100%);">
+            <span class="mini-brand">ЧЕПАЙ</span>
+            <span class="mini-flavor">Юдзу и мята</span>
+          </div>
+        </div>
+        <div>
+          <div class="product-cat">Напитки · 330 мл</div>
+          <h3 class="product-name">Лимонад Юдзу-мята</h3>
+          <p class="product-desc">Сильногазированный крафтовый лимонад на натуральном соке юдзу.</p>
+        </div>
+        <div class="product-foot">
+          <span class="product-price tabular">129 ₽</span>
+          <button type="button" class="add-btn" data-id="yuzu" data-name="Лимонад Юдзу-мята" data-price="129">В корзину</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-cat="drinks">
+        <div class="product-visual">
+          <div class="mini-can" style="background: linear-gradient(160deg, #E11D48 0%, #881337 100%);">
+            <span class="mini-brand">ЧЕПАЙ</span>
+            <span class="mini-flavor">Кола-Вишня</span>
+          </div>
+        </div>
+        <div>
+          <div class="product-cat">Напитки · 330 мл</div>
+          <h3 class="product-name">Кола-Вишня крафт</h3>
+          <p class="product-desc">Освежающая кола с нотками спелой вишни и экстрактом корицы.</p>
+        </div>
+        <div class="product-foot">
+          <span class="product-price tabular">129 ₽</span>
+          <button type="button" class="add-btn" data-id="cola" data-name="Кола-Вишня крафт" data-price="129">В корзину</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-cat="snacks">
+        <div class="product-visual">
+          <div class="mini-pack" style="background: linear-gradient(145deg, #FACC15 0%, #D97706 100%); color: #111214;">
+            <span class="mini-brand">ЧЕПАЙ</span>
+            <span class="mini-flavor">Сырные кольца</span>
+          </div>
+        </div>
+        <div>
+          <div class="product-cat">Снеки · 90 г</div>
+          <h3 class="product-name">Кукурузные кольца Сыр</h3>
+          <p class="product-desc">Воздушные хрустящие кольца с двойной посыпкой из выдержанного чеддера.</p>
+        </div>
+        <div class="product-foot">
+          <span class="product-price tabular">139 ₽</span>
+          <button type="button" class="add-btn" data-id="cheese" data-name="Кольца Сыр чеддер" data-price="139">В корзину</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BRAND STORY SPLIT -->
+  <section class="brand-split" id="about">
+    <div class="split-lime">
+      <span class="split-eyebrow">О бренде ЧЕПАЙ</span>
+      <h2 class="split-title">Больше вкуса.<br>Ноль компромиссов.</h2>
+      <p class="split-text">
+        Мы создали ЧЕПАЙ, чтобы заменить скучные однообразные снеки продуктом с характером.
+        Смелые сочетания специй, плотный хруст и заметный дизайн на полке.
+      </p>
+    </div>
+    <div class="split-magenta">
+      <span class="split-eyebrow">Подход к качеству</span>
+      <h2 class="split-title">Отборное сырьё<br>и чистый состав.</h2>
+      <p class="split-text">
+        Готовим без пальмового масла и искусственных красителей. Напитки разливаются на
+        артезианской воде с натуральными фруктовыми экстрактами.
+      </p>
+      <div>
+        <a href="#catalog" class="btn-lime" style="display: inline-block;">К ассортименту ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHOLESALE -->
+  <section class="wholesale-band" id="wholesale">
+    <div class="wholesale-inner">
+      <div>
+        <h2 class="wholesale-title">Оптовый запрос<br>для магазинов и сетей</h2>
+        <p class="wholesale-sub">
+          Поставляем продукцию ЧЕПАЙ в розничные точки, кофейни и вендинговые сети от 1 коробки.
+          Оставьте параметры запроса, чтобы получить оптовый прайс-лист.
+        </p>
+      </div>
+
+      <form class="wholesale-form" id="ws-form">
+        <input type="text" class="ws-input" id="ws-company" placeholder="Название магазина или сети" required>
+        <input type="text" class="ws-input" id="ws-city" placeholder="Город поставки" required>
+        <select class="ws-input" id="ws-volume" aria-label="Объём партии">
+          <option value="От 10 коробок">От 10 коробок</option>
+          <option value="От 50 коробок">От 50 коробок</option>
+          <option value="Паллетная поставка">Паллетная поставка</option>
+        </select>
+        <select class="ws-input" id="ws-cat" aria-label="Интересующая линейка">
+          <option value="Вся линейка ЧЕПАЙ">Вся линейка ЧЕПАЙ</option>
+          <option value="Только чипсы и снеки">Только чипсы и снеки</option>
+          <option value="Только напитки">Только напитки</option>
+        </select>
+        <button type="submit" class="ws-submit">Отправить оптовый запрос →</button>
+        <div class="ws-status" id="ws-status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>ЧЕПАЙ — Демонстрационный брендовый сайт (чипсы, напитки, снеки)</span>
+    <span>Все вкусы и цены представлены для интерактивного прототипа</span>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cart-overlay" role="dialog" aria-modal="true" aria-label="Корзина">
+    <div class="cart-drawer">
+      <div>
+        <div class="drawer-head">
+          <h3 class="drawer-title">Ваш заказ</h3>
+          <button type="button" class="close-btn" id="cart-close-btn" aria-label="Закрыть корзину">×</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+      </div>
+
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>Итого</span>
+          <span id="cart-total" class="tabular">0 ₽</span>
+        </div>
+        <button type="button" class="btn-lime" id="checkout-btn" style="width: 100%;">Оформить заказ</button>
+        <div id="checkout-msg" style="font-size: 13px; color: #15803D;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Filter pills
+      var filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+      var cards = document.querySelectorAll('.product-card[data-cat]');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          cards.forEach(function (card) {
+            var match = f === 'all' || card.getAttribute('data-cat') === f;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      // Cart state
+      var cart = {};
+      var elCount = document.getElementById('cart-count');
+      var elOverlay = document.getElementById('cart-overlay');
+      var elItems = document.getElementById('cart-items');
+      var elTotal = document.getElementById('cart-total');
+      var elCheckoutMsg = document.getElementById('checkout-msg');
+
+      function renderCart() {
+        var keys = Object.keys(cart);
+        var count = 0;
+        var sum = 0;
+        elItems.innerHTML = '';
+
+        if (keys.length === 0) {
+          elItems.innerHTML = '<div style="color:#6A6D75;font-size:14px;">Корзина пока пуста. Добавьте любимый вкус ЧЕПАЙ.</div>';
+        }
+
+        keys.forEach(function (id) {
+          var item = cart[id];
+          count += item.qty;
+          sum += item.qty * item.price;
+
+          var row = document.createElement('div');
+          row.className = 'cart-item';
+
+          var left = document.createElement('div');
+          left.innerHTML = '<strong>' + item.name + '</strong><div style="color:#6A6D75;font-size:12px;">' + item.price + ' ₽ / шт.</div>';
+
+          var right = document.createElement('div');
+          right.className = 'qty-controls';
+
+          var minus = document.createElement('button');
+          minus.className = 'qty-btn';
+          minus.textContent = '−';
+          minus.addEventListener('click', function () {
+            item.qty -= 1;
+            if (item.qty <= 0) delete cart[id];
+            renderCart();
+          });
+
+          var qty = document.createElement('span');
+          qty.className = 'tabular';
+          qty.textContent = item.qty;
+
+          var plus = document.createElement('button');
+          plus.className = 'qty-btn';
+          plus.textContent = '+';
+          plus.addEventListener('click', function () {
+            item.qty += 1;
+            renderCart();
+          });
+
+          right.appendChild(minus);
+          right.appendChild(qty);
+          right.appendChild(plus);
+
+          row.appendChild(left);
+          row.appendChild(right);
+          elItems.appendChild(row);
+        });
+
+        elCount.textContent = count;
+        elTotal.textContent = sum.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      }
+
+      document.querySelectorAll('.add-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-id');
+          var name = btn.getAttribute('data-name');
+          var price = parseInt(btn.getAttribute('data-price'), 10);
+          if (!cart[id]) {
+            cart[id] = { name: name, price: price, qty: 0 };
+          }
+          cart[id].qty += 1;
+          elCheckoutMsg.textContent = '';
+          renderCart();
+        });
+      });
+
+      document.getElementById('cart-open-btn').addEventListener('click', function () {
+        elOverlay.classList.add('is-open');
+      });
+
+      document.getElementById('cart-close-btn').addEventListener('click', function () {
+        elOverlay.classList.remove('is-open');
+      });
+
+      elOverlay.addEventListener('click', function (e) {
+        if (e.target === elOverlay) elOverlay.classList.remove('is-open');
+      });
+
+      document.getElementById('checkout-btn').addEventListener('click', function () {
+        if (Object.keys(cart).length === 0) {
+          elCheckoutMsg.textContent = 'Сначала добавьте товары в корзину.';
+          return;
+        }
+        elCheckoutMsg.textContent = 'Заказ оформлен (демо). Сумма: ' + elTotal.textContent + '.';
+        cart = {};
+        renderCart();
+      });
+
+      // Wholesale form
+      document.getElementById('ws-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var comp = document.getElementById('ws-company').value.trim();
+        var city = document.getElementById('ws-city').value.trim();
+        var vol = document.getElementById('ws-volume').value;
+        document.getElementById('ws-status').textContent =
+          'Оптовый запрос от «' + comp + '» (' + city + ', ' + vol + ') зарегистрирован.';
+        e.target.reset();
+      });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

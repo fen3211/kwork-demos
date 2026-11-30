@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Северная Линия — Строительство частных домов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --ink: #1C1D1A;
+      --muted: #6B6D65;
+      --olive: #626348;
+      --olive-hover: #50513A;
+      --hairline: #E2DFD7;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--olive);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-cta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 9px 18px;
+      border: 1px solid var(--ink);
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .header-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Diagonal Hero */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      min-height: 600px;
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 72px 36px 72px calc((100vw - 1320px) / 2 + 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      z-index: 2;
+    }
+
+    @media (max-width: 1320px) {
+      .hero-left {
+        padding-left: 36px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--olive);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(46px, 4.8vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+      max-width: 11ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--olive);
+    }
+
+    .hero-lead {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 40ch;
+      margin-bottom: 32px;
+    }
+
+    .btn-olive {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--olive);
+      color: #FFFFFF;
+      padding: 14px 26px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background-color 0.25s var(--ease);
+    }
+
+    .btn-olive:hover {
+      background: var(--olive-hover);
+    }
+
+    .hero-right {
+      position: relative;
+      min-height: 520px;
+      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Projects Section */
+    .section-pad {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--hairline);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface);
+      transition: all 0.2s var(--ease);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn.is-active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #FFFFFF;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px -12px rgba(28, 29, 26, 0.12);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #E5E2DA;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .project-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .project-tag {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .project-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .project-price {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Studio Split */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .studio-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+
+    .studio-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .studio-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.2vw, 44px);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .studio-text {
+      color: var(--muted);
+      max-width: 46ch;
+      margin-bottom: 24px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      padding: 12px 22px;
+      border: 1px solid var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Metrics Band */
+    .metrics-band {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .metric-item + .metric-item {
+      border-left: 1px solid var(--hairline);
+    }
+
+    .metric-num {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Services 4-Col */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    .service-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Estimate Form Band */
+    .form-band {
+      padding: 72px 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr 0.7fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .form-heading {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-left: 1px solid var(--hairline);
+      border-right: 1px solid var(--hairline);
+      padding: 0 36px;
+    }
+
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .line-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 8px 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .line-input:focus {
+      outline: none;
+      border-bottom-color: var(--olive);
+    }
+
+    .form-status {
+      font-size: 13px;
+      color: var(--olive);
+      font-weight: 500;
+      display: none;
+    }
+
+    /* Olive Footer */
+    .site-footer {
+      background: var(--olive);
+      color: #F6F4EF;
+      padding: 18px 0;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Project Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 29, 26, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      max-width: 780px;
+      width: 100%;
+      border: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .modal-photo {
+      background: #E5E2DA;
+      min-height: 320px;
+    }
+
+    .modal-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .specs-list {
+      border-top: 1px solid var(--hairline);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .spec-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-left {
+        padding: 48px 24px;
+      }
+      .hero-right {
+        clip-path: none;
+        min-height: 360px;
+      }
+      .projects-grid,
+      .studio-grid,
+      .metrics-grid,
+      .services-grid,
+      .form-grid,
+      .modal-card {
+        grid-template-columns: 1fr;
+      }
+      .metric-item + .metric-item {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+        padding-top: 20px;
+      }
+      .form-fields {
+        border-left: none;
+        border-right: none;
+        padding: 0;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-name">Северная Линия</span>
+        <span class="brand-sub">Архитектура и строительство</span>
+      </div>
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="#projects">Проекты</a>
+        <a href="#studio">О бюро</a>
+        <a href="#services">Этапы</a>
+        <a href="#estimate">Смета</a>
+      </nav>
+      <a href="#estimate" class="header-cta">Рассчитать смету</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- DIAGONAL HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">Проектирование и строительство</div>
+        <h1 class="hero-title">Дома, в которых хочется <em>жить.</em></h1>
+        <p class="hero-lead">
+          Строим индивидуальные загородные резиденции из монолита, клееного бруса и тёплой керамики с фиксированной сметой и авторским надзором.
+        </p>
+        <a href="#projects" class="btn-olive">Смотреть проекты →</a>
+      </div>
+      <div class="hero-right">
+        <img src="./kuro-villa.jpg" alt="Современный загородный дом в лесу" />
+      </div>
+    </section>
+
+    <!-- PROJECTS WITH INTERACTIVE FILTERS -->
+    <section id="projects" class="section-pad">
+      <div class="container">
+        <div class="section-top">
+          <div class="section-kicker">Избранные проекты</div>
+          <div class="filter-bar" role="group" aria-label="Фильтр проектов">
+            <button class="filter-btn is-active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="small">До 180 м²</button>
+            <button class="filter-btn" data-filter="large">180–300 м²</button>
+            <button class="filter-btn" data-filter="1floor">1 этаж</button>
+            <button class="filter-btn" data-filter="2floor">2 этажа</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="project-card" data-size="large" data-floors="2floor" data-pid="0">
+            <div class="project-img">
+              <img src="./kuro-villa.jpg" alt="Вилла Куро" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-name">Вилла Куро</span>
+                <span class="project-tag">240 м² · 2 этажа</span>
+              </div>
+              <div class="project-foot">
+                <span>Монолит и лиственница</span>
+                <span class="project-price">от 16,4 млн ₽ →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-size="small" data-floors="2floor" data-pid="1">
+            <div class="project-img">
+              <img src="./kuro-house2.jpg" alt="А-Фрейм Лесной" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-name">А-Фрейм Лесной</span>
+                <span class="project-tag">135 м² · 2 этажа</span>
+              </div>
+              <div class="project-foot">
+                <span>Каркас и панорамное остекление</span>
+                <span class="project-price">от 9,2 млн ₽ →</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-size="small" data-floors="1floor" data-pid="2">
+            <div class="project-img">
+              <img src="./kuro-minimal.jpg" alt="Резиденция Минимал" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <span class="project-name">Резиденция Минимал</span>
+                <span class="project-tag">165 м² · 1 этаж</span>
+              </div>
+              <div class="project-foot">
+                <span>Тёплая керамика и плоская кровля</span>
+                <span class="project-price">от 12,1 млн ₽ →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO SPLIT -->
+    <section id="studio" class="section-pad">
+      <div class="container studio-grid">
+        <div class="studio-photo">
+          <img src="./sever-interior.jpg" alt="Интерьер загородного дома Северная Линия" />
+        </div>
+        <div>
+          <div class="eyebrow">О подходе</div>
+          <h2 class="studio-title">Проектируем с ясностью. Строим с точностью.</h2>
+          <p class="studio-text">
+            Каждый дом начинается с анализа рельефа, инсоляции и сценариев жизни семьи. Мы объединяем архитектурное бюро и собственную службу технадзора, чтобы итоговая реализация совпадала с проектом до миллиметра.
+          </p>
+          <a href="#estimate" class="btn-outline">Запросить консультацию</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS BAND -->
+    <section class="metrics-band">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-num">145+</div>
+          <div class="metric-label">Построенных домов</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">12</div>
+          <div class="metric-label">Лет практики</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">36</div>
+          <div class="metric-label">Индивидуальных проектов</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-num">100%</div>
+          <div class="metric-label">Фиксация сметы в договоре</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES 4-COL -->
+    <section id="services" class="section-pad">
+      <div class="container">
+        <div class="eyebrow">Этапы работы</div>
+        <div class="services-grid">
+          <div class="service-col">
+            <div class="service-title">Архитектура</div>
+            <p class="service-desc">Геология участка, посадка дома по сторонам света, эскизный и рабочий разделы КР/АР.</p>
+          </div>
+          <div class="service-col">
+            <div class="service-title">Фундамент и контур</div>
+            <p class="service-desc">Утеплённая монолитная плита, возведение стен, энергоэффективное остекление и кровля.</p>
+          </div>
+          <div class="service-col">
+            <div class="service-title">Инженерия</div>
+            <p class="service-desc">Котельная, приточно-вытяжная вентиляция, тёплые полы и умный учёт нагрузок.</p>
+          </div>
+          <div class="service-col">
+            <div class="service-title">Отделка и террасы</div>
+            <p class="service-desc">Фасадная лиственница, внутренние перегородки, дренаж и благоустройство участка.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTIMATE FORM -->
+    <section id="estimate" class="form-band">
+      <div class="container form-grid">
+        <div>
+          <h2 class="form-heading">Обсудим ваш будущий дом.</h2>
+          <p style="color: var(--muted); max-width: 30ch;">
+            Укажите параметры участка и желаемую площадь, чтобы получить предварительную смету.
+          </p>
+        </div>
+
+        <form class="form-fields" id="estimate-form">
+          <div class="field-wrap">
+            <label class="field-label" for="est-name">Ваше имя</label>
+            <input class="line-input" id="est-name" type="text" placeholder="Алексей" required />
+          </div>
+          <div class="field-wrap">
+            <label class="field-label" for="est-area">Желаемая площадь, м²</label>
+            <input class="line-input" id="est-area" type="text" placeholder="180–220 м²" required />
+          </div>
+          <div class="field-wrap">
+            <label class="field-label" for="est-type">Выбранный проект или формат</label>
+            <select class="line-input" id="est-type">
+              <option value="Вилла Куро (240 м²)">Вилла Куро (240 м²)</option>
+              <option value="А-Фрейм Лесной (135 м²)">А-Фрейм Лесной (135 м²)</option>
+              <option value="Резиденция Минимал (165 м²)">Резиденция Минимал (165 м²)</option>
+              <option value="Индивидуальный проект">Индивидуальный проект</option>
+            </select>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label" for="est-note">Комментарий по участку</label>
+            <input class="line-input" id="est-note" type="text" placeholder="Сосновый лес, ровный рельеф" />
+          </div>
+          <div>
+            <button type="submit" class="btn-olive">Отправить заявку на расчёт →</button>
+          </div>
+          <div class="form-status" id="est-status">
+            Заявка на расчёт сметы сформирована. Предварительная спецификация готова.
+          </div>
+        </form>
+
+        <div>
+          <div class="brand" style="margin-bottom: 16px;">
+            <span class="brand-name">Северная Линия</span>
+            <span class="brand-sub">Строительное бюро</span>
+          </div>
+          <p style="font-size: 13px; color: var(--muted); line-height: 1.6;">
+            Москва и Санкт-Петербург.<br />
+            Полный цикл от эскиза до ввода дома в эксплуатацию.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Северная Линия · Все права защищены</span>
+      <span>Проектирование и строительство</span>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="project-modal">
+    <div class="modal-card" role="dialog" aria-label="Карточка проекта">
+      <div class="modal-photo">
+        <img id="modal-img" src="./kuro-villa.jpg" alt="" />
+      </div>
+      <div class="modal-body">
+        <div class="modal-top">
+          <span class="eyebrow" style="margin-bottom: 0;" id="modal-tag">240 м² · 2 этажа</span>
+          <button id="modal-close" style="font-size: 12px; color: var(--muted);">Закрыть ✕</button>
+        </div>
+        <h3 class="modal-title" id="modal-title">Вилла Куро</h3>
+        <p id="modal-desc" style="font-size: 13.5px; color: var(--muted);"></p>
+        <div class="specs-list">
+          <div class="spec-row"><span>Площадь</span><strong id="modal-area">240 м²</strong></div>
+          <div class="spec-row"><span>Спальни / санузлы</span><strong id="modal-rooms">4 спальни · 3 с/у</strong></div>
+          <div class="spec-row"><span>Срок строительства</span><strong id="modal-time">7 месяцев</strong></div>
+          <div class="spec-row"><span>Стоимость тёплого контура</span><strong id="modal-price">от 16,4 млн ₽</strong></div>
+        </div>
+        <button class="btn-olive" id="modal-calc-btn" style="margin-top: auto; justify-content: center;">
+          Рассчитать смету по проекту →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const projectData = [
+        {
+          title: 'Вилла Куро',
+          tag: '240 м² · 2 этажа',
+          img: './kuro-villa.jpg',
+          desc: 'Двухэтажный дом с консольным вторым уровнем, панорамной гостиной и крытой террасой из сибирской лиственницы.',
+          area: '240 м²',
+          rooms: '4 спальни · 3 с/у',
+          time: '7 месяцев',
+          price: 'от 16,4 млн ₽',
+          selectVal: 'Вилла Куро (240 м²)'
+        },
+        {
+          title: 'А-Фрейм Лесной',
+          tag: '135 м² · 2 этажа',
+          img: './kuro-house2.jpg',
+          desc: 'Компактный лесной дом с двусветной гостиной, антресольной спальней и высокой открытой террасой.',
+          area: '135 м²',
+          rooms: '3 спальни · 2 с/у',
+          time: '4 месяца',
+          price: 'от 9,2 млн ₽',
+          selectVal: 'А-Фрейм Лесной (135 м²)'
+        },
+        {
+          title: 'Резиденция Минимал',
+          tag: '165 м² · 1 этаж',
+          img: './kuro-minimal.jpg',
+          desc: 'Одноэтажная планировка без лестниц с разделением на приватную и гостевую зоны и выходом в сад.',
+          area: '165 м²',
+          rooms: '3 спальни · 2 с/у',
+          time: '5 месяцев',
+          price: 'от 12,1 млн ₽',
+          selectVal: 'Резиденция Минимал (165 м²)'
+        }
+      ];
+
+      // Filters
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          cards.forEach((card) => {
+            const match =
+              f === 'all' ||
+              card.dataset.size === f ||
+              card.dataset.floors === f;
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      // Modal
+      const modal = document.getElementById('project-modal');
+      let selectedProjectVal = projectData[0].selectVal;
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const item = projectData[Number(card.dataset.pid)];
+          if (!item) return;
+          selectedProjectVal = item.selectVal;
+          document.getElementById('modal-img').src = item.img;
+          document.getElementById('modal-img').alt = item.title;
+          document.getElementById('modal-tag').textContent = item.tag;
+          document.getElementById('modal-title').textContent = item.title;
+          document.getElementById('modal-desc').textContent = item.desc;
+          document.getElementById('modal-area').textContent = item.area;
+          document.getElementById('modal-rooms').textContent = item.rooms;
+          document.getElementById('modal-time').textContent = item.time;
+          document.getElementById('modal-price').textContent = item.price;
+          modal.classList.add('is-open');
+        });
+      });
+
+      document.getElementById('modal-close').addEventListener('click', () => {
+        modal.classList.remove('is-open');
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('is-open');
+      });
+
+      document.getElementById('modal-calc-btn').addEventListener('click', () => {
+        modal.classList.remove('is-open');
+        document.getElementById('est-type').value = selectedProjectVal;
+        document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Form submit
+      document.getElementById('estimate-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('est-name').value.trim();
+        const area = document.getElementById('est-area').value.trim();
+        const status = document.getElementById('est-status');
+        status.textContent = `${name}, предварительный расчёт для площади ${area} сформирован.`;
+        status.style.display = 'block';
+      });
+    })();
+  </script>
+</body>
+</html>

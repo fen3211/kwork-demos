@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaudeRouter — Telegram Mini App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --outer-bg: #EFEFED;
+      --app-bg: #151514;
+      --app-surface: #1F1F1D;
+      --app-elevated: #282825;
+      --app-border: rgba(255, 255, 255, 0.1);
+      --ink: #F4F3EF;
+      --ink-secondary: #B4B2AA;
+      --ink-muted: #7C7A72;
+      --accent: #D97757;
+      --accent-soft: rgba(217, 119, 87, 0.16);
+      --user-bubble: #2A2926;
+      --code-bg: #0E0E0D;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --app-bg: #FAF8F5;
+      --app-surface: #FFFFFF;
+      --app-elevated: #F2EFE9;
+      --app-border: rgba(24, 24, 22, 0.1);
+      --ink: #1C1B18;
+      --ink-secondary: #57544D;
+      --ink-muted: #8C887E;
+      --accent: #C96442;
+      --accent-soft: rgba(201, 100, 66, 0.12);
+      --user-bubble: #EAE6DE;
+      --code-bg: #1C1B18;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: var(--outer-bg);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Phone / Telegram Mini App Frame */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 820px;
+      max-height: calc(100vh - 48px);
+      background: var(--app-bg);
+      color: var(--ink);
+      border-radius: 36px;
+      border: 8px solid #1C1C1E;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Telegram Mini App Top Bar */
+    .tg-bar {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--app-border);
+      background: var(--app-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .tg-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--app-border);
+      background: var(--app-elevated);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .model-select {
+      background: var(--app-elevated);
+      border: 1px solid var(--app-border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .tg-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .token-pill {
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 119, 87, 0.35);
+      color: var(--accent);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Slide-out Sidebar */
+    .sidebar-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar-drawer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 280px;
+      background: var(--app-surface);
+      border-right: 1px solid var(--app-border);
+      z-index: 25;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .sidebar-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .new-chat-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .history-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .history-item {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-item:hover, .history-item.active {
+      background: var(--app-elevated);
+      border-color: var(--app-border);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Chat Stream */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 94%;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      width: 100%;
+    }
+
+    .msg-author {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .msg.user .msg-author {
+      justify-content: flex-end;
+    }
+
+    .msg-bubble {
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .msg.user .msg-bubble {
+      background: var(--user-bubble);
+      color: var(--ink);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.ai .msg-bubble {
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Code Block inside AI message */
+    .code-card {
+      margin-top: 10px;
+      background: var(--code-bg);
+      color: #E5E7EB;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .code-head {
+      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9CA3AF;
+    }
+
+    .copy-code-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #F3F4F6;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .copy-code-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .code-pre {
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Quick Suggestions & Composer */
+    .composer-wrap {
+      padding: 10px 14px 14px;
+      background: var(--app-surface);
+      border-top: 1px solid var(--app-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .quick-prompts::-webkit-scrollbar {
+      display: none;
+    }
+
+    .q-chip {
+      background: var(--app-elevated);
+      border: 1px solid var(--app-border);
+      color: var(--ink-secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .q-chip:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .input-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      background: var(--app-elevated);
+      border: 1px solid var(--app-border);
+      border-radius: 16px;
+      padding: 6px 8px 6px 12px;
+    }
+
+    .input-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .chat-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13.5px;
+      padding: 6px 0;
+      resize: none;
+      max-height: 90px;
+    }
+
+    .send-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Tariffs Modal Sheet */
+    .tariffs-sheet {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .tariffs-sheet.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-body {
+      width: 100%;
+      background: var(--app-surface);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 1px solid var(--app-border);
+    }
+
+    .plan-card {
+      background: var(--app-elevated);
+      border: 1px solid var(--app-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .plan-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .plan-btn {
+      margin-top: 6px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+      }
+      .phone-frame {
+        max-width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" id="app-frame" data-theme="dark">
+    <!-- Top Mini App Bar -->
+    <header class="tg-bar">
+      <div class="tg-left">
+        <button type="button" class="icon-btn" id="btn-menu" aria-label="История чатов">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+
+        <select class="model-select" id="model-select" aria-label="Выбор модели">
+          <option value="Sonnet 5.5" selected>Sonnet 5.5</option>
+          <option value="Haiku 5.5">Haiku 5.5</option>
+          <option value="Opus 5.5">Opus 5.5</option>
+          <option value="Fable 5.2">Fable 5.2</option>
+        </select>
+      </div>
+
+      <div class="tg-right">
+        <button type="button" class="token-pill" id="btn-tokens" title="Тарифы и баланс">142 000 ток.</button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="Сменить тему" title="Светлая / Тёмная тема">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Area -->
+    <main class="chat-scroll" id="chat-scroll"></main>
+
+    <!-- Composer -->
+    <footer class="composer-wrap">
+      <div class="quick-prompts">
+        <button type="button" class="q-chip" data-q="Напиши асинхронный парсер на Python">Python-парсер</button>
+        <button type="button" class="q-chip" data-q="Ускорь SQL-запрос с группировкой">Оптимизация SQL</button>
+        <button type="button" class="q-chip" data-q="Составь структуру лендинга для SaaS">Структура SaaS</button>
+      </div>
+
+      <form class="input-box" id="chat-form">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Спросите модель..." autocomplete="off" />
+        <button type="submit" class="send-btn" aria-label="Отправить">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </form>
+    </footer>
+
+    <!-- Slide-out Sidebar -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar-drawer" id="sidebar-drawer" aria-label="История диалогов">
+      <div class="drawer-head">
+        <span class="drawer-title">ClaudeRouter</span>
+        <button type="button" class="icon-btn" id="btn-close-menu" aria-label="Закрыть меню">✕</button>
+      </div>
+
+      <button type="button" class="new-chat-btn" id="btn-new-chat">+ Новый чат</button>
+      <div class="history-label">Недавние диалоги</div>
+      <div class="history-list" id="history-list"></div>
+
+      <button type="button" class="plan-btn" id="btn-open-plans-drawer" style="margin-top: auto;">Тарифы и пополнение</button>
+    </aside>
+
+    <!-- Tariffs & Token Top-up Bottom Sheet -->
+    <div class="tariffs-sheet" id="tariffs-sheet">
+      <div class="sheet-body">
+        <div class="drawer-head">
+          <span class="drawer-title">Тарифы и баланс токенов</span>
+          <button type="button" class="icon-btn" id="btn-close-sheet" aria-label="Закрыть тарифы">✕</button>
+        </div>
+
+        <div style="font-size: 13px; color: var(--ink-secondary);">
+          Текущий остаток: <strong id="sheet-tokens" style="color: var(--accent);">142 000 токенов</strong>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-top">
+            <span>Старт</span>
+            <span>690 ₽/мес</span>
+          </div>
+          <div class="plan-desc">500 000 токенов · Haiku 5.5 и Sonnet 5.5 · безлимитная история</div>
+          <button type="button" class="plan-btn" data-topup="500000" data-plan="Старт">Подключить Старт (+500K)</button>
+        </div>
+
+        <div class="plan-card featured">
+          <div class="plan-top">
+            <span>Pro</span>
+            <span>2 450 ₽/мес</span>
+          </div>
+          <div class="plan-desc">3 000 000 токенов · Все модели (Opus 5.5, Fable 5.2) · приоритет OpenRouter</div>
+          <button type="button" class="plan-btn" data-topup="3000000" data-plan="Pro">Подключить Pro (+3M)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DIALOGS = [
+        {
+          id: 'd1',
+          title: 'Асинхронный бот на aiogram',
+          messages: [
+            { role: 'user', text: 'Покажи минимальный пример хэндлера для Telegram Mini App на Python.' },
+            {
+              role: 'ai',
+              model: 'Sonnet 5.5',
+              text: 'Вот чистый шаблон на aiogram 3 с кнопкой открытия WebApp:',
+              codeLang: 'python',
+              code: `from aiogram import Router, types
+from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
+
+router = Router()
+
+@router.message()
+async def open_app(msg: types.Message):
+    kb = InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(
+            text="Открыть AI-кабинет",
+            web_app=WebAppInfo(url="https://app.example.ru")
+        )
+    ]])
+    await msg.answer("Запустите мини-приложение:", reply_markup=kb)`
+            }
+          ]
+        },
+        {
+          id: 'd2',
+          title: 'Оптимизация SQL-отчёта',
+          messages: [
+            { role: 'user', text: 'Как ускорить выборку транзакций по пользователю за последний месяц?' },
+            {
+              role: 'ai',
+              model: 'Opus 5.5',
+              text: 'Добавьте составной индекс (user_id, created_at DESC) и фильтруйте без функций над колонкой даты:',
+              codeLang: 'sql',
+              code: `CREATE INDEX CONCURRENTLY idx_tx_user_date
+ON transactions (user_id, created_at DESC);
+
+SELECT id, amount, tokens
+FROM transactions
+WHERE user_id = $1
+  AND created_at >= NOW() - INTERVAL '30 days';`
+            }
+          ]
+        },
+        {
+          id: 'd3',
+          title: 'Конфиг OpenRouter API',
+          messages: [
+            { role: 'user', text: 'Как переключать модели через единый клиент OpenRouter?' },
+            {
+              role: 'ai',
+              model: 'Haiku 5.5',
+              text: 'Передавайте нужный идентификатор модели в поле model при запросе к /chat/completions.',
+              codeLang: 'json',
+              code: `{\n  "model": "anthropic/claude-sonnet-5.5",\n  "stream": true,\n  "max_tokens": 2048\n}`
+            }
+          ]
+        }
+      ];
+
+      const state = {
+        theme: 'dark',
+        model: 'Sonnet 5.5',
+        tokens: 142000,
+        activeId: 'd1',
+        dialogs: JSON.parse(JSON.stringify(DIALOGS)),
+        streaming: false
+      };
+
+      const elFrame = document.getElementById('app-frame');
+      const elChat = document.getElementById('chat-scroll');
+      const elInput = document.getElementById('chat-input');
+      const elModel = document.getElementById('model-select');
+      const elTokens = document.getElementById('btn-tokens');
+      const elSheetTokens = document.getElementById('sheet-tokens');
+      const elHistory = document.getElementById('history-list');
+      const elBackdrop = document.getElementById('sidebar-backdrop');
+      const elDrawer = document.getElementById('sidebar-drawer');
+      const elSheet = document.getElementById('tariffs-sheet');
+
+      function updateTokenDisplay() {
+        elTokens.textContent = `${state.tokens.toLocaleString('ru-RU')} ток.`;
+        elSheetTokens.textContent = `${state.tokens.toLocaleString('ru-RU')} токенов`;
+      }
+
+      function renderHistory() {
+        elHistory.innerHTML = state.dialogs.map(d => `
+          <button type="button" class="history-item ${d.id === state.activeId ? 'active' : ''}" data-did="${d.id}">
+            ${d.title}
+          </button>
+        `).join('');
+
+        elHistory.querySelectorAll('[data-did]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeId = btn.dataset.did;
+            closeMenu();
+            renderChat();
+            renderHistory();
+          });
+        });
+      }
+
+      function createCodeCard(lang, code) {
+        const card = document.createElement('div');
+        card.className = 'code-card';
+        card.innerHTML = `
+          <div class="code-head">
+            <span>${lang}</span>
+            <button type="button" class="copy-code-btn">Копировать</button>
+          </div>
+          <pre class="code-pre"></pre>
+        `;
+        card.querySelector('.code-pre').textContent = code;
+        const copyBtn = card.querySelector('.copy-code-btn');
+        copyBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(code); } catch {}
+          copyBtn.textContent = 'Скопировано ✓';
+          setTimeout(() => { copyBtn.textContent = 'Копировать'; }, 1500);
+        });
+        return card;
+      }
+
+      function renderChat() {
+        const dlg = state.dialogs.find(d => d.id === state.activeId) || state.dialogs[0];
+        elChat.innerHTML = '';
+        if (!dlg.messages.length) {
+          elChat.innerHTML = `<div style="margin:auto;text-align:center;color:var(--ink-muted);padding:24px;">Новый диалог с <strong>${state.model}</strong>.<br/>Введите запрос или выберите быструю подсказку ниже.</div>`;
+          return;
+        }
+
+        dlg.messages.forEach(m => {
+          const wrap = document.createElement('div');
+          wrap.className = `msg ${m.role}`;
+          const author = document.createElement('div');
+          author.className = 'msg-author';
+          author.textContent = m.role === 'user' ? 'Вы' : (m.model || state.model);
+
+          const bubble = document.createElement('div');
+          bubble.className = 'msg-bubble';
+          const textNode = document.createElement('div');
+          textNode.textContent = m.text;
+          bubble.appendChild(textNode);
+
+          if (m.code) {
+            bubble.appendChild(createCodeCard(m.codeLang || 'code', m.code));
+          }
+
+          wrap.appendChild(author);
+          wrap.appendChild(bubble);
+          elChat.appendChild(wrap);
+        });
+        elChat.scrollTop = elChat.scrollHeight;
+      }
+
+      function openMenu() {
+        elBackdrop.classList.add('open');
+        elDrawer.classList.add('open');
+      }
+      function closeMenu() {
+        elBackdrop.classList.remove('open');
+        elDrawer.classList.remove('open');
+      }
+
+      document.getElementById('btn-menu').addEventListener('click', openMenu);
+      document.getElementById('btn-close-menu').addEventListener('click', closeMenu);
+      elBackdrop.addEventListener('click', closeMenu);
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        elFrame.setAttribute('data-theme', state.theme);
+      });
+
+      elModel.addEventListener('change', e => {
+        state.model = e.target.value;
+      });
+
+      document.getElementById('btn-new-chat').addEventListener('click', () => {
+        const newId = 'd' + Date.now();
+        state.dialogs.unshift({ id: newId, title: 'Новый диалог', messages: [] });
+        state.activeId = newId;
+        closeMenu();
+        renderHistory();
+        renderChat();
+      });
+
+      function openSheet() { elSheet.classList.add('open'); closeMenu(); }
+      function closeSheet() { elSheet.classList.remove('open'); }
+      elTokens.addEventListener('click', openSheet);
+      document.getElementById('btn-open-plans-drawer').addEventListener('click', openSheet);
+      document.getElementById('btn-close-sheet').addEventListener('click', closeSheet);
+
+      document.querySelectorAll('[data-topup]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const add = parseInt(btn.dataset.topup, 10);
+          state.tokens += add;
+          updateTokenDisplay();
+          btn.textContent = `Тариф ${btn.dataset.plan} активен ✓`;
+          setTimeout(() => { closeSheet(); }, 700);
+        });
+      });
+
+      function sendMessage(text) {
+        if (!text || state.streaming) return;
+        const dlg = state.dialogs.find(d => d.id === state.activeId);
+        if (dlg.title === 'Новый диалог') {
+          dlg.title = text.slice(0, 28) + (text.length > 28 ? '...' : '');
+          renderHistory();
+        }
+
+        dlg.messages.push({ role: 'user', text });
+        state.tokens = Math.max(0, state.tokens - 420);
+        updateTokenDisplay();
+        renderChat();
+
+        state.streaming = true;
+        const replyText = `Ответ от ${state.model}: задача разобрана. Ниже готовый фрагмент реализации с учётом асинхронности и лимитов API.`;
+        const sampleCode = `async function queryModel(prompt) {\n  const res = await fetch('/api/chat', {\n    method: 'POST',\n    body: JSON.stringify({ model: '${state.model}', prompt })\n  });\n  return res.json();\n}`;
+
+        const aiMsg = { role: 'ai', model: state.model, text: '', codeLang: 'javascript', code: null };
+        dlg.messages.push(aiMsg);
+        renderChat();
+
+        const bubbles = elChat.querySelectorAll('.msg.ai .msg-bubble');
+        const targetBubble = bubbles[bubbles.length - 1];
+        const targetText = targetBubble.querySelector('div');
+
+        let idx = 0;
+        const timer = setInterval(() => {
+          idx += 4;
+          aiMsg.text = replyText.slice(0, idx);
+          targetText.textContent = aiMsg.text;
+          elChat.scrollTop = elChat.scrollHeight;
+          if (idx >= replyText.length) {
+            clearInterval(timer);
+            aiMsg.code = sampleCode;
+            targetBubble.appendChild(createCodeCard('javascript', sampleCode));
+            elChat.scrollTop = elChat.scrollHeight;
+            state.streaming = false;
+          }
+        }, 25);
+      }
+
+      document.getElementById('chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = elInput.value.trim();
+        if (!val) return;
+        elInput.value = '';
+        sendMessage(val);
+      });
+
+      document.querySelectorAll('.q-chip').forEach(chip => {
+        chip.addEventListener('click', () => sendMessage(chip.dataset.q));
+      });
+
+      updateTokenDisplay();
+      renderHistory();
+      renderChat();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Комфитекс — Интернет-магазин домашнего текстиля</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-linen: #F7F5F2;
+      --bg-sand: #EFECE6;
+      --ink: #2D2B29;
+      --ink-secondary: #5C5853;
+      --muted: #8A847D;
+      --border: #E5E0D8;
+      --accent: #2D2B29;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg-white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Announcement Bar */
+    .announce-bar {
+      background: var(--ink);
+      color: #F7F5F2;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .announce-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .announce-links a {
+      color: #D6D1C9;
+      text-decoration: none;
+    }
+
+    .announce-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Main Header */
+    .site-header {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-cat {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-cat:hover, .nav-cat.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .search-inline {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+    }
+
+    .search-inline input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      width: 150px;
+    }
+
+    .search-inline input::placeholder {
+      color: var(--muted);
+    }
+
+    .cart-trigger {
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 7px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .cart-trigger:hover {
+      background: var(--ink);
+      color: var(--bg-white);
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #D8D2C8;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(45, 43, 41, 0.24) 0%, rgba(45, 43, 41, 0.46) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      padding: 0 24px;
+      color: #FFFFFF;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 24px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      transition: background-color 0.15s ease;
+    }
+
+    .hero-btn:hover {
+      background: var(--bg-linen);
+    }
+
+    /* 2-Column Tactile Category Tiles (matches Bath / Rugs in ref.jpg) */
+    .cat-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px 0 0;
+    }
+
+    .cat-tile {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .cat-tile.terry {
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 2px, transparent 2px, transparent 6px),
+        linear-gradient(135deg, #B8B6B0 0%, #9E9C96 100%);
+      color: #FFFFFF;
+    }
+
+    .cat-tile.knit {
+      background:
+        radial-gradient(circle at 12px 12px, rgba(255,255,255,0.12) 2px, transparent 2.5px),
+        linear-gradient(135deg, #8B847B 0%, #6F6860 100%);
+      background-size: 18px 18px, 100% 100%;
+      color: #FFFFFF;
+    }
+
+    .cat-tile-title {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .cat-tile-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+      padding-bottom: 2px;
+    }
+
+    /* Editorial Feature Split */
+    .editorial-band {
+      background: var(--bg-linen);
+      padding: 44px 32px;
+    }
+
+    .editorial-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .ed-title {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .ed-copy {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      max-width: 440px;
+    }
+
+    .ed-link {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 3px;
+    }
+
+    .ed-photo {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+    }
+
+    /* Catalog Section */
+    .catalog-section {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 32px 64px;
+    }
+
+    .catalog-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-title {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* 4-Column Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Tactile CSS Textile Composition (replaces primitive SVGs) */
+    .product-visual {
+      aspect-ratio: 1 / 1;
+      background: #F6F5F3;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .textile-stack {
+      width: 78%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .textile-stack {
+      transform: translateY(-3px);
+    }
+
+    .fold-layer {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow:
+        0 6px 14px rgba(45, 43, 41, 0.1),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.08);
+      position: relative;
+      transition: background-color 0.25s ease;
+    }
+
+    .fold-pillow {
+      width: 72%;
+      height: 28px;
+      border-radius: 14px 14px 6px 6px;
+    }
+
+    .fold-top {
+      height: 44px;
+    }
+
+    .fold-bottom {
+      height: 48px;
+    }
+
+    .fold-stripe::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 10px,
+        rgba(45, 43, 41, 0.08) 10px,
+        rgba(45, 43, 41, 0.08) 12px
+      );
+    }
+
+    .fold-waffle::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 8px 8px;
+    }
+
+    .product-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 3px 8px;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .product-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .swatches-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(45, 43, 41, 0.2);
+      cursor: pointer;
+      padding: 2px;
+      background-clip: content-box;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch-btn.active {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .sizes-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-white);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+
+    .size-btn.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 600;
+      background: var(--bg-linen);
+    }
+
+    .product-buy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .product-price {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .add-cart-btn {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .add-cart-btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Slide-over Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 43, 41, 0.42);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background: var(--bg-white);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    .drawer-close {
+      border: none;
+      background: none;
+      font-size: 22px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ci-name {
+      font-weight: 500;
+      font-size: 13.5px;
+    }
+
+    .ci-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ci-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg-linen);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .checkout-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .checkout-input:focus {
+      border-color: var(--ink);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 13px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-linen);
+      border-top: 1px solid var(--border);
+      padding: 40px 32px;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .editorial-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .announce-bar {
+        display: none;
+      }
+      .header-inner {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+      }
+      .main-nav {
+        display: none;
+      }
+      .hero-title {
+        font-size: 36px;
+      }
+      .cat-split, .products-grid, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .catalog-section {
+        padding: 32px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce-bar">
+    <span>Бесплатная доставка от 5 000 ₽ · Возврат в течение 30 дней</span>
+    <div class="announce-links">
+      <a href="#editorial">О тканях</a>
+      <a href="#catalog">Каталог</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="wordmark">Комфитекс</a>
+
+      <nav class="main-nav" aria-label="Категории товаров">
+        <button type="button" class="nav-cat active" data-cat="all">Все товары</button>
+        <button type="button" class="nav-cat" data-cat="bedding">Постельное бельё</button>
+        <button type="button" class="nav-cat" data-cat="towels">Полотенца</button>
+        <button type="button" class="nav-cat" data-cat="throws">Пледы и покрывала</button>
+        <button type="button" class="nav-cat" data-cat="robes">Халаты</button>
+      </nav>
+
+      <div class="header-tools">
+        <div class="search-inline">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="color: var(--muted);">
+            <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Поиск по каталогу..." />
+        </div>
+        <button type="button" class="cart-trigger" id="openCartBtn">
+          Корзина (<span id="cartCount">1</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="./sever-interior.jpg" alt="Интерьер дома с натуральным текстилем Комфитекс" />
+    <div class="hero-content">
+      <h1 class="hero-title">Текстиль для спокойного дома</h1>
+      <p class="hero-sub">Натуральный длинноволокнистый хлопок, умягчённый лён и плотная махра без синтетических примесей.</p>
+      <a href="#catalog" class="hero-btn">Смотреть каталог</a>
+    </div>
+  </section>
+
+  <div class="cat-split">
+    <button type="button" class="cat-tile terry" data-jump-cat="towels">
+      <span class="cat-tile-title">Полотенца</span>
+      <span class="cat-tile-link">Перейти в раздел</span>
+    </button>
+    <button type="button" class="cat-tile knit" data-jump-cat="throws">
+      <span class="cat-tile-title">Пледы и покрывала</span>
+      <span class="cat-tile-link">Перейти в раздел</span>
+    </button>
+  </div>
+
+  <section class="editorial-band" id="editorial">
+    <div class="editorial-inner">
+      <div>
+        <h2 class="ed-title">Коллекция умягчённого льна</h2>
+        <p class="ed-copy">
+          Ткань проходит деликатную энзимную стирку на производстве, поэтому бельё мягкое с первого дня, дышит в любую погоду и красиво драпируется без глажки.
+        </p>
+        <a href="#catalog" class="ed-link">Выбрать комплект</a>
+      </div>
+      <img class="ed-photo" src="./sever-interior.jpg" alt="Текстиль в светлом интерьере" />
+    </div>
+  </section>
+
+  <section class="catalog-section" id="catalog">
+    <div class="catalog-head">
+      <h2 class="catalog-title">Новые поступления</h2>
+      <div class="filter-pills" id="catalogFilters">
+        <button type="button" class="filter-pill active" data-cat="all">Все категории</button>
+        <button type="button" class="filter-pill" data-cat="bedding">Постельное бельё</button>
+        <button type="button" class="filter-pill" data-cat="towels">Полотенца</button>
+        <button type="button" class="filter-pill" data-cat="throws">Пледы и покрывала</button>
+        <button type="button" class="filter-pill" data-cat="robes">Халаты</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Каталог</h4>
+        <ul>
+          <li>Постельное бельё</li>
+          <li>Полотенца и коврики</li>
+          <li>Пледы и покрывала</li>
+          <li>Домашние халаты</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Покупателям</h4>
+        <ul>
+          <li>Доставка и оплата</li>
+          <li>Возврат 30 дней</li>
+          <li>Уход за тканями</li>
+          <li>Таблица размеров</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>О бренде</h4>
+        <ul>
+          <li>Производство</li>
+          <li>Натуральные материалы</li>
+          <li>Для отелей и HoReCa</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Комфитекс</h4>
+        <p style="line-height: 1.6;">Домашний текстиль из натуральных волокон для спальни, ванной и гостиной.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-label="Корзина">
+    <div class="cart-drawer">
+      <div class="drawer-head">
+        <h3 class="drawer-title">Корзина</h3>
+        <button type="button" class="drawer-close" id="closeCartBtn" aria-label="Закрыть">×</button>
+      </div>
+
+      <div class="cart-items" id="cartItemsList"></div>
+
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>Итого</span>
+          <span id="cartTotal">6 900 ₽</span>
+        </div>
+        <input type="text" class="checkout-input" id="orderName" placeholder="Ваше имя для заказа" />
+        <input type="text" class="checkout-input" id="orderCity" placeholder="Город и адрес доставки" />
+        <button type="button" class="checkout-btn" id="submitOrderBtn">Оформить заказ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Товар добавлен в корзину</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PRODUCTS = [
+        {
+          id: 1,
+          cat: 'bedding',
+          catLabel: 'Постельное бельё',
+          title: 'Комплект «Облачный хлопок»',
+          meta: 'Сатин 300 TC · 100% хлопок',
+          texture: 'plain',
+          colors: [
+            { name: 'Тёплый серый', hex: '#A4A29E' },
+            { name: 'Слоновая кость', hex: '#EAE4DA' },
+            { name: 'Шалфей', hex: '#9BA898' }
+          ],
+          sizes: [
+            { label: '1.5-спальный', price: 5900 },
+            { label: '2-спальный', price: 6900 },
+            { label: 'Евро', price: 7800 }
+          ]
+        },
+        {
+          id: 2,
+          cat: 'bedding',
+          catLabel: 'Постельное бельё',
+          title: 'Комплект «Умягчённый лён»',
+          meta: '100% европейский лён · Stonewash',
+          texture: 'plain',
+          colors: [
+            { name: 'Натуральный лён', hex: '#D6CEC2' },
+            { name: 'Графит', hex: '#545350' },
+            { name: 'Пыльная роза', hex: '#C8B0AC' }
+          ],
+          sizes: [
+            { label: '1.5-спальный', price: 8400 },
+            { label: '2-спальный', price: 9600 },
+            { label: 'Евро', price: 10900 }
+          ]
+        },
+        {
+          id: 3,
+          cat: 'bedding',
+          catLabel: 'Постельное бельё',
+          title: 'Комплект «Тонкая полоска»',
+          meta: 'Перкаль · Жаккардовая нить',
+          texture: 'stripe',
+          colors: [
+            { name: 'Молочный', hex: '#ECEAE6' },
+            { name: 'Туман', hex: '#C4C9CC' }
+          ],
+          sizes: [
+            { label: '1.5-спальный', price: 6200 },
+            { label: '2-спальный', price: 7200 },
+            { label: 'Евро', price: 8100 }
+          ]
+        },
+        {
+          id: 4,
+          cat: 'towels',
+          catLabel: 'Полотенца',
+          title: 'Набор махровых полотенец',
+          meta: 'Плотность 650 г/м² · 3 предмета',
+          texture: 'waffle',
+          colors: [
+            { name: 'Песчаный', hex: '#D8CFC2' },
+            { name: 'Камень', hex: '#8F8D88' },
+            { name: 'Белый', hex: '#F3F1ED' }
+          ],
+          sizes: [
+            { label: '50×90 см', price: 2400 },
+            { label: '70×140 см', price: 3600 }
+          ]
+        },
+        {
+          id: 5,
+          cat: 'throws',
+          catLabel: 'Пледы и покрывала',
+          title: 'Плед «Вафельное плетение»',
+          meta: 'Органический хлопок · 150×200 см',
+          texture: 'waffle',
+          colors: [
+            { name: 'Оливковый', hex: '#8E9784' },
+            { name: 'Овсяный', hex: '#DDD5C7' },
+            { name: 'Терракота', hex: '#B97B67' }
+          ],
+          sizes: [
+            { label: '1.5-спальный', price: 4200 },
+            { label: 'Евро', price: 5400 }
+          ]
+        },
+        {
+          id: 6,
+          cat: 'robes',
+          catLabel: 'Халаты',
+          title: 'Халат «Спа Вафля»',
+          meta: 'Лёгкий вафельный хлопок · Унисекс',
+          texture: 'waffle',
+          colors: [
+            { name: 'Светлый лён', hex: '#E5DFD5' },
+            { name: 'Угольный', hex: '#4B4A48' }
+          ],
+          sizes: [
+            { label: 'S/M', price: 5200 },
+            { label: 'L/XL', price: 5500 }
+          ]
+        },
+        {
+          id: 7,
+          cat: 'throws',
+          catLabel: 'Пледы и покрывала',
+          title: 'Покрывало «Стеганый сатин»',
+          meta: 'Двустороннее · 220×240 см',
+          texture: 'plain',
+          colors: [
+            { name: 'Тёплый беж', hex: '#CFC6B8' },
+            { name: 'Дымчатый', hex: '#9A9B9E' }
+          ],
+          sizes: [
+            { label: '2-спальный', price: 6800 },
+            { label: 'Евро', price: 7900 }
+          ]
+        },
+        {
+          id: 8,
+          cat: 'towels',
+          catLabel: 'Полотенца',
+          title: 'Коврик для ванной «Плюш»',
+          meta: 'Плотная петля 900 г/м² · 60×90 см',
+          texture: 'plain',
+          colors: [
+            { name: 'Белый', hex: '#EFECE7' },
+            { name: 'Графит', hex: '#63615E' }
+          ],
+          sizes: [
+            { label: '60×90 см', price: 2100 }
+          ]
+        }
+      ];
+
+      const state = {
+        cat: 'all',
+        search: '',
+        selections: {},
+        cart: [
+          {
+            key: '1-0-1',
+            title: 'Комплект «Облачный хлопок»',
+            color: 'Тёплый серый',
+            size: '2-спальный',
+            price: 6900,
+            qty: 1
+          }
+        ]
+      };
+
+      PRODUCTS.forEach(p => {
+        state.selections[p.id] = { colorIdx: 0, sizeIdx: Math.min(1, p.sizes.length - 1) };
+      });
+
+      const els = {
+        grid: document.getElementById('productsGrid'),
+        searchInput: document.getElementById('searchInput'),
+        cartCount: document.getElementById('cartCount'),
+        cartBackdrop: document.getElementById('cartBackdrop'),
+        cartItemsList: document.getElementById('cartItemsList'),
+        cartTotal: document.getElementById('cartTotal'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+
+      function fmtRub(n) {
+        return `${n.toLocaleString('ru-RU')} ₽`;
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2000);
+      }
+
+      function setCategory(cat) {
+        state.cat = cat;
+        document.querySelectorAll('.nav-cat, .filter-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cat === cat);
+        });
+        renderProducts();
+      }
+
+      function renderProducts() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = PRODUCTS.filter(p => {
+          const matchCat = state.cat === 'all' || p.cat === state.cat;
+          const matchQ = !q || p.title.toLowerCase().includes(q) || p.meta.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          els.grid.innerHTML = '<p style="color: var(--muted); grid-column: 1 / -1;">По вашему запросу товары не найдены.</p>';
+          return;
+        }
+
+        els.grid.innerHTML = filtered.map(p => {
+          const sel = state.selections[p.id];
+          const activeColor = p.colors[sel.colorIdx];
+          const activeSize = p.sizes[sel.sizeIdx];
+          const texClass = p.texture === 'stripe' ? 'fold-stripe' : (p.texture === 'waffle' ? 'fold-waffle' : '');
+
+          const swatchesHtml = p.colors.map((c, idx) => `
+            <button type="button" class="swatch-btn ${idx === sel.colorIdx ? 'active' : ''}"
+              style="background-color: ${c.hex};"
+              data-product-id="${p.id}" data-color-idx="${idx}"
+              title="${c.name}" aria-label="${c.name}"></button>
+          `).join('');
+
+          const sizesHtml = p.sizes.map((s, idx) => `
+            <button type="button" class="size-btn ${idx === sel.sizeIdx ? 'active' : ''}"
+              data-product-id="${p.id}" data-size-idx="${idx}">${s.label}</button>
+          `).join('');
+
+          return `
+            <article class="product-card">
+              <div class="product-visual">
+                <span class="product-cat-tag">${p.catLabel}</span>
+                <div class="textile-stack">
+                  <div class="fold-layer fold-pillow ${texClass}" style="background-color: ${activeColor.hex};"></div>
+                  <div class="fold-layer fold-top ${texClass}" style="background-color: ${activeColor.hex};"></div>
+                  <div class="fold-layer fold-bottom ${texClass}" style="background-color: ${activeColor.hex}; filter: brightness(0.95);"></div>
+                </div>
+              </div>
+              <div class="product-title">${p.title}</div>
+              <div class="product-meta">${p.meta} · ${activeColor.name}</div>
+              <div class="swatches-row">${swatchesHtml}</div>
+              <div class="sizes-row">${sizesHtml}</div>
+              <div class="product-buy-row">
+                <span class="product-price">${fmtRub(activeSize.price)}</span>
+                <button type="button" class="add-cart-btn" data-add-id="${p.id}">В корзину</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderCart() {
+        const totalQty = state.cart.reduce((s, item) => s + item.qty, 0);
+        const totalPrice = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
+        els.cartCount.textContent = String(totalQty);
+        els.cartTotal.textContent = fmtRub(totalPrice);
+
+        if (state.cart.length === 0) {
+          els.cartItemsList.innerHTML = '<p style="color: var(--muted);">Ваша корзина пока пуста.</p>';
+          return;
+        }
+
+        els.cartItemsList.innerHTML = state.cart.map((item, idx) => `
+          <div class="cart-item">
+            <div>
+              <div class="ci-name">${item.title}</div>
+              <div class="ci-meta">${item.color} · ${item.size}</div>
+              <div class="ci-qty">
+                <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="-1">−</button>
+                <span>${item.qty}</span>
+                <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="1">+</button>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 600;">${fmtRub(item.price * item.qty)}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Events
+      document.querySelectorAll('.nav-cat, .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setCategory(btn.dataset.cat);
+          if (btn.classList.contains('nav-cat')) {
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-jump-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setCategory(btn.dataset.jumpCat);
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+
+      els.grid.addEventListener('click', (e) => {
+        const sw = e.target.closest('.swatch-btn');
+        if (sw) {
+          state.selections[Number(sw.dataset.productId)].colorIdx = Number(sw.dataset.colorIdx);
+          renderProducts();
+          return;
+        }
+        const sz = e.target.closest('.size-btn');
+        if (sz) {
+          state.selections[Number(sz.dataset.productId)].sizeIdx = Number(sz.dataset.sizeIdx);
+          renderProducts();
+          return;
+        }
+        const add = e.target.closest('[data-add-id]');
+        if (add) {
+          const id = Number(add.dataset.addId);
+          const p = PRODUCTS.find(item => item.id === id);
+          const sel = state.selections[id];
+          const color = p.colors[sel.colorIdx].name;
+          const sizeObj = p.sizes[sel.sizeIdx];
+          const key = `${id}-${sel.colorIdx}-${sel.sizeIdx}`;
+          const existing = state.cart.find(c => c.key === key);
+          if (existing) {
+            existing.qty += 1;
+          } else {
+            state.cart.push({
+              key,
+              title: p.title,
+              color,
+              size: sizeObj.label,
+              price: sizeObj.price,
+              qty: 1
+            });
+          }
+          renderCart();
+          showToast(`«${p.title}» добавлен в корзину`);
+        }
+      });
+
+      els.cartItemsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.qty-btn');
+        if (!btn) return;
+        const idx = Number(btn.dataset.qtyIdx);
+        const delta = Number(btn.dataset.delta);
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        renderCart();
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', () => {
+        els.cartBackdrop.classList.add('open');
+      });
+
+      document.getElementById('closeCartBtn').addEventListener('click', () => {
+        els.cartBackdrop.classList.remove('open');
+      });
+
+      document.getElementById('submitOrderBtn').addEventListener('click', () => {
+        if (state.cart.length === 0) {
+          showToast('Корзина пуста');
+          return;
+        }
+        state.cart = [];
+        renderCart();
+        els.cartBackdrop.classList.remove('open');
+        showToast('Заказ успешно оформлен');
+      });
+
+      renderProducts();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
