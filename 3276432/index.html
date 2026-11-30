@@ -10,14 +10,15 @@
   <style>
     :root {
       --studio-bg: radial-gradient(circle at 52% 44%, #B4BAC4 0%, #868C97 52%, #5D636E 100%);
-      --night-bg: radial-gradient(circle at 52% 38%, #202736 0%, #121620 62%, #0A0D13 100%);
+      --sunset-bg: radial-gradient(circle at 54% 36%, #56494A 0%, #31333E 52%, #191C24 100%);
+      --night-bg: radial-gradient(circle at 52% 38%, #1E2534 0%, #10141D 62%, #080B10 100%);
       --ink-white: #FFFFFF;
-      --ink-soft: rgba(255, 255, 255, 0.82);
+      --ink-soft: rgba(255, 255, 255, 0.84);
       --ink-muted: rgba(255, 255, 255, 0.58);
       --ink-dark: #15181E;
       --surface-light: #F6F7F9;
       --border-light: #E2E5EB;
-      --glass: rgba(18, 21, 27, 0.46);
+      --glass: rgba(16, 19, 25, 0.50);
       --glass-border: rgba(255, 255, 255, 0.22);
       --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -31,6 +32,8 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -39,6 +42,7 @@
       color: var(--ink-dark);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      max-width: 100%;
     }
 
     /* ================= HERO 3D STAGE ================= */
@@ -53,26 +57,37 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background 0.45s ease;
+      transition: background 0.65s ease;
+    }
+
+    .stage.sunset-mode {
+      background: var(--sunset-bg);
     }
 
     .stage.night-mode {
       background: var(--night-bg);
     }
 
-    #threeCanvas {
+    .canvas-wrap {
       position: absolute;
       inset: 0;
+      z-index: 1;
+    }
+
+    #threeCanvas {
       width: 100%;
       height: 100%;
       display: block;
-      z-index: 1;
       cursor: grab;
       touch-action: none;
     }
 
     #threeCanvas:active {
       cursor: grabbing;
+    }
+
+    .mobile-stage-bar {
+      display: none;
     }
 
     /* Callouts SVG & Labels */
@@ -114,7 +129,7 @@
       display: block;
       font-size: 0.72rem;
       font-weight: 600;
-      opacity: 0.7;
+      opacity: 0.72;
       margin-bottom: 2px;
     }
 
@@ -127,7 +142,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       line-height: 1.25;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.42);
     }
 
     .callout-label.active .callout-name {
@@ -264,10 +279,30 @@
       line-height: 1.55;
     }
 
+    /* Intro Stagger Animations */
+    @keyframes hudEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-copy,
+    .config-card,
+    .right-col {
+      animation: hudEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .config-card {
+      animation-delay: 0.08s;
+    }
+
+    .right-col {
+      animation-delay: 0.16s;
+    }
+
     /* Configurator Card (Left) */
     .config-card {
       background: var(--glass);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       border-radius: 8px;
       padding: 16px;
@@ -297,7 +332,7 @@
     }
 
     .pill-btn {
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 4px;
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.07);
@@ -344,7 +379,7 @@
 
     .spec-panel {
       background: var(--glass);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       border-radius: 8px;
       padding: 18px;
@@ -435,6 +470,17 @@
       margin: 0 auto;
     }
 
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -456,7 +502,7 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+      font-size: clamp(1.65rem, 2.6vw, 2.35rem);
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -469,6 +515,7 @@
       padding: 4px;
       border-radius: 6px;
       gap: 4px;
+      max-width: 100%;
     }
 
     .tab-btn {
@@ -500,7 +547,6 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px;
     }
 
     th {
@@ -532,7 +578,7 @@
     }
 
     .btn-outline-sm {
-      padding: 7px 12px;
+      padding: 8px 14px;
       border: 1px solid #CBD2DC;
       background: #FFFFFF;
       color: var(--ink-dark);
@@ -653,6 +699,7 @@
       font-size: 0.9rem;
       color: var(--ink-dark);
       background: #FFFFFF;
+      min-height: 44px;
     }
 
     .result-kpis {
@@ -697,42 +744,228 @@
       gap: 12px;
     }
 
+    /* ================= MOBILE & TABLET ADAPTIVE ================= */
     @media (max-width: 1024px) {
       .stage {
         height: auto;
-        min-height: 920px;
+        min-height: 0;
+        display: block;
+        padding-bottom: 24px;
       }
+
       .header {
         grid-template-columns: 1fr auto;
-        padding: 18px 20px;
+        padding: 14px 18px;
       }
+
       .nav-left {
         display: none;
       }
-      .hud {
-        padding: 10px 20px 24px;
+
+      .brand {
+        text-align: left;
       }
+
+      .brand-mark {
+        font-size: 1.18rem;
+      }
+
+      .btn-white {
+        padding: 9px 14px;
+        font-size: 0.78rem;
+      }
+
+      /* Dedicated 3D Viewport in flow so UI cards NEVER obscure the model */
+      .canvas-wrap {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 410px;
+        margin-top: 4px;
+      }
+
+      .callouts-layer {
+        display: none;
+      }
+
+      .mobile-stage-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 18px 10px;
+        flex-wrap: wrap;
+      }
+
+      .mobile-nodes {
+        display: flex;
+        gap: 6px;
+      }
+
+      .mobile-zoom {
+        display: flex;
+        gap: 6px;
+      }
+
+      .hud {
+        padding: 4px 18px 0;
+        display: block;
+      }
+
       .hud-main {
         flex-direction: column;
+        gap: 14px;
+        margin-top: 4px;
       }
+
       .hero-col,
       .right-col {
         width: 100%;
         max-width: none;
       }
-      .callouts-layer {
+
+      .hero-copy h1 {
+        font-size: 1.72rem;
+        margin-bottom: 8px;
+      }
+
+      .hero-copy p {
+        font-size: 0.84rem;
+      }
+
+      .pill-btn {
+        min-height: 40px;
+        padding: 8px 12px;
+      }
+
+      .cam-bar {
+        justify-content: stretch;
+      }
+
+      .cam-bar .pill-btn {
+        flex: 1;
+      }
+
+      .hud-bottom {
         display: none;
       }
+
       .section {
-        padding: 56px 20px;
+        padding: 48px 18px;
       }
+
       .cards-3,
       .calc-grid,
       .form-grid {
         grid-template-columns: 1fr;
       }
+
       .footer {
-        padding: 24px 20px;
+        padding: 22px 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .canvas-wrap {
+        height: 380px;
+      }
+
+      .tabs-bar {
+        display: flex;
+        width: 100%;
+      }
+
+      .tab-btn {
+        flex: 1;
+        font-size: 0.76rem;
+        padding: 9px 8px;
+      }
+
+      /* Responsive Card View for Spec Table on Mobile (Zero Horizontal Scroll) */
+      .table-wrap {
+        background: transparent;
+        border: none;
+        overflow: visible;
+      }
+
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: #FFFFFF;
+        border: 1px solid var(--border-light);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+      }
+
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 7px 0;
+        border-bottom: 1px solid #F2F4F7;
+        font-size: 0.84rem;
+        text-align: right;
+      }
+
+      tbody td:first-child {
+        font-size: 1rem;
+        padding-top: 2px;
+      }
+
+      tbody td:last-child {
+        border-bottom: none;
+        padding-top: 12px;
+        padding-bottom: 2px;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        color: #646D7C;
+        font-weight: 500;
+        text-align: left;
+      }
+
+      tbody td:last-child::before {
+        display: none;
+      }
+
+      .btn-outline-sm {
+        width: 100%;
+        min-height: 44px;
+        font-size: 0.84rem;
+      }
+
+      .calc-panel,
+      .calc-result {
+        padding: 20px 18px;
+      }
+
+      .kpi-val {
+        font-size: 1.32rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-copy,
+      .config-card,
+      .right-col,
+      .reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      html {
+        scroll-behavior: auto;
       }
     }
   </style>
@@ -740,25 +973,6 @@
 <body>
   <!-- ================= 1. INTERACTIVE 3D STUDIO ================= -->
   <section class="stage" id="viewer">
-    <canvas id="threeCanvas"></canvas>
-
-    <!-- Engineering Callout Lines & Labels -->
-    <div class="callouts-layer" id="calloutsLayer">
-      <svg id="calloutSvg"></svg>
-      <button type="button" class="callout-label active" id="lbl1" data-node="1">
-        <span class="callout-num">[1]</span>
-        <span class="callout-name" id="lbl1Text">Консоль и LED-светильник</span>
-      </button>
-      <button type="button" class="callout-label" id="lbl2" data-node="2">
-        <span class="callout-num">[2]</span>
-        <span class="callout-name" id="lbl2Text">Ствол и ревизионный лючок</span>
-      </button>
-      <button type="button" class="callout-label" id="lbl3" data-node="3">
-        <span class="callout-num">[3]</span>
-        <span class="callout-name" id="lbl3Text">Фланцевый узел с косынками</span>
-      </button>
-    </div>
-
     <header class="header">
       <nav class="nav-left" aria-label="Навигация">
         <a href="#viewer">3D-просмотр</a>
@@ -775,13 +989,47 @@
       </div>
     </header>
 
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="threeCanvas"></canvas>
+
+      <!-- Engineering Callout Lines & Labels (Desktop) -->
+      <div class="callouts-layer" id="calloutsLayer">
+        <svg id="calloutSvg"></svg>
+        <button type="button" class="callout-label active" id="lbl1" data-node="1">
+          <span class="callout-num">[1]</span>
+          <span class="callout-name" id="lbl1Text">Консоль и LED-светильник</span>
+        </button>
+        <button type="button" class="callout-label" id="lbl2" data-node="2">
+          <span class="callout-num">[2]</span>
+          <span class="callout-name" id="lbl2Text">Ствол и ревизионный лючок</span>
+        </button>
+        <button type="button" class="callout-label" id="lbl3" data-node="3">
+          <span class="callout-num">[3]</span>
+          <span class="callout-name" id="lbl3Text">Фланцевый узел с косынками</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Node & Zoom Controls -->
+    <div class="mobile-stage-bar">
+      <div class="mobile-nodes">
+        <button type="button" class="pill-btn active" data-mob-node="1">Узел 1</button>
+        <button type="button" class="pill-btn" data-mob-node="2">Узел 2</button>
+        <button type="button" class="pill-btn" data-mob-node="3">Узел 3</button>
+      </div>
+      <div class="mobile-zoom">
+        <button type="button" class="pill-btn" id="zoomInBtn" aria-label="Приблизить">+</button>
+        <button type="button" class="pill-btn" id="zoomOutBtn" aria-label="Отдалить">−</button>
+      </div>
+    </div>
+
     <div class="hud">
       <div class="hud-main">
         <div class="hero-col">
           <div class="hero-copy">
             <h1>Опоры освещения в интерактивном 3D</h1>
             <p>
-              Вращайте модель мышью, приближайте узлы и переключайте защитные покрытия. Нажмите на выноску [1]–[3] для фокусировки камеры на конструктиве.
+              Вращайте модель пальцем или мышью, переключайте защитные покрытия и освещение. Нажмите на узел [1]–[3] для детального осмотра конструкции.
             </p>
           </div>
 
@@ -816,7 +1064,8 @@
               <span class="control-label">Освещение сцены</span>
               <div class="btn-row">
                 <button type="button" class="pill-btn active" data-scene="studio">Студия</button>
-                <button type="button" class="pill-btn" data-scene="night">Ночь + свет</button>
+                <button type="button" class="pill-btn" data-scene="sunset">Закат</button>
+                <button type="button" class="pill-btn" data-scene="night">Ночь</button>
               </div>
             </div>
           </div>
@@ -864,7 +1113,7 @@
   </section>
 
   <!-- ================= 2. SPEC TABLE ================= -->
-  <section class="section" id="specs">
+  <section class="section reveal" id="specs">
     <div class="section-head">
       <div>
         <span class="section-eyebrow">Номенклатура завода</span>
@@ -896,7 +1145,7 @@
 
   <!-- ================= 3. COATINGS & INTEGRATION ================= -->
   <div class="coatings-band" id="coatings">
-    <section class="section">
+    <section class="section reveal">
       <div class="section-head">
         <div>
           <span class="section-eyebrow">Технологии и OpenCart</span>
@@ -933,7 +1182,7 @@
   </div>
 
   <!-- ================= 4. BATCH CALCULATOR ================= -->
-  <section class="section" id="calc">
+  <section class="section reveal" id="calc">
     <div class="section-head">
       <div>
         <span class="section-eyebrow">Предварительный расчёт</span>
@@ -1017,46 +1266,75 @@
   <script>
     (function () {
       const canvas = document.getElementById('threeCanvas');
+      const canvasWrap = document.getElementById('canvasWrap');
       const stageEl = document.getElementById('viewer');
+
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = 1.06;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 
-      // ================= PROCEDURAL STUDIO HDRI (PMREM) =================
+      // ================= GRADIENT PHOTO-STUDIO HDRI (PMREM) =================
+      function makeSoftboxTex(hexColor, peak) {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const col = new THREE.Color(hexColor);
+        const r = Math.round(col.r * 255);
+        const g = Math.round(col.g * 255);
+        const b = Math.round(col.b * 255);
+        const grad = ctx.createRadialGradient(64, 64, 6, 64, 64, 64);
+        grad.addColorStop(0, `rgba(${r},${g},${b},${peak})`);
+        grad.addColorStop(0.55, `rgba(${r},${g},${b},${peak * 0.45})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, 128, 128);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 128, 128);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
       const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x525864);
+      envScene.background = new THREE.Color(0x494f59);
 
-      function addSoftbox(w, h, pos, rot, color, intensity) {
+      function addSoftbox(w, h, pos, rot, hexColor, intensity) {
         const geo = new THREE.PlaneGeometry(w, h);
-        const col = new THREE.Color(color).multiplyScalar(intensity);
-        const mat = new THREE.MeshBasicMaterial({ color: col, toneMapped: false, side: THREE.DoubleSide });
+        const mat = new THREE.MeshBasicMaterial({
+          map: makeSoftboxTex(hexColor, 1),
+          color: new THREE.Color(hexColor).multiplyScalar(intensity),
+          toneMapped: false,
+          transparent: true,
+          side: THREE.DoubleSide
+        });
         const m = new THREE.Mesh(geo, mat);
         m.position.set(pos[0], pos[1], pos[2]);
         m.rotation.set(rot[0], rot[1], rot[2]);
         envScene.add(m);
       }
 
-      // Top softbox, warm key, cool fill, crisp side strip lights for metallic pole edge highlights
-      addSoftbox(14, 14, [0, 10, 0], [Math.PI / 2, 0, 0], 0xffffff, 2.2);
-      addSoftbox(8, 14, [9, 3, 7], [0, -Math.PI / 3, 0], 0xfff3de, 3.0);
-      addSoftbox(8, 14, [-9, 4, 6], [0, Math.PI / 3, 0], 0xd9e8ff, 2.1);
-      addSoftbox(2.2, 16, [5, 2, -8], [0, -Math.PI * 0.8, 0], 0xffffff, 3.4);
-      addSoftbox(2.2, 16, [-6, 2, -7], [0, Math.PI * 0.78, 0], 0xe2ecff, 2.6);
+      // Studio softboxes + vertical strip lights for crisp metallic edge reflections
+      addSoftbox(15, 15, [0, 10, 0], [Math.PI / 2, 0, 0], 0xffffff, 2.4);
+      addSoftbox(10, 15, [9, 3, 7], [0, -Math.PI / 3, 0], 0xfff3de, 3.2);
+      addSoftbox(10, 15, [-9, 4, 6], [0, Math.PI / 3, 0], 0xd9e8ff, 2.3);
+      addSoftbox(2.0, 17, [4.8, 2, -8], [0, -Math.PI * 0.82, 0], 0xffffff, 4.0);
+      addSoftbox(2.0, 17, [-5.8, 2, -7], [0, Math.PI * 0.78, 0], 0xe2ecff, 3.1);
       addSoftbox(14, 14, [0, -9, 0], [-Math.PI / 2, 0, 0], 0x454b54, 1.0);
 
-      const envTex = pmremGenerator.fromScene(envScene, 0.04).texture;
+      const envTex = pmremGenerator.fromScene(envScene, 0.035).texture;
       scene.environment = envTex;
       pmremGenerator.dispose();
 
-      // ================= STUDIO & NIGHT LIGHTS =================
+      // ================= LIGHTS (WITH SMOOTH CROSSFADE TARGETS) =================
       const ambientLight = new THREE.AmbientLight(0xffffff, 0.42);
       scene.add(ambientLight);
 
@@ -1077,49 +1355,78 @@
       keyLight.shadow.bias = -0.0005;
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0xd4e4ff, 1.0);
+      const rimLight = new THREE.DirectionalLight(0xd4e4ff, 1.05);
       rimLight.position.set(-6, 4.5, -5.5);
       scene.add(rimLight);
 
-      // Night Mode SpotLights
-      const ogkSpot = new THREE.SpotLight(0xfff1d6, 0, 14, Math.PI / 4.2, 0.55, 1.3);
-      ogkSpot.position.set(1.26, 3.05, 0);
-      ogkSpot.target.position.set(1.3, -3.1, 0);
+      // Luminaire SpotLights
+      const ogkSpot = new THREE.SpotLight(0xfff1d6, 0, 14, Math.PI / 3.8, 0.58, 1.2);
+      ogkSpot.position.set(1.38, 3.16, 0);
+      ogkSpot.target.position.set(1.42, -3.1, 0);
       scene.add(ogkSpot);
       scene.add(ogkSpot.target);
 
-      const pdSpotL = new THREE.SpotLight(0xffdfb0, 0, 11, Math.PI / 2.8, 0.65, 1.4);
-      pdSpotL.position.set(-0.78, 2.35, 0);
+      const pdSpotL = new THREE.SpotLight(0xffdca8, 0, 11, Math.PI / 2.6, 0.68, 1.25);
+      pdSpotL.position.set(-0.78, 2.25, 0);
       pdSpotL.target.position.set(-0.85, -3.1, 0);
       scene.add(pdSpotL);
       scene.add(pdSpotL.target);
 
-      const pdSpotR = new THREE.SpotLight(0xffdfb0, 0, 11, Math.PI / 2.8, 0.65, 1.4);
-      pdSpotR.position.set(0.78, 2.35, 0);
+      const pdSpotR = new THREE.SpotLight(0xffdca8, 0, 11, Math.PI / 2.6, 0.68, 1.25);
+      pdSpotR.position.set(0.78, 2.25, 0);
       pdSpotR.target.position.set(0.85, -3.1, 0);
       scene.add(pdSpotR);
       scene.add(pdSpotR.target);
 
-      // ================= SEAMLESS SHADOW & CONTACT FLOOR =================
+      // ================= REFLECTIVE SEAMLESS FLOOR + SHADOWS =================
+      function makeRadialAlphaTex() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(128, 128, 28, 128, 128, 126);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.55, '#888888');
+        g.addColorStop(1, '#000000');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+        return new THREE.CanvasTexture(c);
+      }
+
+      const reflectiveFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(18, 18),
+        new THREE.MeshStandardMaterial({
+          color: 0x3b4049,
+          roughness: 0.44,
+          metalness: 0.14,
+          transparent: true,
+          alphaMap: makeRadialAlphaTex(),
+          opacity: 0.44
+        })
+      );
+      reflectiveFloor.rotation.x = -Math.PI / 2;
+      reflectiveFloor.position.y = -3.102;
+      reflectiveFloor.receiveShadow = true;
+      scene.add(reflectiveFloor);
+
       const shadowFloor = new THREE.Mesh(
         new THREE.PlaneGeometry(24, 24),
-        new THREE.ShadowMaterial({ opacity: 0.34 })
+        new THREE.ShadowMaterial({ opacity: 0.28 })
       );
       shadowFloor.rotation.x = -Math.PI / 2;
-      shadowFloor.position.y = -3.1;
+      shadowFloor.position.y = -3.099;
       shadowFloor.receiveShadow = true;
       scene.add(shadowFloor);
 
-      // Soft contact shadow canvas
       function makeContactShadowTex() {
         const c = document.createElement('canvas');
         c.width = 256;
         c.height = 256;
         const ctx = c.getContext('2d');
         const g = ctx.createRadialGradient(128, 128, 10, 128, 128, 124);
-        g.addColorStop(0, 'rgba(12, 15, 20, 0.42)');
-        g.addColorStop(0.45, 'rgba(12, 15, 20, 0.18)');
-        g.addColorStop(1, 'rgba(12, 15, 20, 0)');
+        g.addColorStop(0, 'rgba(10, 13, 18, 0.46)');
+        g.addColorStop(0.45, 'rgba(10, 13, 18, 0.18)');
+        g.addColorStop(1, 'rgba(10, 13, 18, 0)');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 256, 256);
         const tex = new THREE.CanvasTexture(c);
@@ -1128,14 +1435,14 @@
       }
 
       const contactShadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.8, 2.8),
+        new THREE.PlaneGeometry(2.6, 2.6),
         new THREE.MeshBasicMaterial({ map: makeContactShadowTex(), transparent: true, depthWrite: false })
       );
       contactShadow.rotation.x = -Math.PI / 2;
-      contactShadow.position.y = -3.098;
+      contactShadow.position.y = -3.097;
       scene.add(contactShadow);
 
-      // ================= PROCEDURAL PBR TEXTURES =================
+      // ================= PROCEDURAL PBR TEXTURES & MATERIALS =================
       function makePowderTextures() {
         const bumpC = document.createElement('canvas');
         bumpC.width = 256;
@@ -1143,7 +1450,7 @@
         const bctx = bumpC.getContext('2d');
         const img = bctx.createImageData(256, 256);
         for (let i = 0; i < img.data.length; i += 4) {
-          const v = 115 + Math.floor(Math.random() * 26);
+          const v = 114 + Math.floor(Math.random() * 28);
           img.data[i] = v;
           img.data[i + 1] = v;
           img.data[i + 2] = v;
@@ -1172,14 +1479,13 @@
         rctx.fillStyle = '#484848';
         rctx.fillRect(0, 0, 256, 256);
 
-        // Zinc spangle crystals
         for (let i = 0; i < 420; i++) {
           const x = Math.random() * 256;
           const y = Math.random() * 256;
           const rad = 4 + Math.random() * 14;
           const sides = 4 + Math.floor(Math.random() * 3);
           const shade = 178 + Math.floor(Math.random() * 54);
-          const rShade = 42 + Math.floor(Math.random() * 72);
+          const rShade = 40 + Math.floor(Math.random() * 72);
 
           cctx.beginPath();
           rctx.beginPath();
@@ -1216,18 +1522,20 @@
       const galvMaps = makeGalvTextures();
 
       const finishes = {
-        ral7016: { color: 0x3b424a, metalness: 0.42, roughness: 0.46, env: 1.05, label: 'RAL 7016 антрацит', galv: false },
-        ral9005: { color: 0x171a1f, metalness: 0.38, roughness: 0.40, env: 1.1, label: 'RAL 9005 чёрный', galv: false },
-        galv: { color: 0xd0d7de, metalness: 0.86, roughness: 0.30, env: 1.35, label: 'Горячее цинкование', galv: true }
+        ral7016: { color: 0x3b424a, metalness: 0.44, roughness: 0.44, clearcoat: 0.28, clearcoatRoughness: 0.34, env: 1.1, label: 'RAL 7016 антрацит', galv: false },
+        ral9005: { color: 0x171a1f, metalness: 0.40, roughness: 0.38, clearcoat: 0.30, clearcoatRoughness: 0.30, env: 1.15, label: 'RAL 9005 чёрный', galv: false },
+        galv: { color: 0xd0d7de, metalness: 0.88, roughness: 0.28, clearcoat: 0.12, clearcoatRoughness: 0.22, env: 1.4, label: 'Горячее цинкование', galv: true }
       };
 
-      const poleMat = new THREE.MeshStandardMaterial({
+      const poleMat = new THREE.MeshPhysicalMaterial({
         color: finishes.ral7016.color,
         metalness: finishes.ral7016.metalness,
         roughness: finishes.ral7016.roughness,
+        clearcoat: finishes.ral7016.clearcoat,
+        clearcoatRoughness: finishes.ral7016.clearcoatRoughness,
         bumpMap: powderBumpTex,
         bumpScale: 0.004,
-        envMapIntensity: 1.05
+        envMapIntensity: 1.1
       });
 
       const poleFlatMat = poleMat.clone();
@@ -1235,9 +1543,19 @@
 
       const steelMat = new THREE.MeshStandardMaterial({
         color: 0xd7dde4,
-        metalness: 0.9,
-        roughness: 0.22,
-        envMapIntensity: 1.3
+        metalness: 0.92,
+        roughness: 0.20,
+        envMapIntensity: 1.35
+      });
+
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        metalness: 0.0,
+        roughness: 0.08,
+        transmission: 0.72,
+        transparent: true,
+        opacity: 0.55,
+        ior: 1.48
       });
 
       const gasketMat = new THREE.MeshStandardMaterial({
@@ -1249,17 +1567,19 @@
       const ledMat = new THREE.MeshStandardMaterial({
         color: 0xfff9ec,
         emissive: 0xffe4ad,
-        emissiveIntensity: 1.1,
-        roughness: 0.18,
+        emissiveIntensity: 1.0,
+        roughness: 0.16,
         metalness: 0.1
       });
 
-      const parkGlobeMat = new THREE.MeshStandardMaterial({
-        color: 0xf9f6ee,
+      const parkGlobeMat = new THREE.MeshPhysicalMaterial({
+        color: 0xfbf8f1,
         emissive: 0xffd79a,
-        emissiveIntensity: 0.75,
-        roughness: 0.28,
-        metalness: 0.05
+        emissiveIntensity: 0.65,
+        roughness: 0.24,
+        metalness: 0.02,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.18
       });
 
       function applyFinish(key) {
@@ -1268,6 +1588,8 @@
           m.color.setHex(f.color);
           m.metalness = f.metalness;
           m.roughness = f.roughness;
+          m.clearcoat = f.clearcoat;
+          m.clearcoatRoughness = f.clearcoatRoughness;
           m.envMapIntensity = f.env;
           if (f.galv) {
             m.map = galvMaps.colorTex;
@@ -1282,18 +1604,34 @@
         });
       }
 
-      // Volumetric light cone texture
+      // Volumetric light cone + Halo Glow Sprite
       function makeBeamTex() {
         const c = document.createElement('canvas');
         c.width = 64;
         c.height = 256;
         const ctx = c.getContext('2d');
         const g = ctx.createLinearGradient(0, 0, 0, 256);
-        g.addColorStop(0, 'rgba(255, 242, 208, 0.34)');
+        g.addColorStop(0, 'rgba(255, 242, 208, 0.36)');
         g.addColorStop(0.55, 'rgba(255, 242, 208, 0.09)');
         g.addColorStop(1, 'rgba(255, 242, 208, 0)');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 64, 256);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function makeGlowTex() {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+        g.addColorStop(0, 'rgba(255, 232, 180, 0.85)');
+        g.addColorStop(0.35, 'rgba(255, 220, 155, 0.28)');
+        g.addColorStop(1, 'rgba(255, 220, 155, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
         const tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace;
         return tex;
@@ -1308,10 +1646,17 @@
         side: THREE.DoubleSide
       });
 
+      const glowMat = new THREE.SpriteMaterial({
+        map: makeGlowTex(),
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
       // ================= MODEL 1: ОГК-9 =================
       const ogkGroup = new THREE.Group();
 
-      // 1) Rounded square flange with 4 mounting holes
       function createFlangeGeo() {
         const s = 0.42;
         const r = 0.07;
@@ -1343,7 +1688,6 @@
       flange.receiveShadow = true;
       ogkGroup.add(flange);
 
-      // 4 Anchor Bolts (stud + washer + double hex nut)
       [[-0.29, -0.29], [0.29, -0.29], [-0.29, 0.29], [0.29, 0.29]].forEach(([bx, bz]) => {
         const boltGroup = new THREE.Group();
         boltGroup.position.set(bx, -3.025, bz);
@@ -1359,7 +1703,6 @@
         ogkGroup.add(boltGroup);
       });
 
-      // 4 Triangular Gusset Ribs (косынки усиления)
       function createGussetGeo() {
         const gShape = new THREE.Shape();
         gShape.moveTo(0.20, 0);
@@ -1380,18 +1723,18 @@
         ogkGroup.add(rib);
       });
 
-      // 2) Octagonal Tapered Shaft (bottom y = -3.05, top y = +2.70)
+      // Octagonal Tapered Shaft
       const shaftH = 5.75;
       const shaftRBottom = 0.225;
       const shaftRTop = 0.088;
       const shaft = new THREE.Mesh(new THREE.CylinderGeometry(shaftRTop, shaftRBottom, shaftH, 8, 1, false), poleFlatMat);
       shaft.position.y = -0.175;
-      shaft.rotation.y = Math.PI / 8; // align flat face strictly toward +Z
+      shaft.rotation.y = Math.PI / 8;
       shaft.castShadow = true;
       shaft.receiveShadow = true;
       ogkGroup.add(shaft);
 
-      // Flush Service Hatch aligned exactly with the tapered +Z flat face
+      // Flush Service Hatch
       const hatchY = -1.85;
       const tHatch = (hatchY - (-3.05)) / shaftH;
       const rAtHatch = shaftRBottom + (shaftRTop - shaftRBottom) * tHatch;
@@ -1411,13 +1754,12 @@
       hatchGroup.add(hatchBezel, hatchGasket, hatchDoor, hatchLock);
       ogkGroup.add(hatchGroup);
 
-      // 3) Top Cap Collar + Curved Console Arm + Strut + Sculpted LED Luminaire
+      // Top Collar + Console + Exact Brace Strut
       const topCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.18, 16), poleMat);
       topCollar.position.y = 2.66;
       topCollar.castShadow = true;
       ogkGroup.add(topCollar);
 
-      // Set screws on top collar
       [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => {
         const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 6), steelMat);
         sc.rotation.z = Math.PI / 2;
@@ -1432,17 +1774,18 @@
         new THREE.Vector3(0.55, 3.24, 0),
         new THREE.Vector3(1.06, 3.24, 0)
       );
-      const armMesh = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 24, 0.044, 14, false), poleMat);
+      const armMesh = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 28, 0.044, 14, false), poleMat);
       armMesh.castShadow = true;
       ogkGroup.add(armMesh);
 
-      // Diagonal brace strut
-      const braceCurve = new THREE.LineCurve3(new THREE.Vector3(0.05, 2.42, 0), new THREE.Vector3(0.62, 3.16, 0));
+      // Brace strut anchored strictly inside shaft & armCurve
+      const armAttachPt = armCurve.getPoint(0.46);
+      const braceCurve = new THREE.LineCurve3(new THREE.Vector3(0.05, 2.40, 0), armAttachPt);
       const braceMesh = new THREE.Mesh(new THREE.TubeGeometry(braceCurve, 8, 0.02, 10, false), poleMat);
       braceMesh.castShadow = true;
       ogkGroup.add(braceMesh);
 
-      // Sculpted LED Luminaire Head
+      // Detailed LED Luminaire Head
       const lumGroup = new THREE.Group();
       lumGroup.position.set(1.04, 3.24, 0);
       lumGroup.rotation.z = -0.06;
@@ -1452,14 +1795,13 @@
       lumCoupler.position.set(0.04, 0, 0);
       lumGroup.add(lumCoupler);
 
-      // Main aerodynamic die-cast body
       const bodyShape = new THREE.Shape();
-      bodyShape.moveTo(0.08, -0.04);
-      bodyShape.lineTo(0.58, -0.045);
-      bodyShape.lineTo(0.64, -0.01);
-      bodyShape.lineTo(0.60, 0.045);
-      bodyShape.lineTo(0.12, 0.06);
-      bodyShape.lineTo(0.08, 0.03);
+      bodyShape.moveTo(0.08, -0.042);
+      bodyShape.lineTo(0.60, -0.046);
+      bodyShape.lineTo(0.66, -0.01);
+      bodyShape.lineTo(0.62, 0.046);
+      bodyShape.lineTo(0.12, 0.062);
+      bodyShape.lineTo(0.08, 0.032);
       bodyShape.closePath();
 
       const lumBodyGeo = new THREE.ExtrudeGeometry(bodyShape, { depth: 0.28, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 2 });
@@ -1468,40 +1810,54 @@
       lumBody.castShadow = true;
       lumGroup.add(lumBody);
 
-      // 8 Cooling Heatsink Fins on top
-      for (let f = 0; f < 8; f++) {
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.018, 0.008), poleMat);
-        fin.position.set(0.35, 0.064, -0.105 + f * 0.03);
+      // 10 Heatsink Fins + Side Latches
+      for (let f = 0; f < 10; f++) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.018, 0.007), poleMat);
+        fin.position.set(0.36, 0.065, -0.112 + f * 0.025);
         lumGroup.add(fin);
       }
 
-      // Recessed Optical Bay + 8 LED Lenses (2x4)
-      const optFrame = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.015, 0.22), gasketMat);
-      optFrame.position.set(0.35, -0.048, 0);
+      [-0.148, 0.148].forEach((lz) => {
+        const latch = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.028, 0.016), steelMat);
+        latch.position.set(0.35, -0.01, lz);
+        lumGroup.add(latch);
+      });
+
+      // Recessed Optical Bay + 12 LED Lenses (2x6) + Protective Glass
+      const optFrame = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.014, 0.22), gasketMat);
+      optFrame.position.set(0.36, -0.048, 0);
       lumGroup.add(optFrame);
 
-      for (let ix = 0; ix < 4; ix++) {
+      for (let ix = 0; ix < 6; ix++) {
         for (let iz = 0; iz < 2; iz++) {
-          const lens = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 8), ledMat);
-          lens.scale.set(1.2, 0.45, 1.2);
-          lens.position.set(0.20 + ix * 0.10, -0.056, -0.05 + iz * 0.10);
+          const lens = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 8), ledMat);
+          lens.scale.set(1.15, 0.45, 1.15);
+          lens.position.set(0.185 + ix * 0.07, -0.056, -0.05 + iz * 0.10);
           lumGroup.add(lens);
         }
       }
 
-      // Volumetric light cone for night mode
-      const ogkBeam = new THREE.Mesh(new THREE.ConeGeometry(2.1, 6.2, 32, 1, true), beamMat);
-      ogkBeam.position.set(0.36, -3.15, 0);
+      const optGlass = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.006, 0.20), glassMat);
+      optGlass.position.set(0.36, -0.062, 0);
+      lumGroup.add(optGlass);
+
+      const ogkGlow = new THREE.Sprite(glowMat);
+      ogkGlow.scale.set(1.5, 1.5, 1);
+      ogkGlow.position.set(0.36, -0.1, 0);
+      lumGroup.add(ogkGlow);
+
+      const ogkBeam = new THREE.Mesh(new THREE.ConeGeometry(2.15, 6.2, 32, 1, true), beamMat);
+      ogkBeam.position.set(0.36, -3.16, 0);
       lumGroup.add(ogkBeam);
 
       ogkGroup.add(lumGroup);
       scene.add(ogkGroup);
 
-      // ================= MODEL 2: ПД-4 (PARK POLE) =================
+      // ================= MODEL 2: ПД-4 (ZERO FLOATING PARTS!) =================
       const pd4Group = new THREE.Group();
       pd4Group.visible = false;
 
-      // 1) Turned Cast-Iron Pedestal via LatheGeometry (y = -3.1 to -1.35)
+      // 1) Turned Cast-Iron Pedestal (y = -3.1 to -1.30)
       const pedPts = [
         new THREE.Vector2(0.0, -3.1),
         new THREE.Vector2(0.42, -3.1),
@@ -1513,102 +1869,159 @@
         new THREE.Vector2(0.29, -1.52),
         new THREE.Vector2(0.26, -1.42),
         new THREE.Vector2(0.18, -1.35),
-        new THREE.Vector2(0.145, -1.30)
+        new THREE.Vector2(0.142, -1.30)
       ];
-      const pedGeo = new THREE.LatheGeometry(pedPts, 28);
-      const pedMesh = new THREE.Mesh(pedGeo, poleMat);
+      const pedMesh = new THREE.Mesh(new THREE.LatheGeometry(pedPts, 32), poleMat);
       pedMesh.castShadow = true;
       pedMesh.receiveShadow = true;
       pd4Group.add(pedMesh);
 
-      // 12 Tapered Vertical Flutes (каннелюры) around pedestal
+      // 11 Tapered Flutes (skipping i === 0 on +Z so service door sits cleanly in a recessed bay)
       const fluteSlope = Math.atan2(0.29 - 0.24, 1.14);
-      for (let i = 0; i < 12; i++) {
+      for (let i = 1; i < 12; i++) {
         const ang = (i / 12) * Math.PI * 2;
         const flutePivot = new THREE.Group();
         flutePivot.rotation.y = ang;
-        const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.026, 1.04, 10), poleMat);
-        flute.position.set(0, -2.19, 0.265);
+        const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.025, 1.04, 10), poleMat);
+        flute.position.set(0, -2.19, 0.262);
         flute.rotation.x = -fluteSlope;
         flutePivot.add(flute);
         pd4Group.add(flutePivot);
       }
 
-      // Decorative service door on pedestal
-      const pdDoor = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.03), poleMat);
-      pdDoor.position.set(0, -2.15, 0.275);
-      pdDoor.rotation.x = -fluteSlope;
-      pd4Group.add(pdDoor);
+      // Service Door + Frame + Lock cleanly mounted on +Z pedestal bay
+      const pdDoorGroup = new THREE.Group();
+      pdDoorGroup.position.set(0, -2.16, 0.268);
+      pdDoorGroup.rotation.x = -fluteSlope;
+      const pdDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.36, 0.022), poleMat);
+      const pdDoorPanel = new THREE.Mesh(new THREE.BoxGeometry(0.118, 0.33, 0.028), poleMat);
+      const pdDoorLock = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.032, 6), steelMat);
+      pdDoorLock.rotation.x = Math.PI / 2;
+      pdDoorLock.position.set(0, 0.11, 0.004);
+      pdDoorGroup.add(pdDoorFrame, pdDoorPanel, pdDoorLock);
+      pd4Group.add(pdDoorGroup);
 
-      // 2) Tubular Column + Decorative Rings
-      const pdShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.135, 3.55, 24), poleMat);
-      pdShaft.position.y = 0.46;
+      // 2) Tapered Tubular Column (y = -1.315 to +2.235) + Exact-Fit Decorative Rings
+      const pdShaftH = 3.55;
+      const pdRBot = 0.135;
+      const pdRTop = 0.078;
+      const pdShaft = new THREE.Mesh(new THREE.CylinderGeometry(pdRTop, pdRBot, pdShaftH, 28), poleMat);
+      pdShaft.position.y = 0.46; // bottom = -1.315, top = 2.235
       pdShaft.castShadow = true;
       pdShaft.receiveShadow = true;
       pd4Group.add(pdShaft);
 
       [-0.2, 1.45].forEach((ry) => {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.022, 12, 24), poleMat);
+        const t = (ry - (-1.315)) / pdShaftH;
+        const rAtY = pdRBot + (pdRTop - pdRBot) * t;
+        const collar = new THREE.Mesh(new THREE.CylinderGeometry(rAtY + 0.014, rAtY + 0.014, 0.055, 24), poleMat);
+        collar.position.y = ry;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(rAtY + 0.004, 0.020, 14, 28), poleMat);
         ring.rotation.x = Math.PI / 2;
         ring.position.y = ry;
-        pd4Group.add(ring);
+        pd4Group.add(collar, ring);
       });
 
-      // 3) Central Splitter & Finial Spire
-      const splitter = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.26, 20), poleMat);
-      splitter.position.y = 2.24;
-      pd4Group.add(splitter);
+      // 3) Central Cast-Iron Splitter Hub & Finial Spire
+      const hubPts = [
+        new THREE.Vector2(0.0, 2.08),
+        new THREE.Vector2(0.115, 2.08),
+        new THREE.Vector2(0.13, 2.15),
+        new THREE.Vector2(0.108, 2.26),
+        new THREE.Vector2(0.125, 2.34),
+        new THREE.Vector2(0.085, 2.42),
+        new THREE.Vector2(0.0, 2.42)
+      ];
+      const hubMesh = new THREE.Mesh(new THREE.LatheGeometry(hubPts, 24), poleMat);
+      hubMesh.castShadow = true;
+      pd4Group.add(hubMesh);
 
-      const finial = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.34, 16), poleMat);
-      finial.position.y = 2.54;
+      const finial = new THREE.Mesh(new THREE.ConeGeometry(0.062, 0.34, 20), poleMat);
+      finial.position.y = 2.58;
       pd4Group.add(finial);
 
-      // 4) Twin S-Curved Arms + Lanterns at ends
+      // 4) Twin S-Curved Arms + Forged Scroll Braces + Suspended Lanterns (0 Floating Parts!)
       [-1, 1].forEach((dir) => {
         const sCurve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(dir * 0.06, 2.22, 0),
-          new THREE.Vector3(dir * 0.28, 2.48, 0),
-          new THREE.Vector3(dir * 0.56, 2.52, 0),
-          new THREE.Vector3(dir * 0.78, 2.34, 0)
+          new THREE.Vector3(dir * 0.05, 2.24, 0),
+          new THREE.Vector3(dir * 0.30, 2.66, 0),
+          new THREE.Vector3(dir * 0.64, 2.74, 0),
+          new THREE.Vector3(dir * 0.78, 2.48, 0)
         ]);
-        const arm = new THREE.Mesh(new THREE.TubeGeometry(sCurve, 24, 0.032, 12, false), poleMat);
+        const arm = new THREE.Mesh(new THREE.TubeGeometry(sCurve, 28, 0.032, 14, false), poleMat);
         arm.castShadow = true;
         pd4Group.add(arm);
 
-        // Decorative volute ring under arm
-        const volute = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.015, 10, 20), poleMat);
-        volute.position.set(dir * 0.24, 2.15, 0);
-        pd4Group.add(volute);
+        // Forged S-brace strictly anchored inside shaft (dir*0.06, 1.92) & arm curve (sCurve.getPoint(0.40))
+        const braceEnd = sCurve.getPoint(0.40);
+        const scrollCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(dir * 0.06, 1.92, 0),
+          new THREE.Vector3(dir * 0.24, 2.02, 0),
+          new THREE.Vector3(dir * 0.26, 2.34, 0),
+          braceEnd
+        ]);
+        const scrollBrace = new THREE.Mesh(new THREE.TubeGeometry(scrollCurve, 22, 0.017, 10, false), poleMat);
+        scrollBrace.castShadow = true;
+        pd4Group.add(scrollBrace);
 
-        // Lantern assembly strictly attached to arm tip (dir * 0.78, 2.34)
+        // Suspended Park Lantern strictly mounted at arm tip (dir * 0.78, 2.48, 0)
         const lantGroup = new THREE.Group();
-        lantGroup.position.set(dir * 0.78, 2.34, 0);
+        lantGroup.position.set(dir * 0.78, 2.48, 0);
 
-        const capTop = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.14, 24), poleMat);
-        capTop.position.y = 0.06;
-        capTop.castShadow = true;
-        lantGroup.add(capTop);
+        // Threaded suspension collar gripping arm tip
+        const suspCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.064, 0.075, 16), poleMat);
+        suspCollar.position.y = -0.01;
+        lantGroup.add(suspCollar);
 
-        const capBall = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), poleMat);
-        capBall.position.y = 0.15;
-        lantGroup.add(capBall);
-
-        // Opal tulip diffuser via LatheGeometry
-        const diffPts = [
-          new THREE.Vector2(0.08, -0.30),
-          new THREE.Vector2(0.14, -0.22),
-          new THREE.Vector2(0.165, -0.08),
-          new THREE.Vector2(0.175, -0.01)
+        // Stepped Cast Reflector Hood (y = -0.04 to -0.16)
+        const hoodPts = [
+          new THREE.Vector2(0.05, -0.04),
+          new THREE.Vector2(0.095, -0.06),
+          new THREE.Vector2(0.21, -0.13),
+          new THREE.Vector2(0.21, -0.16),
+          new THREE.Vector2(0.165, -0.16)
         ];
-        const diff = new THREE.Mesh(new THREE.LatheGeometry(diffPts, 24), parkGlobeMat);
-        lantGroup.add(diff);
+        const hoodMesh = new THREE.Mesh(new THREE.LatheGeometry(hoodPts, 24), poleMat);
+        hoodMesh.castShadow = true;
+        lantGroup.add(hoodMesh);
 
-        const bottomCup = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.04, 0.07, 16), poleMat);
-        bottomCup.position.y = -0.335;
-        lantGroup.add(bottomCup);
+        // Opal Tulip Diffuser (y = -0.15 to -0.44)
+        const diffPts = [
+          new THREE.Vector2(0.088, -0.44),
+          new THREE.Vector2(0.145, -0.34),
+          new THREE.Vector2(0.17, -0.22),
+          new THREE.Vector2(0.168, -0.15)
+        ];
+        const diffMesh = new THREE.Mesh(new THREE.LatheGeometry(diffPts, 24), parkGlobeMat);
+        lantGroup.add(diffMesh);
+
+        // 4 Protective Cage Ribs joining hood rim to bottom cup
+        for (let r = 0; r < 4; r++) {
+          const ra = (r / 4) * Math.PI * 2 + Math.PI / 4;
+          const ribCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(Math.cos(ra) * 0.195, -0.15, Math.sin(ra) * 0.195),
+            new THREE.Vector3(Math.cos(ra) * 0.185, -0.30, Math.sin(ra) * 0.185),
+            new THREE.Vector3(Math.cos(ra) * 0.095, -0.445, Math.sin(ra) * 0.095)
+          ]);
+          const cageRib = new THREE.Mesh(new THREE.TubeGeometry(ribCurve, 10, 0.008, 6, false), poleMat);
+          lantGroup.add(cageRib);
+        }
+
+        // Bottom Cast Cup & Finial Tip (y = -0.44 to -0.55)
+        const bottomCup = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.045, 0.075, 20), poleMat);
+        bottomCup.position.y = -0.475;
+        const bottomTip = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.06, 12), poleMat);
+        bottomTip.rotation.x = Math.PI;
+        bottomTip.position.y = -0.535;
+        lantGroup.add(bottomCup, bottomTip);
+
+        const pdGlow = new THREE.Sprite(glowMat);
+        pdGlow.scale.set(1.45, 1.45, 1);
+        pdGlow.position.set(0, -0.29, 0);
+        lantGroup.add(pdGlow);
 
         const pdBeam = new THREE.Mesh(new THREE.ConeGeometry(1.75, 5.2, 28, 1, true), beamMat);
-        pdBeam.position.set(0, -2.75, 0);
+        pdBeam.position.set(0, -2.85, 0);
         lantGroup.add(pdBeam);
 
         pd4Group.add(lantGroup);
@@ -1625,20 +2038,20 @@
           mat: 'Сталь 09Г2С · 4 мм',
           mass: '128 кг',
           anchors: [
-            new THREE.Vector3(1.26, 3.24, 0),
+            new THREE.Vector3(1.36, 3.22, 0),
             new THREE.Vector3(0, -1.85, 0.19),
             new THREE.Vector3(0.32, -3.02, 0.32)
           ],
           focus: {
-            1: { y: 2.85, r: 4.8 },
-            2: { y: -1.4, r: 5.0 },
-            3: { y: -2.85, r: 3.6 }
+            1: { y: 2.88, r: 4.6 },
+            2: { y: -1.45, r: 5.0 },
+            3: { y: -2.82, r: 3.6 }
           },
           nodes: {
             1: {
               label: 'Консоль и LED-светильник',
               title: 'Консольный кронштейн и LED-светильник',
-              desc: 'Изогнутая трубчатая консоль с подкосом и литым алюминиевым светильником с радиатором охлаждения (120 Вт, IP67).'
+              desc: 'Изогнутая трубчатая консоль с подкосом и литым алюминиевым светильником (10 рёбер радиатора, 12 линз, IP67).'
             },
             2: {
               label: 'Ствол и ревизионный лючок',
@@ -1659,20 +2072,20 @@
           mat: 'Сталь + чугунная тумба',
           mass: '164 кг',
           anchors: [
-            new THREE.Vector3(0.78, 2.22, 0),
+            new THREE.Vector3(0.78, 2.25, 0),
             new THREE.Vector3(0, 0.55, 0.12),
-            new THREE.Vector3(0, -2.25, 0.28)
+            new THREE.Vector3(0, -2.20, 0.28)
           ],
           focus: {
-            1: { y: 2.25, r: 4.5 },
+            1: { y: 2.25, r: 4.3 },
             2: { y: 0.4, r: 5.5 },
-            3: { y: -2.25, r: 4.0 }
+            3: { y: -2.20, r: 4.0 }
           },
           nodes: {
             1: {
               label: 'Сдвоенные парковые фонари',
-              title: 'Кронштейны и опаловые плафоны',
-              desc: 'Два S-образных кронштейна с волютами и подвесными плафонами 3000K с защитным алюминиевым отражателем.'
+              title: 'Кронштейны и подвесные плафоны',
+              desc: 'Два S-образных кронштейна с коваными подкосами и подвесными фонарями с защитной оправой и опаловым плафоном 3000K.'
             },
             2: {
               label: 'Трубчатый ствол и муфты',
@@ -1682,7 +2095,7 @@
             3: {
               label: 'Каннелированная тумба',
               title: 'Чугунная тумба с каннелюрами',
-              desc: 'Профилированное основание с 12 рельефными каннелюрами и скрытым лючком для подключения питающего кабеля.'
+              desc: 'Профилированное основание с рельефными каннелюрами и ревизионной дверцей в нише для подключения кабеля.'
             }
           }
         }
@@ -1711,38 +2124,63 @@
         document.querySelectorAll('.callout-label').forEach((el) => {
           el.classList.toggle('active', Number(el.dataset.node) === activeNode);
         });
+        document.querySelectorAll('[data-mob-node]').forEach((el) => {
+          el.classList.toggle('active', Number(el.dataset.mobNode) === activeNode);
+        });
       }
 
-      // ================= CAMERA RIG & CONTROLS =================
-      let theta = 0.56;
+      // ================= CAMERA RIG & SMOOTH INTRO FLY-IN =================
+      const isMobileInit = window.innerWidth <= 640;
+      let theta = 0.16;
       let phi = 1.38;
-      let radius = 12.6;
-      let lookY = 0.26;
+      let radius = isMobileInit ? 15.6 : 15.0;
+      let lookY = isMobileInit ? 0.08 : 0.26;
 
-      let targetTheta = theta;
-      let targetPhi = phi;
-      let targetRadius = radius;
-      let targetLookY = lookY;
+      let targetTheta = 0.56;
+      let targetPhi = 1.38;
+      let targetRadius = isMobileInit ? 13.6 : 12.6;
+      let targetLookY = isMobileInit ? 0.05 : 0.26;
+
       let autoRotate = true;
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
+      let pinchDist = 0;
 
       function resetCamera() {
+        const mob = window.innerWidth <= 640;
         targetTheta = 0.56;
         targetPhi = 1.38;
-        targetRadius = 12.6;
-        targetLookY = 0.26;
+        targetRadius = mob ? 13.6 : 12.6;
+        targetLookY = mob ? 0.05 : 0.26;
       }
 
+      // Pointer & Touch Support (Orbit + Pinch-to-Zoom)
+      const activePointers = new Map();
       canvas.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        } else if (activePointers.size === 2) {
+          dragging = false;
+          const pts = [...activePointers.values()];
+          pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
         canvas.setPointerCapture(e.pointerId);
       });
 
       canvas.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2) {
+          const pts = [...activePointers.values()];
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          targetRadius = Math.max(3.2, Math.min(17, targetRadius - (d - pinchDist) * 0.03));
+          pinchDist = d;
+          return;
+        }
         if (!dragging) return;
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
@@ -1752,27 +2190,107 @@
         targetPhi = Math.max(0.45, Math.min(1.68, targetPhi - dy * 0.0055));
       });
 
-      canvas.addEventListener('pointerup', () => { dragging = false; });
-      canvas.addEventListener('pointercancel', () => { dragging = false; });
+      function releasePointer(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchDist = 0;
+        if (activePointers.size === 0) dragging = false;
+      }
+      canvas.addEventListener('pointerup', releasePointer);
+      canvas.addEventListener('pointercancel', releasePointer);
 
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
-        targetRadius = Math.max(3.2, Math.min(16, targetRadius + e.deltaY * 0.006));
+        targetRadius = Math.max(3.2, Math.min(17, targetRadius + e.deltaY * 0.006));
       }, { passive: false });
 
-      // Model buttons
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        targetRadius = Math.max(3.2, targetRadius - 1.6);
+      });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        targetRadius = Math.min(17, targetRadius + 1.6);
+      });
+
+      // ================= SMOOTH LIGHT CROSSFADE TARGETS =================
+      const lightTargets = {
+        ambient: 0.42,
+        hemi: 0.55,
+        key: 1.9,
+        rim: 1.05,
+        keyColor: new THREE.Color(0xfff7ea),
+        rimColor: new THREE.Color(0xd4e4ff),
+        ledEmissive: 1.0,
+        parkEmissive: 0.65,
+        beamOpacity: 0,
+        glowOpacity: 0,
+        ogkSpot: 0,
+        pdSpot: 0
+      };
+
+      function updateSceneTargets() {
+        const isSunset = activeScene === 'sunset';
+        const isNight = activeScene === 'night';
+
+        stageEl.classList.toggle('sunset-mode', isSunset);
+        stageEl.classList.toggle('night-mode', isNight);
+
+        if (isSunset) {
+          lightTargets.ambient = 0.24;
+          lightTargets.hemi = 0.28;
+          lightTargets.key = 1.45;
+          lightTargets.rim = 1.85;
+          lightTargets.keyColor.setHex(0xffb870);
+          lightTargets.rimColor.setHex(0x88b4ff);
+          lightTargets.ledEmissive = 2.0;
+          lightTargets.parkEmissive = 1.55;
+          lightTargets.beamOpacity = 0.20;
+          lightTargets.glowOpacity = 0.35;
+          lightTargets.ogkSpot = activeModel === 'ogk9' ? 6 : 0;
+          lightTargets.pdSpot = activeModel === 'pd4' ? 4 : 0;
+        } else if (isNight) {
+          lightTargets.ambient = 0.10;
+          lightTargets.hemi = 0.14;
+          lightTargets.key = 0.32;
+          lightTargets.rim = 0.55;
+          lightTargets.keyColor.setHex(0xcbd9ff);
+          lightTargets.rimColor.setHex(0x88a8e6);
+          lightTargets.ledEmissive = 3.4;
+          lightTargets.parkEmissive = 2.7;
+          lightTargets.beamOpacity = 0.54;
+          lightTargets.glowOpacity = 0.72;
+          lightTargets.ogkSpot = activeModel === 'ogk9' ? 16 : 0;
+          lightTargets.pdSpot = activeModel === 'pd4' ? 11 : 0;
+        } else {
+          lightTargets.ambient = 0.42;
+          lightTargets.hemi = 0.55;
+          lightTargets.key = 1.9;
+          lightTargets.rim = 1.05;
+          lightTargets.keyColor.setHex(0xfff7ea);
+          lightTargets.rimColor.setHex(0xd4e4ff);
+          lightTargets.ledEmissive = 1.0;
+          lightTargets.parkEmissive = 0.65;
+          lightTargets.beamOpacity = 0;
+          lightTargets.glowOpacity = 0;
+          lightTargets.ogkSpot = 0;
+          lightTargets.pdSpot = 0;
+        }
+      }
+
+      // Smooth Model Transition
+      let modelScale = 1;
+      let pendingModel = null;
+
       document.querySelectorAll('[data-model]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeModel = btn.dataset.model;
-          ogkGroup.visible = activeModel === 'ogk9';
-          pd4Group.visible = activeModel === 'pd4';
+          const nextModel = btn.dataset.model;
+          if (nextModel === activeModel && !pendingModel) return;
+          activeModel = nextModel;
+          pendingModel = nextModel;
           document.querySelectorAll('[data-model]').forEach((b) => b.classList.toggle('active', b === btn));
           updateSpecPanel();
-          updateSceneMode();
+          updateSceneTargets();
         });
       });
 
-      // Finish buttons
       document.querySelectorAll('[data-finish]').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeFinish = btn.dataset.finish;
@@ -1781,41 +2299,27 @@
         });
       });
 
-      // Scene mode (Studio / Night)
-      function updateSceneMode() {
-        const isNight = activeScene === 'night';
-        stageEl.classList.toggle('night-mode', isNight);
-        ambientLight.intensity = isNight ? 0.12 : 0.42;
-        hemiLight.intensity = isNight ? 0.14 : 0.55;
-        keyLight.intensity = isNight ? 0.35 : 1.9;
-        rimLight.intensity = isNight ? 0.45 : 1.0;
-
-        ledMat.emissiveIntensity = isNight ? 3.2 : 1.1;
-        parkGlobeMat.emissiveIntensity = isNight ? 2.6 : 0.75;
-        beamMat.opacity = isNight ? 0.52 : 0;
-
-        ogkSpot.intensity = isNight && activeModel === 'ogk9' ? 14 : 0;
-        pdSpotL.intensity = isNight && activeModel === 'pd4' ? 9 : 0;
-        pdSpotR.intensity = isNight && activeModel === 'pd4' ? 9 : 0;
-      }
-
       document.querySelectorAll('[data-scene]').forEach((btn) => {
         btn.addEventListener('click', () => {
           activeScene = btn.dataset.scene;
           document.querySelectorAll('[data-scene]').forEach((b) => b.classList.toggle('active', b === btn));
-          updateSceneMode();
+          updateSceneTargets();
         });
       });
 
-      // Callout click -> select node & focus camera smoothly
+      function focusNode(nodeNum) {
+        activeNode = nodeNum;
+        updateSpecPanel();
+        const f = specsData[activeModel].focus[activeNode];
+        targetLookY = f.y;
+        targetRadius = window.innerWidth <= 640 ? f.r + 0.9 : f.r;
+      }
+
       document.querySelectorAll('.callout-label').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeNode = Number(btn.dataset.node);
-          updateSpecPanel();
-          const f = specsData[activeModel].focus[activeNode];
-          targetLookY = f.y;
-          targetRadius = f.r;
-        });
+        btn.addEventListener('click', () => focusNode(Number(btn.dataset.node)));
+      });
+      document.querySelectorAll('[data-mob-node]').forEach((btn) => {
+        btn.addEventListener('click', () => focusNode(Number(btn.dataset.mobNode)));
       });
 
       const autoRotateBtn = document.getElementById('autoRotateBtn');
@@ -1827,7 +2331,7 @@
 
       document.getElementById('resetCamBtn').addEventListener('click', resetCamera);
 
-      // ================= SVG CALLOUT PROJECTION (NO MODEL OVERLAP) =================
+      // ================= SVG CALLOUT PROJECTION =================
       const calloutSvg = document.getElementById('calloutSvg');
       const labelEls = [
         document.getElementById('lbl1'),
@@ -1864,9 +2368,8 @@
       ensureSvgNodes();
 
       function updateCallouts(w, h) {
-        if (w <= 1024) return;
+        if (window.innerWidth <= 1024) return;
         const anchors = specsData[activeModel].anchors;
-        // Safe horizontal offsets so labels sit cleanly to the right/left of the pole silhouette
         const offsets = [
           { dx: 115, dy: -22, alignRight: false },
           { dx: -120, dy: -16, alignRight: true },
@@ -1880,9 +2383,10 @@
 
           const cfg = offsets[idx];
           const midX = ax + (cfg.dx > 0 ? 36 : -36);
-          const midY = ay + cfg.dy;
-          const ex = Math.max(415, Math.min(w - 345, ax + cfg.dx));
-          const ey = Math.max(115, Math.min(h - 90, midY));
+          const ey = Math.max(115, Math.min(h - 90, ay + cfg.dy));
+          const ex = cfg.alignRight
+            ? Math.max(620, Math.min(w - 360, ax + cfg.dx))
+            : Math.max(430, Math.min(w - 545, ax + cfg.dx));
 
           const line = document.getElementById(`svgLine${idx}`);
           const ring = document.getElementById(`svgRing${idx}`);
@@ -1911,8 +2415,8 @@
 
       // ================= RESIZE & RENDER LOOP =================
       function resize() {
-        const w = stageEl.clientWidth;
-        const h = stageEl.clientHeight;
+        const w = canvasWrap.clientWidth;
+        const h = canvasWrap.clientHeight;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -1921,15 +2425,51 @@
       resize();
       updateSpecPanel();
 
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
       function animate() {
         requestAnimationFrame(animate);
-        if (autoRotate && !dragging) {
-          targetTheta += 0.0028;
+        if (autoRotate && !dragging && activePointers.size === 0) {
+          targetTheta += 0.0026;
         }
-        theta += (targetTheta - theta) * 0.085;
-        phi += (targetPhi - phi) * 0.085;
-        radius += (targetRadius - radius) * 0.085;
-        lookY += (targetLookY - lookY) * 0.085;
+        theta += (targetTheta - theta) * 0.08;
+        phi += (targetPhi - phi) * 0.08;
+        radius += (targetRadius - radius) * 0.08;
+        lookY += (targetLookY - lookY) * 0.08;
+
+        // Smooth Light Crossfade
+        const lt = 0.07;
+        ambientLight.intensity = lerp(ambientLight.intensity, lightTargets.ambient, lt);
+        hemiLight.intensity = lerp(hemiLight.intensity, lightTargets.hemi, lt);
+        keyLight.intensity = lerp(keyLight.intensity, lightTargets.key, lt);
+        rimLight.intensity = lerp(rimLight.intensity, lightTargets.rim, lt);
+        keyLight.color.lerp(lightTargets.keyColor, lt);
+        rimLight.color.lerp(lightTargets.rimColor, lt);
+        ledMat.emissiveIntensity = lerp(ledMat.emissiveIntensity, lightTargets.ledEmissive, lt);
+        parkGlobeMat.emissiveIntensity = lerp(parkGlobeMat.emissiveIntensity, lightTargets.parkEmissive, lt);
+        beamMat.opacity = lerp(beamMat.opacity, lightTargets.beamOpacity, lt);
+        glowMat.opacity = lerp(glowMat.opacity, lightTargets.glowOpacity, lt);
+        ogkSpot.intensity = lerp(ogkSpot.intensity, lightTargets.ogkSpot, lt);
+        pdSpotL.intensity = lerp(pdSpotL.intensity, lightTargets.pdSpot, lt);
+        pdSpotR.intensity = lerp(pdSpotR.intensity, lightTargets.pdSpot, lt);
+
+        // Smooth Model Swap Transition
+        if (pendingModel) {
+          modelScale = lerp(modelScale, 0.86, 0.22);
+          const curr = ogkGroup.visible ? ogkGroup : pd4Group;
+          curr.scale.set(modelScale, modelScale, modelScale);
+          if (modelScale < 0.89) {
+            ogkGroup.visible = pendingModel === 'ogk9';
+            pd4Group.visible = pendingModel === 'pd4';
+            pendingModel = null;
+          }
+        } else if (modelScale < 0.999) {
+          modelScale = lerp(modelScale, 1, 0.16);
+          const curr = ogkGroup.visible ? ogkGroup : pd4Group;
+          curr.scale.set(modelScale, modelScale, modelScale);
+        }
 
         camera.position.x = radius * Math.sin(phi) * Math.sin(theta);
         camera.position.y = lookY + radius * Math.cos(phi);
@@ -1937,11 +2477,26 @@
         camera.lookAt(0, lookY, 0);
 
         renderer.render(scene, camera);
-        updateCallouts(stageEl.clientWidth, stageEl.clientHeight);
+        updateCallouts(canvasWrap.clientWidth, canvasWrap.clientHeight);
       }
       animate();
 
-      // ================= CATALOG TABLE & CALCULATOR =================
+      // ================= SCROLL REVEAL & CATALOG =================
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('in-view');
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('in-view'));
+      }
+
       const catalogData = {
         ogk: [
           { code: 'ОГК-6', h: '6,0 м', diam: '60 / 138 мм', base: 'Фланец 300×300 мм', mass: '78 кг', price: '11 400 ₽', model: 'ogk9' },
@@ -1960,13 +2515,13 @@
       function renderTable(series) {
         specTableBody.innerHTML = catalogData[series].map((row) => `
           <tr>
-            <td><strong>${row.code}</strong></td>
-            <td>${row.h}</td>
-            <td>${row.diam}</td>
-            <td>${row.base}</td>
-            <td>${row.mass}</td>
-            <td>${row.price}</td>
-            <td style="text-align:right;">
+            <td data-label="Маркировка"><strong>${row.code}</strong></td>
+            <td data-label="Высота">${row.h}</td>
+            <td data-label="Диаметр верх / низ">${row.diam}</td>
+            <td data-label="Фланец / тумба">${row.base}</td>
+            <td data-label="Масса">${row.mass}</td>
+            <td data-label="Ориентир цены">${row.price}</td>
+            <td>
               <button type="button" class="btn-outline-sm" data-open-model="${row.model}">Открыть в 3D</button>
             </td>
           </tr>
