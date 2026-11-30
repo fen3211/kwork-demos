@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIPPO — Каталог проставок для увеличения клиренса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --header-bg: #111318;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --navy-well: #071A36;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --green-bg: #DCFCE7;
+      --green-ink: #166534;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--header-bg);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      background: var(--blue);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .search-bar {
+      display: flex;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+      background: #1E222B;
+      border: 1px solid #2D3340;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .search-select {
+      background: transparent;
+      color: #CBD5E1;
+      border: none;
+      border-right: 1px solid #2D3340;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-family: var(--font);
+    }
+
+    .search-select option {
+      background: #1E222B;
+      color: #FFFFFF;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-family: var(--font);
+    }
+
+    .search-input::placeholder {
+      color: #64748B;
+    }
+
+    .search-btn {
+      background: var(--blue);
+      color: #FFFFFF;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .search-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #2D3340;
+      background: #1B1F27;
+      font-size: 13px;
+      font-weight: 500;
+      color: #E2E8F0;
+      transition: border-color 0.2s var(--ease);
+    }
+
+    .header-pill:hover {
+      border-color: #475569;
+    }
+
+    .cart-pill {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .cart-count {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Subheader: Breadcrumbs + Brand Strip */
+    .sub-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .breadcrumbs {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .breadcrumbs strong {
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .brand-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-strip-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .brand-chip {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface);
+      transition: all 0.2s var(--ease);
+    }
+
+    .brand-chip:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .brand-chip.is-active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar Filters */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .reset-btn {
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sku-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-family: var(--font);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-left input {
+      accent-color: var(--blue);
+      width: 15px;
+      height: 15px;
+    }
+
+    .check-count {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Catalog Column */
+    .catalog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .catalog-count {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .catalog-count strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .catalog-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-select {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-family: var(--font);
+      color: var(--ink);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .view-btn {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .view-btn.is-active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .product-grid.is-list {
+      grid-template-columns: 1fr;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .product-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    .product-grid.is-list .product-card {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .card-media {
+      position: relative;
+      background: var(--navy-well);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .product-grid.is-list .card-media {
+      width: 240px;
+      flex-shrink: 0;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--green-bg);
+      color: var(--green-ink);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .lift-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(17, 19, 24, 0.78);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .card-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .card-price span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      height: 34px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 100%;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .qty-btn:hover {
+      color: var(--ink);
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .add-btn {
+      flex: 1;
+      height: 34px;
+      background: var(--blue);
+      color: #FFFFFF;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .add-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: -12px 0 32px rgba(15, 23, 42, 0.15);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cart-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      height: 44px;
+      background: var(--blue);
+      color: #FFFFFF;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .checkout-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    @media (max-width: 1200px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .product-grid.is-list .product-card {
+        flex-direction: column;
+      }
+      .product-grid.is-list .card-media {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <span>RIPPO</span>
+      </div>
+
+      <div class="search-bar">
+        <select class="search-select" id="header-axis" aria-label="Ось">
+          <option value="all">Все оси</option>
+          <option value="front">Передняя ось</option>
+          <option value="rear">Задняя ось</option>
+        </select>
+        <input class="search-input" id="header-search" type="text" placeholder="Поиск по марке, кузову или артикулу..." />
+        <button class="search-btn" id="btn-search">Найти</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-pill cart-pill" id="open-cart">
+          <span>Корзина</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sub-bar">
+    <div class="sub-inner">
+      <div class="breadcrumbs">
+        <span>Главная</span> › <span>Каталог</span> › <strong>Проставки для увеличения клиренса</strong>
+      </div>
+      <div class="brand-strip" role="group" aria-label="Быстрый выбор марки">
+        <span class="brand-strip-label">Марка авто:</span>
+        <button class="brand-chip is-active" data-brand="all">Все марки</button>
+        <button class="brand-chip" data-brand="Toyota">Toyota</button>
+        <button class="brand-chip" data-brand="Kia">Kia</button>
+        <button class="brand-chip" data-brand="Ford">Ford</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- SIDEBAR FILTERS -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span class="sidebar-title">Фильтры подбора</span>
+        <button class="reset-btn" id="reset-filters">Сбросить</button>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="sku-filter">Артикул или модель</label>
+        <input class="sku-input" id="sku-filter" type="text" placeholder="Например: RAV4 или RP-20" />
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">Высота лифта</div>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" class="lift-check" value="20" /> 20 мм (комфорт)</span>
+          <span class="check-count">3</span>
+        </label>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" class="lift-check" value="30" /> 30 мм (стандарт)</span>
+          <span class="check-count">3</span>
+        </label>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" class="lift-check" value="40" /> 40 мм (максимум)</span>
+          <span class="check-count">2</span>
+        </label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">Ось установки</div>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" class="axis-check" value="front" /> Передняя ось</span>
+          <span class="check-count">4</span>
+        </label>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" class="axis-check" value="rear" /> Задняя ось</span>
+          <span class="check-count">4</span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- CATALOG AREA -->
+    <section>
+      <div class="catalog-top">
+        <div class="catalog-count" id="catalog-count">Показано <strong>8</strong> из 8 комплектов</div>
+        <div class="catalog-controls">
+          <select class="sort-select" id="sort-select" aria-label="Сортировка">
+            <option value="default">По популярности</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="Вид списка">
+            <button class="view-btn is-active" data-layout="grid">Сетка</button>
+            <button class="view-btn" data-layout="list">Список</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- CART / QUOTE DRAWER -->
+  <div class="drawer-backdrop" id="cart-drawer">
+    <div class="drawer" role="dialog" aria-label="Корзина заказа">
+      <div class="drawer-head">
+        <span class="drawer-title">Ваш комплект заказа</span>
+        <button class="reset-btn" id="close-cart">Закрыть</button>
+      </div>
+      <div class="drawer-items" id="cart-items"></div>
+      <div class="drawer-footer">
+        <div class="total-row">
+          <span>Итого:</span>
+          <span id="cart-total">0 ₽</span>
+        </div>
+        <button class="checkout-btn" id="confirm-order">Сформировать заказ</button>
+        <div id="order-status" style="font-size: 12px; color: #166534; text-align: center; display: none;">
+          Спецификация комплекта сформирована и готова к отгрузке.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const products = [
+        { id: 1, brand: 'Toyota', title: 'Проставки передние Toyota RAV4 (XA50)', sku: 'RP-TOY-30F', axis: 'front', axisLabel: 'Передняя', lift: 30, price: 2890, stock: '18 компл.', img: './spacer-front.jpg' },
+        { id: 2, brand: 'Toyota', title: 'Проставки задние Toyota Camry (XV70)', sku: 'RP-TOY-20R', axis: 'rear', axisLabel: 'Задняя', lift: 20, price: 2450, stock: '24 компл.', img: './spacer-rear.jpg' },
+        { id: 3, brand: 'Kia', title: 'Проставки передние Kia Sportage (QL)', sku: 'RP-KIA-30F', axis: 'front', axisLabel: 'Передняя', lift: 30, price: 2690, stock: '14 компл.', img: './spacer-front.jpg' },
+        { id: 4, brand: 'Kia', title: 'Проставки задние Kia Sorento (MQ4)', sku: 'RP-KIA-40R', axis: 'rear', axisLabel: 'Задняя', lift: 40, price: 3190, stock: '9 компл.', img: './spacer-rear.jpg' },
+        { id: 5, brand: 'Ford', title: 'Проставки передние Ford Kuga II', sku: 'RP-FRD-20F', axis: 'front', axisLabel: 'Передняя', lift: 20, price: 2590, stock: '11 компл.', img: './spacer-front.jpg' },
+        { id: 6, brand: 'Ford', title: 'Проставки задние Ford Focus III', sku: 'RP-FRD-30R', axis: 'rear', axisLabel: 'Задняя', lift: 30, price: 2390, stock: '22 компл.', img: './spacer-rear.jpg' },
+        { id: 7, brand: 'Toyota', title: 'Проставки передние Toyota Land Cruiser Prado', sku: 'RP-TOY-40F', axis: 'front', axisLabel: 'Передняя', lift: 40, price: 3490, stock: '7 компл.', img: './spacer-front.jpg' },
+        { id: 8, brand: 'Kia', title: 'Проставки задние Kia Rio IV / X-Line', sku: 'RP-KIA-20R', axis: 'rear', axisLabel: 'Задняя', lift: 20, price: 2190, stock: '31 компл.', img: './spacer-rear.jpg' }
+      ];
+
+      let activeBrand = 'all';
+      let cart = {};
+      const quantities = {};
+      products.forEach((p) => { quantities[p.id] = 1; });
+
+      const grid = document.getElementById('product-grid');
+      const countEl = document.getElementById('catalog-count');
+      const headerSearch = document.getElementById('header-search');
+      const headerAxis = document.getElementById('header-axis');
+      const skuFilter = document.getElementById('sku-filter');
+      const sortSelect = document.getElementById('sort-select');
+
+      function formatPrice(val) {
+        return val.toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function renderProducts() {
+        const query = (headerSearch.value || skuFilter.value || '').trim().toLowerCase();
+        const topAxis = headerAxis.value;
+        const checkedLifts = Array.from(document.querySelectorAll('.lift-check:checked')).map((c) => Number(c.value));
+        const checkedAxes = Array.from(document.querySelectorAll('.axis-check:checked')).map((c) => c.value);
+
+        let list = products.filter((p) => {
+          if (activeBrand !== 'all' && p.brand !== activeBrand) return false;
+          if (topAxis !== 'all' && p.axis !== topAxis) return false;
+          if (checkedLifts.length && !checkedLifts.includes(p.lift)) return false;
+          if (checkedAxes.length && !checkedAxes.includes(p.axis)) return false;
+          if (query) {
+            const hay = `${p.title} ${p.sku} ${p.brand}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (sortSelect.value === 'asc') list.sort((a, b) => a.price - b.price);
+        if (sortSelect.value === 'desc') list.sort((a, b) => b.price - a.price);
+
+        countEl.innerHTML = `Показано <strong>${list.length}</strong> из ${products.length} комплектов`;
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state">По выбранным параметрам комплекты не найдены. Попробуйте сбросить фильтры.</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map((p) => `
+          <article class="product-card" data-id="${p.id}">
+            <div class="card-media">
+              <img src="${p.img}" alt="${p.title}" />
+              <span class="stock-badge">В наличии</span>
+              <span class="lift-badge">+${p.lift} мм</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${p.title}</h3>
+              <div class="card-meta">Арт: ${p.sku} · ${p.axisLabel} ось</div>
+              <div class="card-price">${formatPrice(p.price)} <span>/ комплект</span></div>
+              <div class="card-actions">
+                <div class="qty-box">
+                  <button class="qty-btn" data-qty-delta="-1" data-id="${p.id}" aria-label="Уменьшить">−</button>
+                  <span class="qty-val" id="qty-${p.id}">${quantities[p.id]}</span>
+                  <button class="qty-btn" data-qty-delta="1" data-id="${p.id}" aria-label="Увеличить">+</button>
+                </div>
+                <button class="add-btn" data-add="${p.id}">В корзину</button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function updateCartUI() {
+        let totalQty = 0;
+        let totalSum = 0;
+        const itemsEl = document.getElementById('cart-items');
+        const rows = [];
+
+        Object.keys(cart).forEach((idStr) => {
+          const id = Number(idStr);
+          const qty = cart[id];
+          if (!qty) return;
+          const prod = products.find((p) => p.id === id);
+          if (!prod) return;
+          totalQty += qty;
+          totalSum += prod.price * qty;
+          rows.push(`
+            <div class="cart-item">
+              <div>
+                <div class="cart-item-title">${prod.title}</div>
+                <div class="cart-item-sub">${qty} компл. × ${formatPrice(prod.price)}</div>
+              </div>
+              <div style="font-weight:700; white-space:nowrap;">${formatPrice(prod.price * qty)}</div>
+            </div>
+          `);
+        });
+
+        document.getElementById('cart-count').textContent = totalQty;
+        document.getElementById('cart-total').textContent = formatPrice(totalSum);
+        itemsEl.innerHTML = rows.length ? rows.join('') : '<div style="color:#64748B;">Корзина пока пуста.</div>';
+      }
+
+      grid.addEventListener('click', (e) => {
+        const qtyBtn = e.target.closest('[data-qty-delta]');
+        if (qtyBtn) {
+          const id = Number(qtyBtn.dataset.id);
+          const delta = Number(qtyBtn.dataset.qtyDelta);
+          quantities[id] = Math.max(1, quantities[id] + delta);
+          document.getElementById(`qty-${id}`).textContent = quantities[id];
+          return;
+        }
+
+        const addBtn = e.target.closest('[data-add]');
+        if (addBtn) {
+          const id = Number(addBtn.dataset.add);
+          cart[id] = (cart[id] || 0) + quantities[id];
+          updateCartUI();
+          addBtn.textContent = 'Добавлено ✓';
+          setTimeout(() => { addBtn.textContent = 'В корзину'; }, 900);
+        }
+      });
+
+      document.querySelectorAll('.brand-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeBrand = chip.dataset.brand;
+          document.querySelectorAll('.brand-chip').forEach((c) => c.classList.toggle('is-active', c === chip));
+          renderProducts();
+        });
+      });
+
+      document.querySelectorAll('.lift-check, .axis-check').forEach((el) => {
+        el.addEventListener('change', renderProducts);
+      });
+
+      [headerSearch, skuFilter].forEach((el) => el.addEventListener('input', renderProducts));
+      [headerAxis, sortSelect].forEach((el) => el.addEventListener('change', renderProducts));
+      document.getElementById('btn-search').addEventListener('click', renderProducts);
+
+      document.getElementById('reset-filters').addEventListener('click', () => {
+        activeBrand = 'all';
+        document.querySelectorAll('.brand-chip').forEach((c) => c.classList.toggle('is-active', c.dataset.brand === 'all'));
+        document.querySelectorAll('.lift-check, .axis-check').forEach((c) => { c.checked = false; });
+        headerSearch.value = '';
+        skuFilter.value = '';
+        headerAxis.value = 'all';
+        sortSelect.value = 'default';
+        renderProducts();
+      });
+
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+          grid.classList.toggle('is-list', btn.dataset.layout === 'list');
+        });
+      });
+
+      const drawer = document.getElementById('cart-drawer');
+      document.getElementById('open-cart').addEventListener('click', () => drawer.classList.add('is-open'));
+      document.getElementById('close-cart').addEventListener('click', () => drawer.classList.remove('is-open'));
+      document.getElementById('confirm-order').addEventListener('click', () => {
+        document.getElementById('order-status').style.display = 'block';
+      });
+
+      renderProducts();
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>

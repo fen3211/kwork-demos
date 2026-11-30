@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verba AI — Одностраничный сайт с AI-агентом и оплатой</title>
+  <meta name="description" content="Персональный AI-агент со встроенными скиллами и мгновенной оплатой доступа через ЮKassa, CloudPayments и Stripe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F3F4;
+      --card: #FFFFFF;
+      --ink: #1D1E22;
+      --muted: #6C6E75;
+      --serif-ink: #4A4D52;
+      --border: rgba(0, 0, 0, 0.06);
+      --chip-bg: rgba(0, 0, 0, 0.048);
+      --chip-hover: rgba(0, 0, 0, 0.085);
+      --accent: #4F6BFF;
+      --accent-soft: rgba(79, 107, 255, 0.1);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= TOP BAR ================= */
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 32px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #74EBD5 0%, #9FACE6 100%);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+      outline: none;
+    }
+
+    /* ================= HERO STAGE ================= */
+    .stage {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 32px 64px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4.2vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 42ch;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .f-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.025);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-dark:hover {
+      opacity: 0.88;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    /* ================= VERBA AI WIDGET CARD ================= */
+    .agent-card {
+      background: var(--card);
+      border-radius: 36px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      max-width: 480px;
+      width: 100%;
+      margin-left: auto;
+    }
+
+    .agent-header {
+      padding: 4px 8px 20px;
+    }
+
+    .agent-title {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .agent-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .agent-aura {
+      border-radius: 28px;
+      padding: 24px 18px 18px;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-color: #FAFAFB;
+      background-image:
+        radial-gradient(circle at 18% 82%, rgba(167, 243, 208, 0.55) 0%, rgba(167, 243, 208, 0) 48%),
+        radial-gradient(circle at 84% 78%, rgba(165, 180, 252, 0.52) 0%, rgba(165, 180, 252, 0) 48%),
+        radial-gradient(circle at 86% 24%, rgba(254, 215, 170, 0.36) 0%, rgba(254, 215, 170, 0) 42%),
+        radial-gradient(circle at 48% 90%, rgba(253, 230, 138, 0.32) 0%, rgba(253, 230, 138, 0) 45%);
+    }
+
+    .chat-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      font-size: 13.5px;
+      line-height: 1.5;
+      padding: 10px 14px;
+      border-radius: 16px;
+      max-width: 88%;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-cta-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .prompt-area {
+      margin-top: auto;
+    }
+
+    .prompt-heading {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--serif-ink);
+      margin-bottom: 14px;
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .skill-chip {
+      border: none;
+      background: var(--chip-bg);
+      backdrop-filter: blur(6px);
+      color: #36383D;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .skill-chip:hover,
+    .skill-chip:focus-visible {
+      background: var(--chip-hover);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      height: 50px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      padding: 0 20px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .chat-input::placeholder {
+      color: #8A8D93;
+    }
+
+    .chat-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .send-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .send-btn:hover,
+    .send-btn:focus-visible {
+      background: #FFFFFF;
+      transform: scale(1.04);
+      outline: none;
+    }
+
+    /* ================= PAYMENT & PLANS SECTION ================= */
+    .payment-section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 32px 72px;
+    }
+
+    .payment-card {
+      background: var(--card);
+      border-radius: 32px;
+      padding: 36px 40px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.04);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .pay-heading {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .pay-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .plans-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .plan-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid transparent;
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .plan-btn.is-active {
+      background: var(--card);
+      border-color: var(--ink);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .plan-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .plan-price {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .plan-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .gateways-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .gateways-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gw-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .gw-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .checkout-box {
+      border-radius: 24px;
+      padding: 26px;
+      background-color: #FAFAFB;
+      background-image:
+        radial-gradient(circle at 20% 85%, rgba(167, 243, 208, 0.42) 0%, rgba(167, 243, 208, 0) 55%),
+        radial-gradient(circle at 85% 20%, rgba(165, 180, 252, 0.38) 0%, rgba(165, 180, 252, 0) 55%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .checkout-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .checkout-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .checkout-total {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .checkout-total span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .checkout-total strong {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pay-submit {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .pay-submit:hover {
+      opacity: 0.88;
+    }
+
+    .pay-status {
+      font-size: 13px;
+      color: #166534;
+      background: #ECFDF5;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: none;
+    }
+
+    .pay-status.is-visible {
+      display: block;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 32px 36px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .stage,
+      .payment-card {
+        grid-template-columns: 1fr;
+      }
+      .agent-card {
+        margin: 0 auto;
+      }
+      .plans-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar,
+      .stage,
+      .payment-section {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .payment-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Verba AI</span>
+    </a>
+    <nav aria-label="Навигация">
+      <ul class="nav-links">
+        <li><a href="#agent">AI-агент</a></li>
+        <li><a href="#payment">Тарифы и оплата</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO + VERBA AI WIDGET -->
+    <section class="stage" id="agent">
+      <div class="hero-copy">
+        <span class="eyebrow">Специализированный AI-ассистент на вашем сайте</span>
+        <h1>Умный агент и оплата на одной странице.</h1>
+        <p class="hero-lead">
+          Встроенный чат-виджет работает с вашим готовым скиллом через OpenAI или Claude API,
+          мгновенно отвечает пользователям и переводит их к оплате подписки в один клик.
+        </p>
+        <div class="feature-pills">
+          <span class="f-pill">Подключение OpenAI / Claude</span>
+          <span class="f-pill">Готовые скиллы-сценарии</span>
+          <span class="f-pill">ЮKassa · CloudPayments · Stripe</span>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#payment" class="btn-dark">Оформить доступ</a>
+          <button type="button" class="btn-ghost" id="demo-focus-btn">Протестировать агента</button>
+        </div>
+      </div>
+
+      <!-- Verba AI Card -->
+      <div class="agent-card">
+        <div class="agent-header">
+          <div class="agent-title">Verba AI</div>
+          <div class="agent-sub">Ваш интеллектуальный помощник по текстам и задачам.</div>
+        </div>
+
+        <div class="agent-aura">
+          <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+
+          <div class="prompt-area">
+            <h2 class="prompt-heading" id="prompt-heading">Чем я могу помочь?</h2>
+
+            <div class="skills-row" role="group" aria-label="Быстрые сценарии агента">
+              <button type="button" class="skill-chip" data-skill="summarize">Разобрать документ</button>
+              <button type="button" class="skill-chip" data-skill="rewrite">Переписать текст</button>
+              <button type="button" class="skill-chip" data-skill="translate">Перевести</button>
+              <button type="button" class="skill-chip" data-skill="pricing">Тарифы и оплата</button>
+            </div>
+
+            <form class="input-row" id="chat-form">
+              <input type="text" class="chat-input" id="chat-input" placeholder="Спросите что-нибудь..." autocomplete="off" aria-label="Сообщение для AI-агента">
+              <button type="submit" class="send-btn" aria-label="Отправить сообщение">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT & PLANS -->
+    <section class="payment-section" id="payment" aria-labelledby="pay-title">
+      <div class="payment-card">
+        <div>
+          <h2 class="pay-heading" id="pay-title">Подключение доступа</h2>
+          <p class="pay-sub">Выберите тариф и удобный платёжный шлюз. Доступ открывается сразу после оплаты.</p>
+
+          <div class="plans-list" role="group" aria-label="Выбор тарифа">
+            <button type="button" class="plan-btn" data-plan="Старт" data-price="990">
+              <div class="plan-name">Старт</div>
+              <div class="plan-price tabular">990 ₽</div>
+              <div class="plan-desc">100 запросов в месяц и базовый скилл</div>
+            </button>
+
+            <button type="button" class="plan-btn is-active" data-plan="Профи" data-price="2 490">
+              <div class="plan-name">Профи</div>
+              <div class="plan-price tabular">2 490 ₽</div>
+              <div class="plan-desc">Безлимитный диалог и загрузка файлов</div>
+            </button>
+
+            <button type="button" class="plan-btn" data-plan="Команда" data-price="5 900">
+              <div class="plan-name">Команда</div>
+              <div class="plan-price tabular">5 900 ₽</div>
+              <div class="plan-desc">До 5 участников и приоритетный API</div>
+            </button>
+          </div>
+
+          <div class="gateways-label">Платёжная система</div>
+          <div class="gateways-row" role="group" aria-label="Платёжная система">
+            <button type="button" class="gw-btn is-active" data-gw="ЮKassa (Карта РФ / СБП)">ЮKassa (Карта / СБП)</button>
+            <button type="button" class="gw-btn" data-gw="CloudPayments">CloudPayments</button>
+            <button type="button" class="gw-btn" data-gw="Stripe (Visa / MC)">Stripe (Visa / MC)</button>
+          </div>
+        </div>
+
+        <div class="checkout-box">
+          <div class="checkout-row">
+            <span>Тариф</span>
+            <strong id="co-plan">Профи</strong>
+          </div>
+          <div class="checkout-row">
+            <span>Способ оплаты</span>
+            <strong id="co-gw">ЮKassa (Карта РФ / СБП)</strong>
+          </div>
+          <div class="checkout-row">
+            <span>Активация</span>
+            <strong>Мгновенно после оплаты</strong>
+          </div>
+
+          <div class="checkout-total">
+            <span>Итого к оплате</span>
+            <strong class="tabular" id="co-total">2 490 ₽</strong>
+          </div>
+
+          <button type="button" class="pay-submit" id="pay-submit">Перейти к оплате</button>
+          <div class="pay-status" id="pay-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Демонстрационный прототип одностраничного сайта с AI-агентом и модулем оплаты
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var RESPONSES = {
+        summarize: {
+          q: 'Разбери документ и выдели главное',
+          a: 'Готово: я сжал текст до 3 ключевых тезисов, выделил сроки, бюджет и риски. Хотите экспортировать резюме или открыть полный доступ?'
+        },
+        rewrite: {
+          q: 'Перепиши текст в деловом стиле',
+          a: 'Сделано: убрал лишние вводные слова, выровнял структуру абзацев и сохранил точный смысл вашего предложения.'
+        },
+        translate: {
+          q: 'Переведи текст на английский',
+          a: 'Перевод готов с учётом деловой терминологии и естественного тона носителя языка.'
+        },
+        pricing: {
+          q: 'Какие есть тарифы и способы оплаты?',
+          a: 'Доступны тарифы Старт (990 ₽), Профи (2 490 ₽) и Команда (5 900 ₽). Оплата работает через ЮKassa, CloudPayments и Stripe.',
+          link: true
+        }
+      };
+
+      var feed = document.getElementById('chat-feed');
+      var promptHeading = document.getElementById('prompt-heading');
+      var chatForm = document.getElementById('chat-form');
+      var chatInput = document.getElementById('chat-input');
+      var skillChips = document.querySelectorAll('.skill-chip[data-skill]');
+      var demoFocusBtn = document.getElementById('demo-focus-btn');
+
+      function appendMessage(text, isUser, showPayLink) {
+        if (promptHeading) {
+          promptHeading.style.display = 'none';
+        }
+        var div = document.createElement('div');
+        div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+        div.appendChild(document.createTextNode(text));
+
+        if (showPayLink) {
+          var br = document.createElement('br');
+          var a = document.createElement('a');
+          a.href = '#payment';
+          a.className = 'msg-cta-link';
+          a.textContent = 'Перейти к выбору тарифа ↓';
+          div.appendChild(br);
+          div.appendChild(a);
+        }
+
+        feed.appendChild(div);
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      function replyToUser(userText, presetKey) {
+        appendMessage(userText, true, false);
+        setTimeout(function () {
+          if (presetKey && RESPONSES[presetKey]) {
+            appendMessage(RESPONSES[presetKey].a, false, !!RESPONSES[presetKey].link);
+          } else {
+            appendMessage(
+              'Запрос принят в работу. В продакшене здесь вызывается ваш подключённый скилл через OpenAI или Claude API.',
+              false,
+              true
+            );
+          }
+        }, 280);
+      }
+
+      skillChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var key = chip.getAttribute('data-skill');
+          var item = RESPONSES[key];
+          if (item) {
+            replyToUser(item.q, key);
+          }
+        });
+      });
+
+      chatForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = chatInput.value.trim();
+        if (!val) return;
+        chatInput.value = '';
+        replyToUser(val, null);
+      });
+
+      demoFocusBtn.addEventListener('click', function () {
+        chatInput.focus();
+      });
+
+      // Payment checkout state
+      var payState = {
+        plan: 'Профи',
+        price: '2 490',
+        gw: 'ЮKassa (Карта РФ / СБП)'
+      };
+
+      var planBtns = document.querySelectorAll('.plan-btn[data-plan]');
+      var gwBtns = document.querySelectorAll('.gw-btn[data-gw]');
+      var elPlan = document.getElementById('co-plan');
+      var elGw = document.getElementById('co-gw');
+      var elTotal = document.getElementById('co-total');
+      var elPaySubmit = document.getElementById('pay-submit');
+      var elPayStatus = document.getElementById('pay-status');
+
+      function renderCheckout() {
+        elPlan.textContent = payState.plan;
+        elGw.textContent = payState.gw;
+        elTotal.textContent = payState.price + ' ₽';
+        elPayStatus.classList.remove('is-visible');
+      }
+
+      planBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          payState.plan = btn.getAttribute('data-plan');
+          payState.price = btn.getAttribute('data-price');
+          planBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          renderCheckout();
+        });
+      });
+
+      gwBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          payState.gw = btn.getAttribute('data-gw');
+          gwBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          renderCheckout();
+        });
+      });
+
+      elPaySubmit.addEventListener('click', function () {
+        elPayStatus.textContent = 'Счёт на ' + payState.price + ' ₽ (' + payState.plan + ') сформирован через ' + payState.gw + '.';
+        elPayStatus.classList.add('is-visible');
+      });
+
+      renderCheckout();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прогноз·ИИ — Платформа аналитики и прогнозирования событий</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #1E1F24;
+      --bg-sidebar: #0A0B0E;
+      --bg-canvas: #0D0E12;
+      --bg-card: #131419;
+      --bg-card-2: #191B22;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --ink: #F4F5F7;
+      --ink-secondary: #A1A5B2;
+      --muted: #666B7A;
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: var(--bg-outer);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Obsidian App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 1340px;
+      min-height: 830px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #14161C;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0 8px;
+      margin-bottom: 4px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-btn.active {
+      color: var(--ink);
+      background: #181A22;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .whats-new {
+      margin-top: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wn-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .wn-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .wn-list li::before {
+      content: "•";
+      color: var(--muted);
+      margin-right: 7px;
+    }
+
+    .sidebar-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 6px;
+    }
+
+    /* Main Content */
+    .main-area {
+      padding: 20px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .main-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .main-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .btn-ai-check {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ai-check:hover {
+      background: #232630;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Top 3 KPI Cards */
+    .kpi-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .delta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .delta-badge.up {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .delta-badge.down {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-num {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-sub span {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* Area Chart Card */
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chart-title {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .chart-big {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      margin-top: 4px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      background: #1B1D24;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      transform: translate(-50%, -100%);
+      white-space: nowrap;
+      transition: left 0.12s ease, top 0.12s ease;
+    }
+
+    .ct-date {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .ct-val {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .x-axis-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 28px 0 36px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .x-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .x-pill.active {
+      background: var(--ink);
+      color: #0A0B0E;
+      font-weight: 600;
+    }
+
+    /* Bottom 2-Column Split */
+    .bottom-2-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 14px;
+      flex: 1;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tabs-row {
+      display: flex;
+      gap: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .tab-link {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 0 0 8px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.14s ease;
+    }
+
+    .tab-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    /* Event Voting Cards */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .event-q {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .event-votes-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .outcome-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ob-yes {
+      background: var(--ink);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .outcome-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .vote-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.14s ease;
+    }
+
+    .vote-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .vote-btn.voted-yes {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--green);
+    }
+
+    .vote-btn.voted-no {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: var(--red);
+    }
+
+    /* Leaderboard Card */
+    .lb-header-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lb-big {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .lb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 22px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .lb-rank {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .lb-name {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .lb-bar-wrap {
+      width: 68px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .lb-bar-fill {
+      height: 100%;
+      background: var(--ink);
+      border-radius: 999px;
+    }
+
+    .lb-acc {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    /* Modal: AI Phrasing Check */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #131419;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 78px;
+      background: #0D0E12;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .modal-textarea:focus {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .ai-result-box {
+      background: #0D0E12;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-white {
+      border: none;
+      background: var(--ink);
+      color: #0A0B0E;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--ink);
+      color: #0A0B0E;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1020px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .kpi-3-grid, .bottom-2-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Навигация платформы">
+      <div class="brand-row">
+        <div class="brand">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="6" height="6" rx="1.2" fill="#F4F5F7"/>
+            <rect x="10" y="2" width="6" height="6" rx="1.2" fill="#666B7A"/>
+            <rect x="2" y="10" width="6" height="6" rx="1.2" fill="#666B7A"/>
+            <rect x="10" y="10" width="6" height="6" rx="1.2" fill="#F4F5F7"/>
+          </svg>
+          <span>Прогноз·ИИ</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="color: var(--muted);">
+          <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="eventSearch" placeholder="Поиск событий..." />
+        <span class="kbd">⌘K</span>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Платформа</div>
+        <nav class="nav-list">
+          <button type="button" class="nav-btn active" data-nav="dashboard">Аналитика</button>
+          <button type="button" class="nav-btn" data-nav="events">События и ставки</button>
+          <button type="button" class="nav-btn" data-nav="ai-check">ИИ-проверка вопроса</button>
+          <button type="button" class="nav-btn" data-nav="leaderboard">Лидерборд</button>
+        </nav>
+      </div>
+
+      <div class="whats-new">
+        <div class="wn-title">Обновления модели</div>
+        <ul class="wn-list">
+          <li>Проверка двусмысленности ИИ</li>
+          <li>Точность консенсуса +4.2%</li>
+          <li>Авто-закрытие по источникам</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-foot">
+        <button type="button" class="nav-btn" id="openAiModalSide">Создать прогноз</button>
+      </div>
+    </aside>
+
+    <!-- Main Analytical Canvas -->
+    <main class="main-area">
+      <header class="main-header">
+        <h1 class="main-title">Аналитика прогнозов</h1>
+        <button type="button" class="btn-ai-check" id="openAiModalBtn">
+          + Проверить формулировку ИИ
+        </button>
+      </header>
+
+      <!-- 3 KPI Cards -->
+      <section class="kpi-3-grid" aria-label="Ключевые показатели">
+        <div class="card">
+          <div class="kpi-top">
+            <span class="kpi-label">Активных событий</span>
+            <span class="delta-badge up tabular">↑ 8.0%</span>
+          </div>
+          <div class="kpi-val-row">
+            <span class="kpi-num tabular" id="kpiEventsCount">128</span>
+            <span class="kpi-sub"><span>+14</span> за неделю</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-top">
+            <span class="kpi-label">Точность консенсуса</span>
+            <span class="delta-badge up tabular">↑ 2.0%</span>
+          </div>
+          <div class="kpi-val-row">
+            <span class="kpi-num tabular">74%</span>
+            <span class="kpi-sub"><span>+4%</span> за неделю</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="kpi-top">
+            <span class="kpi-label">Средний горизонт</span>
+            <span class="delta-badge down tabular">↓ 4.0%</span>
+          </div>
+          <div class="kpi-val-row">
+            <span class="kpi-num tabular">14 дн.</span>
+            <span class="kpi-sub"><span>+1 дн.</span> к прошлому</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Area Chart -->
+      <section class="card chart-card" aria-label="Динамика прогнозов">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Объём прогнозов за период</div>
+            <div class="chart-big tabular">30 240</div>
+          </div>
+          <span class="delta-badge up tabular">↑ 7.5% за месяц</span>
+        </div>
+
+        <div class="chart-container" id="chartContainer">
+          <svg class="chart-svg" id="areaChartSvg" viewBox="0 0 920 185" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F4F5F7" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#F4F5F7" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Y Grid -->
+            <line x1="36" y1="20" x2="900" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+            <line x1="36" y1="60" x2="900" y2="60" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+            <line x1="36" y1="100" x2="900" y2="100" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+            <line x1="36" y1="140" x2="900" y2="140" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+            <line x1="36" y1="175" x2="900" y2="175" stroke="rgba(255,255,255,0.08)"/>
+
+            <text x="6" y="24" fill="#666B7A" font-size="10.5">40k</text>
+            <text x="6" y="64" fill="#666B7A" font-size="10.5">30k</text>
+            <text x="6" y="104" fill="#666B7A" font-size="10.5">20k</text>
+            <text x="6" y="144" fill="#666B7A" font-size="10.5">10k</text>
+            <text x="18" y="178" fill="#666B7A" font-size="10.5">0</text>
+
+            <!-- Area & Line -->
+            <path d="M 36 84 L 110 89 L 180 72 L 260 79 L 340 85 L 420 92 L 500 66 L 580 71 L 660 61 L 740 76 L 820 68 L 900 72 L 900 175 L 36 175 Z" fill="url(#areaGrad)"/>
+            <path d="M 36 84 L 110 89 L 180 72 L 260 79 L 340 85 L 420 92 L 500 66 L 580 71 L 660 61 L 740 76 L 820 68 L 900 72" fill="none" stroke="#E4E6EC" stroke-width="1.8"/>
+
+            <!-- Crosshair -->
+            <line id="crosshairLine" x1="180" y1="14" x2="180" y2="175" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+            <circle id="crosshairDot" cx="180" cy="72" r="4" fill="#F4F5F7" stroke="#0D0E12" stroke-width="1.5"/>
+          </svg>
+
+          <div class="chart-tooltip" id="chartTooltip" style="left: 26%; top: 36%;">
+            <div class="ct-date" id="ttDate">Вт, 17 фев</div>
+            <div class="ct-val tabular" id="ttVal">Прогнозов: 28 917</div>
+          </div>
+        </div>
+
+        <div class="x-axis-row" id="xAxisRow">
+          <span class="x-pill" data-idx="0">14 фев</span>
+          <span class="x-pill active" data-idx="1">17 фев</span>
+          <span class="x-pill" data-idx="2">20 фев</span>
+          <span class="x-pill" data-idx="3">25 фев</span>
+          <span class="x-pill" data-idx="4">3 мар</span>
+          <span class="x-pill" data-idx="5">9 мар</span>
+          <span class="x-pill" data-idx="6">15 мар</span>
+        </div>
+      </section>
+
+      <!-- Bottom 2-Column Split -->
+      <section class="bottom-2-grid">
+        <!-- Event Voting Cards -->
+        <div class="card">
+          <div class="section-head">
+            <span class="section-title">События и голосование</span>
+          </div>
+
+          <div class="tabs-row" id="eventFilterTabs">
+            <button type="button" class="tab-link active" data-tab="all">Активные</button>
+            <button type="button" class="tab-link" data-tab="ai">Проверено ИИ</button>
+          </div>
+
+          <div class="events-list" id="eventsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="card">
+          <div class="section-head">
+            <span class="section-title">Лидерборд аналитиков</span>
+          </div>
+
+          <div class="lb-header-stat">
+            <span class="lb-big tabular">91%</span>
+            <span class="kpi-sub"><span>+12%</span> средняя точность топ-5</span>
+          </div>
+
+          <div class="lb-list">
+            <div class="lb-row">
+              <span class="lb-rank">01</span>
+              <span class="lb-name">Александр К.</span>
+              <div class="lb-bar-wrap"><div class="lb-bar-fill" style="width: 94%;"></div></div>
+              <span class="lb-acc tabular">94%</span>
+            </div>
+            <div class="lb-row">
+              <span class="lb-rank">02</span>
+              <span class="lb-name">Мария В.</span>
+              <div class="lb-bar-wrap"><div class="lb-bar-fill" style="width: 91%;"></div></div>
+              <span class="lb-acc tabular">91%</span>
+            </div>
+            <div class="lb-row">
+              <span class="lb-rank">03</span>
+              <span class="lb-name">Дмитрий С.</span>
+              <div class="lb-bar-wrap"><div class="lb-bar-fill" style="width: 88%;"></div></div>
+              <span class="lb-acc tabular">88%</span>
+            </div>
+            <div class="lb-row">
+              <span class="lb-rank">04</span>
+              <span class="lb-name">Елена Н.</span>
+              <div class="lb-bar-wrap"><div class="lb-bar-fill" style="width: 85%;"></div></div>
+              <span class="lb-acc tabular">85%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AI Phrasing Check Modal -->
+  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title" id="aiModalTitle">ИИ-проверка формулировки события</span>
+        <button type="button" class="modal-close" id="closeAiModal" aria-label="Закрыть">×</button>
+      </div>
+
+      <textarea id="aiQuestionInput" class="modal-textarea" placeholder="Сформулируйте вопрос для прогноза с двумя исходами (Да / Нет)...">Доля электромобилей в новых продажах РФ превысит 5% по итогам 2027 года?</textarea>
+
+      <div class="ai-result-box" id="aiResultBox">
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:var(--ink-secondary);">Индекс проверяемости</span>
+          <strong style="color:var(--green);" class="tabular" id="aiScore">94 / 100</strong>
+        </div>
+        <div style="color:var(--ink-secondary);" id="aiVerdict">
+          Формулировка однозначна: указаны метрика (доля &gt; 5%), рынок (РФ) и срок (2027 год).
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ai-check" id="runAiCheckBtn">Проверить ИИ</button>
+        <button type="button" class="btn-white" id="publishEventBtn">Опубликовать событие</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Готово</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CHART_POINTS = [
+        { x: 110, y: 89, date: 'Сб, 14 фев', val: '24 180', left: '16%' },
+        { x: 180, y: 72, date: 'Вт, 17 фев', val: '28 917', left: '24%' },
+        { x: 260, y: 79, date: 'Пт, 20 фев', val: '27 420', left: '33%' },
+        { x: 420, y: 92, date: 'Ср, 25 фев', val: '23 890', left: '49%' },
+        { x: 580, y: 71, date: 'Вт, 3 мар', val: '29 410', left: '64%' },
+        { x: 740, y: 76, date: 'Пн, 9 мар', val: '28 150', left: '79%' },
+        { x: 900, y: 72, date: 'Вс, 15 мар', val: '30 240', left: '89%' }
+      ];
+
+      const state = {
+        search: '',
+        events: [
+          {
+            id: 1,
+            q: 'Ключевая ставка ЦБ снизится ниже 16% к осени 2027?',
+            yes: 64,
+            no: 36,
+            votes: 1420,
+            userVote: null,
+            aiVerified: true
+          },
+          {
+            id: 2,
+            q: 'Объём рынка ИИ-агентов в РФ удвоится за 2027 год?',
+            yes: 78,
+            no: 22,
+            votes: 984,
+            userVote: 'yes',
+            aiVerified: true
+          }
+        ]
+      };
+
+      const els = {
+        eventsList: document.getElementById('eventsList'),
+        eventSearch: document.getElementById('eventSearch'),
+        kpiEventsCount: document.getElementById('kpiEventsCount'),
+        xPills: document.querySelectorAll('.x-pill'),
+        crosshairLine: document.getElementById('crosshairLine'),
+        crosshairDot: document.getElementById('crosshairDot'),
+        chartTooltip: document.getElementById('chartTooltip'),
+        ttDate: document.getElementById('ttDate'),
+        ttVal: document.getElementById('ttVal'),
+        aiModal: document.getElementById('aiModal'),
+        aiQuestionInput: document.getElementById('aiQuestionInput'),
+        aiScore: document.getElementById('aiScore'),
+        aiVerdict: document.getElementById('aiVerdict'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2000);
+      }
+
+      function renderEvents() {
+        const qFilter = state.search.trim().toLowerCase();
+        const visible = state.events.filter(ev => !qFilter || ev.q.toLowerCase().includes(qFilter));
+        els.kpiEventsCount.textContent = String(126 + state.events.length);
+
+        els.eventsList.innerHTML = visible.map(ev => `
+          <div class="event-card">
+            <div class="event-top">
+              <div class="event-q">${ev.q}</div>
+              <span class="event-votes-count">${ev.votes.toLocaleString('ru-RU')} гол.</span>
+            </div>
+            <div class="outcome-bar" aria-hidden="true">
+              <div class="ob-yes" style="width: ${ev.yes}%;"></div>
+            </div>
+            <div class="outcome-btns">
+              <button type="button" class="vote-btn ${ev.userVote === 'yes' ? 'voted-yes' : ''}" data-vote="yes" data-id="${ev.id}">
+                <span>Да</span>
+                <strong class="tabular">${ev.yes}%</strong>
+              </button>
+              <button type="button" class="vote-btn ${ev.userVote === 'no' ? 'voted-no' : ''}" data-vote="no" data-id="${ev.id}">
+                <span>Нет</span>
+                <strong class="tabular">${ev.no}%</strong>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function setChartPoint(idx) {
+        const pt = CHART_POINTS[idx];
+        if (!pt) return;
+        els.crosshairLine.setAttribute('x1', pt.x);
+        els.crosshairLine.setAttribute('x2', pt.x);
+        els.crosshairDot.setAttribute('cx', pt.x);
+        els.crosshairDot.setAttribute('cy', pt.y);
+        els.ttDate.textContent = pt.date;
+        els.ttVal.textContent = `Прогнозов: ${pt.val}`;
+        els.chartTooltip.style.left = pt.left;
+        els.xPills.forEach(p => p.classList.toggle('active', Number(p.dataset.idx) === idx));
+      }
+
+      // Event Listeners
+      els.eventsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.vote-btn');
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        const side = btn.dataset.vote;
+        const ev = state.events.find(item => item.id === id);
+        if (!ev) return;
+
+        if (ev.userVote !== side) {
+          if (!ev.userVote) ev.votes += 1;
+          ev.userVote = side;
+          if (side === 'yes' && ev.yes < 95) { ev.yes += 1; ev.no -= 1; }
+          if (side === 'no' && ev.no < 95) { ev.no += 1; ev.yes -= 1; }
+          renderEvents();
+          showToast(`Голос «${side === 'yes' ? 'Да' : 'Нет'}» учтён`);
+        }
+      });
+
+      els.xPills.forEach(p => {
+        p.addEventListener('click', () => setChartPoint(Number(p.dataset.idx)));
+      });
+
+      els.eventSearch.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderEvents();
+      });
+
+      document.querySelectorAll('.nav-btn[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn[data-nav]').forEach(b => b.classList.toggle('active', b === btn));
+          if (btn.dataset.nav === 'ai-check') {
+            els.aiModal.classList.add('open');
+          }
+        });
+      });
+
+      document.getElementById('openAiModalBtn').addEventListener('click', () => els.aiModal.classList.add('open'));
+      document.getElementById('openAiModalSide').addEventListener('click', () => els.aiModal.classList.add('open'));
+      document.getElementById('closeAiModal').addEventListener('click', () => els.aiModal.classList.remove('open'));
+
+      document.getElementById('runAiCheckBtn').addEventListener('click', () => {
+        const txt = els.aiQuestionInput.value.trim();
+        if (txt.length < 10) {
+          els.aiScore.textContent = '35 / 100';
+          els.aiScore.style.color = 'var(--red)';
+          els.aiVerdict.textContent = 'Слишком короткий вопрос. Уточните событие и конкретный срок.';
+          return;
+        }
+        els.aiScore.textContent = '96 / 100';
+        els.aiScore.style.color = 'var(--green)';
+        els.aiVerdict.textContent = 'Формулировка готова к публикации: бинарный исход (Да / Нет), проверяемый критерий.';
+      });
+
+      document.getElementById('publishEventBtn').addEventListener('click', () => {
+        const txt = els.aiQuestionInput.value.trim();
+        if (txt.length < 10) {
+          showToast('Введите корректный вопрос');
+          return;
+        }
+        state.events.unshift({
+          id: Date.now(),
+          q: txt,
+          yes: 50,
+          no: 50,
+          votes: 1,
+          userVote: null,
+          aiVerified: true
+        });
+        if (state.events.length > 3) state.events.pop();
+        renderEvents();
+        els.aiModal.classList.remove('open');
+        showToast('Событие опубликовано в ленту');
+      });
+
+      renderEvents();
+    })();
+  </script>
+</body>
+</html>
