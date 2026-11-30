@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZZIR — Интерактивная 3D-витрина опор освещения</title>
+  <title>ZZIR — Интерактивный 3D-конфигуратор опор освещения</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --studio-bg: radial-gradient(circle at 55% 45%, #AEB3BC 0%, #828791 52%, #595E67 100%);
+      --studio-bg: radial-gradient(circle at 52% 44%, #B4BAC4 0%, #868C97 52%, #5D636E 100%);
+      --night-bg: radial-gradient(circle at 52% 38%, #202736 0%, #121620 62%, #0A0D13 100%);
       --ink-white: #FFFFFF;
-      --ink-soft: rgba(255, 255, 255, 0.78);
-      --ink-muted: rgba(255, 255, 255, 0.56);
-      --ink-dark: #16181D;
-      --glass: rgba(22, 24, 29, 0.42);
-      --glass-border: rgba(255, 255, 255, 0.24);
+      --ink-soft: rgba(255, 255, 255, 0.82);
+      --ink-muted: rgba(255, 255, 255, 0.58);
+      --ink-dark: #15181E;
+      --surface-light: #F6F7F9;
+      --border-light: #E2E5EB;
+      --glass: rgba(18, 21, 27, 0.46);
+      --glass-border: rgba(255, 255, 255, 0.22);
       --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -26,28 +29,37 @@
       padding: 0;
     }
 
-    html, body {
-      height: 100%;
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
       font-family: var(--font-body);
-      background: #595E67;
-      color: var(--ink-white);
+      background: var(--surface-light);
+      color: var(--ink-dark);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
+    /* ================= HERO 3D STAGE ================= */
     .stage {
       position: relative;
       width: 100%;
-      min-height: 100vh;
-      height: 900px;
+      height: 100vh;
+      min-height: 820px;
       background: var(--studio-bg);
+      color: var(--ink-white);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: background 0.45s ease;
     }
 
-    /* Fullscreen 3D Canvas */
+    .stage.night-mode {
+      background: var(--night-bg);
+    }
+
     #threeCanvas {
       position: absolute;
       inset: 0;
@@ -63,11 +75,71 @@
       cursor: grabbing;
     }
 
+    /* Callouts SVG & Labels */
+    .callouts-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #calloutSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .callout-label {
+      position: absolute;
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.86);
+      text-align: left;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: var(--font-body);
+      transition: color 0.16s ease, transform 0.16s ease;
+      max-width: 210px;
+    }
+
+    .callout-label:hover,
+    .callout-label.active {
+      color: #FFFFFF;
+    }
+
+    .callout-num {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+
+    .callout-label.active .callout-num {
+      opacity: 1;
+    }
+
+    .callout-name {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .callout-label.active .callout-name {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
     /* Header */
     .header {
       position: relative;
       z-index: 10;
-      padding: 24px 44px;
+      padding: 22px 44px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -80,7 +152,7 @@
 
     .nav-left {
       display: flex;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
     }
 
@@ -105,15 +177,15 @@
     .brand-mark {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.35rem;
-      letter-spacing: 0.22em;
+      font-size: 1.38rem;
+      letter-spacing: 0.24em;
       line-height: 1;
       display: block;
     }
 
     .brand-sub {
       font-size: 0.62rem;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-soft);
       margin-top: 4px;
@@ -133,76 +205,155 @@
       gap: 8px;
       background: var(--ink-white);
       color: var(--ink-dark);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       padding: 10px 18px;
       border: none;
       border-radius: 4px;
       cursor: pointer;
+      text-decoration: none;
       transition: transform 0.16s ease, background 0.16s ease;
     }
 
     .btn-white:hover {
-      background: #F1F3F5;
+      background: #EFF2F6;
       transform: translateY(-1px);
     }
 
-    /* Overlay Content */
+    /* Hero HUD */
     .hud {
       position: relative;
       z-index: 8;
       flex: 1;
-      padding: 16px 44px 36px;
+      padding: 10px 44px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
     }
 
-    .hud-top {
+    .hud-main {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 24px;
+      margin-top: 12px;
     }
 
-    .hero-copy {
-      max-width: 440px;
+    .hero-col {
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
       pointer-events: auto;
     }
 
     .hero-copy h1 {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: clamp(2.2rem, 3.6vw, 3.15rem);
-      line-height: 1.06;
+      font-size: clamp(2.1rem, 3.2vw, 2.95rem);
+      line-height: 1.07;
       letter-spacing: -0.02em;
       color: var(--ink-white);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-copy p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--ink-soft);
       line-height: 1.55;
-      max-width: 360px;
     }
 
-    /* Engineering Spec Card (Right) */
-    .spec-panel {
-      width: 310px;
+    /* Configurator Card (Left) */
+    .config-card {
       background: var(--glass);
       backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       border-radius: 8px;
-      padding: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-block {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .control-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 7px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--ink-white);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .pill-btn.active {
+      background: var(--ink-white);
+      color: var(--ink-dark);
+      border-color: var(--ink-white);
+      font-weight: 600;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    /* Spec Card (Right) */
+    .right-col {
+      width: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       pointer-events: auto;
+    }
+
+    .spec-panel {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      padding: 18px;
     }
 
     .spec-tag {
       font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
       margin-bottom: 6px;
@@ -211,13 +362,14 @@
 
     .spec-panel h3 {
       font-family: var(--font-display);
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 600;
       margin-bottom: 8px;
+      line-height: 1.3;
     }
 
     .spec-panel p {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--ink-soft);
       line-height: 1.5;
       margin-bottom: 14px;
@@ -235,6 +387,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.78rem;
+      gap: 8px;
     }
 
     .spec-row span {
@@ -244,496 +397,1259 @@
     .spec-row strong {
       color: var(--ink-white);
       font-weight: 600;
+      text-align: right;
     }
 
-    /* Bottom Control Dock */
-    .dock {
+    .cam-bar {
       display: flex;
-      align-items: flex-end;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .hud-bottom {
+      display: flex;
       justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
       pointer-events: auto;
     }
 
-    .control-group {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .scroll-hint {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .control-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+    .scroll-hint:hover {
+      color: #FFFFFF;
     }
 
-    .btn-row {
+    /* ================= CONTENT SECTIONS ================= */
+    .section {
+      padding: 84px 44px;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-head {
       display: flex;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
       flex-wrap: wrap;
     }
 
-    .pill-btn {
-      padding: 8px 14px;
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5E6675;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink-dark);
+    }
+
+    .tabs-bar {
+      display: inline-flex;
+      background: #E8EBF0;
+      padding: 4px;
+      border-radius: 6px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border: none;
       border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--ink-white);
-      font-size: 0.8rem;
-      font-weight: 500;
+      background: transparent;
+      color: #4B5260;
+      font-size: 0.84rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .pill-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .pill-btn.active {
-      background: var(--ink-white);
+    .tab-btn.active {
+      background: #FFFFFF;
       color: var(--ink-dark);
-      border-color: var(--ink-white);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Spec Table */
+    .table-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 0.74rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #646D7C;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--border-light);
     }
 
-    .swatch-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    td {
+      padding: 16px 18px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #F0F2F5;
+      color: var(--ink-dark);
+      vertical-align: middle;
     }
 
-    .swatch-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.5);
+    tr:last-child td {
+      border-bottom: none;
     }
 
-    /* 3D Projected Callout Pins */
-    .callouts-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 6;
-      pointer-events: none;
+    tr:hover td {
+      background: #FAFBFD;
     }
 
-    .callout-pin {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(22, 24, 29, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #FFFFFF;
-      padding: 5px 11px;
+    .btn-outline-sm {
+      padding: 7px 12px;
+      border: 1px solid #CBD2DC;
+      background: #FFFFFF;
+      color: var(--ink-dark);
       border-radius: 4px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease;
-      white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
-    .callout-pin:hover,
-    .callout-pin.active {
+    .btn-outline-sm:hover {
+      background: var(--ink-dark);
+      color: #FFFFFF;
+      border-color: var(--ink-dark);
+    }
+
+    /* Engineering Cards */
+    .coatings-band {
       background: #FFFFFF;
-      color: var(--ink-dark);
-      border-color: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
     }
 
-    /* Quote Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(16, 18, 22, 0.65);
-      backdrop-filter: blur(6px);
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #FFFFFF;
-      color: var(--ink-dark);
-      width: 100%;
-      max-width: 440px;
-      border-radius: 8px;
+    .info-card {
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
       padding: 28px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
-    }
-
-    .modal-box h3 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
-
-    .modal-box p {
-      font-size: 0.86rem;
-      color: #525866;
-      margin-bottom: 18px;
-    }
-
-    .modal-field {
-      margin-bottom: 12px;
-    }
-
-    .modal-field label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #363B45;
-    }
-
-    .modal-field input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #D5D9E0;
-      border-radius: 4px;
-      font-size: 0.88rem;
-    }
-
-    .modal-actions {
       display: flex;
-      gap: 10px;
-      margin-top: 18px;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    @media (max-width: 980px) {
-      .stage { height: auto; min-height: 100vh; }
-      .header { grid-template-columns: 1fr auto; padding: 18px 20px; }
-      .nav-left { display: none; }
-      .hud { padding: 12px 20px 24px; gap: 280px; }
-      .hud-top { flex-direction: column; }
-      .spec-panel { width: 100%; }
+    .info-card-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      background: #E6E9EF;
+      color: #2C313B;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .info-card p {
+      font-size: 0.88rem;
+      color: #4E5563;
+      line-height: 1.6;
+    }
+
+    /* Batch Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .calc-panel,
+    .calc-result {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .calc-result {
+      background: #181C24;
+      color: #FFFFFF;
+      border-color: #181C24;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #3D4451;
+    }
+
+    .field input,
+    .field select {
+      padding: 11px 12px;
+      border: 1px solid #D1D6DF;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--ink-dark);
+      background: #FFFFFF;
+    }
+
+    .result-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 20px;
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.62);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+    }
+
+    .calc-status {
+      font-size: 0.84rem;
+      color: #6EE7B7;
+      font-weight: 500;
+      min-height: 20px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-light);
+      padding: 28px 44px;
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #646D7C;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .stage {
+        height: auto;
+        min-height: 920px;
+      }
+      .header {
+        grid-template-columns: 1fr auto;
+        padding: 18px 20px;
+      }
+      .nav-left {
+        display: none;
+      }
+      .hud {
+        padding: 10px 20px 24px;
+      }
+      .hud-main {
+        flex-direction: column;
+      }
+      .hero-col,
+      .right-col {
+        width: 100%;
+        max-width: none;
+      }
+      .callouts-layer {
+        display: none;
+      }
+      .section {
+        padding: 56px 20px;
+      }
+      .cards-3,
+      .calc-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer {
+        padding: 24px 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="stage">
+  <!-- ================= 1. INTERACTIVE 3D STUDIO ================= -->
+  <section class="stage" id="viewer">
     <canvas id="threeCanvas"></canvas>
 
-    <!-- 3D Projected Callouts -->
+    <!-- Engineering Callout Lines & Labels -->
     <div class="callouts-layer" id="calloutsLayer">
-      <button type="button" class="callout-pin active" id="pin1" data-node="1">[1] Светильник и консоль</button>
-      <button type="button" class="callout-pin" id="pin2" data-node="2">[2] Ствол и покрытие</button>
-      <button type="button" class="callout-pin" id="pin3" data-node="3">[3] Фланцевое основание</button>
+      <svg id="calloutSvg"></svg>
+      <button type="button" class="callout-label active" id="lbl1" data-node="1">
+        <span class="callout-num">[1]</span>
+        <span class="callout-name" id="lbl1Text">Консоль и LED-светильник</span>
+      </button>
+      <button type="button" class="callout-label" id="lbl2" data-node="2">
+        <span class="callout-num">[2]</span>
+        <span class="callout-name" id="lbl2Text">Ствол и ревизионный лючок</span>
+      </button>
+      <button type="button" class="callout-label" id="lbl3" data-node="3">
+        <span class="callout-num">[3]</span>
+        <span class="callout-name" id="lbl3Text">Фланцевый узел с косынками</span>
+      </button>
     </div>
 
     <header class="header">
       <nav class="nav-left" aria-label="Навигация">
-        <a href="#models">Модели</a>
-        <a href="#coating">Покрытие</a>
-        <a href="#specs">Характеристики</a>
+        <a href="#viewer">3D-просмотр</a>
+        <a href="#specs">Типоразмеры</a>
+        <a href="#coatings">Покрытия</a>
+        <a href="#calc">Расчёт</a>
       </nav>
-      <a href="#" class="brand">
+      <a href="#viewer" class="brand">
         <span class="brand-mark">ZZIR</span>
         <span class="brand-sub">Завод опор освещения</span>
       </a>
       <div class="header-right">
-        <button type="button" class="btn-white" id="openSpecModal">Запросить КП ↗</button>
+        <a href="#calc" class="btn-white">Запросить КП ↗</a>
       </div>
     </header>
 
     <div class="hud">
-      <div class="hud-top">
-        <div class="hero-copy">
-          <h1>Опоры освещения, спроектированные для города</h1>
-          <p>
-            Вращайте 3D-модель мышью, переключайте тип опоры и защитное покрытие, нажимайте на выноски [1]–[3] для просмотра узлов.
-          </p>
-        </div>
-
-        <aside class="spec-panel" id="specs">
-          <span class="spec-tag" id="specTag">Узел [1] · Опора ОГК-9</span>
-          <h3 id="specTitle">Консольный кронштейн и LED-модуль</h3>
-          <p id="specDesc">
-            Сварной кронштейн с углом наклона 15° и герметичным светодиодным светильником мощностью 120 Вт (IP67).
-          </p>
-          <div class="spec-rows">
-            <div class="spec-row">
-              <span>Высота опоры</span>
-              <strong id="specHeight">9,0 м</strong>
-            </div>
-            <div class="spec-row">
-              <span>Ветровой район</span>
-              <strong id="specWind">I–IV (СП 20.13330)</strong>
-            </div>
-            <div class="spec-row">
-              <span>Материал</span>
-              <strong id="specMat">Сталь 09Г2С · 4 мм</strong>
-            </div>
+      <div class="hud-main">
+        <div class="hero-col">
+          <div class="hero-copy">
+            <h1>Опоры освещения в интерактивном 3D</h1>
+            <p>
+              Вращайте модель мышью, приближайте узлы и переключайте защитные покрытия. Нажмите на выноску [1]–[3] для фокусировки камеры на конструктиве.
+            </p>
           </div>
-        </aside>
-      </div>
 
-      <div class="dock">
-        <div class="control-group" id="models">
-          <span class="control-label">Модель опоры</span>
-          <div class="btn-row">
-            <button type="button" class="pill-btn active" data-model="ogk9">Опора ОГК-9</button>
-            <button type="button" class="pill-btn" data-model="pd4">Опора парковая ПД-4</button>
-          </div>
-        </div>
+          <div class="config-card">
+            <div class="control-block">
+              <span class="control-label">Модель опоры</span>
+              <div class="btn-row">
+                <button type="button" class="pill-btn active" data-model="ogk9">Опора ОГК-9</button>
+                <button type="button" class="pill-btn" data-model="pd4">Опора парковая ПД-4</button>
+              </div>
+            </div>
 
-        <div class="control-group" id="coating">
-          <span class="control-label">Защитное покрытие</span>
-          <div class="btn-row">
-            <button type="button" class="pill-btn swatch-btn active" data-finish="ral7016">
-              <span class="swatch-dot" style="background:#383E42;"></span>
-              RAL 7016 антрацит
-            </button>
-            <button type="button" class="pill-btn swatch-btn" data-finish="ral9005">
-              <span class="swatch-dot" style="background:#16181A;"></span>
-              RAL 9005 чёрный
-            </button>
-            <button type="button" class="pill-btn swatch-btn" data-finish="galv">
-              <span class="swatch-dot" style="background:#C2CAD2;"></span>
-              Горячее цинкование
-            </button>
+            <div class="control-block">
+              <span class="control-label">Защитное покрытие</span>
+              <div class="btn-row">
+                <button type="button" class="pill-btn swatch-btn active" data-finish="ral7016">
+                  <span class="swatch-dot" style="background:#3D444C;"></span>
+                  RAL 7016
+                </button>
+                <button type="button" class="pill-btn swatch-btn" data-finish="ral9005">
+                  <span class="swatch-dot" style="background:#171A1F;"></span>
+                  RAL 9005
+                </button>
+                <button type="button" class="pill-btn swatch-btn" data-finish="galv">
+                  <span class="swatch-dot" style="background:#C8D0D8;"></span>
+                  Цинк ГОСТ 9.307
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span class="control-label">Освещение сцены</span>
+              <div class="btn-row">
+                <button type="button" class="pill-btn active" data-scene="studio">Студия</button>
+                <button type="button" class="pill-btn" data-scene="night">Ночь + свет</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="control-group">
-          <span class="control-label">Управление 3D</span>
-          <div class="btn-row">
+        <div class="right-col">
+          <aside class="spec-panel">
+            <span class="spec-tag" id="specTag">Узел [1] · Опора ОГК-9</span>
+            <h3 id="specTitle">Консольный кронштейн и LED-светильник</h3>
+            <p id="specDesc">
+              Изогнутая трубчатая консоль с подкосом и литым алюминиевым светильником с радиатором охлаждения (120 Вт, IP67).
+            </p>
+            <div class="spec-rows">
+              <div class="spec-row">
+                <span>Высота над землёй</span>
+                <strong id="specHeight">9,0 м</strong>
+              </div>
+              <div class="spec-row">
+                <span>Ветровой район</span>
+                <strong id="specWind">I–IV (СП 20.13330)</strong>
+              </div>
+              <div class="spec-row">
+                <span>Металлопрокат</span>
+                <strong id="specMat">Сталь 09Г2С · 4 мм</strong>
+              </div>
+              <div class="spec-row">
+                <span>Масса конструкции</span>
+                <strong id="specMass">128 кг</strong>
+              </div>
+            </div>
+          </aside>
+
+          <div class="cam-bar">
             <button type="button" class="pill-btn active" id="autoRotateBtn">Авто-вращение: Вкл</button>
-            <button type="button" class="pill-btn" id="resetCamBtn">Сброс ракурса</button>
+            <button type="button" class="pill-btn" id="resetCamBtn">Общий вид</button>
           </div>
         </div>
       </div>
+
+      <div class="hud-bottom">
+        <span>ЛКМ — вращение · Колёсико — масштаб · Клик по узлу — фокус</span>
+        <a href="#specs" class="scroll-hint">Типоразмеры и калькулятор ↓</a>
+      </div>
     </div>
+  </section>
+
+  <!-- ================= 2. SPEC TABLE ================= -->
+  <section class="section" id="specs">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Номенклатура завода</span>
+        <h2 class="section-title">Типоразмеры и параметры серий</h2>
+      </div>
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-series="ogk">Серия ОГК (магистральные)</button>
+        <button type="button" class="tab-btn" data-series="pd">Серия ПД (парковые)</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Маркировка</th>
+            <th>Высота</th>
+            <th>Диаметр верх / низ</th>
+            <th>Фланец / тумба</th>
+            <th>Масса</th>
+            <th>Ориентир цены</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="specTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 3. COATINGS & INTEGRATION ================= -->
+  <div class="coatings-band" id="coatings">
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Технологии и OpenCart</span>
+          <h2 class="section-title">Антикоррозийная защита и встраивание на zzir.ru</h2>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <article class="info-card">
+          <span class="info-card-badge">ГОСТ 9.307-89</span>
+          <h3>Горячее цинкование погружением</h3>
+          <p>
+            Толщина цинкового слоя 70–110 мкм с характерной кристаллической фактурой защищает внутренние и внешние полости ствола на срок от 25 лет без подкраски.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <span class="info-card-badge">Порошок RAL</span>
+          <h3>Двухслойная окраска в камере</h3>
+          <p>
+            Поверх цинкового грунта наносится полиэфирный порошковый слой (RAL 7016, RAL 9005 или любой оттенок по проекту), стойкий к УФ и дорожным реагентам.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <span class="info-card-badge">Модуль OpenCart</span>
+          <h3>Готовая интеграция в карточку товара</h3>
+          <p>
+            Лёгкий WebGL-виджет подключается к шаблону OpenCart на zzir.ru без тяжёлых сборок: покупатель сразу вращает нужный типоразмер и выбирает цвет покрытия.
+          </p>
+        </article>
+      </div>
+    </section>
   </div>
 
-  <!-- Spec / Quote Modal -->
-  <div class="modal-backdrop" id="quoteModal">
-    <div class="modal-box">
-      <h3>Спецификация для расчёта</h3>
-      <p id="modalSummary">Выбранная конфигурация: Опора ОГК-9 · RAL 7016 антрацит.</p>
-      <div class="modal-field">
-        <label for="orgInput">Наименование организации / проекта</label>
-        <input type="text" id="orgInput" placeholder="Например: ООО «Горсветстрой»" />
+  <!-- ================= 4. BATCH CALCULATOR ================= -->
+  <section class="section" id="calc">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Предварительный расчёт</span>
+        <h2 class="section-title">Калькулятор партии и заявка на КП</h2>
       </div>
-      <div class="modal-field">
-        <label for="qtyInput">Планируемое количество опор (шт.)</label>
-        <input type="number" id="qtyInput" value="24" min="1" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-white" style="background:#16181D; color:#FFFFFF; flex:1; justify-content:center;" id="submitQuoteBtn">Сформировать заявку</button>
-        <button type="button" class="btn-white" style="border:1px solid #D5D9E0;" id="closeModalBtn">Закрыть</button>
-      </div>
-      <p id="quoteStatus" style="margin-top:12px; margin-bottom:0; color:#0F766E; font-weight:600; display:none;"></p>
     </div>
-  </div>
+
+    <div class="calc-grid">
+      <div class="calc-panel">
+        <div class="form-grid">
+          <div class="field">
+            <label for="calcSeries">Серия и модель</label>
+            <select id="calcSeries">
+              <option value="ogk9">Опора ОГК-9 (9,0 м · магистральная)</option>
+              <option value="ogk10">Опора ОГК-10 (10,0 м · магистральная)</option>
+              <option value="pd4">Опора ПД-4 (4,2 м · парковая сдвоенная)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcFinish">Покрытие</label>
+            <select id="calcFinish">
+              <option value="ral7016">Цинкование + порошок RAL 7016</option>
+              <option value="ral9005">Цинкование + порошок RAL 9005</option>
+              <option value="galv">Горячее цинкование ГОСТ 9.307</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calcQty">Количество опор (шт.)</label>
+            <input type="number" id="calcQty" value="24" min="1" max="5000" />
+          </div>
+          <div class="field">
+            <label for="calcOrg">Организация / объект</label>
+            <input type="text" id="calcOrg" placeholder="Например: ООО «Горсветстрой»" />
+          </div>
+          <div class="field full">
+            <label for="calcNote">Примечание (закладные детали, кронштейны, доставка)</label>
+            <input type="text" id="calcNote" placeholder="С закладными деталями ФМ-0.273-2.5 и анкерными комплектами" />
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div>
+          <span class="control-label" style="color:rgba(255,255,255,0.58);">Итого по конфигурации</span>
+          <div class="result-kpis" style="margin-top:14px;">
+            <div>
+              <span class="kpi-label">Ориентировочная сумма</span>
+              <div class="kpi-val" id="kpiTotal">475 200 ₽</div>
+            </div>
+            <div>
+              <span class="kpi-label">Общая масса металла</span>
+              <div class="kpi-val" id="kpiMass">3 072 кг</div>
+            </div>
+            <div>
+              <span class="kpi-label">Срок производства</span>
+              <div class="kpi-val" id="kpiLead">12 раб. дней</div>
+            </div>
+            <div>
+              <span class="kpi-label">Покрытие</span>
+              <div class="kpi-val" id="kpiFinish" style="font-size:1.05rem; padding-top:6px;">RAL 7016</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn-white" id="submitCalcBtn" style="justify-content:center; padding:13px 20px;">
+            Сформировать спецификацию ↗
+          </button>
+          <div class="calc-status" id="calcStatus"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>ZZIR · Интерактивный 3D-каталог опор освещения</span>
+    <span>Демонстрационный прототип интеграции WebGL для OpenCart</span>
+  </footer>
 
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
     (function () {
       const canvas = document.getElementById('threeCanvas');
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      const stageEl = document.getElementById('viewer');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.1;
 
       const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 
-      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      // ================= PROCEDURAL STUDIO HDRI (PMREM) =================
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x525864);
 
-      // Studio 3-point + fill lighting for crisp metallic facets
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+      function addSoftbox(w, h, pos, rot, color, intensity) {
+        const geo = new THREE.PlaneGeometry(w, h);
+        const col = new THREE.Color(color).multiplyScalar(intensity);
+        const mat = new THREE.MeshBasicMaterial({ color: col, toneMapped: false, side: THREE.DoubleSide });
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(pos[0], pos[1], pos[2]);
+        m.rotation.set(rot[0], rot[1], rot[2]);
+        envScene.add(m);
+      }
+
+      // Top softbox, warm key, cool fill, crisp side strip lights for metallic pole edge highlights
+      addSoftbox(14, 14, [0, 10, 0], [Math.PI / 2, 0, 0], 0xffffff, 2.2);
+      addSoftbox(8, 14, [9, 3, 7], [0, -Math.PI / 3, 0], 0xfff3de, 3.0);
+      addSoftbox(8, 14, [-9, 4, 6], [0, Math.PI / 3, 0], 0xd9e8ff, 2.1);
+      addSoftbox(2.2, 16, [5, 2, -8], [0, -Math.PI * 0.8, 0], 0xffffff, 3.4);
+      addSoftbox(2.2, 16, [-6, 2, -7], [0, Math.PI * 0.78, 0], 0xe2ecff, 2.6);
+      addSoftbox(14, 14, [0, -9, 0], [-Math.PI / 2, 0, 0], 0x454b54, 1.0);
+
+      const envTex = pmremGenerator.fromScene(envScene, 0.04).texture;
+      scene.environment = envTex;
+      pmremGenerator.dispose();
+
+      // ================= STUDIO & NIGHT LIGHTS =================
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.42);
       scene.add(ambientLight);
 
-      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x4b525c, 1.0);
+      const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x3b4048, 0.55);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfff8eb, 2.2);
-      keyLight.position.set(5, 9, 6);
+      const keyLight = new THREE.DirectionalLight(0xfff7ea, 1.9);
+      keyLight.position.set(5.5, 9.5, 6.5);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.width = 1024;
-      keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.mapSize.width = 2048;
+      keyLight.shadow.mapSize.height = 2048;
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 26;
+      keyLight.shadow.camera.left = -4.2;
+      keyLight.shadow.camera.right = 4.2;
+      keyLight.shadow.camera.top = 5.2;
+      keyLight.shadow.camera.bottom = -4.5;
+      keyLight.shadow.bias = -0.0005;
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight(0xe2e8f0, 1.35);
-      fillLight.position.set(-5, 3, 6);
-      scene.add(fillLight);
-
-      const rimLight = new THREE.DirectionalLight(0xdbeafe, 1.4);
-      rimLight.position.set(-6, 5, -5);
+      const rimLight = new THREE.DirectionalLight(0xd4e4ff, 1.0);
+      rimLight.position.set(-6, 4.5, -5.5);
       scene.add(rimLight);
 
-      // Studio Floor Disc
-      const floorGeo = new THREE.CylinderGeometry(3.2, 3.2, 0.06, 48);
-      const floorMat = new THREE.MeshStandardMaterial({
-        color: 0x6b7079,
-        metalness: 0.25,
-        roughness: 0.72
-      });
-      const floor = new THREE.Mesh(floorGeo, floorMat);
-      floor.position.y = -3.15;
-      floor.receiveShadow = true;
-      scene.add(floor);
+      // Night Mode SpotLights
+      const ogkSpot = new THREE.SpotLight(0xfff1d6, 0, 14, Math.PI / 4.2, 0.55, 1.3);
+      ogkSpot.position.set(1.26, 3.05, 0);
+      ogkSpot.target.position.set(1.3, -3.1, 0);
+      scene.add(ogkSpot);
+      scene.add(ogkSpot.target);
 
-      const gridRing = new THREE.RingGeometry(1.4, 1.43, 64);
-      const gridMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
-      const ringMesh = new THREE.Mesh(gridRing, gridMat);
-      ringMesh.rotation.x = -Math.PI / 2;
-      ringMesh.position.y = -3.11;
-      scene.add(ringMesh);
+      const pdSpotL = new THREE.SpotLight(0xffdfb0, 0, 11, Math.PI / 2.8, 0.65, 1.4);
+      pdSpotL.position.set(-0.78, 2.35, 0);
+      pdSpotL.target.position.set(-0.85, -3.1, 0);
+      scene.add(pdSpotL);
+      scene.add(pdSpotL.target);
 
-      // Shared Coating Material
+      const pdSpotR = new THREE.SpotLight(0xffdfb0, 0, 11, Math.PI / 2.8, 0.65, 1.4);
+      pdSpotR.position.set(0.78, 2.35, 0);
+      pdSpotR.target.position.set(0.85, -3.1, 0);
+      scene.add(pdSpotR);
+      scene.add(pdSpotR.target);
+
+      // ================= SEAMLESS SHADOW & CONTACT FLOOR =================
+      const shadowFloor = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 24),
+        new THREE.ShadowMaterial({ opacity: 0.34 })
+      );
+      shadowFloor.rotation.x = -Math.PI / 2;
+      shadowFloor.position.y = -3.1;
+      shadowFloor.receiveShadow = true;
+      scene.add(shadowFloor);
+
+      // Soft contact shadow canvas
+      function makeContactShadowTex() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(128, 128, 10, 128, 128, 124);
+        g.addColorStop(0, 'rgba(12, 15, 20, 0.42)');
+        g.addColorStop(0.45, 'rgba(12, 15, 20, 0.18)');
+        g.addColorStop(1, 'rgba(12, 15, 20, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const contactShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.8, 2.8),
+        new THREE.MeshBasicMaterial({ map: makeContactShadowTex(), transparent: true, depthWrite: false })
+      );
+      contactShadow.rotation.x = -Math.PI / 2;
+      contactShadow.position.y = -3.098;
+      scene.add(contactShadow);
+
+      // ================= PROCEDURAL PBR TEXTURES =================
+      function makePowderTextures() {
+        const bumpC = document.createElement('canvas');
+        bumpC.width = 256;
+        bumpC.height = 256;
+        const bctx = bumpC.getContext('2d');
+        const img = bctx.createImageData(256, 256);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = 115 + Math.floor(Math.random() * 26);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 255;
+        }
+        bctx.putImageData(img, 0, 0);
+        const tex = new THREE.CanvasTexture(bumpC);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(6, 14);
+        return tex;
+      }
+
+      function makeGalvTextures() {
+        const colC = document.createElement('canvas');
+        colC.width = 256;
+        colC.height = 256;
+        const cctx = colC.getContext('2d');
+        cctx.fillStyle = '#c4ccd4';
+        cctx.fillRect(0, 0, 256, 256);
+
+        const roughC = document.createElement('canvas');
+        roughC.width = 256;
+        roughC.height = 256;
+        const rctx = roughC.getContext('2d');
+        rctx.fillStyle = '#484848';
+        rctx.fillRect(0, 0, 256, 256);
+
+        // Zinc spangle crystals
+        for (let i = 0; i < 420; i++) {
+          const x = Math.random() * 256;
+          const y = Math.random() * 256;
+          const rad = 4 + Math.random() * 14;
+          const sides = 4 + Math.floor(Math.random() * 3);
+          const shade = 178 + Math.floor(Math.random() * 54);
+          const rShade = 42 + Math.floor(Math.random() * 72);
+
+          cctx.beginPath();
+          rctx.beginPath();
+          for (let s = 0; s < sides; s++) {
+            const a = (s / sides) * Math.PI * 2 + (i % 5);
+            const px = x + Math.cos(a) * rad;
+            const py = y + Math.sin(a) * rad;
+            if (s === 0) { cctx.moveTo(px, py); rctx.moveTo(px, py); }
+            else { cctx.lineTo(px, py); rctx.lineTo(px, py); }
+          }
+          cctx.closePath();
+          rctx.closePath();
+          cctx.fillStyle = `rgb(${shade}, ${shade + 4}, ${shade + 8})`;
+          cctx.fill();
+          rctx.fillStyle = `rgb(${rShade}, ${rShade}, ${rShade})`;
+          rctx.fill();
+        }
+
+        const colorTex = new THREE.CanvasTexture(colC);
+        colorTex.colorSpace = THREE.SRGBColorSpace;
+        colorTex.wrapS = THREE.RepeatWrapping;
+        colorTex.wrapT = THREE.RepeatWrapping;
+        colorTex.repeat.set(3, 8);
+
+        const roughTex = new THREE.CanvasTexture(roughC);
+        roughTex.wrapS = THREE.RepeatWrapping;
+        roughTex.wrapT = THREE.RepeatWrapping;
+        roughTex.repeat.set(3, 8);
+
+        return { colorTex, roughTex };
+      }
+
+      const powderBumpTex = makePowderTextures();
+      const galvMaps = makeGalvTextures();
+
       const finishes = {
-        ral7016: { color: 0x4d555e, metalness: 0.45, roughness: 0.42, label: 'RAL 7016 антрацит' },
-        ral9005: { color: 0x1e2126, metalness: 0.42, roughness: 0.38, label: 'RAL 9005 чёрный' },
-        galv: { color: 0xc8d0d8, metalness: 0.78, roughness: 0.28, label: 'Горячее цинкование' }
+        ral7016: { color: 0x3b424a, metalness: 0.42, roughness: 0.46, env: 1.05, label: 'RAL 7016 антрацит', galv: false },
+        ral9005: { color: 0x171a1f, metalness: 0.38, roughness: 0.40, env: 1.1, label: 'RAL 9005 чёрный', galv: false },
+        galv: { color: 0xd0d7de, metalness: 0.86, roughness: 0.30, env: 1.35, label: 'Горячее цинкование', galv: true }
       };
 
       const poleMat = new THREE.MeshStandardMaterial({
         color: finishes.ral7016.color,
         metalness: finishes.ral7016.metalness,
-        roughness: finishes.ral7016.roughness
+        roughness: finishes.ral7016.roughness,
+        bumpMap: powderBumpTex,
+        bumpScale: 0.004,
+        envMapIntensity: 1.05
       });
 
-      const steelAccentMat = new THREE.MeshStandardMaterial({
-        color: 0xd0d5dd,
-        metalness: 0.85,
-        roughness: 0.25
+      const poleFlatMat = poleMat.clone();
+      poleFlatMat.flatShading = true;
+
+      const steelMat = new THREE.MeshStandardMaterial({
+        color: 0xd7dde4,
+        metalness: 0.9,
+        roughness: 0.22,
+        envMapIntensity: 1.3
+      });
+
+      const gasketMat = new THREE.MeshStandardMaterial({
+        color: 0x15171b,
+        metalness: 0.05,
+        roughness: 0.85
       });
 
       const ledMat = new THREE.MeshStandardMaterial({
-        color: 0xfff8e7,
-        emissive: 0xffdf9e,
-        emissiveIntensity: 1.4,
-        roughness: 0.2
+        color: 0xfff9ec,
+        emissive: 0xffe4ad,
+        emissiveIntensity: 1.1,
+        roughness: 0.18,
+        metalness: 0.1
       });
 
-      // Model 1: ОГК-9 (Octagonal Tapered Pole + Console + LED)
+      const parkGlobeMat = new THREE.MeshStandardMaterial({
+        color: 0xf9f6ee,
+        emissive: 0xffd79a,
+        emissiveIntensity: 0.75,
+        roughness: 0.28,
+        metalness: 0.05
+      });
+
+      function applyFinish(key) {
+        const f = finishes[key];
+        [poleMat, poleFlatMat].forEach((m) => {
+          m.color.setHex(f.color);
+          m.metalness = f.metalness;
+          m.roughness = f.roughness;
+          m.envMapIntensity = f.env;
+          if (f.galv) {
+            m.map = galvMaps.colorTex;
+            m.roughnessMap = galvMaps.roughTex;
+            m.bumpMap = null;
+          } else {
+            m.map = null;
+            m.roughnessMap = null;
+            m.bumpMap = powderBumpTex;
+          }
+          m.needsUpdate = true;
+        });
+      }
+
+      // Volumetric light cone texture
+      function makeBeamTex() {
+        const c = document.createElement('canvas');
+        c.width = 64;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 0, 256);
+        g.addColorStop(0, 'rgba(255, 242, 208, 0.34)');
+        g.addColorStop(0.55, 'rgba(255, 242, 208, 0.09)');
+        g.addColorStop(1, 'rgba(255, 242, 208, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 64, 256);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const beamMat = new THREE.MeshBasicMaterial({
+        map: makeBeamTex(),
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+
+      // ================= MODEL 1: ОГК-9 =================
       const ogkGroup = new THREE.Group();
 
-      // Flange base + bolts
-      const flange = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.1, 0.86), poleMat);
-      flange.position.y = -3.05;
+      // 1) Rounded square flange with 4 mounting holes
+      function createFlangeGeo() {
+        const s = 0.42;
+        const r = 0.07;
+        const shape = new THREE.Shape();
+        shape.moveTo(-s + r, -s);
+        shape.lineTo(s - r, -s);
+        shape.quadraticCurveTo(s, -s, s, -s + r);
+        shape.lineTo(s, s - r);
+        shape.quadraticCurveTo(s, s, s - r, s);
+        shape.lineTo(-s + r, s);
+        shape.quadraticCurveTo(-s, s, -s, s - r);
+        shape.lineTo(-s, -s + r);
+        shape.quadraticCurveTo(-s, -s, -s + r, -s);
+
+        [[-0.29, -0.29], [0.29, -0.29], [-0.29, 0.29], [0.29, 0.29]].forEach(([hx, hy]) => {
+          const hole = new THREE.Path();
+          hole.absarc(hx, hy, 0.032, 0, Math.PI * 2, true);
+          shape.holes.push(hole);
+        });
+
+        const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.065, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 2 });
+        geo.rotateX(-Math.PI / 2);
+        return geo;
+      }
+
+      const flange = new THREE.Mesh(createFlangeGeo(), poleMat);
+      flange.position.y = -3.1;
       flange.castShadow = true;
+      flange.receiveShadow = true;
       ogkGroup.add(flange);
 
-      [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]].forEach(([bx, bz]) => {
-        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.14, 6), steelAccentMat);
-        bolt.position.set(bx, -3.0, bz);
-        ogkGroup.add(bolt);
+      // 4 Anchor Bolts (stud + washer + double hex nut)
+      [[-0.29, -0.29], [0.29, -0.29], [-0.29, 0.29], [0.29, 0.29]].forEach(([bx, bz]) => {
+        const boltGroup = new THREE.Group();
+        boltGroup.position.set(bx, -3.025, bz);
+        const washer = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.014, 16), steelMat);
+        washer.position.y = 0.007;
+        const nut1 = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.032, 6), steelMat);
+        nut1.position.y = 0.03;
+        const nut2 = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.024, 6), steelMat);
+        nut2.position.y = 0.06;
+        const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.11, 12), steelMat);
+        stud.position.y = 0.055;
+        boltGroup.add(washer, nut1, nut2, stud);
+        ogkGroup.add(boltGroup);
       });
 
-      // Octagonal tapered shaft
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.24, 5.8, 8), poleMat);
-      shaft.position.y = -0.1;
+      // 4 Triangular Gusset Ribs (косынки усиления)
+      function createGussetGeo() {
+        const gShape = new THREE.Shape();
+        gShape.moveTo(0.20, 0);
+        gShape.lineTo(0.39, 0);
+        gShape.lineTo(0.20, 0.28);
+        gShape.lineTo(0.18, 0.28);
+        gShape.closePath();
+        const geo = new THREE.ExtrudeGeometry(gShape, { depth: 0.024, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1 });
+        geo.translate(0, 0, -0.012);
+        return geo;
+      }
+      const gussetGeo = createGussetGeo();
+      [0, Math.PI / 2, Math.PI, (Math.PI * 3) / 2].forEach((ang) => {
+        const rib = new THREE.Mesh(gussetGeo, poleMat);
+        rib.position.y = -3.025;
+        rib.rotation.y = ang;
+        rib.castShadow = true;
+        ogkGroup.add(rib);
+      });
+
+      // 2) Octagonal Tapered Shaft (bottom y = -3.05, top y = +2.70)
+      const shaftH = 5.75;
+      const shaftRBottom = 0.225;
+      const shaftRTop = 0.088;
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(shaftRTop, shaftRBottom, shaftH, 8, 1, false), poleFlatMat);
+      shaft.position.y = -0.175;
+      shaft.rotation.y = Math.PI / 8; // align flat face strictly toward +Z
       shaft.castShadow = true;
+      shaft.receiveShadow = true;
       ogkGroup.add(shaft);
 
-      // Service hatch
-      const hatch = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.55, 0.06), steelAccentMat);
-      hatch.position.set(0, -1.9, 0.21);
-      ogkGroup.add(hatch);
+      // Flush Service Hatch aligned exactly with the tapered +Z flat face
+      const hatchY = -1.85;
+      const tHatch = (hatchY - (-3.05)) / shaftH;
+      const rAtHatch = shaftRBottom + (shaftRTop - shaftRBottom) * tHatch;
+      const apothemHatch = rAtHatch * Math.cos(Math.PI / 8);
+      const slopeAngle = Math.atan2((shaftRBottom - shaftRTop) * Math.cos(Math.PI / 8), shaftH);
 
-      // Console arm
-      const armCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 2.75, 0),
-        new THREE.Vector3(0.45, 3.05, 0),
-        new THREE.Vector3(1.15, 3.12, 0)
-      ]);
-      const arm = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 16, 0.045, 8, false), poleMat);
-      arm.castShadow = true;
-      ogkGroup.add(arm);
+      const hatchGroup = new THREE.Group();
+      hatchGroup.position.set(0, hatchY, apothemHatch + 0.004);
+      hatchGroup.rotation.x = -slopeAngle;
 
-      // LED Luminaire head
-      const head = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.09, 0.28), poleMat);
-      head.position.set(1.25, 3.12, 0);
-      head.rotation.z = -0.08;
-      head.castShadow = true;
-      ogkGroup.add(head);
+      const hatchBezel = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.56, 0.022), poleMat);
+      const hatchGasket = new THREE.Mesh(new THREE.BoxGeometry(0.132, 0.54, 0.024), gasketMat);
+      const hatchDoor = new THREE.Mesh(new THREE.BoxGeometry(0.118, 0.52, 0.028), poleMat);
+      const hatchLock = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.034, 6), steelMat);
+      hatchLock.rotation.x = Math.PI / 2;
+      hatchLock.position.set(0, 0.19, 0.006);
+      hatchGroup.add(hatchBezel, hatchGasket, hatchDoor, hatchLock);
+      ogkGroup.add(hatchGroup);
 
-      const lens = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.025, 0.2), ledMat);
-      lens.position.set(1.25, 3.07, 0);
-      lens.rotation.z = -0.08;
-      ogkGroup.add(lens);
+      // 3) Top Cap Collar + Curved Console Arm + Strut + Sculpted LED Luminaire
+      const topCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.18, 16), poleMat);
+      topCollar.position.y = 2.66;
+      topCollar.castShadow = true;
+      ogkGroup.add(topCollar);
 
+      // Set screws on top collar
+      [0, Math.PI / 2, Math.PI, -Math.PI / 2].forEach((a) => {
+        const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 6), steelMat);
+        sc.rotation.z = Math.PI / 2;
+        sc.rotation.y = a;
+        sc.position.set(Math.cos(a) * 0.108, 2.66, Math.sin(a) * 0.108);
+        ogkGroup.add(sc);
+      });
+
+      const armCurve = new THREE.CubicBezierCurve3(
+        new THREE.Vector3(0, 2.72, 0),
+        new THREE.Vector3(0.06, 3.12, 0),
+        new THREE.Vector3(0.55, 3.24, 0),
+        new THREE.Vector3(1.06, 3.24, 0)
+      );
+      const armMesh = new THREE.Mesh(new THREE.TubeGeometry(armCurve, 24, 0.044, 14, false), poleMat);
+      armMesh.castShadow = true;
+      ogkGroup.add(armMesh);
+
+      // Diagonal brace strut
+      const braceCurve = new THREE.LineCurve3(new THREE.Vector3(0.05, 2.42, 0), new THREE.Vector3(0.62, 3.16, 0));
+      const braceMesh = new THREE.Mesh(new THREE.TubeGeometry(braceCurve, 8, 0.02, 10, false), poleMat);
+      braceMesh.castShadow = true;
+      ogkGroup.add(braceMesh);
+
+      // Sculpted LED Luminaire Head
+      const lumGroup = new THREE.Group();
+      lumGroup.position.set(1.04, 3.24, 0);
+      lumGroup.rotation.z = -0.06;
+
+      const lumCoupler = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.054, 0.14, 14), poleMat);
+      lumCoupler.rotation.z = Math.PI / 2;
+      lumCoupler.position.set(0.04, 0, 0);
+      lumGroup.add(lumCoupler);
+
+      // Main aerodynamic die-cast body
+      const bodyShape = new THREE.Shape();
+      bodyShape.moveTo(0.08, -0.04);
+      bodyShape.lineTo(0.58, -0.045);
+      bodyShape.lineTo(0.64, -0.01);
+      bodyShape.lineTo(0.60, 0.045);
+      bodyShape.lineTo(0.12, 0.06);
+      bodyShape.lineTo(0.08, 0.03);
+      bodyShape.closePath();
+
+      const lumBodyGeo = new THREE.ExtrudeGeometry(bodyShape, { depth: 0.28, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 2 });
+      lumBodyGeo.translate(0, 0, -0.14);
+      const lumBody = new THREE.Mesh(lumBodyGeo, poleMat);
+      lumBody.castShadow = true;
+      lumGroup.add(lumBody);
+
+      // 8 Cooling Heatsink Fins on top
+      for (let f = 0; f < 8; f++) {
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.018, 0.008), poleMat);
+        fin.position.set(0.35, 0.064, -0.105 + f * 0.03);
+        lumGroup.add(fin);
+      }
+
+      // Recessed Optical Bay + 8 LED Lenses (2x4)
+      const optFrame = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.015, 0.22), gasketMat);
+      optFrame.position.set(0.35, -0.048, 0);
+      lumGroup.add(optFrame);
+
+      for (let ix = 0; ix < 4; ix++) {
+        for (let iz = 0; iz < 2; iz++) {
+          const lens = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 8), ledMat);
+          lens.scale.set(1.2, 0.45, 1.2);
+          lens.position.set(0.20 + ix * 0.10, -0.056, -0.05 + iz * 0.10);
+          lumGroup.add(lens);
+        }
+      }
+
+      // Volumetric light cone for night mode
+      const ogkBeam = new THREE.Mesh(new THREE.ConeGeometry(2.1, 6.2, 32, 1, true), beamMat);
+      ogkBeam.position.set(0.36, -3.15, 0);
+      lumGroup.add(ogkBeam);
+
+      ogkGroup.add(lumGroup);
       scene.add(ogkGroup);
 
-      // Model 2: ПД-4 (Decorative Park Pole with Twin Lanterns & Fluted Pedestal)
+      // ================= MODEL 2: ПД-4 (PARK POLE) =================
       const pd4Group = new THREE.Group();
       pd4Group.visible = false;
 
-      // Pedestal base
-      const pdBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.22, 16), poleMat);
-      pdBase.position.y = -2.99;
-      pdBase.castShadow = true;
-      pd4Group.add(pdBase);
+      // 1) Turned Cast-Iron Pedestal via LatheGeometry (y = -3.1 to -1.35)
+      const pedPts = [
+        new THREE.Vector2(0.0, -3.1),
+        new THREE.Vector2(0.42, -3.1),
+        new THREE.Vector2(0.42, -2.98),
+        new THREE.Vector2(0.36, -2.92),
+        new THREE.Vector2(0.33, -2.84),
+        new THREE.Vector2(0.29, -2.76),
+        new THREE.Vector2(0.24, -1.62),
+        new THREE.Vector2(0.29, -1.52),
+        new THREE.Vector2(0.26, -1.42),
+        new THREE.Vector2(0.18, -1.35),
+        new THREE.Vector2(0.145, -1.30)
+      ];
+      const pedGeo = new THREE.LatheGeometry(pedPts, 28);
+      const pedMesh = new THREE.Mesh(pedGeo, poleMat);
+      pedMesh.castShadow = true;
+      pedMesh.receiveShadow = true;
+      pd4Group.add(pedMesh);
 
-      const pdPedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 1.35, 12), poleMat);
-      pdPedestal.position.y = -2.22;
-      pdPedestal.castShadow = true;
-      pd4Group.add(pdPedestal);
+      // 12 Tapered Vertical Flutes (каннелюры) around pedestal
+      const fluteSlope = Math.atan2(0.29 - 0.24, 1.14);
+      for (let i = 0; i < 12; i++) {
+        const ang = (i / 12) * Math.PI * 2;
+        const flutePivot = new THREE.Group();
+        flutePivot.rotation.y = ang;
+        const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.026, 1.04, 10), poleMat);
+        flute.position.set(0, -2.19, 0.265);
+        flute.rotation.x = -fluteSlope;
+        flutePivot.add(flute);
+        pd4Group.add(flutePivot);
+      }
 
-      const pdCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.1, 16), steelAccentMat);
-      pdCollar.position.y = -1.52;
-      pd4Group.add(pdCollar);
+      // Decorative service door on pedestal
+      const pdDoor = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.03), poleMat);
+      pdDoor.position.set(0, -2.15, 0.275);
+      pdDoor.rotation.x = -fluteSlope;
+      pd4Group.add(pdDoor);
 
-      // Column shaft
-      const pdShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 3.9, 16), poleMat);
-      pdShaft.position.y = 0.45;
+      // 2) Tubular Column + Decorative Rings
+      const pdShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.135, 3.55, 24), poleMat);
+      pdShaft.position.y = 0.46;
       pdShaft.castShadow = true;
+      pdShaft.receiveShadow = true;
       pd4Group.add(pdShaft);
 
-      // Twin decorative arms
-      const crossBar = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 0.06), poleMat);
-      crossBar.position.set(0, 2.42, 0);
-      pd4Group.add(crossBar);
+      [-0.2, 1.45].forEach((ry) => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.022, 12, 24), poleMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = ry;
+        pd4Group.add(ring);
+      });
 
-      [-0.7, 0.7].forEach((lx) => {
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.16, 0.14, 16), poleMat);
-        cap.position.set(lx, 2.86, 0);
-        pd4Group.add(cap);
+      // 3) Central Splitter & Finial Spire
+      const splitter = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.26, 20), poleMat);
+      splitter.position.y = 2.24;
+      pd4Group.add(splitter);
 
-        const globe = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), ledMat);
-        globe.position.set(lx, 2.66, 0);
-        pd4Group.add(globe);
+      const finial = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.34, 16), poleMat);
+      finial.position.y = 2.54;
+      pd4Group.add(finial);
+
+      // 4) Twin S-Curved Arms + Lanterns at ends
+      [-1, 1].forEach((dir) => {
+        const sCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(dir * 0.06, 2.22, 0),
+          new THREE.Vector3(dir * 0.28, 2.48, 0),
+          new THREE.Vector3(dir * 0.56, 2.52, 0),
+          new THREE.Vector3(dir * 0.78, 2.34, 0)
+        ]);
+        const arm = new THREE.Mesh(new THREE.TubeGeometry(sCurve, 24, 0.032, 12, false), poleMat);
+        arm.castShadow = true;
+        pd4Group.add(arm);
+
+        // Decorative volute ring under arm
+        const volute = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.015, 10, 20), poleMat);
+        volute.position.set(dir * 0.24, 2.15, 0);
+        pd4Group.add(volute);
+
+        // Lantern assembly strictly attached to arm tip (dir * 0.78, 2.34)
+        const lantGroup = new THREE.Group();
+        lantGroup.position.set(dir * 0.78, 2.34, 0);
+
+        const capTop = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.14, 24), poleMat);
+        capTop.position.y = 0.06;
+        capTop.castShadow = true;
+        lantGroup.add(capTop);
+
+        const capBall = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), poleMat);
+        capBall.position.y = 0.15;
+        lantGroup.add(capBall);
+
+        // Opal tulip diffuser via LatheGeometry
+        const diffPts = [
+          new THREE.Vector2(0.08, -0.30),
+          new THREE.Vector2(0.14, -0.22),
+          new THREE.Vector2(0.165, -0.08),
+          new THREE.Vector2(0.175, -0.01)
+        ];
+        const diff = new THREE.Mesh(new THREE.LatheGeometry(diffPts, 24), parkGlobeMat);
+        lantGroup.add(diff);
+
+        const bottomCup = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.04, 0.07, 16), poleMat);
+        bottomCup.position.y = -0.335;
+        lantGroup.add(bottomCup);
+
+        const pdBeam = new THREE.Mesh(new THREE.ConeGeometry(1.75, 5.2, 28, 1, true), beamMat);
+        pdBeam.position.set(0, -2.75, 0);
+        lantGroup.add(pdBeam);
+
+        pd4Group.add(lantGroup);
       });
 
       scene.add(pd4Group);
 
-      // Spec Data
+      // ================= DATA & STATE =================
       const specsData = {
         ogk9: {
           name: 'Опора ОГК-9',
           height: '9,0 м',
           wind: 'I–IV (СП 20.13330)',
           mat: 'Сталь 09Г2С · 4 мм',
+          mass: '128 кг',
           anchors: [
-            new THREE.Vector3(1.25, 3.12, 0),
-            new THREE.Vector3(0, 0.4, 0.18),
-            new THREE.Vector3(0, -2.9, 0.35)
+            new THREE.Vector3(1.26, 3.24, 0),
+            new THREE.Vector3(0, -1.85, 0.19),
+            new THREE.Vector3(0.32, -3.02, 0.32)
           ],
+          focus: {
+            1: { y: 2.85, r: 4.8 },
+            2: { y: -1.4, r: 5.0 },
+            3: { y: -2.85, r: 3.6 }
+          },
           nodes: {
-            1: { title: 'Консольный кронштейн и LED-модуль', desc: 'Сварной кронштейн с углом наклона 15° и герметичным светодиодным светильником 120 Вт (IP67).' },
-            2: { title: 'Гранёный конический ствол', desc: 'Восьмигранный профиль из листовой стали 09Г2С с антикоррозийным покрытием по ГОСТ 9.307.' },
-            3: { title: 'Фланцевое основание и лючок', desc: 'Усиленный квадратный фланец с 4 анкерными болтами М24 и ревизионным лючком обслуживания.' }
+            1: {
+              label: 'Консоль и LED-светильник',
+              title: 'Консольный кронштейн и LED-светильник',
+              desc: 'Изогнутая трубчатая консоль с подкосом и литым алюминиевым светильником с радиатором охлаждения (120 Вт, IP67).'
+            },
+            2: {
+              label: 'Ствол и ревизионный лючок',
+              title: 'Восьмигранный ствол с лючком',
+              desc: 'Конический профиль из листовой стали 09Г2С. Лючок расположен заподлицо по наклону стенки с уплотнителем и замком.'
+            },
+            3: {
+              label: 'Фланцевый узел с косынками',
+              title: 'Усиленный фланец и косынки',
+              desc: 'Квадратный фланец с 4 косынками жёсткости и анкерными шпильками М24 с двойными гайками на закладном фундаменте.'
+            }
           }
         },
         pd4: {
@@ -741,21 +1657,40 @@
           height: '4,2 м',
           wind: 'I–III (СП 20.13330)',
           mat: 'Сталь + чугунная тумба',
+          mass: '164 кг',
           anchors: [
-            new THREE.Vector3(0.7, 2.66, 0),
-            new THREE.Vector3(0, 0.5, 0.12),
-            new THREE.Vector3(0, -2.2, 0.28)
+            new THREE.Vector3(0.78, 2.22, 0),
+            new THREE.Vector3(0, 0.55, 0.12),
+            new THREE.Vector3(0, -2.25, 0.28)
           ],
+          focus: {
+            1: { y: 2.25, r: 4.5 },
+            2: { y: 0.4, r: 5.5 },
+            3: { y: -2.25, r: 4.0 }
+          },
           nodes: {
-            1: { title: 'Сдвоенный парковый плафон', desc: 'Два ударопрочных опаловых рассеивателя (IK10) с тёплым светом 3000K для аллей и скверов.' },
-            2: { title: 'Трубчатый ствол с полимерным слоем', desc: 'Бесшовная труба с двухслойным порошковым окрашиванием, стойким к ультрафиолету.' },
-            3: { title: 'Ребристая декоративная тумба', desc: 'Литая чугунно-стальная тумба со скрытой клеммной коробкой и защитой от влаги.' }
+            1: {
+              label: 'Сдвоенные парковые фонари',
+              title: 'Кронштейны и опаловые плафоны',
+              desc: 'Два S-образных кронштейна с волютами и подвесными плафонами 3000K с защитным алюминиевым отражателем.'
+            },
+            2: {
+              label: 'Трубчатый ствол и муфты',
+              title: 'Ствол с декоративными муфтами',
+              desc: 'Бесшовная стальная труба с точёными декоративными кольцами и двухслойной защитой от влаги и ультрафиолета.'
+            },
+            3: {
+              label: 'Каннелированная тумба',
+              title: 'Чугунная тумба с каннелюрами',
+              desc: 'Профилированное основание с 12 рельефными каннелюрами и скрытым лючком для подключения питающего кабеля.'
+            }
           }
         }
       };
 
       let activeModel = 'ogk9';
       let activeFinish = 'ral7016';
+      let activeScene = 'studio';
       let activeNode = 1;
 
       function updateSpecPanel() {
@@ -767,20 +1702,38 @@
         document.getElementById('specHeight').textContent = m.height;
         document.getElementById('specWind').textContent = m.wind;
         document.getElementById('specMat').textContent = m.mat;
-        document.getElementById('modalSummary').textContent = `Выбранная конфигурация: ${m.name} · ${finishes[activeFinish].label}.`;
+        document.getElementById('specMass').textContent = m.mass;
+
+        document.getElementById('lbl1Text').textContent = m.nodes[1].label;
+        document.getElementById('lbl2Text').textContent = m.nodes[2].label;
+        document.getElementById('lbl3Text').textContent = m.nodes[3].label;
+
+        document.querySelectorAll('.callout-label').forEach((el) => {
+          el.classList.toggle('active', Number(el.dataset.node) === activeNode);
+        });
       }
 
-      // Spherical Camera Controller (Drag + Wheel + AutoRotate)
-      let theta = 0.62;
-      let phi = 1.24;
-      let radius = 12.2;
+      // ================= CAMERA RIG & CONTROLS =================
+      let theta = 0.56;
+      let phi = 1.38;
+      let radius = 12.6;
+      let lookY = 0.26;
+
       let targetTheta = theta;
       let targetPhi = phi;
       let targetRadius = radius;
+      let targetLookY = lookY;
       let autoRotate = true;
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
+
+      function resetCamera() {
+        targetTheta = 0.56;
+        targetPhi = 1.38;
+        targetRadius = 12.6;
+        targetLookY = 0.26;
+      }
 
       canvas.addEventListener('pointerdown', (e) => {
         dragging = true;
@@ -795,8 +1748,8 @@
         const dy = e.clientY - lastY;
         lastX = e.clientX;
         lastY = e.clientY;
-        targetTheta -= dx * 0.008;
-        targetPhi = Math.max(0.55, Math.min(1.65, targetPhi - dy * 0.006));
+        targetTheta -= dx * 0.0075;
+        targetPhi = Math.max(0.45, Math.min(1.68, targetPhi - dy * 0.0055));
       });
 
       canvas.addEventListener('pointerup', () => { dragging = false; });
@@ -804,31 +1757,64 @@
 
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
-        targetRadius = Math.max(5.2, Math.min(13.5, targetRadius + e.deltaY * 0.005));
+        targetRadius = Math.max(3.2, Math.min(16, targetRadius + e.deltaY * 0.006));
       }, { passive: false });
 
-      // Model & Finish Switchers
+      // Model buttons
       document.querySelectorAll('[data-model]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-model]').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
           activeModel = btn.dataset.model;
           ogkGroup.visible = activeModel === 'ogk9';
           pd4Group.visible = activeModel === 'pd4';
+          document.querySelectorAll('[data-model]').forEach((b) => b.classList.toggle('active', b === btn));
           updateSpecPanel();
+          updateSceneMode();
         });
       });
 
+      // Finish buttons
       document.querySelectorAll('[data-finish]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-finish]').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
           activeFinish = btn.dataset.finish;
-          const f = finishes[activeFinish];
-          poleMat.color.setHex(f.color);
-          poleMat.metalness = f.metalness;
-          poleMat.roughness = f.roughness;
+          applyFinish(activeFinish);
+          document.querySelectorAll('[data-finish]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Scene mode (Studio / Night)
+      function updateSceneMode() {
+        const isNight = activeScene === 'night';
+        stageEl.classList.toggle('night-mode', isNight);
+        ambientLight.intensity = isNight ? 0.12 : 0.42;
+        hemiLight.intensity = isNight ? 0.14 : 0.55;
+        keyLight.intensity = isNight ? 0.35 : 1.9;
+        rimLight.intensity = isNight ? 0.45 : 1.0;
+
+        ledMat.emissiveIntensity = isNight ? 3.2 : 1.1;
+        parkGlobeMat.emissiveIntensity = isNight ? 2.6 : 0.75;
+        beamMat.opacity = isNight ? 0.52 : 0;
+
+        ogkSpot.intensity = isNight && activeModel === 'ogk9' ? 14 : 0;
+        pdSpotL.intensity = isNight && activeModel === 'pd4' ? 9 : 0;
+        pdSpotR.intensity = isNight && activeModel === 'pd4' ? 9 : 0;
+      }
+
+      document.querySelectorAll('[data-scene]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeScene = btn.dataset.scene;
+          document.querySelectorAll('[data-scene]').forEach((b) => b.classList.toggle('active', b === btn));
+          updateSceneMode();
+        });
+      });
+
+      // Callout click -> select node & focus camera smoothly
+      document.querySelectorAll('.callout-label').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeNode = Number(btn.dataset.node);
           updateSpecPanel();
+          const f = specsData[activeModel].focus[activeNode];
+          targetLookY = f.y;
+          targetRadius = f.r;
         });
       });
 
@@ -839,82 +1825,210 @@
         autoRotateBtn.textContent = autoRotate ? 'Авто-вращение: Вкл' : 'Авто-вращение: Выкл';
       });
 
-      document.getElementById('resetCamBtn').addEventListener('click', () => {
-        targetTheta = 0.62;
-        targetPhi = 1.24;
-        targetRadius = 12.2;
-      });
+      document.getElementById('resetCamBtn').addEventListener('click', resetCamera);
 
-      document.querySelectorAll('.callout-pin').forEach((pin) => {
-        pin.addEventListener('click', () => {
-          document.querySelectorAll('.callout-pin').forEach((p) => p.classList.remove('active'));
-          pin.classList.add('active');
-          activeNode = parseInt(pin.dataset.node, 10);
-          updateSpecPanel();
+      // ================= SVG CALLOUT PROJECTION (NO MODEL OVERLAP) =================
+      const calloutSvg = document.getElementById('calloutSvg');
+      const labelEls = [
+        document.getElementById('lbl1'),
+        document.getElementById('lbl2'),
+        document.getElementById('lbl3')
+      ];
+
+      function ensureSvgNodes() {
+        if (calloutSvg.childElementCount > 0) return;
+        for (let i = 0; i < 3; i++) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+          line.setAttribute('fill', 'none');
+          line.setAttribute('stroke', 'rgba(255,255,255,0.58)');
+          line.setAttribute('stroke-width', '1');
+          line.id = `svgLine${i}`;
+
+          const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ring.setAttribute('r', '8');
+          ring.setAttribute('fill', 'none');
+          ring.setAttribute('stroke', 'rgba(255,255,255,0.5)');
+          ring.setAttribute('stroke-width', '1');
+          ring.id = `svgRing${i}`;
+
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('r', '3.5');
+          dot.setAttribute('fill', '#ffffff');
+          dot.id = `svgDot${i}`;
+
+          calloutSvg.appendChild(line);
+          calloutSvg.appendChild(ring);
+          calloutSvg.appendChild(dot);
+        }
+      }
+      ensureSvgNodes();
+
+      function updateCallouts(w, h) {
+        if (w <= 1024) return;
+        const anchors = specsData[activeModel].anchors;
+        // Safe horizontal offsets so labels sit cleanly to the right/left of the pole silhouette
+        const offsets = [
+          { dx: 115, dy: -22, alignRight: false },
+          { dx: -120, dy: -16, alignRight: true },
+          { dx: 125, dy: -26, alignRight: false }
+        ];
+
+        anchors.forEach((vec, idx) => {
+          const p = vec.clone().project(camera);
+          const ax = (p.x * 0.5 + 0.5) * w;
+          const ay = (-p.y * 0.5 + 0.5) * h;
+
+          const cfg = offsets[idx];
+          const midX = ax + (cfg.dx > 0 ? 36 : -36);
+          const midY = ay + cfg.dy;
+          const ex = Math.max(415, Math.min(w - 345, ax + cfg.dx));
+          const ey = Math.max(115, Math.min(h - 90, midY));
+
+          const line = document.getElementById(`svgLine${idx}`);
+          const ring = document.getElementById(`svgRing${idx}`);
+          const dot = document.getElementById(`svgDot${idx}`);
+          const isActive = idx + 1 === activeNode;
+
+          line.setAttribute('points', `${ax},${ay} ${midX},${ey} ${ex},${ey}`);
+          line.setAttribute('stroke', isActive ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.48)');
+          ring.setAttribute('cx', ax);
+          ring.setAttribute('cy', ay);
+          ring.setAttribute('stroke', isActive ? '#ffffff' : 'rgba(255,255,255,0.48)');
+          dot.setAttribute('cx', ax);
+          dot.setAttribute('cy', ay);
+
+          const lbl = labelEls[idx];
+          lbl.style.top = `${ey - 18}px`;
+          if (cfg.alignRight) {
+            lbl.style.left = `${ex - 190}px`;
+            lbl.style.textAlign = 'right';
+          } else {
+            lbl.style.left = `${ex + 8}px`;
+            lbl.style.textAlign = 'left';
+          }
         });
-      });
+      }
 
-      // Modal
-      const quoteModal = document.getElementById('quoteModal');
-      const quoteStatus = document.getElementById('quoteStatus');
-      document.getElementById('openSpecModal').addEventListener('click', () => {
-        quoteStatus.style.display = 'none';
-        quoteModal.classList.add('open');
-      });
-      document.getElementById('closeModalBtn').addEventListener('click', () => quoteModal.classList.remove('open'));
-      document.getElementById('submitQuoteBtn').addEventListener('click', () => {
-        const qty = document.getElementById('qtyInput').value || '24';
-        const org = document.getElementById('orgInput').value.trim() || 'Проект';
-        quoteStatus.textContent = `Расчёт сформирован: ${org}, ${specsData[activeModel].name}, ${qty} шт.`;
-        quoteStatus.style.display = 'block';
-      });
-
+      // ================= RESIZE & RENDER LOOP =================
       function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        renderer.setSize(rect.width, rect.height, false);
-        camera.aspect = rect.width / rect.height;
+        const w = stageEl.clientWidth;
+        const h = stageEl.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
         camera.updateProjectionMatrix();
       }
       window.addEventListener('resize', resize);
       resize();
       updateSpecPanel();
 
-      const pins = [
-        document.getElementById('pin1'),
-        document.getElementById('pin2'),
-        document.getElementById('pin3')
-      ];
-      const tempVec = new THREE.Vector3();
-
       function animate() {
         requestAnimationFrame(animate);
         if (autoRotate && !dragging) {
-          targetTheta += 0.0035;
+          targetTheta += 0.0028;
         }
-        theta += (targetTheta - theta) * 0.08;
-        phi += (targetPhi - phi) * 0.08;
-        radius += (targetRadius - radius) * 0.08;
+        theta += (targetTheta - theta) * 0.085;
+        phi += (targetPhi - phi) * 0.085;
+        radius += (targetRadius - radius) * 0.085;
+        lookY += (targetLookY - lookY) * 0.085;
 
         camera.position.x = radius * Math.sin(phi) * Math.sin(theta);
-        camera.position.y = radius * Math.cos(phi) - 0.1;
+        camera.position.y = lookY + radius * Math.cos(phi);
         camera.position.z = radius * Math.sin(phi) * Math.cos(theta);
-        camera.lookAt(0, -0.25, 0);
+        camera.lookAt(0, lookY, 0);
 
         renderer.render(scene, camera);
-
-        // Project 3D anchors to 2D callouts
-        const w = canvas.clientWidth;
-        const h = canvas.clientHeight;
-        const anchors = specsData[activeModel].anchors;
-        anchors.forEach((pt, idx) => {
-          tempVec.copy(pt).project(camera);
-          const x = (tempVec.x * 0.5 + 0.5) * w;
-          const y = (-tempVec.y * 0.5 + 0.5) * h;
-          pins[idx].style.left = `${x}px`;
-          pins[idx].style.top = `${y}px`;
-        });
+        updateCallouts(stageEl.clientWidth, stageEl.clientHeight);
       }
       animate();
+
+      // ================= CATALOG TABLE & CALCULATOR =================
+      const catalogData = {
+        ogk: [
+          { code: 'ОГК-6', h: '6,0 м', diam: '60 / 138 мм', base: 'Фланец 300×300 мм', mass: '78 кг', price: '11 400 ₽', model: 'ogk9' },
+          { code: 'ОГК-8', h: '8,0 м', diam: '60 / 162 мм', base: 'Фланец 350×350 мм', mass: '106 кг', price: '15 900 ₽', model: 'ogk9' },
+          { code: 'ОГК-9', h: '9,0 м', diam: '60 / 176 мм', base: 'Фланец 400×400 мм', mass: '128 кг', price: '19 800 ₽', model: 'ogk9' },
+          { code: 'ОГК-10', h: '10,0 м', diam: '60 / 192 мм', base: 'Фланец 400×400 мм', mass: '149 кг', price: '23 400 ₽', model: 'ogk9' }
+        ],
+        pd: [
+          { code: 'ПД-3,5', h: '3,5 м', diam: '76 / 133 мм', base: 'Тумба Ø 380 мм', mass: '132 кг', price: '28 500 ₽', model: 'pd4' },
+          { code: 'ПД-4', h: '4,2 м', diam: '76 / 133 мм', base: 'Тумба Ø 420 мм', mass: '164 кг', price: '34 200 ₽', model: 'pd4' },
+          { code: 'ПД-5', h: '5,0 м', diam: '89 / 159 мм', base: 'Тумба Ø 450 мм', mass: '196 кг', price: '41 000 ₽', model: 'pd4' }
+        ]
+      };
+
+      const specTableBody = document.getElementById('specTableBody');
+      function renderTable(series) {
+        specTableBody.innerHTML = catalogData[series].map((row) => `
+          <tr>
+            <td><strong>${row.code}</strong></td>
+            <td>${row.h}</td>
+            <td>${row.diam}</td>
+            <td>${row.base}</td>
+            <td>${row.mass}</td>
+            <td>${row.price}</td>
+            <td style="text-align:right;">
+              <button type="button" class="btn-outline-sm" data-open-model="${row.model}">Открыть в 3D</button>
+            </td>
+          </tr>
+        `).join('');
+
+        specTableBody.querySelectorAll('[data-open-model]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetModel = btn.dataset.openModel;
+            document.querySelector(`[data-model="${targetModel}"]`).click();
+            resetCamera();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-series]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-series]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderTable(btn.dataset.series);
+        });
+      });
+      renderTable('ogk');
+
+      // Batch Calculator
+      const calcBase = {
+        ogk9: { price: 19800, mass: 128, days: 12 },
+        ogk10: { price: 23400, mass: 149, days: 14 },
+        pd4: { price: 34200, mass: 164, days: 16 }
+      };
+      const finishMult = {
+        ral7016: { mult: 1.0, label: 'RAL 7016' },
+        ral9005: { mult: 1.0, label: 'RAL 9005' },
+        galv: { mult: 0.88, label: 'Цинк ГОСТ 9.307' }
+      };
+
+      function updateCalc() {
+        const s = calcBase[document.getElementById('calcSeries').value];
+        const fKey = document.getElementById('calcFinish').value;
+        const f = finishMult[fKey];
+        const qty = Math.max(1, Number(document.getElementById('calcQty').value) || 1);
+
+        const total = Math.round(s.price * f.mult * qty);
+        const totalMass = s.mass * qty;
+        const leadDays = s.days + Math.floor(qty / 40) * 2;
+
+        document.getElementById('kpiTotal').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+        document.getElementById('kpiMass').textContent = `${totalMass.toLocaleString('ru-RU')} кг`;
+        document.getElementById('kpiLead').textContent = `${leadDays} раб. дней`;
+        document.getElementById('kpiFinish').textContent = f.label;
+      }
+
+      ['calcSeries', 'calcFinish', 'calcQty'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateCalc);
+        document.getElementById(id).addEventListener('change', updateCalc);
+      });
+      updateCalc();
+
+      document.getElementById('submitCalcBtn').addEventListener('click', () => {
+        const org = document.getElementById('calcOrg').value.trim() || 'Проект без названия';
+        const qty = Math.max(1, Number(document.getElementById('calcQty').value) || 1);
+        document.getElementById('calcStatus').textContent = `Спецификация для «${org}» (${qty} шт.) сформирована и готова к передаче в отдел расчёта.`;
+      });
     })();
   </script>
 </body>
