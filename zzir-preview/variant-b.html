@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZZIR — Вариант Б: Светлый карточный шоукейс (Несиловые и силовые опоры)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --blue: #104781;
+      --blue-soft: #EBF2FA;
+      --orange: #FF612E;
+      --orange-dark: #E25122;
+      --bg-canvas: #F4F8FD;
+      --card-bg: #FFFFFF;
+      --border: #D7E2EE;
+      --ink: #16202C;
+      --muted: #536478;
+      --font: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font);
+      background: var(--bg-canvas);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .showcase-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(16, 71, 129, 0.07);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+
+    .stage-pane {
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EFF5FC 72%, #E3EDF8 100%);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 560px;
+    }
+
+    .stage-pane.contrast-light {
+      background: radial-gradient(circle at 50% 42%, #F3F6FA 0%, #DCE6F2 75%, #CAD8EA 100%);
+    }
+
+    .stage-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px 0;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 2;
+    }
+
+    .badge-pill {
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .exp-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .exp-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .exp-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 460px;
+      background: transparent;
+      --poster-color: transparent;
+      touch-action: pan-y;
+    }
+
+    .stage-bottom-bar {
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .angles-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .angle-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--blue);
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .angle-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .panel-pane {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .panel-pane h2 {
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .panel-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.52;
+      margin-bottom: 18px;
+    }
+
+    .model-switch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .model-card-btn {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all 0.15s ease;
+    }
+
+    .model-card-btn strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .model-card-btn span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .model-card-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .model-card-btn.active strong,
+    .model-card-btn.active span {
+      color: #FFFFFF;
+    }
+
+    .kv-list {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      gap: 10px;
+    }
+
+    .kv-row span {
+      color: var(--muted);
+    }
+
+    .kv-row strong {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .btn-orange {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-orange:hover {
+      background: var(--orange-dark);
+    }
+
+    /* Power Placeholder Card */
+    .power-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 28px;
+      gap: 12px;
+      min-height: 360px;
+    }
+
+    .power-stage h3 {
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+
+    .power-stage p {
+      max-width: 380px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 960px) {
+      .showcase-card {
+        grid-template-columns: 1fr;
+      }
+      .stage-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        min-height: 440px;
+      }
+      model-viewer {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 16px 14px 40px;
+        gap: 24px;
+      }
+      .panel-pane {
+        padding: 20px 16px;
+      }
+      .model-switch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- ========== КАРТОЧКА 1: НЕСИЛОВЫЕ ОПОРЫ (3D) ========== -->
+    <section class="showcase-card">
+      <div class="stage-pane" id="stagePane">
+        <div class="stage-top-bar">
+          <span class="badge-pill" id="bBadge">Вариант Б · ОГН-Ф (фланцевая)</span>
+          <div class="exp-switch">
+            <button type="button" class="exp-btn active" data-exp="soft">Светлая студия</button>
+            <button type="button" class="exp-btn" data-exp="contrast">Контраст</button>
+          </div>
+        </div>
+
+        <model-viewer
+          id="bViewer"
+          src="./ogn-f.glb"
+          alt="3D-модель несиловой опоры"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1500"
+          rotation-per-second="14deg"
+          environment-image="neutral"
+          shadow-intensity="0.6"
+          exposure="1.08"
+          camera-orbit="22deg 78deg auto"
+          interaction-prompt="none"
+        ></model-viewer>
+
+        <div class="stage-bottom-bar">
+          <div class="angles-row" id="bAngles">
+            <button type="button" class="angle-btn active" data-ang="all">Общий вид</button>
+            <button type="button" class="angle-btn" data-ang="top">Кронштейн</button>
+            <button type="button" class="angle-btn" data-ang="hatch">Лючок</button>
+            <button type="button" class="angle-btn" data-ang="base">Основание</button>
+          </div>
+          <span style="font-size:0.78rem; color:var(--muted);">360° интерактив</span>
+        </div>
+      </div>
+
+      <div class="panel-pane">
+        <div>
+          <h2>Несиловые опоры освещения</h2>
+          <p class="panel-desc" id="bDesc">
+            Гранёные конические опоры для парков, улиц, мостов и автостоянок (I–VII ветровой район). Выберите исполнение для осмотра в 3D.
+          </p>
+
+          <div class="model-switch-grid">
+            <button type="button" class="model-card-btn active" data-bmodel="ognf">
+              <strong>ОГН-Ф</strong>
+              <span>Фланцевая опора</span>
+            </button>
+            <button type="button" class="model-card-btn" data-bmodel="ognp">
+              <strong>ОГН-П</strong>
+              <span>Прямостоечная опора</span>
+            </button>
+          </div>
+
+          <div class="kv-list">
+            <div class="kv-row"><span>Высота ствола</span><strong id="bH">3,0 – 12,0 м</strong></div>
+            <div class="kv-row"><span>Монтаж</span><strong id="bMount">На фланец ЗДФ</strong></div>
+            <div class="kv-row"><span>Кабель</span><strong id="bCable">Подземный ввод</strong></div>
+            <div class="kv-row"><span>Защита</span><strong>Горячий цинк / RAL</strong></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-orange" id="bCta">Запросить расчёт ОГН-Ф</button>
+      </div>
+    </section>
+
+    <!-- ========== КАРТОЧКА 2: СИЛОВЫЕ ОПОРЫ (ЕДИНЫЙ СВЕТЛЫЙ ШАБЛОН) ========== -->
+    <section class="showcase-card">
+      <div class="stage-pane power-stage">
+        <span class="badge-pill" id="bOgsBadge">Силовые опоры · ОГС-Ф</span>
+        <h3>3D-модель силовой опоры в подготовке</h3>
+        <p>
+          Единая светлая карточка в стиле раздела несиловых опор. После отрисовки 3D-моделей силовых опор они подключаются сюда без изменения верстки.
+        </p>
+      </div>
+
+      <div class="panel-pane">
+        <div>
+          <h2>Силовые опоры освещения</h2>
+          <p class="panel-desc">
+            Повышенная несущая способность для автомагистралей, транспортных развязок, подвеса кабелей и рекламных щитов.
+          </p>
+
+          <div class="model-switch-grid">
+            <button type="button" class="model-card-btn active" data-bogs="ogsf">
+              <strong>ОГС-Ф</strong>
+              <span>Фланцевая силовая</span>
+            </button>
+            <button type="button" class="model-card-btn" data-bogs="ogsp">
+              <strong>ОГС-П</strong>
+              <span>Прямостоечная силовая</span>
+            </button>
+          </div>
+
+          <div class="kv-list">
+            <div class="kv-row"><span>Высота ствола</span><strong id="bOgsH">6,0 – 14,0 м</strong></div>
+            <div class="kv-row"><span>Нагрузка</span><strong>до 1 500 кгс</strong></div>
+            <div class="kv-row"><span>Подвод кабеля</span><strong>Подземный и воздушный</strong></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-orange">Рассчитать партию ОГС</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const v = document.getElementById('bViewer');
+      const stagePane = document.getElementById('stagePane');
+      const data = {
+        ognf: {
+          src: './ogn-f.glb',
+          badge: 'Вариант Б · ОГН-Ф (фланцевая)',
+          h: '3,0 – 12,0 м',
+          mount: 'На фланец ЗДФ',
+          cable: 'Подземный ввод',
+          cta: 'Запросить расчёт ОГН-Ф'
+        },
+        ognp: {
+          src: './ogn-p.glb',
+          badge: 'Вариант Б · ОГН-П (прямостоечная)',
+          h: '3,0 – 12,0 м (подземн. до 2,0 м)',
+          mount: 'Бетонирование в котлован',
+          cable: 'Через окно в подземной части',
+          cta: 'Запросить расчёт ОГН-П'
+        }
+      };
+
+      const angles = {
+        all: { orbit: '22deg 78deg auto', target: 'auto auto auto' },
+        top: { orbit: '30deg 74deg 2.8m', target: '0m 88% 0m' },
+        hatch: { orbit: '8deg 86deg 2.2m', target: '0m 25% 0m' },
+        base: { orbit: '35deg 70deg 2.2m', target: '0m 8% 0m' }
+      };
+
+      document.querySelectorAll('[data-bmodel]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = data[btn.dataset.bmodel];
+          v.src = d.src;
+          document.getElementById('bBadge').textContent = d.badge;
+          document.getElementById('bH').textContent = d.h;
+          document.getElementById('bMount').textContent = d.mount;
+          document.getElementById('bCable').textContent = d.cable;
+          document.getElementById('bCta').textContent = d.cta;
+          document.querySelectorAll('[data-bmodel]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('#bAngles .angle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const a = angles[btn.dataset.ang];
+          v.cameraTarget = a.target;
+          v.cameraOrbit = a.orbit;
+          document.querySelectorAll('#bAngles .angle-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('[data-exp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isContrast = btn.dataset.exp === 'contrast';
+          stagePane.classList.toggle('contrast-light', isContrast);
+          v.exposure = isContrast ? 1.24 : 1.08;
+          document.querySelectorAll('[data-exp]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('[data-bogs]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isP = btn.dataset.bogs === 'ogsp';
+          document.getElementById('bOgsBadge').textContent = isP ? 'Силовые опоры · ОГС-П' : 'Силовые опоры · ОГС-Ф';
+          document.getElementById('bOgsH').textContent = isP ? '8,0 – 14,0 м' : '6,0 – 14,0 м';
+          document.querySelectorAll('[data-bogs]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

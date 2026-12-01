@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZZIR — Вариант А: Строгий инженерный блок (Несиловые и силовые опоры)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --iriston-blue: #104781;
+      --iriston-blue-dark: #0A2C52;
+      --iriston-orange: #FF612E;
+      --iriston-orange-hover: #E55222;
+      --bg-page: #FFFFFF;
+      --bg-soft: #F4F8FD;
+      --bg-tint: #EBF2FA;
+      --border: #D8E3F0;
+      --text-main: #182230;
+      --text-muted: #526277;
+      --font: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font);
+      background: var(--bg-page);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .block-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px;
+      box-shadow: 0 8px 28px rgba(16, 71, 129, 0.05);
+    }
+
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--iriston-blue);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.4vw, 2rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.18;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-tint);
+      padding: 4px;
+      border-radius: 6px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--iriston-blue);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--iriston-blue);
+      color: #FFFFFF;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* 3D Viewport Frame */
+    .viewer-box {
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 520px;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 455px;
+      background: transparent;
+      --poster-color: transparent;
+      touch-action: pan-y;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .view-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .view-pill {
+      padding: 7px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--iriston-blue);
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-pill:hover {
+      border-color: var(--iriston-blue);
+    }
+
+    .view-pill.active {
+      background: var(--iriston-blue);
+      color: #FFFFFF;
+      border-color: var(--iriston-blue);
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Info Column */
+    .info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lead-text {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .spec-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .spec-box h3 {
+      font-size: 1.05rem;
+      color: var(--iriston-blue);
+      margin-bottom: 12px;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E4ECF5;
+    }
+
+    .spec-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .spec-item span {
+      color: var(--text-muted);
+    }
+
+    .spec-item strong {
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    .node-note {
+      background: #FFFFFF;
+      border-left: 3px solid var(--iriston-orange);
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      background: var(--iriston-orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--iriston-orange-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      background: #FFFFFF;
+      color: var(--iriston-blue);
+      border: 1px solid var(--iriston-blue);
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Power Poles Unified Light Placeholder */
+    .prep-stage {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-soft) 55%, var(--bg-tint) 100%);
+      border: 1px dashed #9DB7D4;
+      border-radius: 8px;
+      min-height: 360px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .prep-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--iriston-blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .prep-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 340px;
+    }
+
+    .prep-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 380px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .viewer-box {
+        min-height: 440px;
+      }
+      model-viewer {
+        height: 370px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 18px 14px 40px;
+        gap: 28px;
+      }
+      .block-card {
+        padding: 18px 16px;
+      }
+      .tabs {
+        width: 100%;
+      }
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 0.84rem;
+      }
+      .view-pill {
+        min-height: 38px;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- ========== БЛОК 1: НЕСИЛОВЫЕ ОПОРЫ (С РЕАЛЬНЫМИ 3D-МОДЕЛЯМИ) ========== -->
+    <section class="block-card" id="non-power">
+      <div class="block-head">
+        <div>
+          <span class="eyebrow">Вариант А · Строгий инженерный блок</span>
+          <h2>Несиловые опоры освещения (ОГН)</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-ogn="ognf">ОГН-Ф (фланцевая)</button>
+          <button type="button" class="tab-btn" data-ogn="ognp">ОГН-П (прямостоечная)</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="viewer-box">
+          <model-viewer
+            id="ognViewer"
+            src="./ogn-f.glb"
+            alt="3D-модель несиловой опоры освещения"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="1800"
+            rotation-per-second="14deg"
+            environment-image="neutral"
+            shadow-intensity="0.55"
+            exposure="1.08"
+            camera-orbit="24deg 78deg auto"
+            min-camera-orbit="auto 12deg auto"
+            max-camera-orbit="auto 165deg auto"
+            interaction-prompt="none"
+          ></model-viewer>
+
+          <div class="viewer-toolbar">
+            <div class="view-pills" id="ognViews">
+              <button type="button" class="view-pill active" data-view="all">Общий вид</button>
+              <button type="button" class="view-pill" data-view="top">Кронштейн</button>
+              <button type="button" class="view-pill" data-view="hatch">Лючок</button>
+              <button type="button" class="view-pill" data-view="base">Основание</button>
+            </div>
+            <span class="hint-text">Вращайте модель мышью или пальцем</span>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <p class="lead-text" id="ognDesc">
+            Предназначены для установки исключительно осветительного оборудования. Монтаж на закладной фундамент через квадратный фланец с 4 анкерными болтами.
+          </p>
+
+          <div class="spec-box">
+            <h3 id="ognTitle">Опора гранёная несиловая фланцевая (ОГН-Ф)</h3>
+            <div class="spec-list">
+              <div class="spec-item"><span>Высота ствола (H)</span><strong id="ognH">3,0 – 12,0 м</strong></div>
+              <div class="spec-item"><span>Способ установки</span><strong id="ognMount">Фланцевый (ЗДФ)</strong></div>
+              <div class="spec-item"><span>Подвод кабеля</span><strong id="ognCable">Подземный через лючок</strong></div>
+              <div class="spec-item"><span>Покрытие</span><strong>Горячее цинкование ГОСТ 9.307 / RAL</strong></div>
+              <div class="spec-item"><span>Ветровой район</span><strong>I–VII (СП 20.13330)</strong></div>
+            </div>
+          </div>
+
+          <div class="node-note" id="ognNodeNote">
+            Выбран ракурс: общий вид конструкции с кронштейном и фланцевым основанием.
+          </div>
+
+          <div class="cta-row">
+            <button type="button" class="btn-primary" id="ognCalcBtn">Запросить расчёт ОГН-Ф</button>
+            <button type="button" class="btn-secondary" id="ognResetBtn">Сбросить ракурс</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== БЛОК 2: СИЛОВЫЕ ОПОРЫ (ЕДИНЫЙ СВЕТЛЫЙ СТИЛЬ БЕЗ ТЁМНОГО IFRAME) ========== -->
+    <section class="block-card" id="power">
+      <div class="block-head">
+        <div>
+          <span class="eyebrow">Единое оформление раздела · Без тёмных вставок</span>
+          <h2>Силовые опоры освещения (ОГС)</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-ogs="ogsf">ОГС-Ф (фланцевая)</button>
+          <button type="button" class="tab-btn" data-ogs="ogsp">ОГС-П (прямостоечная)</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="prep-stage">
+          <span class="prep-badge" id="ogsBadge">ОГС-Ф · Силовая фланцевая</span>
+          <div class="prep-title">3D-модель силовой опоры в подготовке</div>
+          <p class="prep-desc">
+            Ошибочные 3D-вставки удалены. Место в светлой карточке готово к подключению 3D-моделей серии ОГС без доработки дизайна страницы.
+          </p>
+        </div>
+
+        <div class="info-col">
+          <p class="lead-text" id="ogsDesc">
+            Усиленные опоры с повышенной несущей способностью для магистралей, развязок, подвеса СИП и рекламных конструкций.
+          </p>
+
+          <div class="spec-box">
+            <h3 id="ogsTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
+            <div class="spec-list">
+              <div class="spec-item"><span>Высота ствола (H)</span><strong id="ogsH">6,0 – 14,0 м</strong></div>
+              <div class="spec-item"><span>Способ установки</span><strong id="ogsMount">Фланцевый (анкерный фундамент)</strong></div>
+              <div class="spec-item"><span>Подвод кабеля</span><strong>Подземный и воздушный (СИП)</strong></div>
+              <div class="spec-item"><span>Допустимая нагрузка</span><strong id="ogsLoad">до 1 500 кгс</strong></div>
+              <div class="spec-item"><span>Покрытие</span><strong>Горячее цинкование ГОСТ 9.307 / порошок</strong></div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button type="button" class="btn-primary">Запросить КП на силовые опоры</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const viewer = document.getElementById('ognViewer');
+      const note = document.getElementById('ognNodeNote');
+      const ognData = {
+        ognf: {
+          src: './ogn-f.glb',
+          title: 'Опора гранёная несиловая фланцевая (ОГН-Ф)',
+          desc: 'Предназначены для установки исключительно осветительного оборудования. Монтаж на закладной фундамент через квадратный фланец с 4 анкерными болтами.',
+          h: '3,0 – 12,0 м',
+          mount: 'Фланцевый (ЗДФ)',
+          cable: 'Подземный через лючок',
+          btn: 'Запросить расчёт ОГН-Ф',
+          views: {
+            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', text: 'Выбран ракурс: общий вид фланцевой опоры ОГН-Ф.' },
+            top: { orbit: '32deg 74deg 2.8m', target: '0m 88% 0m', text: 'Узел кронштейна: монтаж консольного светильника и посадочный оголовок.' },
+            hatch: { orbit: '8deg 86deg 2.2m', target: '0m 22% 0m', text: 'Ревизионный лючок: доступ к клеммной колодке и автоматическому выключателю.' },
+            base: { orbit: '35deg 68deg 2.0m', target: '0m 6% 0m', text: 'Фланцевый узел: усиленная опорная плита с отверстиями под фундаментные болты.' }
+          }
+        },
+        ognp: {
+          src: './ogn-p.glb',
+          title: 'Опора гранёная несиловая прямостоечная (ОГН-П)',
+          desc: 'Цельный ствол с подземной частью, бетонируемой непосредственно в котлован без использования отдельного фланцевого фундамента.',
+          h: '3,0 – 12,0 м (подземная часть 1,2 – 2,0 м)',
+          mount: 'Прямостоечный (бетонирование в грунт)',
+          cable: 'Подземный через окно в подземной части',
+          btn: 'Запросить расчёт ОГН-П',
+          views: {
+            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
+            top: { orbit: '32deg 74deg 2.8m', target: '0m 88% 0m', text: 'Узел кронштейна: оголовок под установку консольных и торшерных светильников.' },
+            hatch: { orbit: '8deg 86deg 2.2m', target: '0m 32% 0m', text: 'Ревизионный лючок обслуживания в нижней надземной части ствола.' },
+            base: { orbit: '35deg 72deg 2.4m', target: '0m 10% 0m', text: 'Подземная хвостовая часть с окном ввода питающего кабеля.' }
+          }
+        }
+      };
+
+      let activeOgn = 'ognf';
+      let activeView = 'all';
+
+      function applyView(vKey) {
+        activeView = vKey;
+        const v = ognData[activeOgn].views[vKey];
+        viewer.cameraTarget = v.target;
+        viewer.cameraOrbit = v.orbit;
+        note.textContent = v.text;
+        document.querySelectorAll('#ognViews .view-pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.view === vKey);
+        });
+      }
+
+      document.querySelectorAll('[data-ogn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeOgn = btn.dataset.ogn;
+          const d = ognData[activeOgn];
+          viewer.src = d.src;
+          document.getElementById('ognTitle').textContent = d.title;
+          document.getElementById('ognDesc').textContent = d.desc;
+          document.getElementById('ognH').textContent = d.h;
+          document.getElementById('ognMount').textContent = d.mount;
+          document.getElementById('ognCable').textContent = d.cable;
+          document.getElementById('ognCalcBtn').textContent = d.btn;
+          document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyView('all');
+        });
+      });
+
+      document.querySelectorAll('#ognViews .view-pill').forEach((btn) => {
+        btn.addEventListener('click', () => applyView(btn.dataset.view));
+      });
+      document.getElementById('ognResetBtn').addEventListener('click', () => applyView('all'));
+
+      // OGS Tabs
+      const ogsData = {
+        ogsf: {
+          badge: 'ОГС-Ф · Силовая фланцевая',
+          title: 'Опора гранёная силовая фланцевая (ОГС-Ф)',
+          desc: 'Усиленные опоры с повышенной несущей способностью для магистралей, развязок, подвеса СИП и рекламных конструкций.',
+          h: '6,0 – 14,0 м',
+          mount: 'Фланцевый (анкерный фундамент)',
+          load: 'до 1 500 кгс'
+        },
+        ogsp: {
+          badge: 'ОГС-П · Силовая прямостоечная',
+          title: 'Опора гранёная силовая прямостоечная (ОГС-П)',
+          desc: 'Прямостоечная силовая опора с удлинённой подземной частью для установки в грунт с бетонированием.',
+          h: '8,0 – 14,0 м (подземная часть 2,0 – 2,5 м)',
+          mount: 'Прямостоечный (бетонирование в грунт)',
+          load: 'до 1 500 кгс'
+        }
+      };
+
+      document.querySelectorAll('[data-ogs]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = ogsData[btn.dataset.ogs];
+          document.getElementById('ogsBadge').textContent = d.badge;
+          document.getElementById('ogsTitle').textContent = d.title;
+          document.getElementById('ogsDesc').textContent = d.desc;
+          document.getElementById('ogsH').textContent = d.h;
+          document.getElementById('ogsMount').textContent = d.mount;
+          document.getElementById('ogsLoad').textContent = d.load;
+          document.querySelectorAll('[data-ogs]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

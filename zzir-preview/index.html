@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Варианты оформления 3D-блоков для zzir.ru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: 'PT Sans', sans-serif; background: #F4F8FD; color: #16202C; }
+    body { display: flex; flex-direction: column; }
+    .topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid #D8E3F0;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #104781;
+    }
+    .switcher {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sw-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #D8E3F0;
+      background: #F4F8FD;
+      color: #104781;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sw-btn.active {
+      background: #104781;
+      color: #FFFFFF;
+      border-color: #104781;
+    }
+    .open-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #FF612E;
+      text-decoration: none;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">Варианты 3D-блоков для zzir.ru (реальные модели ОГН-Ф и ОГН-П)</div>
+    <div class="switcher">
+      <button type="button" class="sw-btn active" data-src="./variant-a.html">Вариант А: Строгий инженерный</button>
+      <button type="button" class="sw-btn" data-src="./variant-b.html">Вариант Б: Карточный шоукейс</button>
+    </div>
+    <a class="open-link" id="directLink" href="./variant-a.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+  </header>
+
+  <iframe id="previewFrame" src="./variant-a.html" title="Предпросмотр вариантов для zzir.ru"></iframe>
+
+  <script>
+    const frame = document.getElementById('previewFrame');
+    const directLink = document.getElementById('directLink');
+    document.querySelectorAll('.sw-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.src;
+        frame.src = src;
+        directLink.href = src;
+        document.querySelectorAll('.sw-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+  </script>
+</body>
+</html>
