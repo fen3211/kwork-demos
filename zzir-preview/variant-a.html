@@ -125,9 +125,9 @@
       border-radius: 12px;
       border: 1px solid #6F86A3;
       background:
-        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        radial-gradient(circle at 50% 38%, #B6C5D8 0%, #8FA4BD 55%, #6F86A3 100%);
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at 50% 44%, #C2D0E0 0%, #8FA4BD 56%, #6C829E 100%);
       background-size: 32px 32px, 32px 32px, 100% 100%;
       min-height: 550px;
       overflow: hidden;
@@ -528,13 +528,15 @@
             auto-rotate
             auto-rotate-delay="1800"
             rotation-per-second="14deg"
-            environment-image="neutral"
-            shadow-intensity="0.85"
-            shadow-softness="0.7"
-            exposure="0.94"
+            environment-image="./studio-env.jpg"
+            tone-mapping="commerce"
+            shadow-intensity="1.25"
+            shadow-softness="0.88"
+            exposure="1.05"
+            field-of-view="30deg"
             camera-orbit="24deg 78deg auto"
             min-camera-orbit="auto 12deg 0.8m"
-            max-camera-orbit="auto 165deg 14m"
+            max-camera-orbit="auto 165deg 45m"
             interaction-prompt="none"
           >
             <button type="button" class="hotspot" slot="hotspot-1" data-position="0.43m 4.07m 0.02m" data-normal="0m 0m 1m" data-view="top" aria-label="Кронштейн">
@@ -712,13 +714,13 @@
           btn: 'Запросить расчёт ОГН-П',
           baseLabel: 'Подземная часть',
           hotspots: {
-            'hotspot-1': '0.35m 11.95m 0.02m',
+            'hotspot-1': '0.78m 11.98m 0.02m',
             'hotspot-2': '-0.861m 2.63m 0.05m',
             'hotspot-3': '-0.861m 0.45m 0.05m'
           },
           views: {
-            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
-            top: { orbit: '24deg 78deg 3.2m', target: '0.1m 11.4m 0m', autoRotate: false, text: 'Узел кронштейна: оголовок под установку консольных и торшерных светильников.' },
+            all: { orbit: '24deg 78deg 26.5m', target: '-0.05m 6.08m 0m', autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
+            top: { orbit: '24deg 78deg 3.0m', target: '0.55m 11.85m 0m', autoRotate: false, text: 'Узел кронштейна: оголовок под установку консольных и торшерных светильников.' },
             hatch: { orbit: '10deg 85deg 1.6m', target: '-0.861m 2.63m 0m', autoRotate: false, text: 'Ревизионный лючок обслуживания в нижней надземной части ствола.' },
             base: { orbit: '30deg 72deg 2.2m', target: '-0.861m 0.45m 0m', autoRotate: false, text: 'Подземная хвостовая часть с окном ввода питающего кабеля.' }
           }
@@ -768,6 +770,25 @@
         hs.addEventListener('click', () => applyView(hs.dataset.view));
       });
       document.getElementById('ognResetBtn').addEventListener('click', () => applyView('all'));
+
+      // Dynamic Height Ruler linked to 3D Camera Target & Zoom
+      const rulerMarks = Array.from(document.querySelectorAll('.height-ruler .ruler-mark'));
+      function updateRuler() {
+        if (!viewer.loaded || !viewer.getCameraTarget || !viewer.getCameraOrbit) return;
+        const t = viewer.getCameraTarget();
+        const o = viewer.getCameraOrbit();
+        const fovDeg = viewer.getFieldOfView ? viewer.getFieldOfView() : 30;
+        const fovRad = (fovDeg * Math.PI) / 180;
+        const span = 2 * o.radius * Math.tan(fovRad / 2);
+        const fracs = [0.42, 0.21, 0, -0.21, -0.42];
+        const digits = span < 2.4 ? 2 : 1;
+        rulerMarks.forEach((el, idx) => {
+          const val = Math.max(0, t.y + fracs[idx] * span);
+          el.textContent = `${val.toFixed(digits).replace('.', ',')} м`;
+        });
+      }
+      viewer.addEventListener('camera-change', updateRuler);
+      viewer.addEventListener('load', () => setTimeout(updateRuler, 80));
 
       // OGS Tabs
       const ogsData = {

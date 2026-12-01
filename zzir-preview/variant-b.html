@@ -122,7 +122,7 @@
     /* 3D Stage */
     .stage-pane {
       position: relative;
-      background: radial-gradient(circle at 50% 42%, #ACBBD0 0%, #859AB5 58%, #637996 100%);
+      background: radial-gradient(circle at 50% 42%, #BBCADF 0%, #869BB6 58%, #637996 100%);
       border-right: 1px solid var(--border);
       min-height: 540px;
       display: flex;
@@ -384,13 +384,15 @@
             auto-rotate
             auto-rotate-delay="1600"
             rotation-per-second="14deg"
-            environment-image="neutral"
-            shadow-intensity="0.85"
-            shadow-softness="0.7"
-            exposure="0.94"
+            environment-image="./studio-env.jpg"
+            tone-mapping="commerce"
+            shadow-intensity="1.25"
+            shadow-softness="0.88"
+            exposure="1.05"
+            field-of-view="30deg"
             camera-orbit="24deg 78deg auto"
             min-camera-orbit="auto 12deg 0.8m"
-            max-camera-orbit="auto 165deg 14m"
+            max-camera-orbit="auto 165deg 45m"
             interaction-prompt="none"
           >
             <button type="button" class="hotspot" slot="hotspot-1" data-position="0.43m 4.07m 0.02m" data-normal="0m 0m 1m" data-ang="top" aria-label="Кронштейн"></button>
@@ -546,13 +548,13 @@
           mount: 'В грунт',
           cta: 'Запросить расчёт ОГН-П',
           hotspots: {
-            'hotspot-1': '0.35m 11.95m 0.02m',
+            'hotspot-1': '0.78m 11.98m 0.02m',
             'hotspot-2': '-0.861m 2.63m 0.05m',
             'hotspot-3': '-0.861m 0.45m 0.05m'
           },
           views: {
-            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', autoRotate: true, note: 'Ракурс: общий вид прямостоечной опоры ОГН-П.' },
-            top: { orbit: '24deg 78deg 3.2m', target: '0.1m 11.4m 0m', autoRotate: false, note: 'Кронштейн: посадочный оголовок под осветительное оборудование.' },
+            all: { orbit: '24deg 78deg 26.5m', target: '-0.05m 6.08m 0m', autoRotate: true, note: 'Ракурс: общий вид прямостоечной опоры ОГН-П.' },
+            top: { orbit: '24deg 78deg 3.0m', target: '0.55m 11.85m 0m', autoRotate: false, note: 'Кронштейн: посадочный оголовок под осветительное оборудование.' },
             hatch: { orbit: '10deg 85deg 1.6m', target: '-0.861m 2.63m 0m', autoRotate: false, note: 'Лючок: доступ к клеммной колодке в надземной части ствола.' },
             base: { orbit: '30deg 72deg 2.2m', target: '-0.861m 0.45m 0m', autoRotate: false, note: 'Подземная часть: окно ввода питающего кабеля под землёй.' }
           }
