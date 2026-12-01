@@ -3,33 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZZIR — Вариант Б: Светлый карточный шоукейс (Несиловые и силовые опоры)</title>
+  <title>ZZIR — Вариант Б: Швейцарский индустриальный шоукейс</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
     :root {
-      --blue: #104781;
-      --blue-soft: #EBF2FA;
+      --blue: #0D3C70;
+      --blue-mid: #104781;
       --orange: #FF612E;
       --orange-dark: #E25122;
-      --bg-canvas: #F4F8FD;
-      --card-bg: #FFFFFF;
-      --border: #D7E2EE;
-      --ink: #16202C;
-      --muted: #536478;
-      --font: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-canvas: #EDF2F7;
+      --surface: #FFFFFF;
+      --border: #CFD9E4;
+      --ink: #111B27;
+      --muted: #526378;
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      font-family: var(--font);
+      font-family: var(--font-body);
       background: var(--bg-canvas);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
@@ -38,95 +35,134 @@
     }
 
     .wrap {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 36px 24px 64px;
+      padding: 32px 24px 64px;
       display: flex;
       flex-direction: column;
-      gap: 40px;
+      gap: 36px;
     }
 
-    .showcase-card {
-      background: var(--card-bg);
+    .bento-shell {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 14px 36px rgba(16, 71, 129, 0.07);
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      box-shadow: 0 18px 44px rgba(13, 60, 112, 0.08);
     }
 
-    .stage-pane {
-      position: relative;
-      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EFF5FC 72%, #E3EDF8 100%);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 560px;
-    }
-
-    .stage-pane.contrast-light {
-      background: radial-gradient(circle at 50% 42%, #F3F6FA 0%, #DCE6F2 75%, #CAD8EA 100%);
-    }
-
-    .stage-top-bar {
+    .shell-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 20px 0;
-      gap: 10px;
+      gap: 16px;
       flex-wrap: wrap;
-      z-index: 2;
-    }
-
-    .badge-pill {
-      padding: 5px 12px;
-      border-radius: 20px;
       background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--blue);
-      font-size: 0.78rem;
-      font-weight: 700;
     }
 
-    .exp-switch {
+    .shell-title-group h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .shell-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-mid);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.85);
+      background: #EDF2F7;
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 3px;
       gap: 3px;
     }
 
-    .exp-btn {
+    .seg-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-family: var(--font);
-      font-size: 0.78rem;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 7px 13px;
       border-radius: 4px;
       cursor: pointer;
     }
 
-    .exp-btn.active {
+    .seg-btn.active {
       background: var(--blue);
       color: #FFFFFF;
     }
 
+    .bento-body {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+    }
+
+    /* 3D Stage */
+    .stage-pane {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #F2F6FA 0%, #DCE6F2 60%, #C5D3E4 100%);
+      border-right: 1px solid var(--border);
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.3s ease;
+    }
+
+    .stage-pane.contrast-metal {
+      background: radial-gradient(circle at 50% 35%, #E3EAF2 0%, #C6D2E1 62%, #AEBED3 100%);
+    }
+
     model-viewer {
       width: 100%;
-      height: 460px;
+      height: 470px;
       background: transparent;
       --poster-color: transparent;
       touch-action: pan-y;
     }
 
-    .stage-bottom-bar {
+    .hotspot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      background: var(--blue);
+      box-shadow: 0 3px 10px rgba(13, 60, 112, 0.35);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .hotspot:hover, .hotspot.active {
+      background: var(--orange);
+      transform: scale(1.18);
+    }
+
+    .stage-footer {
       padding: 12px 20px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -143,12 +179,12 @@
 
     .angle-btn {
       padding: 6px 12px;
-      border-radius: 20px;
+      border-radius: 4px;
       border: 1px solid var(--border);
       background: #FFFFFF;
       color: var(--blue);
-      font-family: var(--font);
-      font-size: 0.8rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -159,266 +195,318 @@
       border-color: var(--blue);
     }
 
-    .panel-pane {
-      padding: 28px;
+    .zoom-pair {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
+      gap: 6px;
     }
 
-    .panel-pane h2 {
-      font-size: 1.55rem;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
-    .panel-desc {
-      font-size: 0.94rem;
-      color: var(--muted);
-      line-height: 1.52;
-      margin-bottom: 18px;
-    }
-
-    .model-switch-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .model-card-btn {
-      padding: 11px 12px;
+    .zoom-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      background: var(--bg-canvas);
-      border-radius: 8px;
-      text-align: left;
-      cursor: pointer;
-      font-family: var(--font);
-      transition: all 0.15s ease;
-    }
-
-    .model-card-btn strong {
-      display: block;
-      font-size: 0.94rem;
+      background: #FFFFFF;
       color: var(--ink);
-    }
-
-    .model-card-btn span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .model-card-btn.active {
-      background: var(--blue);
-      border-color: var(--blue);
-    }
-
-    .model-card-btn.active strong,
-    .model-card-btn.active span {
-      color: #FFFFFF;
-    }
-
-    .kv-list {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .kv-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      gap: 10px;
-    }
-
-    .kv-row span {
-      color: var(--muted);
-    }
-
-    .kv-row strong {
-      color: var(--ink);
-      text-align: right;
-    }
-
-    .btn-orange {
-      width: 100%;
-      padding: 13px 18px;
-      background: var(--orange);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 8px;
-      font-family: var(--font);
-      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-orange:hover {
-      background: var(--orange-dark);
+    /* Right Bento Column */
+    .bento-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #FFFFFF;
     }
 
-    /* Power Placeholder Card */
+    .bento-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bento-tile {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bento-tile:nth-child(2n) { border-right: none; }
+    .bento-tile:nth-child(n+3) { border-bottom: none; }
+
+    .tile-val {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--blue);
+      display: block;
+    }
+
+    .tile-lbl {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    .bento-copy {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .bento-copy h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bento-copy p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .node-box {
+      background: #F4F8FD;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .cta-tile {
+      padding: 20px 22px;
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .cta-tile:hover { background: var(--orange-dark); }
+
+    /* Power Poles Bento Block */
     .power-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 36px 28px;
+      padding: 40px 28px;
       gap: 12px;
-      min-height: 360px;
+      min-height: 330px;
     }
 
     .power-stage h3 {
-      font-size: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 700;
       color: var(--ink);
     }
 
     .power-stage p {
-      max-width: 380px;
+      max-width: 400px;
       font-size: 0.92rem;
       color: var(--muted);
       line-height: 1.5;
     }
 
-    @media (max-width: 960px) {
-      .showcase-card {
-        grid-template-columns: 1fr;
-      }
-      .stage-pane {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        min-height: 440px;
-      }
-      model-viewer {
-        height: 360px;
-      }
+    .status-chip {
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .bento-body { grid-template-columns: 1fr; }
+      .stage-pane { border-right: none; border-bottom: 1px solid var(--border); min-height: 440px; }
+      model-viewer { height: 370px; }
     }
 
     @media (max-width: 640px) {
-      .wrap {
-        padding: 16px 14px 40px;
-        gap: 24px;
-      }
-      .panel-pane {
-        padding: 20px 16px;
-      }
-      .model-switch-grid {
-        grid-template-columns: 1fr;
-      }
+      .wrap { padding: 14px 12px 36px; gap: 22px; }
+      .shell-header { padding: 16px; }
+      .header-controls { width: 100%; }
+      .seg-group { width: 100%; }
+      .seg-btn { flex: 1; text-align: center; padding: 9px 6px; }
+      .bento-tiles { grid-template-columns: 1fr 1fr; }
+      .angle-btn { flex: 1; text-align: center; min-height: 36px; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <!-- ========== КАРТОЧКА 1: НЕСИЛОВЫЕ ОПОРЫ (3D) ========== -->
-    <section class="showcase-card">
-      <div class="stage-pane" id="stagePane">
-        <div class="stage-top-bar">
-          <span class="badge-pill" id="bBadge">Вариант Б · ОГН-Ф (фланцевая)</span>
-          <div class="exp-switch">
-            <button type="button" class="exp-btn active" data-exp="soft">Светлая студия</button>
-            <button type="button" class="exp-btn" data-exp="contrast">Контраст</button>
+    <!-- ========== НЕСИЛОВЫЕ ОПОРЫ (BENTO 3D SHOWCASE) ========== -->
+    <section class="bento-shell">
+      <header class="shell-header">
+        <div class="shell-title-group">
+          <span class="shell-eyebrow">Вариант Б · Швейцарский индустриальный шоукейс</span>
+          <h2>Несиловые опоры освещения (ОГН)</h2>
+        </div>
+
+        <div class="header-controls">
+          <div class="seg-group" role="tablist">
+            <button type="button" class="seg-btn active" data-bmodel="ognf">ОГН-Ф (фланцевая)</button>
+            <button type="button" class="seg-btn" data-bmodel="ognp">ОГН-П (прямостоечная)</button>
+          </div>
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" data-exp="day">Дневная студия</button>
+            <button type="button" class="seg-btn" data-exp="metal">Контраст</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="bento-body">
+        <div class="stage-pane" id="stagePane">
+          <model-viewer
+            id="bViewer"
+            src="./ogn-f.glb"
+            alt="3D-модель несиловой опоры освещения"
+            camera-controls
+            auto-rotate
+            auto-rotate-delay="1600"
+            rotation-per-second="14deg"
+            environment-image="neutral"
+            shadow-intensity="0.72"
+            exposure="1.06"
+            camera-orbit="24deg 78deg auto"
+            min-camera-orbit="auto 12deg 0.8m"
+            max-camera-orbit="auto 165deg 14m"
+            interaction-prompt="none"
+          >
+            <button type="button" class="hotspot" slot="hotspot-1" data-position="0.35m 3.75m 0m" data-normal="0m 0m 1m" data-ang="top" aria-label="Кронштейн"></button>
+            <button type="button" class="hotspot" slot="hotspot-2" data-position="0m 1.15m 0.08m" data-normal="0m 0m 1m" data-ang="hatch" aria-label="Лючок"></button>
+            <button type="button" class="hotspot" slot="hotspot-3" data-position="0m 0.25m 0.1m" data-normal="0m 0m 1m" data-ang="base" aria-label="Основание"></button>
+          </model-viewer>
+
+          <div class="stage-footer">
+            <div class="angles-row" id="bAngles">
+              <button type="button" class="angle-btn active" data-ang="all">Общий вид</button>
+              <button type="button" class="angle-btn" data-ang="top">Кронштейн</button>
+              <button type="button" class="angle-btn" data-ang="hatch">Лючок</button>
+              <button type="button" class="angle-btn" data-ang="base">Основание</button>
+            </div>
+            <div class="zoom-pair">
+              <button type="button" class="zoom-btn" id="bZoomIn" aria-label="Приблизить">+</button>
+              <button type="button" class="zoom-btn" id="bZoomOut" aria-label="Отдалить">−</button>
+            </div>
           </div>
         </div>
 
-        <model-viewer
-          id="bViewer"
-          src="./ogn-f.glb"
-          alt="3D-модель несиловой опоры"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="1500"
-          rotation-per-second="14deg"
-          environment-image="neutral"
-          shadow-intensity="0.6"
-          exposure="1.08"
-          camera-orbit="22deg 78deg auto"
-          interaction-prompt="none"
-        ></model-viewer>
+        <div class="bento-right">
+          <div>
+            <div class="bento-tiles">
+              <div class="bento-tile">
+                <span class="tile-val" id="bH">3 – 12 м</span>
+                <span class="tile-lbl">Высота ствола</span>
+              </div>
+              <div class="bento-tile">
+                <span class="tile-val" id="bMount">Фланец ЗДФ</span>
+                <span class="tile-lbl">Монтаж</span>
+              </div>
+              <div class="bento-tile">
+                <span class="tile-val">I–VII</span>
+                <span class="tile-lbl">Ветровой район</span>
+              </div>
+              <div class="bento-tile">
+                <span class="tile-val">ГОСТ 9.307</span>
+                <span class="tile-lbl">Горячий цинк / RAL</span>
+              </div>
+            </div>
 
-        <div class="stage-bottom-bar">
-          <div class="angles-row" id="bAngles">
-            <button type="button" class="angle-btn active" data-ang="all">Общий вид</button>
-            <button type="button" class="angle-btn" data-ang="top">Кронштейн</button>
-            <button type="button" class="angle-btn" data-ang="hatch">Лючок</button>
-            <button type="button" class="angle-btn" data-ang="base">Основание</button>
+            <div class="bento-copy">
+              <h3 id="bTitle">Опора гранёная несиловая фланцевая (ОГН-Ф)</h3>
+              <p id="bDesc">
+                Гранёные конические опоры для парков, городских магистралей, мостов и автостоянок. Выберите ракурс или нажмите на точку на модели.
+              </p>
+              <div class="node-box" id="bNodeNote">
+                Ракурс: общий вид конструкции. Вращайте модель на 360° мышью или пальцем.
+              </div>
+            </div>
           </div>
-          <span style="font-size:0.78rem; color:var(--muted);">360° интерактив</span>
+
+          <button type="button" class="cta-tile" id="bCta">
+            <span>Запросить расчёт ОГН-Ф</span>
+            <span>→</span>
+          </button>
         </div>
-      </div>
-
-      <div class="panel-pane">
-        <div>
-          <h2>Несиловые опоры освещения</h2>
-          <p class="panel-desc" id="bDesc">
-            Гранёные конические опоры для парков, улиц, мостов и автостоянок (I–VII ветровой район). Выберите исполнение для осмотра в 3D.
-          </p>
-
-          <div class="model-switch-grid">
-            <button type="button" class="model-card-btn active" data-bmodel="ognf">
-              <strong>ОГН-Ф</strong>
-              <span>Фланцевая опора</span>
-            </button>
-            <button type="button" class="model-card-btn" data-bmodel="ognp">
-              <strong>ОГН-П</strong>
-              <span>Прямостоечная опора</span>
-            </button>
-          </div>
-
-          <div class="kv-list">
-            <div class="kv-row"><span>Высота ствола</span><strong id="bH">3,0 – 12,0 м</strong></div>
-            <div class="kv-row"><span>Монтаж</span><strong id="bMount">На фланец ЗДФ</strong></div>
-            <div class="kv-row"><span>Кабель</span><strong id="bCable">Подземный ввод</strong></div>
-            <div class="kv-row"><span>Защита</span><strong>Горячий цинк / RAL</strong></div>
-          </div>
-        </div>
-
-        <button type="button" class="btn-orange" id="bCta">Запросить расчёт ОГН-Ф</button>
       </div>
     </section>
 
-    <!-- ========== КАРТОЧКА 2: СИЛОВЫЕ ОПОРЫ (ЕДИНЫЙ СВЕТЛЫЙ ШАБЛОН) ========== -->
-    <section class="showcase-card">
-      <div class="stage-pane power-stage">
-        <span class="badge-pill" id="bOgsBadge">Силовые опоры · ОГС-Ф</span>
-        <h3>3D-модель силовой опоры в подготовке</h3>
-        <p>
-          Единая светлая карточка в стиле раздела несиловых опор. После отрисовки 3D-моделей силовых опор они подключаются сюда без изменения верстки.
-        </p>
-      </div>
+    <!-- ========== СИЛОВЫЕ ОПОРЫ (ЕДИНЫЙ СВЕТЛЫЙ BENTO) ========== -->
+    <section class="bento-shell">
+      <header class="shell-header">
+        <div class="shell-title-group">
+          <span class="shell-eyebrow">Единый стиль раздела · Без тёмных вставок</span>
+          <h2>Силовые опоры освещения (ОГС)</h2>
+        </div>
+        <div class="seg-group" role="tablist">
+          <button type="button" class="seg-btn active" data-bogs="ogsf">ОГС-Ф (фланцевая)</button>
+          <button type="button" class="seg-btn" data-bogs="ogsp">ОГС-П (прямостоечная)</button>
+        </div>
+      </header>
 
-      <div class="panel-pane">
-        <div>
-          <h2>Силовые опоры освещения</h2>
-          <p class="panel-desc">
-            Повышенная несущая способность для автомагистралей, транспортных развязок, подвеса кабелей и рекламных щитов.
+      <div class="bento-body">
+        <div class="stage-pane power-stage">
+          <span class="status-chip" id="bOgsBadge">ОГС-Ф · Силовая фланцевая</span>
+          <h3>3D-модель силовой опоры в подготовке</h3>
+          <p>
+            Ошибочные тёмные вставки удалены. Место в карточке готово к подключению будущих 3D-моделей силовых опор в едином светлом стиле.
           </p>
-
-          <div class="model-switch-grid">
-            <button type="button" class="model-card-btn active" data-bogs="ogsf">
-              <strong>ОГС-Ф</strong>
-              <span>Фланцевая силовая</span>
-            </button>
-            <button type="button" class="model-card-btn" data-bogs="ogsp">
-              <strong>ОГС-П</strong>
-              <span>Прямостоечная силовая</span>
-            </button>
-          </div>
-
-          <div class="kv-list">
-            <div class="kv-row"><span>Высота ствола</span><strong id="bOgsH">6,0 – 14,0 м</strong></div>
-            <div class="kv-row"><span>Нагрузка</span><strong>до 1 500 кгс</strong></div>
-            <div class="kv-row"><span>Подвод кабеля</span><strong>Подземный и воздушный</strong></div>
-          </div>
         </div>
 
-        <button type="button" class="btn-orange">Рассчитать партию ОГС</button>
+        <div class="bento-right">
+          <div>
+            <div class="bento-tiles">
+              <div class="bento-tile">
+                <span class="tile-val" id="bOgsH">6 – 14 м</span>
+                <span class="tile-lbl">Высота ствола</span>
+              </div>
+              <div class="bento-tile">
+                <span class="tile-val">до 1 500 кгс</span>
+                <span class="tile-lbl">Несущая способность</span>
+              </div>
+              <div class="bento-tile">
+                <span class="tile-val">СИП + кабель</span>
+                <span class="tile-lbl">Подвод питания</span>
+              </div>
+              <div class="bento-tile">
+                <span class="tile-val" id="bOgsMount">Фланец</span>
+                <span class="tile-lbl">Исполнение</span>
+              </div>
+            </div>
+
+            <div class="bento-copy">
+              <h3 id="bOgsTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
+              <p>
+                Усиленная толщина стенки для автомагистралей, развязок, подвеса воздушных линий и монтажа рекламных щитов.
+              </p>
+            </div>
+          </div>
+
+          <button type="button" class="cta-tile">
+            <span>Рассчитать партию ОГС</span>
+            <span>→</span>
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -427,59 +515,81 @@
     (function () {
       const v = document.getElementById('bViewer');
       const stagePane = document.getElementById('stagePane');
+      const nodeNote = document.getElementById('bNodeNote');
+
       const data = {
         ognf: {
           src: './ogn-f.glb',
-          badge: 'Вариант Б · ОГН-Ф (фланцевая)',
-          h: '3,0 – 12,0 м',
-          mount: 'На фланец ЗДФ',
-          cable: 'Подземный ввод',
-          cta: 'Запросить расчёт ОГН-Ф'
+          title: 'Опора гранёная несиловая фланцевая (ОГН-Ф)',
+          desc: 'Гранёные конические опоры для парков, городских магистралей, мостов и автостоянок. Установка на закладной фундамент через квадратный фланец.',
+          h: '3 – 12 м',
+          mount: 'Фланец ЗДФ',
+          cta: 'Запросить расчёт ОГН-Ф',
+          views: {
+            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', autoRotate: true, note: 'Ракурс: общий вид ОГН-Ф. Вращайте модель на 360° мышью или пальцем.' },
+            top: { orbit: '28deg 76deg 2.1m', target: '0.35m 3.75m 0m', autoRotate: false, note: 'Кронштейн: оголовок опоры под консольный светильник.' },
+            hatch: { orbit: '10deg 85deg 1.5m', target: '0m 1.15m 0m', autoRotate: false, note: 'Лючок: ревизионное окно для коммутации кабеля и автоматики.' },
+            base: { orbit: '32deg 65deg 1.3m', target: '0m 0.25m 0m', autoRotate: false, note: 'Фланец: усиленная плита основания под 4 анкерных болта.' }
+          }
         },
         ognp: {
           src: './ogn-p.glb',
-          badge: 'Вариант Б · ОГН-П (прямостоечная)',
-          h: '3,0 – 12,0 м (подземн. до 2,0 м)',
-          mount: 'Бетонирование в котлован',
-          cable: 'Через окно в подземной части',
-          cta: 'Запросить расчёт ОГН-П'
+          title: 'Опора гранёная несиловая прямостоечная (ОГН-П)',
+          desc: 'Цельный ствол с подземной частью, бетонируемой непосредственно в котлован без отдельного фланца.',
+          h: '3 – 12 м',
+          mount: 'В грунт',
+          cta: 'Запросить расчёт ОГН-П',
+          views: {
+            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', autoRotate: true, note: 'Ракурс: общий вид прямостоечной опоры ОГН-П.' },
+            top: { orbit: '28deg 76deg 2.1m', target: '0.35m 3.75m 0m', autoRotate: false, note: 'Кронштейн: посадочный оголовок под осветительное оборудование.' },
+            hatch: { orbit: '10deg 85deg 1.5m', target: '0m 1.45m 0m', autoRotate: false, note: 'Лючок: доступ к клеммной колодке в надземной части ствола.' },
+            base: { orbit: '32deg 72deg 1.9m', target: '0m 0.50m 0m', autoRotate: false, note: 'Подземная часть: окно ввода питающего кабеля под землёй.' }
+          }
         }
       };
 
-      const angles = {
-        all: { orbit: '22deg 78deg auto', target: 'auto auto auto' },
-        top: { orbit: '30deg 74deg 2.8m', target: '0m 88% 0m' },
-        hatch: { orbit: '8deg 86deg 2.2m', target: '0m 25% 0m' },
-        base: { orbit: '35deg 70deg 2.2m', target: '0m 8% 0m' }
-      };
+      let activeModel = 'ognf';
+
+      function applyAngle(ang) {
+        const a = data[activeModel].views[ang];
+        v.autoRotate = a.autoRotate;
+        v.cameraTarget = a.target;
+        v.cameraOrbit = a.orbit;
+        nodeNote.textContent = a.note;
+        document.querySelectorAll('#bAngles .angle-btn').forEach((b) => b.classList.toggle('active', b.dataset.ang === ang));
+        document.querySelectorAll('.hotspot').forEach((h) => h.classList.toggle('active', h.dataset.ang === ang));
+      }
 
       document.querySelectorAll('[data-bmodel]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const d = data[btn.dataset.bmodel];
+          activeModel = btn.dataset.bmodel;
+          const d = data[activeModel];
           v.src = d.src;
-          document.getElementById('bBadge').textContent = d.badge;
+          document.getElementById('bTitle').textContent = d.title;
+          document.getElementById('bDesc').textContent = d.desc;
           document.getElementById('bH').textContent = d.h;
           document.getElementById('bMount').textContent = d.mount;
-          document.getElementById('bCable').textContent = d.cable;
-          document.getElementById('bCta').textContent = d.cta;
+          document.getElementById('bCta').querySelector('span').textContent = d.cta;
           document.querySelectorAll('[data-bmodel]').forEach((b) => b.classList.toggle('active', b === btn));
+          applyAngle('all');
         });
       });
 
       document.querySelectorAll('#bAngles .angle-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const a = angles[btn.dataset.ang];
-          v.cameraTarget = a.target;
-          v.cameraOrbit = a.orbit;
-          document.querySelectorAll('#bAngles .angle-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        });
+        btn.addEventListener('click', () => applyAngle(btn.dataset.ang));
       });
+      document.querySelectorAll('.hotspot').forEach((hs) => {
+        hs.addEventListener('click', () => applyAngle(hs.dataset.ang));
+      });
+
+      document.getElementById('bZoomIn').addEventListener('click', () => v.zoom && v.zoom(2));
+      document.getElementById('bZoomOut').addEventListener('click', () => v.zoom && v.zoom(-2));
 
       document.querySelectorAll('[data-exp]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const isContrast = btn.dataset.exp === 'contrast';
-          stagePane.classList.toggle('contrast-light', isContrast);
-          v.exposure = isContrast ? 1.24 : 1.08;
+          const isMetal = btn.dataset.exp === 'metal';
+          stagePane.classList.toggle('contrast-metal', isMetal);
+          v.exposure = isMetal ? 1.24 : 1.06;
           document.querySelectorAll('[data-exp]').forEach((b) => b.classList.toggle('active', b === btn));
         });
       });
@@ -487,8 +597,12 @@
       document.querySelectorAll('[data-bogs]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const isP = btn.dataset.bogs === 'ogsp';
-          document.getElementById('bOgsBadge').textContent = isP ? 'Силовые опоры · ОГС-П' : 'Силовые опоры · ОГС-Ф';
-          document.getElementById('bOgsH').textContent = isP ? '8,0 – 14,0 м' : '6,0 – 14,0 м';
+          document.getElementById('bOgsBadge').textContent = isP ? 'ОГС-П · Силовая прямостоечная' : 'ОГС-Ф · Силовая фланцевая';
+          document.getElementById('bOgsH').textContent = isP ? '8 – 14 м' : '6 – 14 м';
+          document.getElementById('bOgsMount').textContent = isP ? 'В грунт' : 'Фланец';
+          document.getElementById('bOgsTitle').textContent = isP
+            ? 'Опора гранёная силовая прямостоечная (ОГС-П)'
+            : 'Опора гранёная силовая фланцевая (ОГС-Ф)';
           document.querySelectorAll('[data-bogs]').forEach((b) => b.classList.toggle('active', b === btn));
         });
       });

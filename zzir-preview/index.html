@@ -6,46 +6,65 @@
   <title>Варианты оформления 3D-блоков для zzir.ru</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; font-family: 'PT Sans', sans-serif; background: #F4F8FD; color: #16202C; }
+    html, body { height: 100%; font-family: 'Manrope', -apple-system, sans-serif; background: #EDF2F7; color: #111B27; }
     body { display: flex; flex-direction: column; }
     .topbar {
       background: #FFFFFF;
-      border-bottom: 1px solid #D8E3F0;
-      padding: 12px 20px;
+      border-bottom: 1px solid #CFD9E4;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-tag {
+      background: #104781;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
     .topbar-title {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: #104781;
+      color: #111B27;
     }
     .switcher {
-      display: flex;
-      gap: 8px;
+      display: inline-flex;
+      background: #EDF2F7;
+      border: 1px solid #CFD9E4;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
       flex-wrap: wrap;
     }
     .sw-btn {
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 6px;
-      border: 1px solid #D8E3F0;
-      background: #F4F8FD;
-      color: #104781;
+      border: none;
+      background: transparent;
+      color: #46586D;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .sw-btn.active {
       background: #104781;
       color: #FFFFFF;
-      border-color: #104781;
+      box-shadow: 0 3px 10px rgba(16, 71, 129, 0.2);
     }
     .open-link {
       font-size: 0.84rem;
@@ -62,10 +81,13 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-title">Варианты 3D-блоков для zzir.ru (реальные модели ОГН-Ф и ОГН-П)</div>
+    <div class="topbar-left">
+      <span class="brand-tag">ZZIR</span>
+      <span class="topbar-title">Варианты оформления (реальные модели ОГН-Ф и ОГН-П)</span>
+    </div>
     <div class="switcher">
-      <button type="button" class="sw-btn active" data-src="./variant-a.html">Вариант А: Строгий инженерный</button>
-      <button type="button" class="sw-btn" data-src="./variant-b.html">Вариант Б: Карточный шоукейс</button>
+      <button type="button" class="sw-btn active" data-src="./variant-a.html">Вариант А: Инженерный стандарт</button>
+      <button type="button" class="sw-btn" data-src="./variant-b.html">Вариант Б: Швейцарский шоукейс</button>
     </div>
     <a class="open-link" id="directLink" href="./variant-a.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
   </header>
