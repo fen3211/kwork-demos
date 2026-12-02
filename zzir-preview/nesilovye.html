@@ -194,36 +194,6 @@
       overflow: hidden;
     }
 
-    .height-ruler {
-      position: absolute;
-      left: 16px;
-      top: 24px;
-      bottom: 86px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .ruler-mark {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-    }
-
-    .ruler-mark::before {
-      content: '';
-      width: 10px;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.58);
-    }
-
     /* 3D Hotspots projected onto screen */
     .hotspot {
       position: absolute;
@@ -1047,7 +1017,7 @@
       .seg-tabs { width: 100%; }
       .seg-btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.84rem; }
       .stage-frame { min-height: 430px; }
-      .stage-cursor-glow, .height-ruler, .hotspot-tag { display: none; }
+      .stage-cursor-glow, .hotspot-tag { display: none; }
       .actions-row { grid-template-columns: 1fr; }
       .dock-btn, .light-toggle-btn { flex: 1; text-align: center; min-height: 38px; }
 
@@ -1308,14 +1278,6 @@ footer .f_phone .f_text{margin-left:46px}
             <canvas id="ognThreeCanvas" class="three-canvas" aria-label="3D-модель несиловой опоры освещения"></canvas>
             <div class="stage-cursor-glow" id="stageCursorGlow" aria-hidden="true"></div>
 
-            <div class="height-ruler" aria-hidden="true">
-              <span class="ruler-mark">4,0 м</span>
-              <span class="ruler-mark">3,0 м</span>
-              <span class="ruler-mark">2,0 м</span>
-              <span class="ruler-mark">1,0 м</span>
-              <span class="ruler-mark">0,0 м</span>
-            </div>
-
             <div class="stage-hotspots" id="stageHotspots">
               <button type="button" class="hotspot" data-hs="top" data-view="top" aria-label="Кронштейн">
                 <span class="hotspot-tag">Кронштейн</span>
@@ -1380,23 +1342,45 @@ footer .f_phone .f_text{margin-left:46px}
       </div>
     </section>
 
-    <!-- ========== 1.5 ФОТОГРАФИИ ОПОР С ЗАВОДА ========== -->
-    <section class="band band-steel" id="factoryGallerySection">
+    <!-- ========== 1.5 ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ И ТИПОРАЗМЕРЫ ========== -->
+    <section class="band band-steel" id="specsTableSection">
       <div class="band-inner">
         <div class="head-row">
           <div>
-            <h2>Фотографии опор с производства</h2>
+            <h2>Типоразмеры несиловых опор</h2>
+          </div>
+          <div class="seg-tabs" id="tableTabs">
+            <button type="button" class="seg-btn active" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
+            <button type="button" class="seg-btn" data-tbl="ognp">ОГН-П (прямостоечные)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="specHead"></thead>
+            <tbody id="specBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. ФОТОГРАФИИ И ЧЕРТЕЖИ ОПОР ========== -->
+    <section class="band band-white" id="factoryGallerySection">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Фотографии и чертежи опор</h2>
           </div>
         </div>
         <p class="desc-text" id="galleryDesc">
-          Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.
+          Чертёж ОГН-Ф и реальные фотографии несиловых опор освещения с производства и объектов. Нажмите, чтобы открыть в полном размере.
         </p>
         <div class="factory-gallery" id="factoryGalleryGrid"></div>
       </div>
     </section>
 
-    <!-- ========== 2. ВЫБОР КРОНШТЕЙНОВ (С РЕАЛЬНЫМИ ФОТО) ========== -->
-    <section class="band band-white">
+    <!-- ========== 3. ВЫБОР КРОНШТЕЙНОВ (С РЕАЛЬНЫМИ ФОТО) ========== -->
+    <section class="band band-steel">
       <div class="band-inner">
         <div class="head-row">
           <div>
@@ -1447,8 +1431,8 @@ footer .f_phone .f_text{margin-left:46px}
       </div>
     </section>
 
-    <!-- ========== 3. ЧЕРТЕЖИ И УСЛОВНЫЕ ОБОЗНАЧЕНИЯ ========== -->
-    <section class="band band-steel">
+    <!-- ========== 4. ЧЕРТЕЖИ И УСЛОВНЫЕ ОБОЗНАЧЕНИЯ ========== -->
+    <section class="band band-white">
       <div class="band-inner">
         <div class="head-row">
           <div>
@@ -1458,8 +1442,11 @@ footer .f_phone .f_text{margin-left:46px}
 
         <div class="schemes-grid">
           <div class="scheme-box">
-            <img id="schemeImg" src="https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg" alt="Схема опоры ОГН-Ф" />
+            <img id="schemeImg" src="./img/ogn/ogn-f-drawing.png" alt="Чертёж опоры ОГН-Ф" style="cursor:pointer;" />
             <p style="margin-top:12px; font-weight:700; color:var(--blue);" id="schemeCaption">Схема исполнения: ОГН-Ф (фланцевая)</p>
+            <p style="margin-top:6px;" id="schemePdfWrap">
+              <a href="./img/ogn/ogn-f-drawing.pdf" target="_blank" rel="noopener" style="color:var(--orange); font-weight:700; font-size:0.9rem;">Скачать чертёж ОГН-Ф (PDF)</a>
+            </p>
           </div>
 
           <div class="marking-list">
@@ -1468,28 +1455,6 @@ footer .f_phone .f_text{margin-left:46px}
             <div class="marking-item"><span class="marking-code">Н / С</span><span>Тип опоры (Н — несиловая, С — силовая)</span></div>
             <div class="marking-item"><span class="marking-code">Ф / П</span><span>Способ установки (Ф — фланцевая, П — прямостоечная)</span></div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 4. ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ И ТИПОРАЗМЕРЫ ========== -->
-    <section class="band band-white">
-      <div class="band-inner">
-        <div class="head-row">
-          <div>
-            <h2>Типоразмеры несиловых опор</h2>
-          </div>
-          <div class="seg-tabs" id="tableTabs">
-            <button type="button" class="seg-btn active" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
-            <button type="button" class="seg-btn" data-tbl="ognp">ОГН-П (прямостоечные)</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead id="specHead"></thead>
-            <tbody id="specBody"></tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -1730,7 +1695,6 @@ footer .f_phone .f_text{margin-left:46px}
     const cursorGlowEl = document.getElementById('stageCursorGlow');
     const note = document.getElementById('ognNodeNote');
     const lightBtn = document.getElementById('lightToggleBtn');
-    const rulerMarks = Array.from(document.querySelectorAll('.height-ruler .ruler-mark'));
     const hsEls = {
       top: document.querySelector('.hotspot[data-hs="top"]'),
       hatch: document.querySelector('.hotspot[data-hs="hatch"]'),
@@ -1750,7 +1714,7 @@ footer .f_phone .f_text{margin-left:46px}
         fogDensity: 0.026,
         minDist: 1.35,
         maxDist: 18,
-        scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg',
+        scheme: './img/ogn/ogn-f-drawing.png',
         schemeText: 'Схема исполнения: ОГН-Ф (фланцевая)',
         title: 'Опора гранёная несиловая фланцевая (ОГН-Ф)',
         desc: 'Предназначены для установки исключительно осветительного оборудования. Монтаж на закладной фундамент через квадратный фланец с 4 анкерными болтами.',
@@ -2233,15 +2197,6 @@ footer .f_phone .f_text{margin-left:46px}
           el.style.top = `${(-tmpVec.y * 0.5 + 0.5) * h}px`;
         }
       });
-
-      const dist = camera.position.distanceTo(controls.target);
-      const span = 2 * dist * Math.tan((camera.fov * Math.PI) / 360);
-      const fracs = [0.42, 0.21, 0, -0.21, -0.42];
-      const digits = span < 2.4 ? 2 : 1;
-      rulerMarks.forEach((el, idx) => {
-        const val = Math.max(0, controls.target.y - PODIUM_TOP_Y + fracs[idx] * span);
-        el.textContent = `${val.toFixed(digits).replace('.', ',')} м`;
-      });
     }
 
     // Main render loop
@@ -2314,6 +2269,8 @@ footer .f_phone .f_text{margin-left:46px}
         document.getElementById('hsBaseTag').textContent = cfg.baseLabel;
         document.getElementById('schemeImg').src = cfg.scheme;
         document.getElementById('schemeCaption').textContent = cfg.schemeText;
+        const pdfWrap = document.getElementById('schemePdfWrap');
+        if (pdfWrap) pdfWrap.style.display = activeOgn === 'ognf' ? 'block' : 'none';
         document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
         document.querySelectorAll('#tableTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.tbl === activeOgn));
         renderTable(activeOgn);
@@ -2328,17 +2285,28 @@ footer .f_phone .f_text{margin-left:46px}
     flyCameraTo('all', true);
     animate();
 
-    // Factory Photo Gallery
+    // Factory Photo & Drawing Gallery
+    const commonPhotos = [
+      { src: './img/ogn/ogn-photo-1.jpg', label: 'Цех и фланцевые опоры', alt: 'Фланцевые гранёные опоры ОГН на производстве ПКФ ИРИСТОН' },
+      { src: './img/ogn/ogn-photo-2.jpg', label: 'Готовые опоры', alt: 'Несиловые опоры освещения на открытой площадке' },
+      { src: './img/ogn/ogn-photo-3.jpg', label: 'Освещение улиц', alt: 'Установленные опоры освещения на объекте' },
+      { src: './img/ogn/ogn-photo-4.jpg', label: 'Склад продукции', alt: 'Оцинкованные опоры освещения на складе завода' },
+      { src: './img/ogn/ogn-photo-5.jpg', label: 'Монтаж на объекте', alt: 'Опоры наружного освещения в эксплуатации' }
+    ];
     const galleryData = {
       ognf: {
-        desc: 'Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
-        folder: 'nesilovie-flanec',
-        label: 'ОГН-Ф'
+        desc: 'Чертёж ОГН-Ф (СТО 94787331-009-2021) и фотографии несиловых опор освещения в высоком качестве. Нажмите, чтобы открыть в полном размере.',
+        items: [
+          { src: './img/ogn/ogn-f-drawing.png', label: 'Чертёж ОГН-Ф', alt: 'Чертёж ОГ.200.100 СБ — Опора гранёная несиловая фланцевая ОГН-Ф', isDrawing: true },
+          ...commonPhotos
+        ]
       },
       ognp: {
-        desc: 'Готовые несиловые прямостоечные опоры освещения (ОГН-П) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
-        folder: 'nesilovie-prjamostoi',
-        label: 'ОГН-П'
+        desc: 'Схема прямостоечной опоры ОГН-П и фотографии несиловых опор освещения. Нажмите, чтобы открыть в полном размере.',
+        items: [
+          { src: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-p.jpg', label: 'Схема ОГН-П', alt: 'Схема исполнения ОГН-П (прямостоечная)', isDrawing: true },
+          ...commonPhotos
+        ]
       }
     };
     const galleryGrid = document.getElementById('factoryGalleryGrid');
@@ -2349,14 +2317,12 @@ footer .f_phone .f_text{margin-left:46px}
     function renderGallery(key) {
       const g = galleryData[key];
       document.getElementById('galleryDesc').textContent = g.desc;
-      galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
-        const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.folder}/${n}-242x242.jpg`;
-        const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.folder}/${n}.jpg`;
-        const alt = `Опора ${g.label} на заводе Иристон — фото ${n}`;
+      galleryGrid.innerHTML = g.items.map((item) => {
+        const imgStyle = item.isDrawing ? ' style="object-fit:contain;background:#FFFFFF;padding:6px;"' : '';
         return `
-          <button type="button" class="factory-photo-card" data-full="${full}" data-caption="${alt}">
-            <img src="${thumb}" alt="${alt}" loading="lazy" />
-            <span class="factory-photo-badge">${g.label} · #${n}</span>
+          <button type="button" class="factory-photo-card" data-full="${item.src}" data-caption="${item.alt}">
+            <img src="${item.src}" alt="${item.alt}" loading="lazy"${imgStyle} />
+            <span class="factory-photo-badge">${item.label}</span>
           </button>
         `;
       }).join('');
@@ -2366,6 +2332,14 @@ footer .f_phone .f_text{margin-left:46px}
           lightboxCaption.textContent = card.dataset.caption;
           lightbox.classList.add('open');
         });
+      });
+    }
+    const schemeImgEl = document.getElementById('schemeImg');
+    if (schemeImgEl) {
+      schemeImgEl.addEventListener('click', () => {
+        lightboxImg.src = schemeImgEl.src;
+        lightboxCaption.textContent = document.getElementById('schemeCaption').textContent;
+        lightbox.classList.add('open');
       });
     }
     document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
