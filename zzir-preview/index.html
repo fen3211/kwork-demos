@@ -628,6 +628,319 @@
       margin: 0;
     }
 
+    /* ========== PRODUCTION GALLERY, ADVANTAGES & QUESTIONS ========== */
+    .prod-sub {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .prod-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .prod-row-top {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .prod-photo-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 1px solid #D5E1EE;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #EAF2FB;
+      cursor: pointer;
+      aspect-ratio: 3 / 2;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .prod-photo-wide {
+      aspect-ratio: 1600 / 616;
+    }
+    .prod-photo-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 12px 26px rgba(16, 71, 129, 0.14);
+    }
+    .prod-photo-card:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+    .prod-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .prod-photo-card:hover img {
+      transform: scale(1.03);
+    }
+    .prod-photo-zoom {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: rgba(7, 25, 50, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .adv-featured {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .adv-feat-card {
+      background: linear-gradient(150deg, #0D3B6E 0%, #08264A 100%);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 10px 24px rgba(8, 35, 66, 0.14);
+    }
+    .adv-feat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .adv-feat-metric {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .adv-feat-num {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFD2C2;
+      background: rgba(255, 97, 46, 0.20);
+      border: 1px solid rgba(255, 97, 46, 0.42);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .adv-feat-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.90);
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .adv-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE6F2;
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 18px 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+    .adv-card:hover {
+      border-left-color: var(--orange);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(16, 71, 129, 0.08);
+    }
+    .adv-num {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+      transition: color 0.18s ease;
+    }
+    .adv-card:hover .adv-num { color: var(--orange); }
+    .adv-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .questions-band {
+      width: 100%;
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      padding: 48px 0;
+      background-image: url('https://zzir.ru/catalog/view/theme/default/image/question_bg.jpg');
+      background-size: cover;
+      background-position: 62% 25%;
+      background-repeat: no-repeat;
+    }
+    .questions-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(7, 25, 50, 0.94) 0%, rgba(11, 44, 86, 0.84) 46%, rgba(7, 25, 50, 0.44) 76%, rgba(7, 25, 50, 0.72) 100%);
+      z-index: 0;
+    }
+    .questions-band::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: var(--orange);
+      z-index: 1;
+    }
+    .questions-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .questions-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 32px;
+    }
+    .questions-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFD2C2;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .questions-band h2 {
+      color: #FFFFFF;
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+      padding-top: 0;
+      margin: 0 0 10px;
+    }
+    .questions-band h2::before { display: none; }
+    .questions-lead {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.08rem;
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+    .questions-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.92rem;
+    }
+    .questions-contacts a {
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .questions-contacts a:hover { color: #FFD2C2; }
+    .questions-cta-box {
+      background: rgba(7, 25, 50, 0.64);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .questions-cta-box p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.90);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 1020px) {
+      .adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      .adv-featured { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .questions-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 768px) {
+      .prod-row-top { grid-template-columns: 1fr; }
+      .prod-photo-wide { aspect-ratio: 16 / 9; }
+      .questions-band { padding: 36px 0; }
+    }
+    @media (max-width: 640px) {
+      .adv-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ========== PHOTO LIGHTBOX ========== */
+    .lightbox-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 25, 48, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .lightbox-bg.open { display: flex; }
+    .lightbox-card {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-card img {
+      display: block;
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #0F233C;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid #DCE6F2;
+    }
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+
     /* Power Poles Unified Light Block */
     .power-stage {
       border-radius: 12px;
@@ -1171,12 +1484,93 @@ footer .f_phone .f_text{margin-left:46px}
       </div>
     </section>
 
-    <section class="factory-marking-band">
-      <div class="band-inner" style="width:100%;">
-        <div class="factory-marking-content">
-          <h2>Перед отправкой заказчику продукция маркируется</h2>
-          <p>Каждая опора проходит контроль ОТК на заводе в Златоусте, получает заводской паспорт, маркировку по ГОСТ и упаковывается под отгрузку.</p>
-          <button type="button" class="btn-orange" id="markingKpBtn">Запросить КП</button>
+    <!-- ========== НАШЕ ПРОИЗВОДСТВО ========== -->
+    <section class="band band-steel" id="productionSection">
+      <div class="band-inner">
+        <h2>Наше производство</h2>
+        <p class="prod-sub">Собственные производственные цеха и склад готовой продукции в г. Златоуст</p>
+        <div class="prod-gallery">
+          <div class="prod-row-top">
+            <button type="button" class="prod-photo-card" data-full="https://zzir.ru/image/catalog/proizvodstvo/1.jpg" data-caption="Цех сборки и фланцевые опоры освещения">
+              <img src="https://zzir.ru/image/cache/catalog/proizvodstvo/1-513x342.jpg" alt="Цех сборки и фланцевые опоры освещения" loading="lazy" />
+              <span class="prod-photo-zoom">Увеличить</span>
+            </button>
+            <button type="button" class="prod-photo-card" data-full="https://zzir.ru/image/catalog/proizvodstvo/2.jpg" data-caption="Погрузка опор кран-балкой на производстве">
+              <img src="https://zzir.ru/image/cache/catalog/proizvodstvo/2-513x342.jpg" alt="Погрузка опор кран-балкой на производстве" loading="lazy" />
+              <span class="prod-photo-zoom">Увеличить</span>
+            </button>
+            <button type="button" class="prod-photo-card" data-full="https://zzir.ru/image/catalog/proizvodstvo/3.jpg" data-caption="Склад готовой оцинкованной продукции">
+              <img src="https://zzir.ru/image/cache/catalog/proizvodstvo/3-513x342.jpg" alt="Склад готовой оцинкованной продукции" loading="lazy" />
+              <span class="prod-photo-zoom">Увеличить</span>
+            </button>
+          </div>
+          <button type="button" class="prod-photo-card prod-photo-wide" data-full="https://zzir.ru/image/catalog/proizvodstvo/4.jpg" data-caption="Производственная площадка и открытый склад ООО «ПКФ ИРИСТОН»">
+            <img src="https://zzir.ru/image/cache/catalog/proizvodstvo/4-1600x616.jpg" alt="Производственная площадка и открытый склад ООО «ПКФ ИРИСТОН»" loading="lazy" />
+            <span class="prod-photo-zoom">Открыть фото</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ПРЕИМУЩЕСТВА ========== -->
+    <section class="band band-white" id="advantagesSection">
+      <div class="band-inner">
+        <h2>Преимущества выбора опор производства ООО «ПКФ ИРИСТОН»</h2>
+        <div class="adv-featured">
+          <article class="adv-feat-card">
+            <div class="adv-feat-top">
+              <span class="adv-feat-metric">3 склада</span>
+              <span class="adv-feat-num">01</span>
+            </div>
+            <p>Высокие объемы производства и наличие трех пополняемых складов обеспечивают оптимальные сроки выполнения заказа, а также цены ниже, чем у конкурентов.</p>
+          </article>
+          <article class="adv-feat-card">
+            <div class="adv-feat-top">
+              <span class="adv-feat-metric">До 5 лет</span>
+              <span class="adv-feat-num">02</span>
+            </div>
+            <p>Гарантия на продукцию до 5 лет от прямого завода-изготовителя.</p>
+          </article>
+          <article class="adv-feat-card">
+            <div class="adv-feat-top">
+              <span class="adv-feat-metric">ТР ТС 014/2011</span>
+              <span class="adv-feat-num">03</span>
+            </div>
+            <p>Все конструктивы соответствуют требованиям Технического регламента Таможенного союза ТР ТС 014/2011 «Безопасность автомобильных дорог».</p>
+          </article>
+        </div>
+
+        <div class="adv-grid">
+          <article class="adv-card"><span class="adv-num">04</span><p>Современное зарубежное оборудование позволяет изготавливать изделия любой сложности.</p></article>
+          <article class="adv-card"><span class="adv-num">05</span><p>Сотрудники имеют необходимую квалификацию, многолетний опыт, допуски и аттестаты.</p></article>
+          <article class="adv-card"><span class="adv-num">06</span><p>Специалисты конструкторского отдела разрабатывают и адаптируют проекты под потребности заказчиков.</p></article>
+          <article class="adv-card"><span class="adv-num">07</span><p>Все расчеты выполняются на основании СТО, ГОСТ и СНиП.</p></article>
+          <article class="adv-card"><span class="adv-num">08</span><p>Опоры проходят испытания на прочность и жесткость.</p></article>
+          <article class="adv-card"><span class="adv-num">09</span><p>Закуп сырья производится только у проверенных производителей.</p></article>
+          <article class="adv-card"><span class="adv-num">10</span><p>Продукция адаптирована под применение любого типа светотехнического оборудования.</p></article>
+          <article class="adv-card"><span class="adv-num">11</span><p>Горячее цинкование обеспечивает изделиям долговечность и эстетичный внешний вид.</p></article>
+          <article class="adv-card"><span class="adv-num">12</span><p>Производство разных видов опор освещения.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ОСТАЛИСЬ ВОПРОСЫ? ========== -->
+    <section class="questions-band" id="questionsSection">
+      <div class="band-inner questions-inner">
+        <div class="questions-grid">
+          <div>
+            <span class="questions-badge">Консультация инженеров · г. Златоуст</span>
+            <h2>Остались вопросы?</h2>
+            <p class="questions-lead">Наши специалисты готовы ответить на все ваши вопросы!</p>
+            <div class="questions-contacts">
+              <a href="tel:88005506907">8 800 550 69 07</a>
+              <span>бесплатно по России · <a href="mailto:office@zzir.ru" style="font-size:0.94rem; font-weight:700;">office@zzir.ru</a></span>
+            </div>
+          </div>
+          <div class="questions-cta-box">
+            <p>Оставьте заявку — инженер свяжется с вами, поможет подобрать тип опоры, кронштейны и подготовит расчёт.</p>
+            <button type="button" class="btn-orange" id="questionsCallBtn" style="width:100%;">Заказать звонок</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1271,6 +1665,17 @@ footer .f_phone .f_text{margin-left:46px}
     </div>
   </div>
 </footer>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox-bg" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="Фотография с производства ООО ПКФ ИРИСТОН" />
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <button type="button" class="btn-outline" id="lightboxCloseBtn" style="padding:8px 14px;">Закрыть</button>
+      </div>
+    </div>
+  </div>
 
 <!-- КП Modal -->
   <div class="modal-bg" id="kpModal">
@@ -1388,23 +1793,41 @@ footer .f_phone .f_text{margin-left:46px}
     }
     animate();
 
-    // Modal wiring
+    // Modal & Lightbox wiring
     const modal = document.getElementById('kpModal');
     const kpStatus = document.getElementById('kpStatus');
-    function openKp() {
-      document.getElementById('kpSummary').textContent = 'Запрос коммерческого предложения на опоры освещения ZZIR.';
+    function openKp(customTitle, customSummary) {
+      document.getElementById('kpTitle').textContent = customTitle || 'Запросить КП';
+      document.getElementById('kpSummary').textContent = customSummary || 'Запрос коммерческого предложения на опоры освещения ZZIR.';
       kpStatus.style.display = 'none';
       modal.classList.add('open');
     }
-    document.getElementById('headerWriteBtn').addEventListener('click', openKp);
-    document.getElementById('footerWriteBtn').addEventListener('click', openKp);
-    document.getElementById('markingKpBtn').addEventListener('click', openKp);
+    document.getElementById('headerWriteBtn').addEventListener('click', () => openKp());
+    document.getElementById('footerWriteBtn').addEventListener('click', () => openKp());
+    const questionsCallBtn = document.getElementById('questionsCallBtn');
+    if (questionsCallBtn) {
+      questionsCallBtn.addEventListener('click', () => openKp('Заказать звонок', 'Оставьте контакты — специалисты ООО «ПКФ ИРИСТОН» ответят на ваши вопросы и подготовят расчёт.'));
+    }
     document.getElementById('kpCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
     document.getElementById('kpSubmitBtn').addEventListener('click', () => {
       kpStatus.textContent = `Запрос КП (${document.getElementById('kpHeight').value}, ${document.getElementById('kpQty').value} шт.) сформирован.`;
       kpStatus.style.display = 'block';
     });
+
+    const lightbox = document.getElementById('photoLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('.prod-photo-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        lightboxImg.src = card.dataset.full;
+        lightboxCaption.textContent = card.dataset.caption;
+        lightbox.classList.add('open');
+      });
+    });
+    document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
   </script>
 <script>
 (function(){
