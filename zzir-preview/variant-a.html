@@ -7,7 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="https://zzir.ru/catalog/view/javascript/font-awesome/css/font-awesome.min.css" />
   <link rel="stylesheet" href="https://zzir.ru/catalog/view/javascript/bootstrap/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/fonts.css?1889cbde73cdbfd262e02bdc8a92921c" />
@@ -138,11 +145,11 @@
       align-items: stretch;
     }
 
-    /* ========== ATMOSPHERIC BLUE STUDIO 3D STAGE (NO GRID CELLS!) ========== */
+    /* ========== ATMOSPHERIC BLUE STUDIO 3D STAGE (THREE.JS) ========== */
     .stage-frame {
       position: relative;
       border-radius: 14px;
-      background: linear-gradient(180deg, #061830 0%, #0D315E 48%, #18518F 76%, #0B2547 100%);
+      background: #061830;
       box-shadow: 0 22px 48px rgba(8, 30, 62, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       min-height: 560px;
       overflow: hidden;
@@ -151,32 +158,40 @@
       justify-content: flex-end;
     }
 
-    .stage-backdrop {
+    .three-canvas {
       position: absolute;
       inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .stage-backdrop svg {
       width: 100%;
       height: 100%;
       display: block;
+      z-index: 1;
+      cursor: grab;
+      touch-action: pan-y;
     }
-    .stage-ground-glow {
+    .three-canvas:active {
+      cursor: grabbing;
+    }
+
+    .stage-cursor-glow {
       position: absolute;
-      left: 50%;
-      bottom: 58px;
-      width: 340px;
-      height: 90px;
-      transform: translateX(-42%);
-      background: radial-gradient(ellipse at center, rgba(255, 232, 168, 0.36) 0%, rgba(255, 220, 140, 0.12) 48%, rgba(255, 220, 140, 0) 76%);
-      filter: blur(8px);
-      transition: opacity 0.3s ease;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
       pointer-events: none;
-    }
-    .stage-ground-glow.off {
+      z-index: 2;
       opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle, rgba(102, 189, 255, 0.18) 0%, rgba(102, 189, 255, 0.05) 45%, rgba(102, 189, 255, 0) 72%);
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+    }
+
+    .stage-hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
     }
 
     .height-ruler {
@@ -188,7 +203,7 @@
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
-      z-index: 2;
+      z-index: 3;
     }
 
     .ruler-mark {
@@ -199,7 +214,7 @@
       font-size: 0.74rem;
       font-weight: 700;
       color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     }
 
     .ruler-mark::before {
@@ -209,46 +224,13 @@
       background: rgba(255, 255, 255, 0.58);
     }
 
-    model-viewer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: calc(100% - 64px);
-      background: transparent;
-      --poster-color: transparent;
-      touch-action: pan-y;
-      z-index: 3;
-    }
-
-    /* Lamp Light Glow Effect Hotspot */
-    .light-fx {
-      pointer-events: none;
-      position: relative;
-      width: 1px;
-      height: 1px;
-      opacity: 1;
-      transition: opacity 0.28s ease;
-    }
-
-    .light-fx.off {
-      opacity: 0;
-    }
-
-    .light-svg {
-      position: absolute;
-      left: -160px;
-      top: -44px;
-      width: 320px;
-      height: 380px;
-      overflow: visible;
-      mix-blend-mode: screen;
-      transform-origin: 160px 44px;
-      transform: scale(var(--light-scale, 1));
-      pointer-events: none;
-    }
-
-    /* 3D Hotspots on Model */
+    /* 3D Hotspots projected onto screen */
     .hotspot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
       width: 16px;
       height: 16px;
       border-radius: 50%;
@@ -256,14 +238,13 @@
       background: var(--orange);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
       cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease;
-      position: relative;
+      transition: transform 0.16s ease, background 0.16s ease, opacity 0.2s ease;
     }
 
     .hotspot:hover, .hotspot.active {
       background: #FFFFFF;
       border-color: var(--orange);
-      transform: scale(1.22);
+      transform: translate(-50%, -50%) scale(1.22);
     }
 
     .hotspot-tag {
@@ -770,9 +751,8 @@
       .kpi-val { font-size: 1rem; }
       .seg-tabs { width: 100%; }
       .seg-btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.84rem; }
-      .stage-frame { min-height: auto; }
-      model-viewer { position: relative; inset: auto; height: 350px; }
-      .height-ruler, .hotspot-tag { display: none; }
+      .stage-frame { min-height: 430px; }
+      .stage-cursor-glow, .height-ruler, .hotspot-tag { display: none; }
       .actions-row { grid-template-columns: 1fr; }
       .dock-btn, .light-toggle-btn { flex: 1; text-align: center; min-height: 38px; }
 
@@ -1022,104 +1002,29 @@ footer .f_phone .f_text{margin-left:46px}
         </div>
 
         <div class="main-grid">
-          <div class="stage-frame">
-            <div class="stage-backdrop" aria-hidden="true">
-              <svg viewBox="0 0 800 560" preserveAspectRatio="none">
-                <defs>
-                  <radialGradient id="stageHorizon" cx="50%" cy="68%" r="60%">
-                    <stop offset="0%" stop-color="#2773C2" stop-opacity="0.48" />
-                    <stop offset="55%" stop-color="#12457D" stop-opacity="0.16" />
-                    <stop offset="100%" stop-color="#061830" stop-opacity="0" />
-                  </radialGradient>
-                  <linearGradient id="stageFloor" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#0E3463" stop-opacity="0.65" />
-                    <stop offset="100%" stop-color="#051327" stop-opacity="0.96" />
-                  </linearGradient>
-                </defs>
-                <!-- Фирменные геометрические грани Иристон на фоне -->
-                <polygon points="0,0 260,0 90,420 0,420" fill="#FFFFFF" fill-opacity="0.03" />
-                <polygon points="560,0 800,0 800,320 650,210" fill="#FFFFFF" fill-opacity="0.035" />
-                <ellipse cx="400" cy="390" rx="460" ry="210" fill="url(#stageHorizon)" />
-                <!-- Студийный подиум / горизонт -->
-                <path d="M 0 432 Q 400 416 800 432 L 800 560 L 0 560 Z" fill="url(#stageFloor)" />
-                <path d="M 0 432 Q 400 416 800 432" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" />
-              </svg>
-              <div class="stage-ground-glow" id="stageGroundGlow"></div>
-            </div>
+          <div class="stage-frame" id="stageFrame">
+            <canvas id="ognThreeCanvas" class="three-canvas" aria-label="3D-модель несиловой опоры освещения"></canvas>
+            <div class="stage-cursor-glow" id="stageCursorGlow" aria-hidden="true"></div>
 
             <div class="height-ruler" aria-hidden="true">
-            <span class="ruler-mark">4,0 м</span>
-            <span class="ruler-mark">3,0 м</span>
-            <span class="ruler-mark">2,0 м</span>
-            <span class="ruler-mark">1,0 м</span>
-            <span class="ruler-mark">0,0 м</span>
-          </div>
-
-          <model-viewer
-            id="ognViewer"
-            src="./ogn-f.glb"
-            alt="3D-модель несиловой опоры освещения"
-            camera-controls
-            disable-pan
-            auto-rotate
-            auto-rotate-delay="2000"
-            rotation-per-second="12deg"
-            environment-image="./studio-env.jpg"
-            tone-mapping="commerce"
-            shadow-intensity="1.25"
-            shadow-softness="0.88"
-            exposure="1.05"
-            field-of-view="30deg"
-            camera-orbit="24deg 78deg auto"
-            min-camera-orbit="auto 22deg 1.2m"
-            max-camera-orbit="auto 115deg 42m"
-            interaction-prompt="none"
-          >
-            <!-- Lamp Glow Effect -->
-            <div class="light-fx" id="lampLightFx" slot="hotspot-light" data-position="0.47m 3.96m 0m" data-normal="0m -1m 0m">
-              <svg class="light-svg" viewBox="0 0 320 380" aria-hidden="true">
-                <defs>
-                  <radialGradient id="lampCoreGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#FFFDF0" stop-opacity="0.96" />
-                    <stop offset="45%" stop-color="#FFE6A3" stop-opacity="0.62" />
-                    <stop offset="100%" stop-color="#FFD47A" stop-opacity="0" />
-                  </radialGradient>
-                  <radialGradient id="lampHaloGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.48" />
-                    <stop offset="55%" stop-color="#FFDF94" stop-opacity="0.16" />
-                    <stop offset="100%" stop-color="#FFD47A" stop-opacity="0" />
-                  </radialGradient>
-                  <linearGradient id="lampBeamGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#FFF4CD" stop-opacity="0.42" />
-                    <stop offset="45%" stop-color="#FFE8AF" stop-opacity="0.18" />
-                    <stop offset="100%" stop-color="#FFE8AF" stop-opacity="0" />
-                  </linearGradient>
-                  <filter id="blurCore" x="-60%" y="-60%" width="220%" height="220%">
-                    <feGaussianBlur stdDeviation="7" />
-                  </filter>
-                  <filter id="blurHalo" x="-60%" y="-60%" width="220%" height="220%">
-                    <feGaussianBlur stdDeviation="16" />
-                  </filter>
-                  <filter id="blurBeam" x="-40%" y="-20%" width="180%" height="140%">
-                    <feGaussianBlur stdDeviation="18" />
-                  </filter>
-                </defs>
-                <path d="M 136 42 Q 160 28 184 42 L 296 360 Q 160 378 24 360 Z" fill="url(#lampBeamGrad)" filter="url(#blurBeam)" />
-                <ellipse cx="160" cy="54" rx="64" ry="42" fill="url(#lampHaloGrad)" filter="url(#blurHalo)" />
-                <ellipse cx="160" cy="44" rx="34" ry="20" fill="url(#lampCoreGrad)" filter="url(#blurCore)" />
-              </svg>
+              <span class="ruler-mark">4,0 м</span>
+              <span class="ruler-mark">3,0 м</span>
+              <span class="ruler-mark">2,0 м</span>
+              <span class="ruler-mark">1,0 м</span>
+              <span class="ruler-mark">0,0 м</span>
             </div>
 
-            <button type="button" class="hotspot" slot="hotspot-1" data-position="0.20m 3.98m 0.02m" data-normal="0m 0m 1m" data-view="top" aria-label="Кронштейн">
-              <span class="hotspot-tag">Кронштейн</span>
-            </button>
-            <button type="button" class="hotspot" slot="hotspot-2" data-position="-0.526m 0.64m 0.045m" data-normal="0m 0m 1m" data-view="hatch" aria-label="Лючок">
-              <span class="hotspot-tag">Лючок</span>
-            </button>
-            <button type="button" class="hotspot" slot="hotspot-3" data-position="-0.525m 0.06m 0.095m" data-normal="0m 0m 1m" data-view="base" aria-label="Основание">
-              <span class="hotspot-tag" id="hsBaseTag">Фланец</span>
-            </button>
-          </model-viewer>
+            <div class="stage-hotspots" id="stageHotspots">
+              <button type="button" class="hotspot" data-hs="top" data-view="top" aria-label="Кронштейн">
+                <span class="hotspot-tag">Кронштейн</span>
+              </button>
+              <button type="button" class="hotspot" data-hs="hatch" data-view="hatch" aria-label="Лючок">
+                <span class="hotspot-tag">Лючок</span>
+              </button>
+              <button type="button" class="hotspot" data-hs="base" data-view="base" aria-label="Основание">
+                <span class="hotspot-tag" id="hsBaseTag">Фланец</span>
+              </button>
+            </div>
 
           <div class="stage-dock">
             <div class="dock-pills" id="ognViews">
@@ -1452,203 +1357,629 @@ footer .f_phone .f_text{margin-left:46px}
     </div>
   </div>
 
-  <script>
-    (function () {
-      const viewer = document.getElementById('ognViewer');
-      const note = document.getElementById('ognNodeNote');
-      const lampFx = document.getElementById('lampLightFx');
-      const lightBtn = document.getElementById('lightToggleBtn');
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-      const ognData = {
-        ognf: {
-          src: './ogn-f.glb',
-          scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg',
-          schemeText: 'Схема исполнения: ОГН-Ф (фланцевая)',
-          title: 'Опора гранёная несиловая фланцевая (ОГН-Ф)',
-          desc: 'Предназначены для установки исключительно осветительного оборудования. Монтаж на закладной фундамент через квадратный фланец с 4 анкерными болтами.',
-          kpiH: '3 – 16 м',
-          mount: 'Фланцевый (ЗДФ)',
-          cable: 'Через сквозное отверстие внизу',
-          baseLabel: 'Фланец',
-          hotspots: {
-            'hotspot-light': '0.47m 3.96m 0m',
-            'hotspot-1': '0.20m 3.98m 0.02m',
-            'hotspot-2': '-0.526m 0.64m 0.045m',
-            'hotspot-3': '-0.525m 0.06m 0.095m'
-          },
-          views: {
-            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', autoRotate: true, text: 'Выбран ракурс: общий вид ОГН-Ф. Модель зафиксирована по центру.' },
-            top: { orbit: '26deg 78deg 1.6m', target: '0.35m 4.05m 0m', autoRotate: false, text: 'Узел кронштейна: монтаж светильника и посадочный оголовок.' },
-            hatch: { orbit: '10deg 85deg 1.3m', target: '-0.526m 0.64m 0m', autoRotate: false, text: 'Ревизионный лючок: доступ к клеммной колодке и автоматике.' },
-            base: { orbit: '32deg 65deg 1.3m', target: '-0.525m 0.06m 0m', autoRotate: false, text: 'Фланцевый узел: опорная плита с отверстиями под фундаментные болты.' }
-          }
+    const stageFrame = document.getElementById('stageFrame');
+    const canvas = document.getElementById('ognThreeCanvas');
+    const cursorGlowEl = document.getElementById('stageCursorGlow');
+    const note = document.getElementById('ognNodeNote');
+    const lightBtn = document.getElementById('lightToggleBtn');
+    const rulerMarks = Array.from(document.querySelectorAll('.height-ruler .ruler-mark'));
+    const hsEls = {
+      top: document.querySelector('.hotspot[data-hs="top"]'),
+      hatch: document.querySelector('.hotspot[data-hs="hatch"]'),
+      base: document.querySelector('.hotspot[data-hs="base"]')
+    };
+
+    const PODIUM_TOP_Y = 0.24;
+
+    const ognData = {
+      ognf: {
+        src: './ogn-f.glb',
+        offsetX: 0.525,
+        lampPos: [1.00, 3.96 + PODIUM_TOP_Y, 0.0],
+        coneRadius: 2.3,
+        coneHeight: 3.95,
+        podiumScale: 1.0,
+        fogDensity: 0.022,
+        minDist: 1.35,
+        maxDist: 18,
+        scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg',
+        schemeText: 'Схема исполнения: ОГН-Ф (фланцевая)',
+        title: 'Опора гранёная несиловая фланцевая (ОГН-Ф)',
+        desc: 'Предназначены для установки исключительно осветительного оборудования. Монтаж на закладной фундамент через квадратный фланец с 4 анкерными болтами.',
+        kpiH: '3 – 16 м',
+        mount: 'Фланцевый (ЗДФ)',
+        cable: 'Через сквозное отверстие внизу',
+        baseLabel: 'Фланец',
+        hotspots: {
+          top: [0.725, 3.98 + PODIUM_TOP_Y, 0.02],
+          hatch: [0.0, 0.64 + PODIUM_TOP_Y, 0.045],
+          base: [0.0, 0.06 + PODIUM_TOP_Y, 0.095]
         },
-        ognp: {
-          src: './ogn-p.glb',
-          scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-p.jpg',
-          schemeText: 'Схема исполнения: ОГН-П (прямостоечная)',
-          title: 'Опора гранёная несиловая прямостоечная (ОГН-П)',
-          desc: 'Цельный ствол с подземной частью, бетонируемой непосредственно в котлован без использования отдельного фланцевого фундамента.',
-          kpiH: '3,8 – 17 м',
-          mount: 'Прямостоечный (в грунт)',
-          cable: 'Через окно подземной части',
-          baseLabel: 'Подземная часть',
-          hotspots: {
-            'hotspot-light': '0.92m 12.07m 0m',
-            'hotspot-1': '0.55m 12.06m 0.02m',
-            'hotspot-2': '-1.03m 2.63m 0.05m',
-            'hotspot-3': '-1.025m 0.45m 0.05m'
-          },
-          views: {
-            all: { orbit: '24deg 78deg 26.5m', target: '-0.05m 6.15m 0m', autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
-            top: { orbit: '24deg 78deg 2.8m', target: '0.65m 12.0m 0m', autoRotate: false, text: 'Узел кронштейна: оголовок со светильником и посадочным местом.' },
-            hatch: { orbit: '10deg 85deg 1.6m', target: '-1.03m 2.63m 0m', autoRotate: false, text: 'Ревизионный лючок обслуживания в нижней надземной части ствола.' },
-            base: { orbit: '30deg 72deg 2.2m', target: '-1.025m 0.45m 0m', autoRotate: false, text: 'Подземная хвостовая часть с окном ввода питающего кабеля.' }
-          }
+        views: {
+          all: { pos: [2.8, 3.0, 7.6], target: [0.35, 2.25, 0], autoRotate: true, text: 'Выбран ракурс: общий вид ОГН-Ф. Модель зафиксирована на 3D-подиуме.' },
+          top: { pos: [1.55, 4.35, 1.55], target: [0.85, 4.18, 0], autoRotate: false, text: 'Узел кронштейна: монтаж светильника и посадочный оголовок.' },
+          hatch: { pos: [0.45, 0.96, 1.35], target: [0.0, 0.88, 0], autoRotate: false, text: 'Ревизионный лючок: доступ к клеммной колодке и автоматике.' },
+          base: { pos: [0.85, 0.82, 1.35], target: [0.0, 0.30, 0], autoRotate: false, text: 'Фланцевый узел: опорная плита с отверстиями под фундаментные болты.' }
         }
+      },
+      ognp: {
+        src: './ogn-p.glb',
+        offsetX: 1.025,
+        lampPos: [1.95, 12.07 + PODIUM_TOP_Y, 0.0],
+        coneRadius: 5.2,
+        coneHeight: 11.9,
+        podiumScale: 1.65,
+        fogDensity: 0.0085,
+        minDist: 2.0,
+        maxDist: 38,
+        scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-p.jpg',
+        schemeText: 'Схема исполнения: ОГН-П (прямостоечная)',
+        title: 'Опора гранёная несиловая прямостоечная (ОГН-П)',
+        desc: 'Цельный ствол с подземной частью, бетонируемой непосредственно в котлован без использования отдельного фланцевого фундамента.',
+        kpiH: '3,8 – 17 м',
+        mount: 'Прямостоечный (в грунт)',
+        cable: 'Через окно подземной части',
+        baseLabel: 'Подземная часть',
+        hotspots: {
+          top: [1.575, 12.06 + PODIUM_TOP_Y, 0.02],
+          hatch: [0.0, 2.63 + PODIUM_TOP_Y, 0.05],
+          base: [0.0, 0.45 + PODIUM_TOP_Y, 0.05]
+        },
+        views: {
+          all: { pos: [8.2, 7.6, 22.8], target: [0.6, 6.25, 0], autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
+          top: { pos: [2.55, 12.55, 2.65], target: [1.65, 12.25, 0], autoRotate: false, text: 'Узел кронштейна: оголовок со светильником и посадочным местом.' },
+          hatch: { pos: [0.65, 2.95, 1.85], target: [0.0, 2.87, 0], autoRotate: false, text: 'Ревизионный лючок обслуживания в нижней надземной части ствола.' },
+          base: { pos: [1.35, 1.35, 2.3], target: [0.0, 0.70, 0], autoRotate: false, text: 'Подземная хвостовая часть с окном ввода питающего кабеля.' }
+        }
+      }
+    };
+
+    let activeOgn = 'ognf';
+    let lightOn = true;
+    let lightLevel = 1.0;
+    let bracketForm = 'Г-образный';
+    let bracketHorns = 'Одинарный';
+
+    // ========== THREE.JS SCENE SETUP ==========
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x071d3a, 0.022);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.65;
+
+    const camera = new THREE.PerspectiveCamera(32, 1.4, 0.1, 260);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enablePan = false; // Запрещаем уводить модель за границы окна
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minPolarAngle = 0.25;
+    controls.maxPolarAngle = Math.PI * 0.492;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.9;
+
+    // 3D Sky Dome (rotates in real 3D with camera)
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        uTop: { value: new THREE.Color(0x041226) },
+        uMid: { value: new THREE.Color(0x134782) },
+        uBot: { value: new THREE.Color(0x061933) }
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vWorldPos;
+        uniform vec3 uTop;
+        uniform vec3 uMid;
+        uniform vec3 uBot;
+        void main() {
+          float h = normalize(vWorldPos).y;
+          vec3 col = mix(uBot, uMid, smoothstep(-0.18, 0.18, h));
+          col = mix(col, uTop, smoothstep(0.18, 0.72, h));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(140, 32, 24), skyMat);
+    scene.add(skyDome);
+
+    // Studio Lighting
+    const hemiLight = new THREE.HemisphereLight(0x7cc0ff, 0x071a33, 0.85);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xd9ecff, 1.35);
+    keyLight.position.set(7, 15, 9);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 45;
+    keyLight.shadow.camera.left = -8;
+    keyLight.shadow.camera.right = 8;
+    keyLight.shadow.camera.top = 16;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x3ea0ff, 0.95);
+    rimLight.position.set(-9, 8, -10);
+    scene.add(rimLight);
+
+    // Cursor-reactive 3D PointLight
+    const cursorLight = new THREE.PointLight(0x66bdff, 16, 16, 1.6);
+    cursorLight.position.set(2.5, 2.5, 4.0);
+    scene.add(cursorLight);
+
+    // Semi-gloss 3D Studio Floor
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x081e3b,
+      roughness: 0.28,
+      metalness: 0.42
+    });
+    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), floorMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
+
+    // 3D Studio Podium + Glowing Cyan LED Ring (Pinterest reference style)
+    const podiumGroup = new THREE.Group();
+    const podiumMat = new THREE.MeshStandardMaterial({
+      color: 0x0e2c52,
+      roughness: 0.44,
+      metalness: 0.48
+    });
+    const baseStep = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.52, 0.12, 64), podiumMat);
+    baseStep.position.y = 0.06;
+    baseStep.receiveShadow = true;
+    baseStep.castShadow = true;
+    podiumGroup.add(baseStep);
+
+    const topStep = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.28, 0.12, 64), podiumMat);
+    topStep.position.y = 0.18;
+    topStep.receiveShadow = true;
+    topStep.castShadow = true;
+    podiumGroup.add(topStep);
+
+    const ledRingMat = new THREE.MeshStandardMaterial({
+      color: 0x8ad0ff,
+      emissive: 0x3b9eff,
+      emissiveIntensity: 1.75,
+      roughness: 0.2
+    });
+    const ledRing = new THREE.Mesh(new THREE.TorusGeometry(1.255, 0.014, 16, 80), ledRingMat);
+    ledRing.rotation.x = Math.PI / 2;
+    ledRing.position.y = 0.125;
+    podiumGroup.add(ledRing);
+    scene.add(podiumGroup);
+
+    // Real 3D Luminaire SpotLight + Volumetric Shader Cone + Particles
+    const lampSpot = new THREE.SpotLight(0xfff1cf, 48, 28, Math.PI * 0.24, 0.88, 1.35);
+    lampSpot.castShadow = true;
+    lampSpot.shadow.mapSize.set(1024, 1024);
+    lampSpot.shadow.bias = -0.0004;
+    scene.add(lampSpot);
+    scene.add(lampSpot.target);
+
+    const lampFill = new THREE.PointLight(0xffe8b0, 3.2, 4.5, 1.8);
+    scene.add(lampFill);
+
+    const coneUniforms = {
+      uColor: { value: new THREE.Color(0xfff1cc) },
+      uIntensity: { value: 0.42 },
+      uTime: { value: 0 }
+    };
+    const coneMat = new THREE.ShaderMaterial({
+      uniforms: coneUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      vertexShader: `
+        varying vec2 vUv;
+        varying vec3 vNormalView;
+        varying vec3 vViewDir;
+        void main() {
+          vUv = uv;
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vNormalView = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mvPos.xyz);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        varying vec2 vUv;
+        varying vec3 vNormalView;
+        varying vec3 vViewDir;
+        uniform vec3 uColor;
+        uniform float uIntensity;
+        uniform float uTime;
+        void main() {
+          float fresnel = pow(abs(dot(normalize(vNormalView), normalize(vViewDir))), 1.75);
+          float topFade = smoothstep(1.0, 0.90, vUv.y);
+          float bottomFade = pow(clamp(vUv.y, 0.0, 1.0), 1.45);
+          float shimmer = 0.96 + 0.04 * sin(uTime * 1.4 + vUv.y * 6.0);
+          float alpha = fresnel * topFade * bottomFade * uIntensity * shimmer;
+          gl_FragColor = vec4(uColor, alpha);
+        }
+      `
+    });
+    const baseConeGeo = new THREE.ConeGeometry(1, 1, 48, 1, true);
+    baseConeGeo.translate(0, -0.5, 0);
+    const volumetricCone = new THREE.Mesh(baseConeGeo, coneMat);
+    scene.add(volumetricCone);
+
+    // Floating dust particles inside light beam
+    const PARTICLE_COUNT = 90;
+    const pPositions = new Float32Array(PARTICLE_COUNT * 3);
+    const pSeeds = new Float32Array(PARTICLE_COUNT * 3);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      pSeeds[i * 3] = Math.random();      // normalized height 0..1
+      pSeeds[i * 3 + 1] = Math.random() * Math.PI * 2; // angle
+      pSeeds[i * 3 + 2] = 0.2 + Math.random() * 0.7;   // radial factor
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+
+    function makeSoftDotTexture() {
+      const c = document.createElement('canvas');
+      c.width = 32; c.height = 32;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      g.addColorStop(0, 'rgba(255, 248, 225, 1)');
+      g.addColorStop(0.4, 'rgba(255, 232, 175, 0.5)');
+      g.addColorStop(1, 'rgba(255, 232, 175, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 32, 32);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const particleMat = new THREE.PointsMaterial({
+      size: 0.14,
+      map: makeSoftDotTexture(),
+      transparent: true,
+      opacity: 0.65,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    const lightParticles = new THREE.Points(pGeo, particleMat);
+    scene.add(lightParticles);
+
+    // Model loading & cache
+    const loader = new GLTFLoader();
+    const modelCache = {};
+    const poleHolder = new THREE.Group();
+    scene.add(poleHolder);
+    let activeGlassMat = null;
+
+    function applyGlassEmissive(level) {
+      if (!activeGlassMat) return;
+      activeGlassMat.emissive.setRGB(1.0 * level, 0.90 * level, 0.68 * level);
+      activeGlassMat.emissiveIntensity = 1.65 * level;
+      activeGlassMat.needsUpdate = true;
+    }
+
+    function loadPoleModel(key) {
+      const d = ognData[key];
+      while (poleHolder.children.length) poleHolder.remove(poleHolder.children[0]);
+      activeGlassMat = null;
+
+      // Update light & podium positions
+      podiumGroup.scale.set(d.podiumScale, 1, d.podiumScale);
+      scene.fog.density = d.fogDensity;
+      controls.minDistance = d.minDist;
+      controls.maxDistance = d.maxDist;
+
+      lampSpot.position.set(d.lampPos[0], d.lampPos[1] - 0.04, d.lampPos[2]);
+      lampSpot.target.position.set(d.lampPos[0], 0.0, d.lampPos[2]);
+      lampSpot.distance = d.coneHeight + 12;
+      lampFill.position.set(d.lampPos[0], d.lampPos[1] - 0.12, d.lampPos[2]);
+
+      volumetricCone.position.set(d.lampPos[0], d.lampPos[1] - 0.02, d.lampPos[2]);
+      volumetricCone.scale.set(d.coneRadius, d.coneHeight, d.coneRadius);
+      particleMat.size = key === 'ognf' ? 0.12 : 0.24;
+
+      const setupModel = (gltfScene) => {
+        const clone = gltfScene.clone(true);
+        clone.position.set(d.offsetX, PODIUM_TOP_Y, 0);
+        clone.traverse((obj) => {
+          if (obj.isMesh) {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+            if (obj.material) {
+              obj.material = obj.material.clone();
+              if (obj.material.name && obj.material.name.includes('Стекло')) {
+                activeGlassMat = obj.material;
+              }
+            }
+          }
+        });
+        poleHolder.add(clone);
+        applyGlassEmissive(lightLevel);
       };
 
-      let activeOgn = 'ognf';
-      let lightOn = true;
-      let bracketForm = 'Г-образный';
-      let bracketHorns = 'Одинарный';
+      if (modelCache[key]) {
+        setupModel(modelCache[key]);
+      } else {
+        loader.load(d.src, (gltf) => {
+          modelCache[key] = gltf.scene;
+          if (activeOgn === key) setupModel(gltf.scene);
+        });
+      }
+    }
 
-      function applyLampEmissive() {
-        if (!viewer.model || !viewer.model.materials) return;
-        const mats = viewer.model.materials;
-        const glassMat = mats.find((m) => m.name && m.name.includes('Стекло')) || mats[1];
-        if (!glassMat) return;
-        if (lightOn) {
-          if (glassMat.setEmissiveFactor) glassMat.setEmissiveFactor([1.0, 0.92, 0.72]);
-          if (glassMat.pbrMetallicRoughness && glassMat.pbrMetallicRoughness.setBaseColorFactor) {
-            glassMat.pbrMetallicRoughness.setBaseColorFactor([1.0, 0.97, 0.88, 0.96]);
-          }
+    // Camera transition animation
+    let camAnim = null;
+    function flyCameraTo(vKey, instant = false) {
+      const d = ognData[activeOgn];
+      const v = d.views[vKey];
+      controls.autoRotate = v.autoRotate;
+      note.textContent = v.text;
+      document.querySelectorAll('#ognViews .dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === vKey));
+      Object.values(hsEls).forEach((h) => h.classList.toggle('active', h.dataset.view === vKey));
+
+      const toPos = new THREE.Vector3(...v.pos);
+      const toTarget = new THREE.Vector3(...v.target);
+      if (instant) {
+        camera.position.copy(toPos);
+        controls.target.copy(toTarget);
+        controls.update();
+        camAnim = null;
+        return;
+      }
+      camAnim = {
+        fromPos: camera.position.clone(),
+        toPos,
+        fromTarget: controls.target.clone(),
+        toTarget,
+        start: performance.now(),
+        dur: 760
+      };
+    }
+
+    // Cursor interactivity (3D light + subtle parallax + soft glow)
+    let isDragging = false;
+    let pointerIn = false;
+    const mouseNdc = new THREE.Vector2(0, 0);
+    const cursorTarget3D = new THREE.Vector3(2.5, 2.5, 4.0);
+    const raycaster = new THREE.Raycaster();
+    const cursorPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -1.8);
+
+    controls.addEventListener('start', () => {
+      isDragging = true;
+      camAnim = null;
+    });
+    controls.addEventListener('end', () => { isDragging = false; });
+
+    stageFrame.addEventListener('pointermove', (e) => {
+      const rect = stageFrame.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      pointerIn = true;
+      cursorGlowEl.style.opacity = '1';
+      cursorGlowEl.style.left = `${x}px`;
+      cursorGlowEl.style.top = `${y}px`;
+
+      mouseNdc.x = (x / rect.width) * 2 - 1;
+      mouseNdc.y = -(y / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(mouseNdc, camera);
+      const hit = new THREE.Vector3();
+      if (raycaster.ray.intersectPlane(cursorPlane, hit)) {
+        cursorTarget3D.copy(hit);
+        cursorTarget3D.y = Math.max(0.6, cursorTarget3D.y);
+      }
+    });
+
+    stageFrame.addEventListener('pointerleave', () => {
+      pointerIn = false;
+      cursorGlowEl.style.opacity = '0';
+      mouseNdc.set(0, 0);
+    });
+
+    // ResizeObserver for crisp canvas
+    function resizeRenderer() {
+      const w = stageFrame.clientWidth || 640;
+      const h = stageFrame.clientHeight || 560;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resizeRenderer).observe(stageFrame);
+    resizeRenderer();
+
+    // Screen projection for hotspots & dynamic height ruler
+    const tmpVec = new THREE.Vector3();
+    function updateOverlays() {
+      const w = stageFrame.clientWidth;
+      const h = stageFrame.clientHeight;
+      if (!w || !h) return;
+
+      const hsCoords = ognData[activeOgn].hotspots;
+      Object.entries(hsEls).forEach(([key, el]) => {
+        if (!el) return;
+        const p = hsCoords[key];
+        tmpVec.set(p[0], p[1], p[2]).project(camera);
+        if (tmpVec.z > 1) {
+          el.style.opacity = '0';
+          el.style.pointerEvents = 'none';
         } else {
-          if (glassMat.setEmissiveFactor) glassMat.setEmissiveFactor([0, 0, 0]);
-          if (glassMat.pbrMetallicRoughness && glassMat.pbrMetallicRoughness.setBaseColorFactor) {
-            glassMat.pbrMetallicRoughness.setBaseColorFactor([0.85, 0.9, 0.95, 0.45]);
-          }
+          el.style.opacity = '1';
+          el.style.pointerEvents = 'auto';
+          el.style.left = `${(tmpVec.x * 0.5 + 0.5) * w}px`;
+          el.style.top = `${(-tmpVec.y * 0.5 + 0.5) * h}px`;
         }
-      }
-
-      lightBtn.addEventListener('click', () => {
-        lightOn = !lightOn;
-        lampFx.classList.toggle('off', !lightOn);
-        const groundGlow = document.getElementById('stageGroundGlow');
-        if (groundGlow) groundGlow.classList.toggle('off', !lightOn);
-        lightBtn.classList.toggle('on', lightOn);
-        lightBtn.textContent = lightOn ? 'Свет: Вкл' : 'Свет: Выкл';
-        applyLampEmissive();
       });
 
-      function applyView(vKey) {
-        const v = ognData[activeOgn].views[vKey];
-        viewer.autoRotate = v.autoRotate;
-        viewer.cameraTarget = v.target;
-        viewer.cameraOrbit = v.orbit;
-        note.textContent = v.text;
-        document.querySelectorAll('#ognViews .dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === vKey));
-        document.querySelectorAll('.hotspot').forEach((h) => h.classList.toggle('active', h.dataset.view === vKey));
+      const dist = camera.position.distanceTo(controls.target);
+      const span = 2 * dist * Math.tan((camera.fov * Math.PI) / 360);
+      const fracs = [0.42, 0.21, 0, -0.21, -0.42];
+      const digits = span < 2.4 ? 2 : 1;
+      rulerMarks.forEach((el, idx) => {
+        const val = Math.max(0, controls.target.y - PODIUM_TOP_Y + fracs[idx] * span);
+        el.textContent = `${val.toFixed(digits).replace('.', ',')} м`;
+      });
+    }
+
+    // Main render loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Smooth lamp ignition / fade
+      const targetLight = lightOn ? 1.0 : 0.0;
+      lightLevel += (targetLight - lightLevel) * 0.1;
+      lampSpot.intensity = (activeOgn === 'ognf' ? 48 : 96) * lightLevel;
+      lampFill.intensity = 3.2 * lightLevel;
+      coneUniforms.uIntensity.value = 0.42 * lightLevel;
+      coneUniforms.uTime.value = t;
+      volumetricCone.visible = lightLevel > 0.01;
+      particleMat.opacity = 0.65 * lightLevel;
+      lightParticles.visible = lightLevel > 0.01;
+      applyGlassEmissive(lightLevel);
+
+      // Pulse podium LED ring subtly
+      ledRingMat.emissiveIntensity = 1.55 + Math.sin(t * 1.8) * 0.25;
+
+      // Update particles inside light cone
+      const d = ognData[activeOgn];
+      const posAttr = pGeo.attributes.position;
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const hNorm = (pSeeds[i * 3] + t * 0.035) % 1.0;
+        const ang = pSeeds[i * 3 + 1] + t * 0.18 * (i % 2 === 0 ? 1 : -1);
+        const r = d.coneRadius * hNorm * pSeeds[i * 3 + 2] * 0.82;
+        posAttr.setXYZ(
+          i,
+          d.lampPos[0] + Math.cos(ang) * r,
+          d.lampPos[1] - hNorm * d.coneHeight,
+          d.lampPos[2] + Math.sin(ang) * r
+        );
+      }
+      posAttr.needsUpdate = true;
+
+      // Smooth cursor light follow
+      cursorLight.position.lerp(cursorTarget3D, 0.08);
+      cursorLight.intensity = pointerIn ? 18 : 7;
+
+      // Camera fly animation or subtle idle parallax
+      if (camAnim) {
+        const p = Math.min(1, (performance.now() - camAnim.start) / camAnim.dur);
+        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
+        if (p >= 1) camAnim = null;
+      } else if (pointerIn && !isDragging) {
+        camera.position.x += (mouseNdc.x * 0.02) * (activeOgn === 'ognf' ? 0.35 : 0.8);
       }
 
-      document.querySelectorAll('[data-ogn]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeOgn = btn.dataset.ogn;
-          const d = ognData[activeOgn];
-          viewer.src = d.src;
-          document.getElementById('ognTitle').textContent = d.title;
-          document.getElementById('ognDesc').textContent = d.desc;
-          document.getElementById('kpiH').textContent = d.kpiH;
-          document.getElementById('ognMount').textContent = d.mount;
-          document.getElementById('ognCable').textContent = d.cable;
-          document.getElementById('hsBaseTag').textContent = d.baseLabel;
-          document.getElementById('schemeImg').src = d.scheme;
-          document.getElementById('schemeCaption').textContent = d.schemeText;
-          Object.entries(d.hotspots).forEach(([slot, pos]) => {
-            if (viewer.updateHotspot) viewer.updateHotspot({ name: slot, position: pos });
-          });
-          document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
-          renderGallery(activeOgn);
-          applyView('all');
+      controls.update();
+      updateOverlays();
+      renderer.render(scene, camera);
+    }
+
+    // Wire UI controls
+    lightBtn.addEventListener('click', () => {
+      lightOn = !lightOn;
+      lightBtn.classList.toggle('on', lightOn);
+      lightBtn.textContent = lightOn ? 'Свет: Вкл' : 'Свет: Выкл';
+    });
+
+    document.querySelectorAll('#ognViews .dock-btn').forEach((btn) => {
+      btn.addEventListener('click', () => flyCameraTo(btn.dataset.view));
+    });
+    Object.values(hsEls).forEach((hs) => {
+      hs.addEventListener('click', () => flyCameraTo(hs.dataset.view));
+    });
+    document.getElementById('ognResetBtn').addEventListener('click', () => flyCameraTo('all'));
+
+    document.querySelectorAll('[data-ogn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeOgn = btn.dataset.ogn;
+        const cfg = ognData[activeOgn];
+        document.getElementById('ognTitle').textContent = cfg.title;
+        document.getElementById('ognDesc').textContent = cfg.desc;
+        document.getElementById('kpiH').textContent = cfg.kpiH;
+        document.getElementById('ognMount').textContent = cfg.mount;
+        document.getElementById('ognCable').textContent = cfg.cable;
+        document.getElementById('hsBaseTag').textContent = cfg.baseLabel;
+        document.getElementById('schemeImg').src = cfg.scheme;
+        document.getElementById('schemeCaption').textContent = cfg.schemeText;
+        document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderGallery(activeOgn);
+        loadPoleModel(activeOgn);
+        flyCameraTo('all');
+      });
+    });
+
+    // Init Three.js scene
+    loadPoleModel('ognf');
+    flyCameraTo('all', true);
+    animate();
+
+    // Factory Photo Gallery
+    const galleryData = {
+      ognf: {
+        desc: 'Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
+        folder: 'nesilovie-flanec',
+        label: 'ОГН-Ф'
+      },
+      ognp: {
+        desc: 'Готовые несиловые прямостоечные опоры освещения (ОГН-П) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
+        folder: 'nesilovie-prjamostoi',
+        label: 'ОГН-П'
+      }
+    };
+    const galleryGrid = document.getElementById('factoryGalleryGrid');
+    const lightbox = document.getElementById('photoLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function renderGallery(key) {
+      const g = galleryData[key];
+      document.getElementById('galleryDesc').textContent = g.desc;
+      galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
+        const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.folder}/${n}-242x242.jpg`;
+        const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.folder}/${n}.jpg`;
+        const alt = `Опора ${g.label} на заводе Иристон — фото ${n}`;
+        return `
+          <button type="button" class="factory-photo-card" data-full="${full}" data-caption="${alt}">
+            <img src="${thumb}" alt="${alt}" loading="lazy" />
+            <span class="factory-photo-badge">${g.label} · #${n}</span>
+          </button>
+        `;
+      }).join('');
+      galleryGrid.querySelectorAll('.factory-photo-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          lightboxImg.src = card.dataset.full;
+          lightboxCaption.textContent = card.dataset.caption;
+          lightbox.classList.add('open');
         });
       });
-
-      // Factory Photo Gallery
-      const galleryData = {
-        ognf: {
-          desc: 'Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
-          folder: 'nesilovie-flanec',
-          label: 'ОГН-Ф'
-        },
-        ognp: {
-          desc: 'Готовые несиловые прямостоечные опоры освещения (ОГН-П) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
-          folder: 'nesilovie-prjamostoi',
-          label: 'ОГН-П'
-        }
-      };
-      const galleryGrid = document.getElementById('factoryGalleryGrid');
-      const lightbox = document.getElementById('photoLightbox');
-      const lightboxImg = document.getElementById('lightboxImg');
-      const lightboxCaption = document.getElementById('lightboxCaption');
-
-      function renderGallery(key) {
-        const g = galleryData[key];
-        document.getElementById('galleryDesc').textContent = g.desc;
-        galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
-          const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.folder}/${n}-242x242.jpg`;
-          const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.folder}/${n}.jpg`;
-          const alt = `Опора ${g.label} на заводе Иристон — фото ${n}`;
-          return `
-            <button type="button" class="factory-photo-card" data-full="${full}" data-caption="${alt}">
-              <img src="${thumb}" alt="${alt}" loading="lazy" />
-              <span class="factory-photo-badge">${g.label} · #${n}</span>
-            </button>
-          `;
-        }).join('');
-        galleryGrid.querySelectorAll('.factory-photo-card').forEach((card) => {
-          card.addEventListener('click', () => {
-            lightboxImg.src = card.dataset.full;
-            lightboxCaption.textContent = card.dataset.caption;
-            lightbox.classList.add('open');
-          });
-        });
-      }
-      document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
-      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
-      renderGallery('ognf');
-
-      document.querySelectorAll('#ognViews .dock-btn').forEach((btn) => {
-        btn.addEventListener('click', () => applyView(btn.dataset.view));
-      });
-      document.querySelectorAll('.hotspot').forEach((hs) => {
-        hs.addEventListener('click', () => applyView(hs.dataset.view));
-      });
-      document.getElementById('ognResetBtn').addEventListener('click', () => applyView('all'));
-
-      // Dynamic Height Ruler
-      const rulerMarks = Array.from(document.querySelectorAll('.height-ruler .ruler-mark'));
-      function updateRuler() {
-        if (!viewer.loaded || !viewer.getCameraTarget || !viewer.getCameraOrbit) return;
-        const t = viewer.getCameraTarget();
-        const o = viewer.getCameraOrbit();
-        const fovDeg = viewer.getFieldOfView ? viewer.getFieldOfView() : 30;
-        const span = 2 * o.radius * Math.tan((fovDeg * Math.PI) / 360);
-        const fracs = [0.42, 0.21, 0, -0.21, -0.42];
-        const digits = span < 2.4 ? 2 : 1;
-        rulerMarks.forEach((el, idx) => {
-          const val = Math.max(0, t.y + fracs[idx] * span);
-          el.textContent = `${val.toFixed(digits).replace('.', ',')} м`;
-        });
-        const baseR = activeOgn === 'ognf' ? 8.5 : 26.5;
-        const s = Math.max(0.55, Math.min(1.65, baseR / Math.max(1.2, o.radius)));
-        lampFx.style.setProperty('--light-scale', s.toFixed(3));
-      }
-      viewer.addEventListener('camera-change', updateRuler);
-      viewer.addEventListener('load', () => {
-        applyLampEmissive();
-        setTimeout(updateRuler, 80);
-      });
+    }
+    document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+    renderGallery('ognf');
 
       // Bracket & Horns Selection
       function updateBracketSummary() {
