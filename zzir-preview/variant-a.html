@@ -247,6 +247,11 @@
       transform: translate(-50%, -50%) scale(1.22);
     }
 
+    .hotspot[data-hs="top"] .hotspot-tag {
+      left: auto;
+      right: 24px;
+    }
+
     .hotspot-tag {
       position: absolute;
       left: 24px;
@@ -935,6 +940,13 @@ footer .f_phone .f_text{margin-left:46px}
       font-style: normal;
       font-display: swap;
     }
+    @font-face {
+      font-family: 'FontAwesome';
+      src: url('./fonts/fontawesome-webfont.woff2') format('woff2'), url('./fonts/fontawesome-webfont.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
   </style>
 </head>
 <body>
@@ -1003,8 +1015,8 @@ footer .f_phone .f_text{margin-left:46px}
     <ul class="breadcrumb">
         <li><a href="https://zzir.ru/">Иристон</a></li>
         <li><a href="https://zzir.ru/production/">Продукция</a></li>
-        <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/">Опоры стационарного электрического освещения </a></li>
-        <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/nesilovye-opory-osvesheniya/">Несиловые опоры освещения </a></li>
+        <li><a href="./index.html">Опоры стационарного электрического освещения </a></li>
+        <li><a href="./nesilovye.html">Несиловые опоры освещения </a></li>
       </ul>
   </div>
   <main class="page-wrap">
@@ -1199,8 +1211,8 @@ footer .f_phone .f_text{margin-left:46px}
             <h2>Типоразмеры несиловых опор</h2>
           </div>
           <div class="seg-tabs" id="tableTabs">
-            <button type="button" class="seg-btn active" data-tbl="ognp">ОГН-П (прямостоечные)</button>
-            <button type="button" class="seg-btn" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
+            <button type="button" class="seg-btn active" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
+            <button type="button" class="seg-btn" data-tbl="ognp">ОГН-П (прямостоечные)</button>
           </div>
         </div>
 
@@ -1219,44 +1231,6 @@ footer .f_phone .f_text{margin-left:46px}
           <h2>Перед отправкой заказчику продукция маркируется</h2>
           <p>Каждая опора проходит контроль ОТК на заводе в Златоусте, получает заводской паспорт, маркировку по ГОСТ и упаковывается под отгрузку.</p>
           <button type="button" class="btn-orange" id="markingKpBtn">Запросить КП</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 5. СИЛОВЫЕ ОПОРЫ ========== -->
-    <section class="band band-white">
-      <div class="band-inner">
-        <div class="head-row">
-          <div>
-            <h2>Силовые опоры освещения (ОГС)</h2>
-          </div>
-          <div class="seg-tabs">
-            <button type="button" class="seg-btn active" data-ogs="ogsf">ОГС-Ф (фланцевая)</button>
-            <button type="button" class="seg-btn" data-ogs="ogsp">ОГС-П (прямостоечная)</button>
-          </div>
-        </div>
-
-        <div class="main-grid">
-          <div class="power-stage">
-            <strong id="ogsBadge" style="font-family:var(--font-display); font-size:0.86rem; color:var(--blue); text-transform:uppercase; letter-spacing:0.04em;">ОГС-Ф · Силовая фланцевая</strong>
-            <h3 style="font-family:var(--font-display); font-size:1.25rem;">3D-модель силовой опоры в подготовке</h3>
-            <p class="desc-text" style="max-width:380px;">
-              Блок оформлен в едином светлом стиле и готов к подключению 3D-моделей серии ОГС.
-            </p>
-          </div>
-
-          <div class="info-panel">
-            <p class="desc-text" id="ogsDesc">
-              Усиленные опоры с повышенной прочностью для дорог общего пользования, транспортных развязок, автомагистралей, подвеса кабелей СИП и рекламных конструкций.
-            </p>
-            <div class="spec-card">
-              <h3 id="ogsTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
-              <div class="spec-row"><span>Высота ствола</span><strong id="ogsH">6,0 – 14,0 м</strong></div>
-              <div class="spec-row"><span>Способ установки</span><strong id="ogsMount">Фланцевый (анкерный фундамент)</strong></div>
-              <div class="spec-row"><span>Допустимая нагрузка</span><strong>до 1 500 кгс</strong></div>
-            </div>
-            <button type="button" class="btn-orange" id="openOgsKpBtn">Запросить КП</button>
-          </div>
         </div>
       </div>
     </section>
@@ -1425,12 +1399,12 @@ footer .f_phone .f_text{margin-left:46px}
         cable: 'Через сквозное отверстие внизу',
         baseLabel: 'Фланец',
         hotspots: {
-          top: [0.725, 3.98 + PODIUM_TOP_Y, 0.02],
+          top: [0.42, 3.88 + PODIUM_TOP_Y, 0.02],
           hatch: [0.0, 0.64 + PODIUM_TOP_Y, 0.045],
           base: [0.0, 0.06 + PODIUM_TOP_Y, 0.095]
         },
         views: {
-          all: { pos: [3.1, 2.75, 8.2], target: [0.35, 1.92, 0], autoRotate: true, text: 'Выбран ракурс: общий вид ОГН-Ф. Модель зафиксирована на 3D-подиуме.' },
+          all: { pos: [3.5, 3.05, 9.6], target: [0.38, 2.18, 0], autoRotate: true, text: 'Выбран ракурс: общий вид ОГН-Ф. Модель зафиксирована на 3D-подиуме.' },
           top: { pos: [1.55, 4.35, 1.55], target: [0.85, 4.18, 0], autoRotate: false, text: 'Узел кронштейна: монтаж светильника и посадочный оголовок.' },
           hatch: { pos: [0.45, 0.96, 1.35], target: [0.0, 0.88, 0], autoRotate: false, text: 'Ревизионный лючок: доступ к клеммной колодке и автоматике.' },
           base: { pos: [0.85, 0.82, 1.35], target: [0.0, 0.30, 0], autoRotate: false, text: 'Фланцевый узел: опорная плита с отверстиями под фундаментные болты.' }
@@ -1455,12 +1429,12 @@ footer .f_phone .f_text{margin-left:46px}
         cable: 'Через окно подземной части',
         baseLabel: 'Подземная часть',
         hotspots: {
-          top: [1.575, 12.06 + PODIUM_TOP_Y, 0.02],
+          top: [1.05, 11.75 + PODIUM_TOP_Y, 0.02],
           hatch: [0.0, 2.63 + PODIUM_TOP_Y, 0.05],
           base: [0.0, 0.45 + PODIUM_TOP_Y, 0.05]
         },
         views: {
-          all: { pos: [8.8, 7.2, 24.5], target: [0.6, 5.5, 0], autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
+          all: { pos: [9.8, 8.2, 27.5], target: [0.65, 6.2, 0], autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
           top: { pos: [2.55, 12.55, 2.65], target: [1.65, 12.25, 0], autoRotate: false, text: 'Узел кронштейна: оголовок со светильником и посадочным местом.' },
           hatch: { pos: [0.65, 2.95, 1.85], target: [0.0, 2.87, 0], autoRotate: false, text: 'Ревизионный лючок обслуживания в нижней надземной части ствола.' },
           base: { pos: [1.35, 1.35, 2.3], target: [0.0, 0.70, 0], autoRotate: false, text: 'Подземная хвостовая часть с окном ввода питающего кабеля.' }
@@ -1981,6 +1955,8 @@ footer .f_phone .f_text{margin-left:46px}
         document.getElementById('schemeImg').src = cfg.scheme;
         document.getElementById('schemeCaption').textContent = cfg.schemeText;
         document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('#tableTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.tbl === activeOgn));
+        renderTable(activeOgn);
         renderGallery(activeOgn);
         loadPoleModel(activeOgn);
         flyCameraTo('all');
@@ -2114,19 +2090,8 @@ footer .f_phone .f_text{margin-left:46px}
           renderTable(btn.dataset.tbl);
         });
       });
-      renderTable('ognp');
-
-      // OGS Tabs
-      document.querySelectorAll('[data-ogs]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const isP = btn.dataset.ogs === 'ogsp';
-          document.getElementById('ogsBadge').textContent = isP ? 'ОГС-П · Силовая прямостоечная' : 'ОГС-Ф · Силовая фланцевая';
-          document.getElementById('ogsTitle').textContent = isP ? 'Опора гранёная силовая прямостоечная (ОГС-П)' : 'Опора гранёная силовая фланцевая (ОГС-Ф)';
-          document.getElementById('ogsH').textContent = isP ? '8,0 – 14,0 м' : '6,0 – 14,0 м';
-          document.getElementById('ogsMount').textContent = isP ? 'Прямостоечный (бетонирование в грунт)' : 'Фланцевый (анкерный фундамент)';
-          document.querySelectorAll('[data-ogs]').forEach((b) => b.classList.toggle('active', b === btn));
-        });
-      });
+      document.querySelectorAll('#tableTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.tbl === 'ognf'));
+      renderTable('ognf');
 
       // KP Modal
       const modal = document.getElementById('kpModal');
@@ -2138,7 +2103,6 @@ footer .f_phone .f_text{margin-left:46px}
       }
       document.getElementById('openKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
       document.getElementById('markingKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
-      document.getElementById('openOgsKpBtn').addEventListener('click', () => openKp('Силовые опоры ОГС'));
       document.getElementById('headerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
       document.getElementById('footerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
       document.getElementById('kpCloseBtn').addEventListener('click', () => modal.classList.remove('open'));

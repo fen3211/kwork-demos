@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Силовые опоры освещения (ОГС) — ZZIR (Иристон)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://zzir.ru/catalog/view/javascript/font-awesome/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/javascript/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/fonts.css?1889cbde73cdbfd262e02bdc8a92921c" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/pt-sans-forced.css?997a1d8ad64daf01558458b4993d49d7" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/yumenu/dhm.css?f87a4791cbdd5900df9c1205866205ab" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/stylesheet.css?7212949d1511ef32bb47e3430717b7b9" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/mobile.css?35cd243d4ca4a9cde09c2cf4ae17d4d9" />
+  <style>
+    :root {
+      --blue: #104781;
+      --blue-deep: #082342;
+      --orange: #FF612E;
+      --orange-hover: #E24F20;
+      --bg-page: #F6F9FC;
+      --surface: #FFFFFF;
+      --border: #D6E1EE;
+      --ink: #121E2C;
+      --muted: #4F6074;
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { font-size: 16px !important; }
+    .page-wrap, .page-wrap *, .page-wrap *::before, .page-wrap *::after, .modal-bg *, .lightbox-bg * { box-sizing: border-box; }
+    .page-wrap h1, .page-wrap h2, .page-wrap h3, .page-wrap p { margin: 0; }
+
+    html, body {
+      background: #FFFFFF;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    .page-wrap {
+      font-family: var(--font-body);
+      font-size: 16px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    body { font-size: 14px; }
+    .zzir-bc-wrap { padding-top: 18px; }
+    .zzir-bc-wrap .breadcrumb { margin-bottom: 0; background: transparent; padding-left: 0; }
+
+    /* Full-bleed architectural bands instead of nested bordered cards */
+    .band {
+      width: 100%;
+      position: relative;
+    }
+    .band-white {
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Cpolygon points='0,0 260,0 120,400 0,400' fill='%23104781' fill-opacity='0.025'/%3E%3Cpolygon points='460,0 640,0 640,280' fill='%23104781' fill-opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 640px 400px;
+    }
+    .band-steel {
+      background: linear-gradient(180deg, #F0F5FA 0%, #E7EFF8 100%);
+      border-top: 1px solid #D9E4F0;
+      border-bottom: 1px solid #D9E4F0;
+    }
+    .band-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.18;
+      position: relative;
+      padding-top: 14px;
+    }
+    h1::before, h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 38px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: #E8EFF7;
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--blue-deep);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(16, 71, 129, 0.24);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .ogs-photo-stage {
+      position: relative;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #F6FAFF 0%, #EAF2FB 100%);
+      border: 1px solid #D6E3F1;
+      min-height: 460px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .ogs-photo-stage img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .ogs-photo-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ========== ATMOSPHERIC BLUE STUDIO 3D STAGE (THREE.JS) ========== */
+    .stage-frame {
+      position: relative;
+      border-radius: 14px;
+      background: #061830;
+      box-shadow: 0 22px 48px rgba(8, 30, 62, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .three-canvas:active {
+      cursor: grabbing;
+    }
+
+    .stage-cursor-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle, rgba(102, 189, 255, 0.18) 0%, rgba(102, 189, 255, 0.05) 45%, rgba(102, 189, 255, 0) 72%);
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+    }
+
+    .stage-hotspots {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .height-ruler {
+      position: absolute;
+      left: 16px;
+      top: 24px;
+      bottom: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ruler-mark {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .ruler-mark::before {
+      content: '';
+      width: 10px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    /* 3D Hotspots projected onto screen */
+    .hotspot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      background: var(--orange);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, opacity 0.2s ease;
+    }
+
+    .hotspot:hover, .hotspot.active {
+      background: #FFFFFF;
+      border-color: var(--orange);
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+
+    .hotspot[data-hs="top"] .hotspot-tag {
+      left: auto;
+      right: 24px;
+    }
+
+    .hotspot-tag {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 3px 12px rgba(7, 31, 59, 0.35);
+    }
+
+    /* Bottom Floating Glass Dock */
+    .stage-dock {
+      position: relative;
+      z-index: 4;
+      margin: 14px;
+      padding: 10px 14px;
+      background: rgba(7, 25, 50, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 28px rgba(4, 15, 32, 0.36);
+    }
+
+    .dock-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dock-btn {
+      padding: 8px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.92);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .dock-btn.active {
+      background: #FFFFFF;
+      color: var(--blue-deep);
+      border-color: #FFFFFF;
+    }
+
+    .light-toggle-btn {
+      padding: 8px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .light-toggle-btn.on {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    /* Right Engineering Panel — Clean Open Typography (No Nested Borders) */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 4px 0;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #DCE6F2;
+      border-bottom: 1px solid #DCE6F2;
+      padding: 14px 0;
+    }
+
+    .kpi-box {
+      padding: 0 14px;
+      border-right: 1px solid #DCE6F2;
+    }
+    .kpi-box:first-child { padding-left: 0; }
+    .kpi-box:last-child { border-right: none; padding-right: 0; }
+
+    .kpi-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .kpi-lbl {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .desc-text {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .spec-card {
+      padding: 4px 0;
+    }
+
+    .spec-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 12px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #E4ECF5;
+      font-size: 0.92rem;
+    }
+
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row span { color: var(--muted); }
+    .spec-row strong { color: var(--ink); text-align: right; }
+
+    .node-callout {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-orange {
+      padding: 14px 18px;
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-orange:hover { background: var(--orange-hover); }
+
+    .btn-outline {
+      padding: 14px 14px;
+      background: #FFFFFF;
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ========== BRACKETS SECTION (PHOTO + SELECTION) ========== */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .bracket-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bracket-card:hover { border-color: #8BA7C7; }
+
+    .bracket-card.selected {
+      border-color: var(--blue);
+      box-shadow: 0 8px 24px rgba(16, 71, 129, 0.12);
+    }
+
+    .bracket-img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bracket-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bracket-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .bracket-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .horns-bar {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== DRAWINGS & MARKING ========== */
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .scheme-box {
+      padding: 8px 0;
+      text-align: center;
+    }
+
+    .scheme-box img {
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .marking-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .marking-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid #E4ECF5;
+      padding: 14px 0;
+      font-size: 0.95rem;
+    }
+    .marking-item:last-child { border-bottom: none; }
+
+    .marking-code {
+      min-width: 56px;
+      text-align: center;
+      padding: 5px 10px;
+      background: var(--blue);
+      color: #FFFFFF;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    /* ========== TABLES ========== */
+    .table-wrap {
+      overflow-x: auto;
+      background: #FFFFFF;
+      border-top: 2px solid var(--blue);
+      border-bottom: 1px solid var(--border);
+      margin-top: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #F4F8FD;
+      color: var(--blue-deep);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 13px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #EDF2F7;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8FBFF; }
+
+    .factory-marking-band {
+      width: 100%;
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(95deg, rgba(7, 26, 52, 0.92) 0%, rgba(10, 38, 74, 0.74) 44%, rgba(10, 38, 74, 0.14) 78%, rgba(10, 38, 74, 0.05) 100%),
+        url('https://zzir.ru/catalog/view/theme/default/image/prodmarker.jpg') center 42% / cover no-repeat;
+    }
+    .factory-marking-band::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: #FF612E;
+      opacity: 1;
+    }
+    .factory-marking-content {
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .factory-marking-band h2 {
+      color: #FFFFFF;
+    }
+    .factory-marking-band p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Power Poles Unified Light Block */
+    .power-stage {
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F4F8FD 0%, #E9F1FA 100%);
+      min-height: 290px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 35, 66, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 26px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 24px 48px rgba(8, 35, 66, 0.3);
+    }
+    .modal-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 8px; }
+    .modal-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .modal-field { margin-bottom: 12px; }
+    .modal-field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .modal-field input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.94rem; }
+
+    /* ========== FACTORY GALLERY ========== */
+    .factory-gallery {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .factory-photo-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F4F8FD;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .factory-photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 22px rgba(16, 71, 129, 0.14);
+    }
+    .factory-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .factory-photo-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(8, 35, 66, 0.78);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* ========== PHOTO LIGHTBOX ========== */
+    .lightbox-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 25, 48, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .lightbox-bg.open { display: flex; }
+    .lightbox-card {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-card img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #F4F8FD;
+      display: block;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    @media (max-width: 980px) {
+      .main-grid, .cards-3, .schemes-grid { grid-template-columns: 1fr; }
+      .stage-frame { min-height: 470px; }
+      .factory-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-wrap { padding: 0; }
+      .band-inner { padding: 28px 14px; }
+      .factory-marking-band {
+        min-height: 290px;
+        background:
+          linear-gradient(180deg, rgba(7, 26, 52, 0.88) 0%, rgba(10, 38, 74, 0.72) 65%, rgba(10, 38, 74, 0.45) 100%),
+          url('https://zzir.ru/catalog/view/theme/default/image/prodmarker.jpg') center 42% / cover no-repeat;
+      }
+      .factory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-box { padding: 0 8px; }
+      .kpi-val { font-size: 1rem; }
+      .seg-tabs { width: 100%; }
+      .seg-btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.84rem; }
+      .stage-frame { min-height: 430px; }
+      .stage-cursor-glow, .height-ruler, .hotspot-tag { display: none; }
+      .actions-row { grid-template-columns: 1fr; }
+      .dock-btn, .light-toggle-btn { flex: 1; text-align: center; min-height: 38px; }
+
+      .table-wrap { border: none; overflow: visible; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        background: #FFFFFF;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid #F0F4F9;
+        text-align: right;
+        gap: 10px;
+      }
+      tbody td:last-child { border-bottom: none; }
+      tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        text-align: left;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+<style>
+/* Футер — точка отсчёта для дорожной разметки. Без overflow:hidden —
+   он ломал flex-раскладку меню у темы. */
+footer{position:relative}
+
+/* Цветовые варианты */
+footer.zf-t1{--zf-ln:#104781;--zf-lo:.4;--zf-ro:.16;--zf-dc:#104781;--zf-do:.8}
+footer.zf-t2{--zf-ln:#104781;--zf-lo:.34;--zf-ro:.14;--zf-dc:#FF612E;--zf-do:.9;--zf-refo:.85}
+footer.zf-t3{--zf-ln:#104781;--zf-lo:.34;--zf-ro:.14;--zf-dc:#104781;--zf-do:.7;--zf-refo:.6;background:linear-gradient(180deg,#D7E5F4 0%,#EEF4FA 100%)!important}
+footer.zf-t4{--zf-ln:#FFFFFF;--zf-lo:.22;--zf-ro:.07;--zf-dc:#FF612E;--zf-do:.9;--zf-refo:.85;background:linear-gradient(180deg,#0F3D70 0%,#0A2C52 100%)!important;color:#fff}
+footer.zf-t4 a,footer.zf-t4 address,footer.zf-t4 .copyright,footer.zf-t4 .cronos a,footer.zf-t4 .f_email a,footer.zf-t4 .f_menu ul li a,footer.zf-t4 .f_phone a{color:#fff}
+footer.zf-t4 .f_text,footer.zf-t4 .copyright .f_link a{color:rgba(255,255,255,.55)}
+footer.zf-t4 #logo img{filter:brightness(0) invert(1)}
+footer.zf-t4 .item_soc a{background:rgba(255,255,255,.12)}
+footer.zf-t4 .it_footer-content{border-top-color:rgba(255,255,255,.14)}
+footer.zf-t4>.wrapper::before,footer.zf-t4>.wrapper::after{opacity:.05}
+
+/* 1. Дорожная разметка — через ::before, без DOM-элемента.
+      Псевдоэлемент не участвует в раскладке, поэтому flex футера не ломается. */
+footer.zf-js::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(90deg,var(--zf-dc,#104781) 0 46px,transparent 46px 78px);
+  background-position:var(--zf-road-pos,0) 0;
+  opacity:var(--zf-do,.35)}
+
+/* 2. Сцена. Ключевое — НЕ ломает flex-раскладку:
+      max-height фиксирует высоту даже в flex-column,
+      min-height не даёт флексу её сжать,
+      flex-basis:100% работает только в flex-row (там нужен перевод строки),
+      в flex-column безвреден благодаря max-height.
+      overflow:hidden — чтобы свечение ламп не выходило за пределы сцены. */
+.zf-scene{
+  display:block;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  height:var(--zf-h,180px);
+  min-height:var(--zf-h,180px);
+  max-height:var(--zf-h,180px);
+  flex:0 0 100%;
+  grid-column:1 / -1;
+  position:relative;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+  margin:0;padding:0;float:none;clear:both;
+}
+.zf-scene svg{display:block;width:100%;height:100%}
+.zf-scene .zf-line{fill:none;stroke:var(--zf-ln,#104781);stroke-width:2;opacity:var(--zf-lo,.13)}
+.zf-scene .zf-fill{fill:var(--zf-ln,#104781);opacity:var(--zf-ro,.07)}
+.zf-scene .zf-refl{fill:none;stroke:#FF612E;stroke-width:3;stroke-dasharray:10 50;opacity:var(--zf-refo,0)}
+.zf-scene .zf-glow{fill:url(#zfGlow);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);
+  transition:opacity 1.2s ease,transform 1.2s ease}
+.zf-scene .zf-bulb{fill:#FFB547;opacity:.15;transition:opacity .6s ease}
+footer.zf-on .zf-scene .zf-glow{opacity:.85;transform:scale(1)}
+footer.zf-on .zf-scene .zf-bulb{opacity:1}
+footer.zf-on .zf-scene .zf-lamp .zf-glow{animation:zf-flicker 6s ease-in-out 3.5s infinite}
+@keyframes zf-flicker{0%,100%{opacity:.85}50%{opacity:.65}}
+.zf-scene .zf-hot{fill:url(#zfGlow);opacity:0;transition:opacity .3s ease}
+footer:not(.zf-vis) .zf-glow,footer:not(.zf-vis) .zf-tel svg,footer:not(.zf-vis) .zf-tel::after{animation-play-state:paused}
+
+/* .bottom_footer не должен добавлять отступ — сцена уже даёт зазор */
+footer.zf-js .bottom_footer{margin-top:0!important}
+
+/* 3. Блоки появляются по очереди */
+footer.zf-js .item_footer,footer.zf-js .bottom_footer .wrapper>div{opacity:0;transform:translateY(24px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+footer.zf-js.zf-on .item_footer,footer.zf-js.zf-on .bottom_footer .wrapper>div{opacity:1;transform:none}
+
+/* 4. Выезжающее подчёркивание у ссылок */
+footer .f_menu ul li a[href],footer .f_email a,footer .copyright .f_link a{
+  background:linear-gradient(var(--c2,#FF612E),var(--c2,#FF612E)) no-repeat 0 100%/0 1px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:2px;
+  transition:background-size .35s ease,color .3s}
+footer .f_menu ul li a[href]:hover,footer .f_email a:hover,footer .copyright .f_link a:hover{background-size:100% 1px;color:var(--c2,#FF612E)}
+
+/* 5. Соцсети приподнимаются */
+footer .item_soc a{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s}
+footer .item_soc a:hover{transform:translateY(-5px);box-shadow:0 10px 18px -8px rgba(11,63,118,.6)}
+
+/* 6. Телефон: иконка трубки с пульсацией */
+footer .f_phone a{display:inline-flex!important;align-items:center;gap:12px}
+.zf-tel{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--c2,#FF612E);display:grid;place-items:center}
+.zf-tel svg{width:16px;height:16px;fill:#fff;animation:zf-ring 4s ease-in-out infinite}
+.zf-tel::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c2,#FF612E);animation:zf-pulse 2.4s ease-out infinite}
+@keyframes zf-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes zf-ring{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(5deg)}}
+footer .f_phone .f_text{margin-left:46px}
+
+/* 7. Кнопка «Наверх» */
+.zf-up{position:fixed;right:24px;bottom:24px;z-index:900;width:50px;height:50px;border:0;border-radius:0;cursor:pointer;
+  background:var(--c1,#104781);color:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:opacity .3s,transform .3s,visibility .3s,background .3s;box-shadow:0 10px 24px -10px rgba(16,71,129,.7)}
+.zf-up svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.zf-up.zf-show{opacity:1;visibility:visible;transform:none}
+.zf-up.zf-show.zf-raise{transform:translateY(-64px)}
+.zf-up:hover{background:var(--c2,#FF612E)}
+.zf-up.zf-t4{background:var(--c2,#FF612E)}.zf-up.zf-t4:hover{background:var(--c1,#104781)}
+
+/* Мобильная адаптация.
+   Ключевое: заставляем каждый пункт меню вставать на свою строку.
+   Раньше это работало благодаря теме, но добавленная сцена сбивала флекс-раскладку. */
+@media (max-width:767px){
+  .zf-up{right:14px;bottom:14px;width:44px;height:44px}
+  footer .f_phone .f_text{margin-left:46px}
+
+  /* Каждый пункт футер-меню — отдельной строкой */
+  footer .f_menu ul{display:block!important}
+  footer .f_menu ul li{display:block!important;width:100%!important;max-width:100%!important;
+    flex:0 0 100%!important;float:none!important;clear:both!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .zf-tel svg,.zf-tel::after,footer.zf-on .zf-scene .zf-lamp .zf-glow{animation:none}
+  footer.zf-js .item_footer,footer.zf-js .bottom_footer .wrapper>div{opacity:1;transform:none;transition:none}
+}
+</style>
+  <style>
+    @font-face {
+      font-family: 'Futuris';
+      src: url('./fonts/futuriscyrillic.woff2') format('woff2'), url('./fonts/futuriscyrillic.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Futuris';
+      src: url('./fonts/futurisbold.woff2') format('woff2'), url('./fonts/futurisbold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'FontAwesome';
+      src: url('./fonts/fontawesome-webfont.woff2') format('woff2'), url('./fonts/fontawesome-webfont.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="mobile_phone" viewBox="0 0 32 32" fill="currentColor"><path d="m23.45 20.93a3 3 0 0 0 -4.25 0l-1.45 1.45a26.14 26.14 0 0 1 -4.51-3.62 26.62 26.62 0 0 1 -3.62-4.51l1.45-1.45a3 3 0 0 0 0-4.25l-2.83-2.82a2.93 2.93 0 0 0 -2.11-.88 3 3 0 0 0 -2.13.88l-1.36 1.35a6.37 6.37 0 0 0 -1.64 5.25c.32 3.75 2.78 8.26 6.57 12.06s8.35 6.25 12.1 6.61a7.87 7.87 0 0 0 .84 0 6.07 6.07 0 0 0 4.41-1.64l1.35-1.36a3 3 0 0 0 .88-2.13 2.93 2.93 0 0 0 -.88-2.11zm1.41 5.66-1.36 1.35a4.57 4.57 0 0 1 -3.66 1c-3.25-.28-7.39-2.58-10.81-6s-5.72-7.53-6.03-10.78a4.53 4.53 0 0 1 1-3.66l1.41-1.36a1 1 0 0 1 .71-.29 1 1 0 0 1 .71.29l2.83 2.86a1 1 0 0 1 0 1.41l-2 2a1 1 0 0 0 -.16 1.21 27.49 27.49 0 0 0 4.33 5.58 27.49 27.49 0 0 0 5.58 4.33 1 1 0 0 0 1.21-.16l2-2a1 1 0 0 1 1.41 0l2.83 2.83a1 1 0 0 1 .29.71 1 1 0 0 1 -.29.68z"></path><path d="m26.6 5.39a14.92 14.92 0 0 0 -10.6-4.39 1 1 0 1 0 0 2 13 13 0 0 1 13 13.11 1 1 0 0 0 1 1 1 1 0 0 0 1-1 14.91 14.91 0 0 0 -4.4-10.72z"></path><path d="m20.91 11.11a6 6 0 0 1 1.77 4.31 1 1 0 0 0 1 1 1 1 0 0 0 1-1 8 8 0 0 0 -8-8.1 1 1 0 1 0 0 2 6 6 0 0 1 4.23 1.79z"></path></symbol>
+<symbol id="cronos" viewBox="0 0 18 15">
+
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0.428711 14.5371H9.66819C9.67484 14.5364 9.68126 14.5359 9.68768 14.5352C10.1636 14.4834 10.5535 14.2705 10.9008 13.9655L11.0886 13.7919C11.5764 13.3031 12.0369 12.7218 12.1168 11.9815C12.1451 11.722 12.1165 11.7274 12.026 11.7284L9.51509 11.7295C7.60924 11.7295 5.70338 11.7295 3.79753 11.7295L4.44439 8.67048C4.47767 8.52887 4.50643 8.38158 4.539 8.23002C4.66286 7.65316 4.7917 7.0583 4.91009 6.4741C4.96881 6.18425 5.03537 5.88541 5.09599 5.6029C5.20416 5.09992 5.3002 4.87566 5.61971 4.53348C5.64823 4.50293 5.65108 4.49038 5.67961 4.4596C5.78588 4.34522 5.90617 4.24884 6.02241 4.14583C6.05047 4.12096 6.06592 4.1122 6.09611 4.08544C6.35808 3.85266 6.66808 3.65493 6.99543 3.52421C7.61447 3.27722 12.1032 3.42689 13.0315 3.42689C13.7076 3.42689 14.3621 3.85361 14.6326 4.47925C14.8884 5.07127 14.7745 5.59413 14.2644 5.97871C14.2088 6.02062 13.9936 6.15726 13.9252 6.17549C13.84 6.19823 9.23101 6.18118 8.61577 6.18118C8.1427 6.18118 7.66368 6.26998 7.24528 6.42011C6.76341 6.59322 6.28011 6.93635 6.01195 7.31737C5.66559 7.80922 5.52889 8.32261 5.52889 8.96199H13.0853C13.2032 8.96199 13.3441 8.94423 13.4364 9.01314C13.5151 9.07187 13.5681 9.13036 13.6297 9.20827C13.8329 9.46425 13.8729 9.49977 13.8156 9.75647L13.5336 11.0667C13.5077 11.183 13.4887 11.2919 13.4637 11.398C13.3793 11.753 13.2393 12.3507 13.1865 12.713C13.1138 13.2124 13.401 13.6247 13.7326 13.919C13.7756 13.9572 13.7939 13.9737 13.8424 14.01C14.0048 14.1308 14.1536 14.2271 14.3376 14.319C14.6833 14.4912 15.1017 14.5722 15.4901 14.513C15.5759 14.4997 15.5864 14.5101 15.6037 14.4256C15.7157 13.8769 15.8362 13.3299 15.9539 12.7824C16.1717 11.689 16.4298 10.6118 16.6474 9.51564C16.7008 9.24663 16.7099 9.07305 16.663 8.79386C16.6281 8.58712 16.417 7.74694 16.3198 7.54494C16.4427 7.46277 16.8675 6.85086 16.9697 6.68178C17.0883 6.48547 17.187 6.28016 17.2816 6.06964C17.5685 5.42979 17.6308 4.64265 17.5201 3.95591C17.4012 3.21755 17.0562 2.43822 16.5378 1.88623C16.2901 1.62266 16.0371 1.34844 15.72 1.16326C15.3641 0.955342 15.0586 0.80497 14.6388 0.716168C14.4886 0.684436 14.2627 0.64489 14.092 0.646074C12.6647 0.646074 11.2367 0.632812 9.81035 0.632812H8.11678C7.8144 0.64039 7.55313 0.655783 7.40669 0.68491C6.27583 0.910349 5.44807 1.42374 4.55493 2.12256C4.38139 2.25825 4.22401 2.40602 4.0626 2.55473L3.47113 3.18227C3.33373 3.35206 3.19751 3.5325 3.0853 3.72029C2.97048 3.91281 2.86683 4.12191 2.77293 4.33148C2.29154 5.40611 2.15247 6.29982 1.92187 7.45472L1.59951 8.9653C1.49135 9.46899 1.39459 9.99304 1.27692 10.4889L0.742985 13.0052C0.725156 13.0957 0.709941 13.1684 0.689021 13.2588C0.644091 13.4528 0.428711 14.3891 0.428711 14.5371H0.428711Z"/>
+
+</symbol>
+<symbol id="vk" viewBox="0 0 20 13">
+
+		<path fill-rule="evenodd" clip-rule="evenodd" d="M19.5411 1.33355C19.6802 0.870002 19.5411 0.529297 18.8794 0.529297H16.6914C16.135 0.529297 15.8787 0.823584 15.7396 1.14819C15.7396 1.14819 14.6269 3.86023 13.0505 5.62189C12.5406 6.13186 12.3088 6.29392 12.0306 6.29392C11.8915 6.29392 11.6902 6.13186 11.6902 5.66831V1.33355C11.6902 0.777168 11.5288 0.529297 11.0651 0.529297H7.62678C7.2792 0.529297 7.07009 0.787483 7.07009 1.03223C7.07009 1.55969 7.85808 1.68128 7.93935 3.16476V6.38692C7.93935 7.09333 7.81182 7.22148 7.53363 7.22148C6.7919 7.22148 4.98773 4.4971 3.91748 1.37996C3.70774 0.774042 3.49738 0.529297 2.93819 0.529297H0.750175C0.125029 0.529297 0 0.823584 0 1.14819C0 1.7277 0.741892 4.60212 3.45393 8.40364C5.26217 10.9996 7.80932 12.4071 10.1274 12.4071C11.5183 12.4071 11.6902 12.0945 11.6902 11.5561V9.59391C11.6902 8.96877 11.822 8.84405 12.2622 8.84405C12.587 8.84405 13.1432 9.00628 14.4415 10.258C15.925 11.7413 16.1694 12.4071 17.004 12.4071H19.192C19.8171 12.4071 20.1297 12.0945 19.9493 11.4776C19.7521 10.8628 19.0438 9.97103 18.1039 8.9136C17.594 8.3108 16.8289 7.66174 16.5973 7.33729C16.2727 6.92001 16.3654 6.73465 16.5973 6.36394C16.5973 6.36394 19.2629 2.60869 19.5411 1.3337V1.33355Z" />
+
+	</symbol>
+<symbol id="instagram" viewBox="0 0 511 511.9"><path d="m510.949219 150.5c-1.199219-27.199219-5.597657-45.898438-11.898438-62.101562-6.5-17.199219-16.5-32.597657-29.601562-45.398438-12.800781-13-28.300781-23.101562-45.300781-29.5-16.296876-6.300781-34.898438-10.699219-62.097657-11.898438-27.402343-1.300781-36.101562-1.601562-105.601562-1.601562s-78.199219.300781-105.5 1.5c-27.199219 1.199219-45.898438 5.601562-62.097657 11.898438-17.203124 6.5-32.601562 16.5-45.402343 29.601562-13 12.800781-23.097657 28.300781-29.5 45.300781-6.300781 16.300781-10.699219 34.898438-11.898438 62.097657-1.300781 27.402343-1.601562 36.101562-1.601562 105.601562s.300781 78.199219 1.5 105.5c1.199219 27.199219 5.601562 45.898438 11.902343 62.101562 6.5 17.199219 16.597657 32.597657 29.597657 45.398438 12.800781 13 28.300781 23.101562 45.300781 29.5 16.300781 6.300781 34.898438 10.699219 62.101562 11.898438 27.296876 1.203124 36 1.5 105.5 1.5s78.199219-.296876 105.5-1.5c27.199219-1.199219 45.898438-5.597657 62.097657-11.898438 34.402343-13.300781 61.601562-40.5 74.902343-74.898438 6.296876-16.300781 10.699219-34.902343 11.898438-62.101562 1.199219-27.300781 1.5-36 1.5-105.5s-.101562-78.199219-1.300781-105.5zm-46.097657 209c-1.101562 25-5.300781 38.5-8.800781 47.5-8.601562 22.300781-26.300781 40-48.601562 48.601562-9 3.5-22.597657 7.699219-47.5 8.796876-27 1.203124-35.097657 1.5-103.398438 1.5s-76.5-.296876-103.402343-1.5c-25-1.097657-38.5-5.296876-47.5-8.796876-11.097657-4.101562-21.199219-10.601562-29.398438-19.101562-8.5-8.300781-15-18.300781-19.101562-29.398438-3.5-9-7.699219-22.601562-8.796876-47.5-1.203124-27-1.5-35.101562-1.5-103.402343s.296876-76.5 1.5-103.398438c1.097657-25 5.296876-38.5 8.796876-47.5 4.101562-11.101562 10.601562-21.199219 19.203124-29.402343 8.296876-8.5 18.296876-15 29.398438-19.097657 9-3.5 22.601562-7.699219 47.5-8.800781 27-1.199219 35.101562-1.5 103.398438-1.5 68.402343 0 76.5.300781 103.402343 1.5 25 1.101562 38.5 5.300781 47.5 8.800781 11.097657 4.097657 21.199219 10.597657 29.398438 19.097657 8.5 8.300781 15 18.300781 19.101562 29.402343 3.5 9 7.699219 22.597657 8.800781 47.5 1.199219 27 1.5 35.097657 1.5 103.398438s-.300781 76.300781-1.5 103.300781zm0 0"/><path d="m256.449219 124.5c-72.597657 0-131.5 58.898438-131.5 131.5s58.902343 131.5 131.5 131.5c72.601562 0 131.5-58.898438 131.5-131.5s-58.898438-131.5-131.5-131.5zm0 216.800781c-47.097657 0-85.300781-38.199219-85.300781-85.300781s38.203124-85.300781 85.300781-85.300781c47.101562 0 85.300781 38.199219 85.300781 85.300781s-38.199219 85.300781-85.300781 85.300781zm0 0"/><path d="m423.851562 119.300781c0 16.953125-13.746093 30.699219-30.703124 30.699219-16.953126 0-30.699219-13.746094-30.699219-30.699219 0-16.957031 13.746093-30.699219 30.699219-30.699219 16.957031 0 30.703124 13.742188 30.703124 30.699219zm0 0"/></symbol>
+<symbol id="telegram" viewBox="0 0 24 24"><path d="m9.417 15.181-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></symbol>
+</svg>
+<header class="js-header">
+  <div class="header-row1">
+    <div class="wrapper">
+            <div id="logo" class="logotype">
+                              <a href="https://zzir.ru/"><img src="https://zzir.ru/image/catalog/logo.svg" title="Иристон" alt="Иристон" class="img-responsive" /></a>
+                        </div>
+              <div class="h_address">
+          <address><span>Россия, 456200, Челябинская обл.,</span> г. Златоуст, пр. Мира, 28А</address>
+          <div class="h_open"></div>
+        </div>
+            
+      <div class="h_phone">
+        <div class="h_phone-item phoneclone">
+                    <a href="tel:8 800 550 69 07" class="reghref phone1">
+           <span class="mob_icon"><svg class="icon_svg"><use xlink:href="#mobile_phone" href="#mobile_phone"></use></svg></span>
+           <span class="mob_phone">8 800 550 69 07</span>
+          </a>
+                                      </div>
+        <div class="h_phone-item phone_text">бесплатно по России</div>
+        
+      </div>
+      <div class="h_callback">
+        <a href="javascript:void(0)" id="headerWriteBtn" class="btn btn2"><span class="mob_icon"><svg class="icon_svg"><use xlink:href="#mobile_write" href="#mobile_write"></use></svg></span>
+           <span class="mob_phone">Написать нам</span></a>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="catalog_menu">
+    <div class="wrapper yum-wrapper">
+          <div class="yum hmenu main_menu">
+
+  <div class="hidn"><span class="nav-bars"></span></div>
+
+  <nav>
+
+    <ul class="list-overflow">
+
+      <li class="single-list"><div><a href="https://zzir.ru/about/"><span class="title">О компании</span></a><span class="toggle"></span></div><ul><li><div><a href="https://zzir.ru/diploms"><span class="title">Дипломы</span></a></div></li><li><div><a href="https://zzir.ru/rekvizity/"><span class="title">Реквизиты</span></a></div></li><li><div><a href="https://zzir.ru/documents/"><span class="title">Документы</span></a></div></li></ul></li><li class="selected"><div><a href="https://zzir.ru/production/"><span class="title">Продукция</span></a></div></li><li><div><a href="https://zzir.ru/services/"><span class="title">Услуги</span></a></div></li><li><div><a href="https://zzir.ru/news/"><span class="title">Новости</span></a></div></li><li><div><a href="https://zzir.ru/career/"><span class="title">Карьера</span></a></div></li><li><div><a href="https://zzir.ru/contacts/"><span class="title">Контакты</span></a></div></li>    </ul>
+
+  </nav>
+
+</div>        </div>
+  </div>
+</header>
+  <div class="wrapper zzir-bc-wrap">
+    <ul class="breadcrumb">
+        <li><a href="https://zzir.ru/">Иристон</a></li>
+        <li><a href="https://zzir.ru/production/">Продукция</a></li>
+        <li><a href="./index.html">Опоры стационарного электрического освещения </a></li>
+        <li><a href="./silovye.html">Силовые опоры освещения </a></li>
+      </ul>
+  </div>
+  <main class="page-wrap">
+
+    <!-- ========== 1. 3D КОНФИГУРАТОР НЕСИЛОВЫХ ОПОР ========== -->
+    <section class="band band-white">
+      <div class="band-inner" style="padding-top: 26px;">
+        <div class="head-row">
+          <div>
+            <h1>Силовые опоры освещения (ОГС)</h1>
+          </div>
+          <div class="seg-tabs" role="tablist">
+            <button type="button" class="seg-btn active" data-ogs="ogsf">ОГС-Ф (фланцевая)</button>
+            <button type="button" class="seg-btn" data-ogs="ogsp">ОГС-П (прямостоечная)</button>
+          </div>
+        </div>
+
+        <div class="main-grid">
+          <div class="ogs-photo-stage">
+            <img id="ogsHeroImg" src="https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogs-f.jpg" alt="Силовая опора освещения ОГС-Ф" />
+            <div class="ogs-photo-note" id="ogsPhotoNote">Исполнение ОГС-Ф (фланцевая). Фото и схема до подключения 3D-модели.</div>
+          </div>
+
+          <div class="info-panel">
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val" id="kpiH">8 – 14 м</span>
+              <span class="kpi-lbl">Высота опоры</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">I–VII</span>
+              <span class="kpi-lbl">Ветровой район</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val" id="kpiLoad">до 1 500 кгс</span>
+              <span class="kpi-lbl">Нагрузка на верх</span>
+            </div>
+          </div>
+
+          <p class="desc-text" id="ognDesc">
+            Усиленные опоры с повышенной прочностью для дорог общего пользования, транспортных развязок, автомагистралей, подвеса кабелей СИП, контактных сетей и рекламных конструкций.
+          </p>
+
+          <div class="spec-card">
+            <h3 id="ognTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
+            <div class="spec-row"><span>Способ установки</span><strong id="ognMount">Фланцевый (анкерный фундамент)</strong></div>
+            <div class="spec-row"><span>Подвод кабеля</span><strong id="ognCable">Через сквозное отверстие внизу</strong></div>
+            <div class="spec-row"><span>Выбранный кронштейн</span><strong id="selectedBracketSummary">Г-образный · Одинарный</strong></div>
+            <div class="spec-row"><span>Защитное покрытие</span><strong>Горячее цинкование / порошок RAL</strong></div>
+          </div>
+
+          <div class="node-callout" id="ognNodeNote">
+            Усиленный ствол по СТО 94787331-009-2021 и ГОСТ 32947-2014.
+          </div>
+
+          <div class="actions-row" style="grid-template-columns: 1fr;">
+            <button type="button" class="btn-orange" id="openKpBtn">Запросить КП</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ========== 1.5 ФОТОГРАФИИ ОПОР С ЗАВОДА ========== -->
+    <section class="band band-steel" id="factoryGallerySection">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Фотографии опор с производства</h2>
+          </div>
+        </div>
+        <p class="desc-text" id="galleryDesc">
+          Готовые гранёные опоры освещения серии ОГС на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.
+        </p>
+        <div class="factory-gallery" id="factoryGalleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== 2. ВЫБОР КРОНШТЕЙНОВ (С РЕАЛЬНЫМИ ФОТО) ========== -->
+    <section class="band band-white">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Виды и выбор кронштейнов</h2>
+          </div>
+        </div>
+        <p class="desc-text">
+          Кронштейны предназначены для монтажа осветительных приборов и позволяют скорректировать направление светового потока без изменений конструкции ствола. Выберите форму и количество рожков для включения в КП:
+        </p>
+
+        <div class="cards-3" id="bracketCards">
+          <article class="bracket-card selected" data-bform="Г-образный">
+            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-g.jpg" alt="Г-образные кронштейны" />
+            <div class="bracket-body">
+              <h3>Г-образные кронштейны</h3>
+              <p>Могут иметь плавный изгиб (радиусные) и ломаный контур (угловые). Стандартное отклонение от плоскости 15 градусов, допустимы и другие углы.</p>
+            </div>
+          </article>
+
+          <article class="bracket-card" data-bform="Т-образный">
+            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-t.jpg" alt="Т-образные кронштейны" />
+            <div class="bracket-body">
+              <h3>Т-образные кронштейны</h3>
+              <p>Имеют более широкий радиус освещения. Предпочтительны для установки на разделительных полосах дорог и автомагистралей.</p>
+            </div>
+          </article>
+
+          <article class="bracket-card" data-bform="Декоративный">
+            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-decor.jpg" alt="Декоративные кронштейны" />
+            <div class="bracket-body">
+              <h3>Декоративные кронштейны</h3>
+              <p>Эстетичный внешний вид. Преимущественно устанавливаются на опоры в парках, скверах и на городских набережных.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="horns-bar">
+          <div>
+            <strong style="font-family: var(--font-display); font-size: 1rem;">Количество установочных мест:</strong>
+          </div>
+          <div class="seg-tabs" id="hornsTabs">
+            <button type="button" class="seg-btn active" data-horns="Одинарный">Одинарные</button>
+            <button type="button" class="seg-btn" data-horns="Двухрожковый">Двухрожковые</button>
+            <button type="button" class="seg-btn" data-horns="Трёхрожковый">Трёхрожковые</button>
+            <button type="button" class="seg-btn" data-horns="Четырёхрожковый">Четырёхрожковые</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. ЧЕРТЕЖИ И УСЛОВНЫЕ ОБОЗНАЧЕНИЯ ========== -->
+    <section class="band band-steel">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Схемы опор и условные обозначения</h2>
+          </div>
+        </div>
+
+        <div class="schemes-grid">
+          <div class="scheme-box">
+            <img id="schemeImg" src="https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogs-f.jpg" alt="Схема опоры ОГН-Ф" />
+            <p style="margin-top:12px; font-weight:700; color:var(--blue);" id="schemeCaption">Схема исполнения: ОГС-Ф (фланцевая)</p>
+          </div>
+
+          <div class="marking-list">
+            <div class="marking-item"><span class="marking-code">О</span><span>Обозначение изделия (О — опора)</span></div>
+            <div class="marking-item"><span class="marking-code">Г</span><span>Форма сечения ствола (Г — гранёная)</span></div>
+            <div class="marking-item"><span class="marking-code">Н / С</span><span>Тип опоры (Н — несиловая, С — силовая)</span></div>
+            <div class="marking-item"><span class="marking-code">Ф / П</span><span>Способ установки (Ф — фланцевая, П — прямостоечная)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ И ТИПОРАЗМЕРЫ ========== -->
+    <section class="band band-white">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Типоразмеры силовых опор</h2>
+          </div>
+          <div class="seg-tabs" id="tableTabs">
+            <button type="button" class="seg-btn active" data-tbl="ogsf">ОГС-Ф (фланцевые)</button>
+            <button type="button" class="seg-btn" data-tbl="ogsp">ОГС-П (прямостоечные)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="specHead"></thead>
+            <tbody id="specBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="factory-marking-band">
+      <div class="band-inner" style="width:100%;">
+        <div class="factory-marking-content">
+          <h2>Перед отправкой заказчику продукция маркируется</h2>
+          <p>Каждая опора проходит контроль ОТК на заводе в Златоусте, получает заводской паспорт, маркировку по ГОСТ и упаковывается под отгрузку.</p>
+          <button type="button" class="btn-orange" id="markingKpBtn">Запросить КП</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt10 mt-md6 mt-sm4 mt-xs4 pt10 pt-md6 pt-sm4 pt-xs4">
+    <div class="wrapper">
+    <div class="item_footer f_logotype">
+      <div id="logo">
+                              <a href="https://zzir.ru/"><img src="https://zzir.ru/image/catalog/logo.svg" title="Иристон" alt="Иристон" class="img-responsive" /></a>
+                        </div>
+    </div>
+    <div class="item_footer f_contacts">
+      <div class="f_address">
+        <address><span>Россия, 456200, Челябинская обл.,</span> г. Златоуст, пр. Мира, 28А</address>
+      </div>
+              <div class="f_email">
+          <a href="mailto:office@zzir.ru">office@zzir.ru</a>
+          <div class="f_text">электронная почта</div>
+        </div>
+          </div>
+    <div class="item_footer f_phones">
+              <div class="f_phone">
+          <a href="tel:8 800 550 69 07" class="reghref">8 800 550 69 07</a>
+          <div class="f_text">бесплатно по России</div>
+        </div>
+      
+                </div>
+    <div class="item_footer f_link"><div class="f_menu ">
+
+  <nav>
+
+    <ul>
+
+      <li class="selected"><div><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/">Опоры стационарного электрического освещения </a></div></li><li><div><a href="https://zzir.ru/production/dorozhnye-i-mostovye-ograzhdeniya/">Барьерные ограждения</a></div></li><li><div><a>Мостовые ограждения (МО)</a></div></li><li><div><a href="https://zzir.ru/production/peshehodnye-ograzhdeniya/">Пешеходные ограждения </a></div></li><li><div><a href="https://zzir.ru/production/opory-svetoforov-i-dorozhnyh-znakov/">Опоры светофоров и дорожных знаков </a></div></li><li><div><a>Шумозащитные экраны</a></div></li>    </ul>
+
+  </nav>
+
+</div>
+
+</div>
+  </div>
+  <div class="bottom_footer">
+    <div class="wrapper">
+      <div class="copyright">
+                  <div class="f_socseti soc_wrapper">
+                          <div class="item_soc insta">
+                <a href="https://instagram.com/iriston.zavod" rel="nofollow" target="_blank">
+                  <svg class="icon_svg">
+                    <use xlink:href="#instagram" href="#instagram"></use>
+                  </svg>
+                </a>
+              </div>
+                                      <div class="item_soc vk">
+                <a href="https://vk.com/iriston.zavod" rel="nofollow" target="_blank">
+                  <svg class="icon_svg">
+                    <use xlink:href="#vk" href="#vk"></use>
+                  </svg>
+                </a>
+              </div>
+                                                                          <div class="item_soc telegram">
+                <a href="https://t.me/iristonzavod" rel="nofollow" target="_blank">
+                  <svg class="icon_svg">
+                    <use xlink:href="#telegram" href="#telegram"></use>
+                  </svg>
+                </a>
+              </div>
+                      </div>
+              </div>
+      <div class="f_callback">
+        <a href="javascript:void(0)" id="footerWriteBtn" class="btn btn2">Обратная связь</a>
+      </div>
+    </div>
+  </div>
+  <div class="it_footer">
+    <div class="wrapper">
+      <div class="it_footer-content">
+        <div class="copyright">
+          © ООО «ПКФ ИРИСТОН», 2026          <div class="f_link mt1">
+            <a href="https://zzir.ru/politika">Политика обработки персональных данных</a>
+          </div>
+        </div>
+        <div class="cronos">
+          <a href="https://cronos74.ru" target="_blank">
+            <span class="logo_cronos"><svg class="icon_svg">
+                <use xlink:href="#cronos" href="#cronos"></use>
+              </svg></span>
+            Разработка сайта - <span class="cronos_text">CRONOS</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox-bg" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="Фотография опоры освещения с завода" />
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <button type="button" class="btn-outline" id="lightboxCloseBtn" style="padding:8px 14px;">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- КП Modal -->
+  <div class="modal-bg" id="kpModal">
+    <div class="modal-card">
+      <h3 id="kpTitle">Запросить КП</h3>
+      <p id="kpSummary">Выбрано: ОГН-Ф · Г-образный · Одинарный.</p>
+      <div class="modal-field">
+        <label for="kpHeight">Высота опоры (м)</label>
+        <input type="text" id="kpHeight" value="9 м" />
+      </div>
+      <div class="modal-field">
+        <label for="kpQty">Количество (шт.)</label>
+        <input type="number" id="kpQty" value="20" min="1" />
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn-orange" id="kpSubmitBtn">Отправить заявку</button>
+        <button type="button" class="btn-outline" id="kpCloseBtn">Закрыть</button>
+      </div>
+      <p id="kpStatus" style="margin-top:12px; margin-bottom:0; color:#0F766E; font-weight:700; display:none;"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ogsData = {
+        ogsf: {
+          img: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogs-f.jpg',
+          photoNote: 'Исполнение ОГС-Ф (фланцевая). Фото и схема до подключения 3D-модели.',
+          schemeText: 'Схема исполнения: ОГС-Ф (фланцевая)',
+          title: 'Опора гранёная силовая фланцевая (ОГС-Ф)',
+          desc: 'Усиленные опоры с повышенной прочностью для дорог общего пользования, транспортных развязок, автомагистралей, подвеса кабелей СИП и рекламных конструкций.',
+          kpiH: '8 – 14 м',
+          kpiLoad: '400 – 1 500 кгс',
+          mount: 'Фланцевый (анкерный фундамент)',
+          cable: 'Через сквозное отверстие внизу',
+          galleryFolder: 'nesilovie-flanec',
+          galleryLabel: 'ОГС-Ф'
+        },
+        ogsp: {
+          img: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogs-p.jpg',
+          photoNote: 'Исполнение ОГС-П (прямостоечная). Фото и схема до подключения 3D-модели.',
+          schemeText: 'Схема исполнения: ОГС-П (прямостоечная)',
+          title: 'Опора гранёная силовая прямостоечная (ОГС-П)',
+          desc: 'Цельноствольная силовая опора с подземной частью для бетонирования в грунт. Выдерживает повышенные ветровые и кабельные нагрузки.',
+          kpiH: '10 – 12 м',
+          kpiLoad: '400 – 1 000 кгс',
+          mount: 'Прямостоечный (в грунт)',
+          cable: 'Через окно подземной части',
+          galleryFolder: 'nesilovie-prjamostoi',
+          galleryLabel: 'ОГС-П'
+        }
+      };
+
+      let activeOgs = 'ogsf';
+      let bracketForm = 'Г-образный';
+      let bracketHorns = 'Одинарный';
+
+      const galleryGrid = document.getElementById('factoryGalleryGrid');
+      const lightbox = document.getElementById('photoLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+
+      function renderGallery(key) {
+        const g = ogsData[key];
+        galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
+          const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.galleryFolder}/${n}-242x242.jpg`;
+          const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.galleryFolder}/${n}.jpg`;
+          const alt = `Опора ${g.galleryLabel} на заводе Иристон — фото ${n}`;
+          return `
+            <button type="button" class="factory-photo-card" data-full="${full}" data-caption="${alt}">
+              <img src="${thumb}" alt="${alt}" loading="lazy" />
+              <span class="factory-photo-badge">${g.galleryLabel} · #${n}</span>
+            </button>
+          `;
+        }).join('');
+        galleryGrid.querySelectorAll('.factory-photo-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            lightboxImg.src = card.dataset.full;
+            lightboxCaption.textContent = card.dataset.caption;
+            lightbox.classList.add('open');
+          });
+        });
+      }
+      document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+      const tablesData = {"ogsf": {"headers": ["Наименование опоры", "Высота ствола опоры H, м", "Габарит фланца А, мм", "Межцентровое расстояние В, мм", "Толщина фланца С,мм", "Диаметр отверстий во фланце d1, мм", "Количество отверстий во фланце, n", "Допустимая нагрузка в верхней точке ствола Р, кгс"], "rows": [["ОГС-Ф-400-8,0-1", "8,0", "500", "420", "16", "34", "8", "400"], ["ОГС-Ф-700-8,0-1", "8,0", "500", "420", "16", "34", "8", "700"], ["ОГС-Ф-1000-8,0-1", "8,0", "500", "420", "20", "34", "8", "1000"], ["ОГС-Ф-1300-8,0-1", "8,0", "500", "420", "20", "34", "12", "1300"], ["ОГС-Ф-400-9,0-1", "9,0", "500", "420", "16", "34", "8", "400"], ["ОГС-Ф-700-9,0-1", "9,0", "500", "420", "16", "34", "8", "700"], ["ОГС-Ф-1000-9,0-1", "9,0", "500", "420", "20", "34", "8", "1000"], ["ОГС-Ф-1300-9,0-1", "9,0", "500", "420", "20", "34", "12", "1300"], ["ОГС-Ф-400-10,0-1", "10,0", "500", "420", "16", "34", "8", "400"], ["ОГС-Ф-700-10,0-1", "10,0", "500", "420", "16", "34", "8", "700"], ["ОГС-Ф-1000-10,0-1", "10,0", "500", "420", "20", "34", "8", "1000"], ["ОГС-Ф-1300-10,0-1", "10,0", "500", "420", "20", "34", "12", "1300"], ["ОГС-Ф-400-11,0-1", "11,0", "500", "420", "16", "34", "8", "400"], ["ОГС-Ф-700-11,0-1", "11,0", "500", "420", "16", "34", "8", "700"], ["ОГС-Ф-400-12,0-1", "12,0", "500", "420", "16", "34", "8", "400"], ["ОГС-Ф-700-12-1", "12,0", "500", "420", "20", "34", "8", "700"]]}, "ogsp": {"headers": ["Наименование опоры", "Высота ствола опоры H, м", "Высота подземной части L, м", "Допустимая нагрузка в верхней точке ствола P, кгс"], "rows": [["ОГC-П-400-8,0/10,0-01", "10,0", "2,0", "400"], ["ОГC-П-400-8,0/10,0-01", "10,0", "2,0", "700"], ["ОГC-П-400-8,0/10,0-01", "11,5", "2,5", "400"], ["ОГC-П-400-8,0/10,0-01", "11,5", "2,5", "700"], ["ОГC-П-400-8,0/10,0-01", "11,5", "2,5", "1000"], ["ОГC-П-400-8,0/10,0-01", "11,5", "2,5", "1300"]]}};
+
+      function renderTable(key) {
+        const t = tablesData[key];
+        document.getElementById('specHead').innerHTML = `<tr>${t.headers.map((h) => `<th>${h}</th>`).join('')}</tr>`;
+        document.getElementById('specBody').innerHTML = t.rows.map((r) => `
+          <tr>${r.map((cell, i) => `<td data-label="${t.headers[i]}">${i === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join('')}</tr>
+        `).join('');
+      }
+
+      document.querySelectorAll('#tableTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tableTabs .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderTable(btn.dataset.tbl);
+        });
+      });
+
+      document.querySelectorAll('[data-ogs]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeOgs = btn.dataset.ogs;
+          const d = ogsData[activeOgs];
+          document.getElementById('ogsHeroImg').src = d.img;
+          document.getElementById('ogsPhotoNote').textContent = d.photoNote;
+          document.getElementById('ognTitle').textContent = d.title;
+          document.getElementById('ognDesc').textContent = d.desc;
+          document.getElementById('kpiH').textContent = d.kpiH;
+          document.getElementById('kpiLoad').textContent = d.kpiLoad;
+          document.getElementById('ognMount').textContent = d.mount;
+          document.getElementById('ognCable').textContent = d.cable;
+          document.getElementById('schemeImg').src = d.img;
+          document.getElementById('schemeCaption').textContent = d.schemeText;
+          document.querySelectorAll('[data-ogs]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('#tableTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.tbl === activeOgs));
+          renderTable(activeOgs);
+          renderGallery(activeOgs);
+        });
+      });
+
+      function updateBracketSummary() {
+        document.getElementById('selectedBracketSummary').textContent = `${bracketForm} · ${bracketHorns}`;
+      }
+      document.querySelectorAll('#bracketCards .bracket-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          bracketForm = card.dataset.bform;
+          document.querySelectorAll('#bracketCards .bracket-card').forEach((c) => c.classList.toggle('selected', c === card));
+          updateBracketSummary();
+        });
+      });
+      document.querySelectorAll('#hornsTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bracketHorns = btn.dataset.horns;
+          document.querySelectorAll('#hornsTabs .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          updateBracketSummary();
+        });
+      });
+
+      const modal = document.getElementById('kpModal');
+      const kpStatus = document.getElementById('kpStatus');
+      function openKp(typeText) {
+        document.getElementById('kpSummary').textContent = `Конфигурация: ${typeText} · Кронштейн: ${bracketForm} (${bracketHorns}).`;
+        kpStatus.style.display = 'none';
+        modal.classList.add('open');
+      }
+      document.getElementById('openKpBtn').addEventListener('click', () => openKp(activeOgs === 'ogsf' ? 'ОГС-Ф' : 'ОГС-П'));
+      document.getElementById('markingKpBtn').addEventListener('click', () => openKp(activeOgs === 'ogsf' ? 'ОГС-Ф' : 'ОГС-П'));
+      document.getElementById('headerWriteBtn').addEventListener('click', () => openKp(activeOgs === 'ogsf' ? 'ОГС-Ф' : 'ОГС-П'));
+      document.getElementById('footerWriteBtn').addEventListener('click', () => openKp(activeOgs === 'ogsf' ? 'ОГС-Ф' : 'ОГС-П'));
+      document.getElementById('kpCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.getElementById('kpSubmitBtn').addEventListener('click', () => {
+        kpStatus.textContent = `Запрос КП (${document.getElementById('kpHeight').value}, ${document.getElementById('kpQty').value} шт.) сформирован.`;
+        kpStatus.style.display = 'block';
+      });
+
+      renderGallery('ogsf');
+      renderTable('ogsf');
+    })();
+  </script>
+<script>
+(function(){
+  function init(){
+    var f=document.querySelector('footer'); if(!f||f.classList.contains('zf-js'))return;
+    var NS='http://www.w3.org/2000/svg';
+    var THEME='zf-t4';
+
+    f.classList.add('zf-js'); if(THEME)f.classList.add(THEME);
+
+    // Дорожная разметка больше НЕ DOM-элемент — рисуется через footer::before.
+    // Псевдоэлемент не участвует в раскладке и не сбивает flex.
+
+    // Сцена — вставляем как прямой потомок <footer>.
+    // Поднимаемся от .bottom_footer до первого предка, чей родитель сам <footer>.
+    var scene=document.createElement('div'); scene.className='zf-scene'; scene.setAttribute('aria-hidden','true');
+
+    var anchor = f.querySelector('.bottom_footer') || f.querySelector('.it_footer');
+    while (anchor && anchor.parentNode && anchor.parentNode !== f) anchor = anchor.parentNode;
+    if (anchor && anchor.parentNode === f) {
+      f.insertBefore(scene, anchor);
+    } else {
+      f.appendChild(scene);
+    }
+
+    var hots=[];
+
+    function build(){
+      var W = f.clientWidth;
+      var mob = W < 768;
+      var H    = mob ? 120 : 180;
+      var step = mob ? 130 : 240;
+      var base = H - 6, rail = base - 34;
+
+      scene.style.setProperty('--zf-h', H + 'px');
+
+      var s = '<svg xmlns="'+NS+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs>'+
+        '<radialGradient id="zfGlow"><stop offset="0" stop-color="#FFC266" stop-opacity=".9"/>'+
+        '<stop offset=".45" stop-color="#FFB547" stop-opacity=".35"/>'+
+        '<stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient></defs>';
+
+      for(var x=10;x<W;x+=(mob?40:60)){s+='<line class="zf-line" x1="'+x+'" y1="'+base+'" x2="'+x+'" y2="'+(rail-6)+'"/>';}
+      s+='<rect class="zf-fill" x="0" y="'+(rail-8)+'" width="'+W+'" height="16"/>';
+      s+='<line class="zf-line" x1="0" y1="'+(rail-8)+'" x2="'+W+'" y2="'+(rail-8)+'"/>';
+      s+='<line class="zf-line" x1="0" y1="'+(rail+8)+'" x2="'+W+'" y2="'+(rail+8)+'"/>';
+      s+='<line class="zf-line" x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'"/>';
+      s+='<line class="zf-refl" x1="0" y1="'+rail+'" x2="'+W+'" y2="'+rail+'"/>';
+
+      var n=0, top=mob?40:20;
+      for(var px=step/2;px<W;px+=step){
+        n++;
+        var dir=1, ax=px+dir*(mob?26:36);
+        s+='<g class="zf-lamp" style="--d:'+n+'">';
+        s+='<path class="zf-line" d="M'+px+' '+base+' L'+px+' '+(top+18)+' Q'+px+' '+top+' '+(px+dir*14)+' '+top+' L'+ax+' '+top+'"/>';
+        s+='<rect class="zf-line" x="'+(px-5)+'" y="'+(base-14)+'" width="10" height="14"/>';
+        s+='<circle class="zf-glow" cx="'+ax+'" cy="'+(top+30)+'" r="'+(mob?30:38)+'" style="transition-delay:'+(0.25*n+0.2)+'s"/>';
+        s+='<circle class="zf-hot" cx="'+ax+'" cy="'+(top+30)+'" r="'+(mob?40:56)+'"/>';
+        s+='<path class="zf-line" d="M'+(ax-9)+' '+(top+1)+' h18 l-4 6 h-10 z"/>';
+        s+='<rect class="zf-bulb" x="'+(ax-5)+'" y="'+(top+6)+'" width="10" height="3" style="transition-delay:'+(0.25*n+0.2)+'s"/>';
+        s+='</g>';
+      }
+      scene.innerHTML=s+'</svg>';
+      hots=[].slice.call(scene.querySelectorAll('.zf-hot'));
+    }
+    build();
+
+    f.addEventListener('mousemove',function(e){var r=scene.getBoundingClientRect(),sx=r.width/(scene.clientWidth||1);
+      for(var i=0;i<hots.length;i++){var h=hots[i],cx=+h.getAttribute('cx')*sx+r.left,cy=+h.getAttribute('cy')+r.top,d=Math.sqrt((e.clientX-cx)*(e.clientX-cx)+(e.clientY-cy)*(e.clientY-cy));h.style.opacity=Math.max(0,1-d/260).toFixed(2);}});
+    f.addEventListener('mouseleave',function(){for(var i=0;i<hots.length;i++)hots[i].style.opacity=0;});
+    var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150);});
+    window.addEventListener('load',function(){ setTimeout(build,0); });
+
+    var items=f.querySelectorAll('.item_footer,.bottom_footer .wrapper>div');
+    for(var i=0;i<items.length;i++){items[i].style.transitionDelay=(i*0.12)+'s';}
+
+    var ph=f.querySelector('.f_phone a');
+    if(ph&&!ph.querySelector('.zf-tel')){
+      var t=document.createElement('span'); t.className='zf-tel'; t.setAttribute('aria-hidden','true');
+      t.innerHTML='<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+      ph.insertBefore(t,ph.firstChild);
+    }
+
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vis=false,pos=0,last=0,lastY=window.pageYOffset;
+    function loop(t){ if(!vis)return; var dt=last?Math.min(.05,(t-last)/1000):0; last=t;
+      var y=window.pageYOffset; pos+=dt*26+Math.min(80,Math.abs(y-lastY))*.9; lastY=y;
+      f.style.setProperty('--zf-road-pos',(pos%78).toFixed(1)+'px');
+      requestAnimationFrame(loop); }
+    function setVis(v){ if(v===vis)return; vis=v; f.classList.toggle('zf-vis',v); if(v&&!reduce){last=0;lastY=window.pageYOffset;requestAnimationFrame(loop);} }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){ var x=e[0].isIntersecting; if(x&&e[0].intersectionRatio>=.15)f.classList.add('zf-on'); setVis(x); },{threshold:[0,.15]}).observe(f);
+    } else { f.classList.add('zf-on'); setVis(true); }
+
+    var up=document.createElement('button'); up.className='zf-up'; up.type='button'; up.setAttribute('aria-label','Наверх');
+    up.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    up.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+    if(THEME)up.classList.add(THEME);
+    document.body.appendChild(up);
+    var tick=function(){var y=window.pageYOffset;up.classList.toggle('zf-show',y>window.innerHeight*1.2);up.classList.toggle('zf-raise',y+window.innerHeight>document.documentElement.scrollHeight-70);};
+    window.addEventListener('scroll',tick,{passive:true}); tick();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+</body>
+</html>

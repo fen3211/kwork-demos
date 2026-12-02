@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Несиловые и силовые опоры освещения — ZZIR (Иристон)</title>
+  <title>Опоры стационарного электрического освещения — ZZIR (Иристон)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
@@ -245,6 +245,11 @@
       background: #FFFFFF;
       border-color: var(--orange);
       transform: translate(-50%, -50%) scale(1.22);
+    }
+
+    .hotspot[data-hs="top"] .hotspot-tag {
+      left: auto;
+      right: 24px;
     }
 
     .hotspot-tag {
@@ -935,6 +940,114 @@ footer .f_phone .f_text{margin-left:46px}
       font-style: normal;
       font-display: swap;
     }
+    @font-face {
+      font-family: 'FontAwesome';
+      src: url('./fonts/fontawesome-webfont.woff2') format('woff2'), url('./fonts/fontawesome-webfont.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 24px;
+    }
+    .cat-card {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      background: #FFFFFF;
+      border: 1px solid #D9E4F0;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .cat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      box-shadow: 0 18px 36px rgba(16, 71, 129, 0.12);
+      text-decoration: none;
+      color: inherit;
+    }
+    .cat-media-3d {
+      position: relative;
+      min-height: 330px;
+      background: #0c315e;
+      overflow: hidden;
+    }
+    .cat-media-3d canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cat-3d-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(7, 25, 50, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .cat-media-img {
+      min-height: 330px;
+      background: linear-gradient(180deg, #F6FAFF 0%, #EAF2FB 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .cat-media-img img {
+      max-width: 100%;
+      max-height: 270px;
+      object-fit: contain;
+    }
+    .cat-body {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cat-body h2 {
+      font-size: 1.38rem;
+      padding-top: 12px;
+      margin: 0;
+    }
+    .cat-norms {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+    }
+    .cat-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    @media (max-width: 1020px) {
+      .cat-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .cat-card { grid-template-columns: 1fr; }
+      .cat-media-3d, .cat-media-img { min-height: 260px; }
+    }
   </style>
 </head>
 <body>
@@ -1001,214 +1114,59 @@ footer .f_phone .f_text{margin-left:46px}
 </header>
   <div class="wrapper zzir-bc-wrap">
     <ul class="breadcrumb">
-        <li><a href="https://zzir.ru/">Иристон</a></li>
-        <li><a href="https://zzir.ru/production/">Продукция</a></li>
-        <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/">Опоры стационарного электрического освещения </a></li>
-        <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/nesilovye-opory-osvesheniya/">Несиловые опоры освещения </a></li>
-      </ul>
+      <li><a href="https://zzir.ru/">Иристон</a></li>
+      <li><a href="https://zzir.ru/production/">Продукция</a></li>
+      <li><a href="./index.html">Опоры стационарного электрического освещения</a></li>
+    </ul>
   </div>
-  <main class="page-wrap">
 
-    <!-- ========== 1. 3D КОНФИГУРАТОР НЕСИЛОВЫХ ОПОР ========== -->
+  <main class="page-wrap">
     <section class="band band-white">
       <div class="band-inner" style="padding-top: 26px;">
-        <div class="head-row">
-          <div>
-            <h1>Несиловые опоры освещения (ОГН)</h1>
-          </div>
-          <div class="seg-tabs" role="tablist">
-            <button type="button" class="seg-btn active" data-ogn="ognf">ОГН-Ф (фланцевая)</button>
-            <button type="button" class="seg-btn" data-ogn="ognp">ОГН-П (прямостоечная)</button>
-          </div>
-        </div>
-
-        <div class="main-grid">
-          <div class="stage-frame" id="stageFrame">
-            <canvas id="ognThreeCanvas" class="three-canvas" aria-label="3D-модель несиловой опоры освещения"></canvas>
-            <div class="stage-cursor-glow" id="stageCursorGlow" aria-hidden="true"></div>
-
-            <div class="height-ruler" aria-hidden="true">
-              <span class="ruler-mark">4,0 м</span>
-              <span class="ruler-mark">3,0 м</span>
-              <span class="ruler-mark">2,0 м</span>
-              <span class="ruler-mark">1,0 м</span>
-              <span class="ruler-mark">0,0 м</span>
-            </div>
-
-            <div class="stage-hotspots" id="stageHotspots">
-              <button type="button" class="hotspot" data-hs="top" data-view="top" aria-label="Кронштейн">
-                <span class="hotspot-tag">Кронштейн</span>
-              </button>
-              <button type="button" class="hotspot" data-hs="hatch" data-view="hatch" aria-label="Лючок">
-                <span class="hotspot-tag">Лючок</span>
-              </button>
-              <button type="button" class="hotspot" data-hs="base" data-view="base" aria-label="Основание">
-                <span class="hotspot-tag" id="hsBaseTag">Фланец</span>
-              </button>
-            </div>
-
-          <div class="stage-dock">
-            <div class="dock-pills" id="ognViews">
-              <button type="button" class="dock-btn active" data-view="all">Общий вид</button>
-              <button type="button" class="dock-btn" data-view="top">Кронштейн</button>
-              <button type="button" class="dock-btn" data-view="hatch">Лючок</button>
-              <button type="button" class="dock-btn" data-view="base">Основание</button>
-            </div>
-            <button type="button" class="light-toggle-btn on" id="lightToggleBtn">Свет: Вкл</button>
-          </div>
-        </div>
-
-        <div class="info-panel">
-          <div class="kpi-strip">
-            <div class="kpi-box">
-              <span class="kpi-val" id="kpiH">3 – 16 м</span>
-              <span class="kpi-lbl">Высота опоры</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-val">I–VII</span>
-              <span class="kpi-lbl">Ветровой район</span>
-            </div>
-            <div class="kpi-box">
-              <span class="kpi-val">ГОСТ 9.307</span>
-              <span class="kpi-lbl">Горячий цинк</span>
-            </div>
-          </div>
-
-          <p class="desc-text" id="ognDesc">
-            Предназначены для установки исключительно осветительного оборудования. Используются для освещения мостов, дорог, парков, автостоянок и других объектов в I–VII ветровом районе.
-          </p>
-
-          <div class="spec-card">
-            <h3 id="ognTitle">Опора гранёная несиловая фланцевая (ОГН-Ф)</h3>
-            <div class="spec-row"><span>Способ установки</span><strong id="ognMount">Фланцевый (ЗДФ)</strong></div>
-            <div class="spec-row"><span>Подвод кабеля</span><strong id="ognCable">Через сквозное отверстие внизу</strong></div>
-            <div class="spec-row"><span>Выбранный кронштейн</span><strong id="selectedBracketSummary">Г-образный · Одинарный</strong></div>
-            <div class="spec-row"><span>Защитное покрытие</span><strong>Горячее цинкование / порошок RAL</strong></div>
-          </div>
-
-          <div class="node-callout" id="ognNodeNote">
-            Выбран ракурс: общий вид. Модель зафиксирована по центру, не улетает за границы окна.
-          </div>
-
-          <div class="actions-row">
-            <button type="button" class="btn-orange" id="openKpBtn">Запросить КП</button>
-            <button type="button" class="btn-outline" id="ognResetBtn">Вернуть в центр</button>
-          </div>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <!-- ========== 1.5 ФОТОГРАФИИ ОПОР С ЗАВОДА ========== -->
-    <section class="band band-steel" id="factoryGallerySection">
-      <div class="band-inner">
-        <div class="head-row">
-          <div>
-            <h2>Фотографии опор с производства</h2>
-          </div>
-        </div>
-        <p class="desc-text" id="galleryDesc">
-          Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.
-        </p>
-        <div class="factory-gallery" id="factoryGalleryGrid"></div>
-      </div>
-    </section>
-
-    <!-- ========== 2. ВЫБОР КРОНШТЕЙНОВ (С РЕАЛЬНЫМИ ФОТО) ========== -->
-    <section class="band band-white">
-      <div class="band-inner">
-        <div class="head-row">
-          <div>
-            <h2>Виды и выбор кронштейнов</h2>
-          </div>
-        </div>
-        <p class="desc-text">
-          Кронштейны предназначены для монтажа осветительных приборов и позволяют скорректировать направление светового потока без изменений конструкции ствола. Выберите форму и количество рожков для включения в КП:
+        <h1>Опоры стационарного электрического освещения</h1>
+        <p class="desc-text" style="margin-top: 12px; max-width: 760px;">
+          Выберите серию опор освещения для просмотра 3D-модели, технических характеристик, схем и подбора кронштейнов.
         </p>
 
-        <div class="cards-3" id="bracketCards">
-          <article class="bracket-card selected" data-bform="Г-образный">
-            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-g.jpg" alt="Г-образные кронштейны" />
-            <div class="bracket-body">
-              <h3>Г-образные кронштейны</h3>
-              <p>Могут иметь плавный изгиб (радиусные) и ломаный контур (угловые). Стандартное отклонение от плоскости 15 градусов, допустимы и другие углы.</p>
+        <div class="cat-grid">
+          <a href="./nesilovye.html" class="cat-card" id="catOgnCard">
+            <div class="cat-media-3d" id="catOgn3dWrap">
+              <span class="cat-3d-badge">3D-модель · ОГН-Ф</span>
+              <canvas id="catOgnCanvas" aria-label="3D-превью несиловой опоры"></canvas>
             </div>
-          </article>
-
-          <article class="bracket-card" data-bform="Т-образный">
-            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-t.jpg" alt="Т-образные кронштейны" />
-            <div class="bracket-body">
-              <h3>Т-образные кронштейны</h3>
-              <p>Имеют более широкий радиус освещения. Предпочтительны для установки на разделительных полосах дорог и автомагистралей.</p>
+            <div class="cat-body">
+              <div>
+                <h2>Несиловые опоры освещения</h2>
+                <div class="cat-norms" style="margin-top: 12px;">
+                  <span>СТО 94787331-009-2021</span>
+                  <span>ГОСТ 32947-2014</span>
+                </div>
+                <p class="desc-text" style="margin-top: 12px; font-size: 0.92rem;">
+                  Используются для освещения мостов, дорог, парков, автостоянок и других объектов в I–VII ветровом районе.
+                </p>
+              </div>
+              <span class="cat-cta">Открыть 3D-конфигуратор →</span>
             </div>
-          </article>
+          </a>
 
-          <article class="bracket-card" data-bform="Декоративный">
-            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-decor.jpg" alt="Декоративные кронштейны" />
-            <div class="bracket-body">
-              <h3>Декоративные кронштейны</h3>
-              <p>Эстетичный внешний вид. Преимущественно устанавливаются на опоры в парках, скверах и на городских набережных.</p>
+          <a href="./silovye.html" class="cat-card" id="catOgsCard">
+            <div class="cat-media-img">
+              <img src="https://zzir.ru/image/catalog/categories/opora-osveschenija2.svg" alt="Силовые опоры освещения" />
             </div>
-          </article>
-        </div>
-
-        <div class="horns-bar">
-          <div>
-            <strong style="font-family: var(--font-display); font-size: 1rem;">Количество установочных мест:</strong>
-          </div>
-          <div class="seg-tabs" id="hornsTabs">
-            <button type="button" class="seg-btn active" data-horns="Одинарный">Одинарные</button>
-            <button type="button" class="seg-btn" data-horns="Двухрожковый">Двухрожковые</button>
-            <button type="button" class="seg-btn" data-horns="Трёхрожковый">Трёхрожковые</button>
-            <button type="button" class="seg-btn" data-horns="Четырёхрожковый">Четырёхрожковые</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 3. ЧЕРТЕЖИ И УСЛОВНЫЕ ОБОЗНАЧЕНИЯ ========== -->
-    <section class="band band-steel">
-      <div class="band-inner">
-        <div class="head-row">
-          <div>
-            <h2>Схемы опор и условные обозначения</h2>
-          </div>
-        </div>
-
-        <div class="schemes-grid">
-          <div class="scheme-box">
-            <img id="schemeImg" src="https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg" alt="Схема опоры ОГН-Ф" />
-            <p style="margin-top:12px; font-weight:700; color:var(--blue);" id="schemeCaption">Схема исполнения: ОГН-Ф (фланцевая)</p>
-          </div>
-
-          <div class="marking-list">
-            <div class="marking-item"><span class="marking-code">О</span><span>Обозначение изделия (О — опора)</span></div>
-            <div class="marking-item"><span class="marking-code">Г</span><span>Форма сечения ствола (Г — гранёная)</span></div>
-            <div class="marking-item"><span class="marking-code">Н / С</span><span>Тип опоры (Н — несиловая, С — силовая)</span></div>
-            <div class="marking-item"><span class="marking-code">Ф / П</span><span>Способ установки (Ф — фланцевая, П — прямостоечная)</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== 4. ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ И ТИПОРАЗМЕРЫ ========== -->
-    <section class="band band-white">
-      <div class="band-inner">
-        <div class="head-row">
-          <div>
-            <h2>Типоразмеры несиловых опор</h2>
-          </div>
-          <div class="seg-tabs" id="tableTabs">
-            <button type="button" class="seg-btn active" data-tbl="ognp">ОГН-П (прямостоечные)</button>
-            <button type="button" class="seg-btn" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead id="specHead"></thead>
-            <tbody id="specBody"></tbody>
-          </table>
+            <div class="cat-body">
+              <div>
+                <h2>Силовые опоры освещения</h2>
+                <div class="cat-norms" style="margin-top: 12px;">
+                  <span>СТО 94787331-009-2021</span>
+                  <span>ГОСТ 32947-2014</span>
+                </div>
+                <p class="desc-text" style="margin-top: 12px; font-size: 0.92rem;">
+                  Обладают повышенной прочностью и устойчивостью. Предназначены для освещения объектов с большой площадью, дорог общего пользования и магистралей.
+                </p>
+              </div>
+              <span class="cat-cta">Перейти к силовым опорам →</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -1222,47 +1180,9 @@ footer .f_phone .f_text{margin-left:46px}
         </div>
       </div>
     </section>
-
-    <!-- ========== 5. СИЛОВЫЕ ОПОРЫ ========== -->
-    <section class="band band-white">
-      <div class="band-inner">
-        <div class="head-row">
-          <div>
-            <h2>Силовые опоры освещения (ОГС)</h2>
-          </div>
-          <div class="seg-tabs">
-            <button type="button" class="seg-btn active" data-ogs="ogsf">ОГС-Ф (фланцевая)</button>
-            <button type="button" class="seg-btn" data-ogs="ogsp">ОГС-П (прямостоечная)</button>
-          </div>
-        </div>
-
-        <div class="main-grid">
-          <div class="power-stage">
-            <strong id="ogsBadge" style="font-family:var(--font-display); font-size:0.86rem; color:var(--blue); text-transform:uppercase; letter-spacing:0.04em;">ОГС-Ф · Силовая фланцевая</strong>
-            <h3 style="font-family:var(--font-display); font-size:1.25rem;">3D-модель силовой опоры в подготовке</h3>
-            <p class="desc-text" style="max-width:380px;">
-              Блок оформлен в едином светлом стиле и готов к подключению 3D-моделей серии ОГС.
-            </p>
-          </div>
-
-          <div class="info-panel">
-            <p class="desc-text" id="ogsDesc">
-              Усиленные опоры с повышенной прочностью для дорог общего пользования, транспортных развязок, автомагистралей, подвеса кабелей СИП и рекламных конструкций.
-            </p>
-            <div class="spec-card">
-              <h3 id="ogsTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
-              <div class="spec-row"><span>Высота ствола</span><strong id="ogsH">6,0 – 14,0 м</strong></div>
-              <div class="spec-row"><span>Способ установки</span><strong id="ogsMount">Фланцевый (анкерный фундамент)</strong></div>
-              <div class="spec-row"><span>Допустимая нагрузка</span><strong>до 1 500 кгс</strong></div>
-            </div>
-            <button type="button" class="btn-orange" id="openOgsKpBtn">Запросить КП</button>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="mt10 mt-md6 mt-sm4 mt-xs4 pt10 pt-md6 pt-sm4 pt-xs4">
+<footer class="mt10 mt-md6 mt-sm4 mt-xs4 pt10 pt-md6 pt-sm4 pt-xs4">
     <div class="wrapper">
     <div class="item_footer f_logotype">
       <div id="logo">
@@ -1352,18 +1272,7 @@ footer .f_phone .f_text{margin-left:46px}
   </div>
 </footer>
 
-  <!-- Photo Lightbox -->
-  <div class="lightbox-bg" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
-    <div class="lightbox-card">
-      <img id="lightboxImg" src="" alt="Фотография опоры освещения с завода" />
-      <div class="lightbox-bar">
-        <span class="lightbox-caption" id="lightboxCaption"></span>
-        <button type="button" class="btn-outline" id="lightboxCloseBtn" style="padding:8px 14px;">Закрыть</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- КП Modal -->
+<!-- КП Modal -->
   <div class="modal-bg" id="kpModal">
     <div class="modal-card">
       <h3 id="kpTitle">Запросить КП</h3>
@@ -1386,767 +1295,116 @@ footer .f_phone .f_text{margin-left:46px}
 
   <script type="module">
     import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-    const stageFrame = document.getElementById('stageFrame');
-    const canvas = document.getElementById('ognThreeCanvas');
-    const cursorGlowEl = document.getElementById('stageCursorGlow');
-    const note = document.getElementById('ognNodeNote');
-    const lightBtn = document.getElementById('lightToggleBtn');
-    const rulerMarks = Array.from(document.querySelectorAll('.height-ruler .ruler-mark'));
-    const hsEls = {
-      top: document.querySelector('.hotspot[data-hs="top"]'),
-      hatch: document.querySelector('.hotspot[data-hs="hatch"]'),
-      base: document.querySelector('.hotspot[data-hs="base"]')
-    };
-
-    const PODIUM_TOP_Y = 0.24;
-
-    const ognData = {
-      ognf: {
-        src: './ogn-f.glb',
-        offsetX: 0.525,
-        lampPos: [1.00, 3.96 + PODIUM_TOP_Y, 0.0],
-        coneRadius: 2.3,
-        coneHeight: 3.95,
-        podiumScale: 1.0,
-        fogDensity: 0.026,
-        minDist: 1.35,
-        maxDist: 18,
-        scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg',
-        schemeText: 'Схема исполнения: ОГН-Ф (фланцевая)',
-        title: 'Опора гранёная несиловая фланцевая (ОГН-Ф)',
-        desc: 'Предназначены для установки исключительно осветительного оборудования. Монтаж на закладной фундамент через квадратный фланец с 4 анкерными болтами.',
-        kpiH: '3 – 16 м',
-        mount: 'Фланцевый (ЗДФ)',
-        cable: 'Через сквозное отверстие внизу',
-        baseLabel: 'Фланец',
-        hotspots: {
-          top: [0.725, 3.98 + PODIUM_TOP_Y, 0.02],
-          hatch: [0.0, 0.64 + PODIUM_TOP_Y, 0.045],
-          base: [0.0, 0.06 + PODIUM_TOP_Y, 0.095]
-        },
-        views: {
-          all: { pos: [3.1, 2.75, 8.2], target: [0.35, 1.92, 0], autoRotate: true, text: 'Выбран ракурс: общий вид ОГН-Ф. Модель зафиксирована на 3D-подиуме.' },
-          top: { pos: [1.55, 4.35, 1.55], target: [0.85, 4.18, 0], autoRotate: false, text: 'Узел кронштейна: монтаж светильника и посадочный оголовок.' },
-          hatch: { pos: [0.45, 0.96, 1.35], target: [0.0, 0.88, 0], autoRotate: false, text: 'Ревизионный лючок: доступ к клеммной колодке и автоматике.' },
-          base: { pos: [0.85, 0.82, 1.35], target: [0.0, 0.30, 0], autoRotate: false, text: 'Фланцевый узел: опорная плита с отверстиями под фундаментные болты.' }
-        }
-      },
-      ognp: {
-        src: './ogn-p.glb',
-        offsetX: 1.025,
-        lampPos: [1.95, 12.07 + PODIUM_TOP_Y, 0.0],
-        coneRadius: 5.2,
-        coneHeight: 11.9,
-        podiumScale: 1.65,
-        fogDensity: 0.010,
-        minDist: 2.0,
-        maxDist: 38,
-        scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-p.jpg',
-        schemeText: 'Схема исполнения: ОГН-П (прямостоечная)',
-        title: 'Опора гранёная несиловая прямостоечная (ОГН-П)',
-        desc: 'Цельный ствол с подземной частью, бетонируемой непосредственно в котлован без использования отдельного фланцевого фундамента.',
-        kpiH: '3,8 – 17 м',
-        mount: 'Прямостоечный (в грунт)',
-        cable: 'Через окно подземной части',
-        baseLabel: 'Подземная часть',
-        hotspots: {
-          top: [1.575, 12.06 + PODIUM_TOP_Y, 0.02],
-          hatch: [0.0, 2.63 + PODIUM_TOP_Y, 0.05],
-          base: [0.0, 0.45 + PODIUM_TOP_Y, 0.05]
-        },
-        views: {
-          all: { pos: [8.8, 7.2, 24.5], target: [0.6, 5.5, 0], autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
-          top: { pos: [2.55, 12.55, 2.65], target: [1.65, 12.25, 0], autoRotate: false, text: 'Узел кронштейна: оголовок со светильником и посадочным местом.' },
-          hatch: { pos: [0.65, 2.95, 1.85], target: [0.0, 2.87, 0], autoRotate: false, text: 'Ревизионный лючок обслуживания в нижней надземной части ствола.' },
-          base: { pos: [1.35, 1.35, 2.3], target: [0.0, 0.70, 0], autoRotate: false, text: 'Подземная хвостовая часть с окном ввода питающего кабеля.' }
-        }
-      }
-    };
-
-    let activeOgn = 'ognf';
-    let lightOn = true;
-    let lightLevel = 1.0;
-    let bracketForm = 'Г-образный';
-    let bracketHorns = 'Одинарный';
-
-    // ========== THREE.JS SCENE SETUP ==========
+    const wrap = document.getElementById('catOgn3dWrap');
+    const canvas = document.getElementById('catOgnCanvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x103a6e);
-    scene.fog = new THREE.FogExp2(0x103a6e, 0.026);
+    scene.fog = new THREE.FogExp2(0x103a6e, 0.028);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environmentIntensity = 0.65;
 
-    const camera = new THREE.PerspectiveCamera(32, 1.4, 0.1, 260);
-    const controls = new OrbitControls(camera, canvas);
-    controls.enablePan = false; // Запрещаем уводить модель за границы окна
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.minPolarAngle = 0.25;
-    controls.maxPolarAngle = Math.PI * 0.492;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.9;
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 120);
+    camera.position.set(2.9, 2.8, 8.6);
+    camera.lookAt(0.32, 2.1, 0);
 
-    // 3D Sky Dome (seamless studio gradient without harsh horizon)
-    const skyMat = new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      depthWrite: false,
-      uniforms: {
-        uTop: { value: new THREE.Color(0x0a274d) },
-        uMid: { value: new THREE.Color(0x164c8c) },
-        uBot: { value: new THREE.Color(0x0e3466) }
-      },
-      vertexShader: `
-        varying vec3 vWorldPos;
-        void main() {
-          vec4 wp = modelMatrix * vec4(position, 1.0);
-          vWorldPos = wp.xyz;
-          gl_Position = projectionMatrix * viewMatrix * wp;
-        }
-      `,
-      fragmentShader: `
-        varying vec3 vWorldPos;
-        uniform vec3 uTop;
-        uniform vec3 uMid;
-        uniform vec3 uBot;
-        void main() {
-          float h = normalize(vWorldPos).y;
-          vec3 col = mix(uBot, uMid, smoothstep(-0.3, 0.15, h));
-          col = mix(col, uTop, smoothstep(0.15, 0.85, h));
-          gl_FragColor = vec4(col, 1.0);
-        }
-      `
-    });
-    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(140, 32, 24), skyMat);
-    scene.add(skyDome);
+    scene.add(new THREE.HemisphereLight(0x88c8ff, 0x0a2547, 0.95));
+    const key = new THREE.DirectionalLight(0xe6f2ff, 1.35);
+    key.position.set(5, 12, 7);
+    scene.add(key);
 
-    // Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0x7cc0ff, 0x071a33, 0.85);
-    scene.add(hemiLight);
+    const PODIUM_Y = 0.18;
+    const podiumMat = new THREE.MeshStandardMaterial({ color: 0x164882, roughness: 0.42, metalness: 0.48 });
+    const podium = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, PODIUM_Y, 48), podiumMat);
+    podium.position.y = PODIUM_Y / 2;
+    scene.add(podium);
 
-    const keyLight = new THREE.DirectionalLight(0xd9ecff, 1.35);
-    keyLight.position.set(7, 15, 9);
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 1;
-    keyLight.shadow.camera.far = 45;
-    keyLight.shadow.camera.left = -8;
-    keyLight.shadow.camera.right = 8;
-    keyLight.shadow.camera.top = 16;
-    keyLight.shadow.camera.bottom = -4;
-    keyLight.shadow.bias = -0.0005;
-    scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0x3ea0ff, 0.95);
-    rimLight.position.set(-9, 8, -10);
-    scene.add(rimLight);
-
-    // Cursor-reactive 3D PointLight
-    const cursorLight = new THREE.PointLight(0x66bdff, 16, 16, 1.6);
-    cursorLight.position.set(2.5, 2.5, 4.0);
-    scene.add(cursorLight);
-
-    // Seamless radial studio floor (fades smoothly into background, no horizon line)
-    function makeRadialAlphaTexture() {
-      const c = document.createElement('canvas');
-      c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d');
-      const g = ctx.createRadialGradient(128, 128, 12, 128, 128, 126);
-      g.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
-      g.addColorStop(0.5, 'rgba(200, 200, 200, 0.65)');
-      g.addColorStop(0.85, 'rgba(70, 70, 70, 0.15)');
-      g.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 256, 256);
-      return new THREE.CanvasTexture(c);
-    }
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x123e75,
-      roughness: 0.26,
-      metalness: 0.42,
-      transparent: true,
-      alphaMap: makeRadialAlphaTexture()
-    });
-    const floorMesh = new THREE.Mesh(new THREE.CircleGeometry(24, 64), floorMat);
-    floorMesh.rotation.x = -Math.PI / 2;
-    floorMesh.receiveShadow = true;
-    scene.add(floorMesh);
-
-    // 3D Studio Podium + Glowing Cyan LED Ring (Pinterest reference style)
-    const podiumGroup = new THREE.Group();
-    const podiumMat = new THREE.MeshStandardMaterial({
-      color: 0x164882,
-      roughness: 0.44,
-      metalness: 0.48
-    });
-    const baseStep = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.52, 0.12, 64), podiumMat);
-    baseStep.position.y = 0.06;
-    baseStep.receiveShadow = true;
-    baseStep.castShadow = true;
-    podiumGroup.add(baseStep);
-
-    const topStep = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.28, 0.12, 64), podiumMat);
-    topStep.position.y = 0.18;
-    topStep.receiveShadow = true;
-    topStep.castShadow = true;
-    podiumGroup.add(topStep);
-
-    const ledRingMat = new THREE.MeshStandardMaterial({
-      color: 0x8ad0ff,
-      emissive: 0x3b9eff,
-      emissiveIntensity: 1.75,
-      roughness: 0.2
-    });
-    const ledRing = new THREE.Mesh(new THREE.TorusGeometry(1.255, 0.014, 16, 80), ledRingMat);
+    const ledRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.18, 0.014, 12, 64),
+      new THREE.MeshStandardMaterial({ color: 0x8ad0ff, emissive: 0x3b9eff, emissiveIntensity: 1.7 })
+    );
     ledRing.rotation.x = Math.PI / 2;
-    ledRing.position.y = 0.125;
-    podiumGroup.add(ledRing);
-    scene.add(podiumGroup);
+    ledRing.position.y = 0.06;
+    scene.add(ledRing);
 
-    // Real 3D Luminaire SpotLight + Volumetric Shader Cone + Particles
-    const lampSpot = new THREE.SpotLight(0xfff1cf, 48, 28, Math.PI * 0.24, 0.88, 1.35);
-    lampSpot.castShadow = true;
-    lampSpot.shadow.mapSize.set(1024, 1024);
-    lampSpot.shadow.bias = -0.0004;
-    scene.add(lampSpot);
-    scene.add(lampSpot.target);
+    const pivot = new THREE.Group();
+    scene.add(pivot);
 
-    const lampFill = new THREE.PointLight(0xffe8b0, 3.2, 4.5, 1.8);
-    scene.add(lampFill);
-
-    const coneUniforms = {
-      uColor: { value: new THREE.Color(0xfff6e0) },
-      uIntensity: { value: 0.22 },
-      uTime: { value: 0 }
-    };
+    // Subtle light cone from luminaire
     const coneMat = new THREE.ShaderMaterial({
-      uniforms: coneUniforms,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      side: THREE.FrontSide,
-      vertexShader: `
-        varying vec2 vUv;
-        varying vec3 vNormalView;
-        varying vec3 vViewDir;
-        void main() {
-          vUv = uv;
-          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-          vNormalView = normalize(normalMatrix * normal);
-          vViewDir = normalize(-mvPos.xyz);
-          gl_Position = projectionMatrix * mvPos;
-        }
-      `,
-      fragmentShader: `
-        varying vec2 vUv;
-        varying vec3 vNormalView;
-        varying vec3 vViewDir;
-        uniform vec3 uColor;
-        uniform float uIntensity;
-        uniform float uTime;
-        void main() {
-          float fresnel = pow(max(0.0, dot(normalize(vNormalView), normalize(vViewDir))), 2.6);
-          float topFade = smoothstep(1.0, 0.985, vUv.y);
-          float bottomFade = pow(clamp(vUv.y, 0.0, 1.0), 2.1);
-          float shimmer = 0.97 + 0.03 * sin(uTime * 1.4 + vUv.y * 6.0);
-          float alpha = fresnel * topFade * bottomFade * uIntensity * shimmer;
-          gl_FragColor = vec4(uColor, alpha);
-        }
-      `
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide,
+      uniforms: { uColor: { value: new THREE.Color(0xfff6e0) } },
+      vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }',
+      fragmentShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; uniform vec3 uColor; void main(){ float f=pow(max(0.0,dot(normalize(vN),normalize(vV))),2.5); float a=f*smoothstep(1.0,0.98,vUv.y)*pow(clamp(vUv.y,0.0,1.0),2.0)*0.24; gl_FragColor=vec4(uColor,a); }'
     });
-    const baseConeGeo = new THREE.CylinderGeometry(0.06, 1.0, 1.0, 48, 1, true);
-    baseConeGeo.translate(0, -0.5, 0);
-    const volumetricCone = new THREE.Mesh(baseConeGeo, coneMat);
-    scene.add(volumetricCone);
+    const coneGeo = new THREE.CylinderGeometry(0.06, 1.0, 1.0, 36, 1, true);
+    coneGeo.translate(0, -0.5, 0);
+    const cone = new THREE.Mesh(coneGeo, coneMat);
+    cone.position.set(1.0, 3.96 + PODIUM_Y, 0);
+    cone.scale.set(2.1, 3.9, 2.1);
+    pivot.add(cone);
 
-    // Optical bloom halo centered directly on the glass diffuser
-    function makeHaloTexture() {
-      const c = document.createElement('canvas');
-      c.width = 128; c.height = 128;
-      const ctx = c.getContext('2d');
-      const img = ctx.createImageData(128, 128);
-      for (let y = 0; y < 128; y++) {
-        for (let x = 0; x < 128; x++) {
-          const dx = (x - 63.5) / 64.0;
-          const dy = (y - 63.5) / 64.0;
-          const r2 = dx * dx + dy * dy;
-          const v = Math.min(1, Math.exp(-r2 * 6.0) + 0.35 * Math.exp(-r2 * 2.0)) * Math.max(0, 1 - Math.sqrt(r2));
-          const idx = (y * 128 + x) * 4;
-          img.data[idx] = 255;
-          img.data[idx + 1] = 246;
-          img.data[idx + 2] = 220;
-          img.data[idx + 3] = Math.round(v * 255);
-        }
-      }
-      ctx.putImageData(img, 0, 0);
-      return new THREE.CanvasTexture(c);
-    }
-    const haloMat = new THREE.SpriteMaterial({
-      map: makeHaloTexture(),
-      color: 0xfff6e0,
-      transparent: true,
-      opacity: 0.72,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const lampHaloSprite = new THREE.Sprite(haloMat);
-    scene.add(lampHaloSprite);
-
-    // Soft light pool projected onto ground/podium under the luminaire
-    const poolMat = new THREE.MeshBasicMaterial({
-      map: makeHaloTexture(),
-      color: 0xffecc2,
-      transparent: true,
-      opacity: 0.32,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const groundLightPool = new THREE.Mesh(new THREE.CircleGeometry(1, 48), poolMat);
-    groundLightPool.rotation.x = -Math.PI / 2;
-    groundLightPool.position.y = PODIUM_TOP_Y + 0.004;
-    scene.add(groundLightPool);
-
-    // Model loading & cache (with Draco support)
     const loader = new GLTFLoader();
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
-    loader.setDRACOLoader(dracoLoader);
-    const modelCache = {};
-    const poleHolder = new THREE.Group();
-    scene.add(poleHolder);
-    let activeGlassMat = null;
-
-    function applyGlassEmissive(level) {
-      if (!activeGlassMat) return;
-      activeGlassMat.emissive.setRGB(1.0 * level, 0.90 * level, 0.68 * level);
-      activeGlassMat.emissiveIntensity = 1.65 * level;
-      activeGlassMat.needsUpdate = true;
-    }
-
-    function loadPoleModel(key) {
-      const d = ognData[key];
-      while (poleHolder.children.length) poleHolder.remove(poleHolder.children[0]);
-      activeGlassMat = null;
-
-      // Update light & podium positions
-      podiumGroup.scale.set(d.podiumScale, 1, d.podiumScale);
-      scene.fog.density = d.fogDensity;
-      controls.minDistance = d.minDist;
-      controls.maxDistance = d.maxDist;
-
-      lampSpot.position.set(d.lampPos[0], d.lampPos[1] - 0.04, d.lampPos[2]);
-      lampSpot.target.position.set(d.lampPos[0], 0.0, d.lampPos[2]);
-      lampSpot.distance = d.coneHeight + 12;
-      lampFill.position.set(d.lampPos[0], d.lampPos[1] - 0.12, d.lampPos[2]);
-
-      volumetricCone.position.set(d.lampPos[0], d.lampPos[1] + 0.02, d.lampPos[2]);
-      volumetricCone.scale.set(d.coneRadius, d.coneHeight, d.coneRadius);
-      lampHaloSprite.position.set(d.lampPos[0], d.lampPos[1] - 0.01, d.lampPos[2]);
-      const haloSize = key === 'ognf' ? 0.85 : 1.65;
-      lampHaloSprite.scale.set(haloSize, haloSize * 0.72, 1);
-      groundLightPool.position.set(d.lampPos[0], PODIUM_TOP_Y + 0.004, d.lampPos[2]);
-      const poolR = d.coneRadius * 0.9;
-      groundLightPool.scale.set(poolR, poolR, 1);
-
-      const setupModel = (gltfScene) => {
-        const clone = gltfScene.clone(true);
-        clone.position.set(d.offsetX, PODIUM_TOP_Y, 0);
-        clone.traverse((obj) => {
-          if (obj.isMesh) {
-            obj.castShadow = true;
-            obj.receiveShadow = true;
-            if (obj.material) {
-              obj.material = obj.material.clone();
-              if (obj.material.name && obj.material.name.includes('Стекло')) {
-                activeGlassMat = obj.material;
-              }
-            }
-          }
-        });
-        poleHolder.add(clone);
-        applyGlassEmissive(lightLevel);
-      };
-
-      if (modelCache[key]) {
-        setupModel(modelCache[key]);
-      } else {
-        loader.load(
-          d.src,
-          (gltf) => {
-            modelCache[key] = gltf.scene;
-            if (activeOgn === key) setupModel(gltf.scene);
-          },
-          undefined,
-          (err) => {
-            console.error('GLTF load error:', err);
-          }
-        );
-      }
-    }
-
-    // Camera transition animation
-    let camAnim = null;
-    function flyCameraTo(vKey, instant = false) {
-      const d = ognData[activeOgn];
-      const v = d.views[vKey];
-      controls.autoRotate = v.autoRotate;
-      note.textContent = v.text;
-      document.querySelectorAll('#ognViews .dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === vKey));
-      Object.values(hsEls).forEach((h) => h.classList.toggle('active', h.dataset.view === vKey));
-
-      const toPos = new THREE.Vector3(...v.pos);
-      const toTarget = new THREE.Vector3(...v.target);
-      if (instant) {
-        camera.position.copy(toPos);
-        controls.target.copy(toTarget);
-        controls.update();
-        camAnim = null;
-        return;
-      }
-      camAnim = {
-        fromPos: camera.position.clone(),
-        toPos,
-        fromTarget: controls.target.clone(),
-        toTarget,
-        start: performance.now(),
-        dur: 760
-      };
-    }
-
-    // Cursor interactivity (3D light + subtle parallax + soft glow)
-    let isDragging = false;
-    let pointerIn = false;
-    const mouseNdc = new THREE.Vector2(0, 0);
-    const cursorTarget3D = new THREE.Vector3(2.5, 2.5, 4.0);
-    const raycaster = new THREE.Raycaster();
-    const cursorPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -1.8);
-
-    controls.addEventListener('start', () => {
-      isDragging = true;
-      camAnim = null;
-    });
-    controls.addEventListener('end', () => { isDragging = false; });
-
-    stageFrame.addEventListener('pointermove', (e) => {
-      const rect = stageFrame.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      pointerIn = true;
-      cursorGlowEl.style.opacity = '1';
-      cursorGlowEl.style.left = `${x}px`;
-      cursorGlowEl.style.top = `${y}px`;
-
-      mouseNdc.x = (x / rect.width) * 2 - 1;
-      mouseNdc.y = -(y / rect.height) * 2 + 1;
-
-      raycaster.setFromCamera(mouseNdc, camera);
-      const hit = new THREE.Vector3();
-      if (raycaster.ray.intersectPlane(cursorPlane, hit)) {
-        cursorTarget3D.copy(hit);
-        cursorTarget3D.y = Math.max(0.6, cursorTarget3D.y);
-      }
+    const draco = new DRACOLoader();
+    draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    loader.setDRACOLoader(draco);
+    loader.load('./ogn-f.glb', (gltf) => {
+      const model = gltf.scene;
+      model.position.set(0.525, PODIUM_Y, 0);
+      model.traverse((o) => {
+        if (o.isMesh && o.material && o.material.name && o.material.name.includes('Стекло')) {
+          o.material = o.material.clone();
+          o.material.emissive.setRGB(1.0, 0.90, 0.68);
+          o.material.emissiveIntensity = 1.65;
+        }
+      });
+      pivot.add(model);
     });
 
-    stageFrame.addEventListener('pointerleave', () => {
-      pointerIn = false;
-      cursorGlowEl.style.opacity = '0';
-      mouseNdc.set(0, 0);
-    });
-
-    // ResizeObserver for crisp canvas
-    function resizeRenderer() {
-      const w = stageFrame.clientWidth || 640;
-      const h = stageFrame.clientHeight || 560;
+    function resize() {
+      const w = wrap.clientWidth || 320;
+      const h = wrap.clientHeight || 330;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     }
-    new ResizeObserver(resizeRenderer).observe(stageFrame);
-    resizeRenderer();
+    new ResizeObserver(resize).observe(wrap);
+    resize();
 
-    // Screen projection for hotspots & dynamic height ruler
-    const tmpVec = new THREE.Vector3();
-    function updateOverlays() {
-      const w = stageFrame.clientWidth;
-      const h = stageFrame.clientHeight;
-      if (!w || !h) return;
-
-      const hsCoords = ognData[activeOgn].hotspots;
-      Object.entries(hsEls).forEach(([key, el]) => {
-        if (!el) return;
-        const p = hsCoords[key];
-        tmpVec.set(p[0], p[1], p[2]).project(camera);
-        if (tmpVec.z > 1) {
-          el.style.opacity = '0';
-          el.style.pointerEvents = 'none';
-        } else {
-          el.style.opacity = '1';
-          el.style.pointerEvents = 'auto';
-          el.style.left = `${(tmpVec.x * 0.5 + 0.5) * w}px`;
-          el.style.top = `${(-tmpVec.y * 0.5 + 0.5) * h}px`;
-        }
-      });
-
-      const dist = camera.position.distanceTo(controls.target);
-      const span = 2 * dist * Math.tan((camera.fov * Math.PI) / 360);
-      const fracs = [0.42, 0.21, 0, -0.21, -0.42];
-      const digits = span < 2.4 ? 2 : 1;
-      rulerMarks.forEach((el, idx) => {
-        const val = Math.max(0, controls.target.y - PODIUM_TOP_Y + fracs[idx] * span);
-        el.textContent = `${val.toFixed(digits).replace('.', ',')} м`;
-      });
-    }
-
-    // Main render loop
-    const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      // Smooth lamp ignition / fade
-      const targetLight = lightOn ? 1.0 : 0.0;
-      lightLevel += (targetLight - lightLevel) * 0.1;
-      lampSpot.intensity = (activeOgn === 'ognf' ? 48 : 96) * lightLevel;
-      lampFill.intensity = 3.2 * lightLevel;
-      coneUniforms.uIntensity.value = 0.22 * lightLevel;
-      coneUniforms.uTime.value = t;
-      volumetricCone.visible = lightLevel > 0.01;
-      haloMat.opacity = 0.72 * lightLevel;
-      lampHaloSprite.visible = lightLevel > 0.01;
-      poolMat.opacity = 0.32 * lightLevel;
-      groundLightPool.visible = lightLevel > 0.01;
-      applyGlassEmissive(lightLevel);
-
-      // Pulse podium LED ring subtly
-      ledRingMat.emissiveIntensity = 1.55 + Math.sin(t * 1.8) * 0.25;
-
-      // Smooth cursor light follow
-      cursorLight.position.lerp(cursorTarget3D, 0.08);
-      cursorLight.intensity = pointerIn ? 18 : 7;
-
-      // Camera fly animation or subtle idle parallax
-      if (camAnim) {
-        const p = Math.min(1, (performance.now() - camAnim.start) / camAnim.dur);
-        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
-        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
-        if (p >= 1) camAnim = null;
-      } else if (pointerIn && !isDragging) {
-        camera.position.x += (mouseNdc.x * 0.02) * (activeOgn === 'ognf' ? 0.35 : 0.8);
-      }
-
-      controls.update();
-      updateOverlays();
+      pivot.rotation.y += 0.0045;
       renderer.render(scene, camera);
     }
-
-    // Wire UI controls
-    lightBtn.addEventListener('click', () => {
-      lightOn = !lightOn;
-      lightBtn.classList.toggle('on', lightOn);
-      lightBtn.textContent = lightOn ? 'Свет: Вкл' : 'Свет: Выкл';
-    });
-
-    document.querySelectorAll('#ognViews .dock-btn').forEach((btn) => {
-      btn.addEventListener('click', () => flyCameraTo(btn.dataset.view));
-    });
-    Object.values(hsEls).forEach((hs) => {
-      hs.addEventListener('click', () => flyCameraTo(hs.dataset.view));
-    });
-    document.getElementById('ognResetBtn').addEventListener('click', () => flyCameraTo('all'));
-
-    document.querySelectorAll('[data-ogn]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeOgn = btn.dataset.ogn;
-        const cfg = ognData[activeOgn];
-        document.getElementById('ognTitle').textContent = cfg.title;
-        document.getElementById('ognDesc').textContent = cfg.desc;
-        document.getElementById('kpiH').textContent = cfg.kpiH;
-        document.getElementById('ognMount').textContent = cfg.mount;
-        document.getElementById('ognCable').textContent = cfg.cable;
-        document.getElementById('hsBaseTag').textContent = cfg.baseLabel;
-        document.getElementById('schemeImg').src = cfg.scheme;
-        document.getElementById('schemeCaption').textContent = cfg.schemeText;
-        document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
-        renderGallery(activeOgn);
-        loadPoleModel(activeOgn);
-        flyCameraTo('all');
-      });
-    });
-
-    // Init Three.js scene
-    loadPoleModel('ognf');
-    flyCameraTo('all', true);
     animate();
 
-    // Factory Photo Gallery
-    const galleryData = {
-      ognf: {
-        desc: 'Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
-        folder: 'nesilovie-flanec',
-        label: 'ОГН-Ф'
-      },
-      ognp: {
-        desc: 'Готовые несиловые прямостоечные опоры освещения (ОГН-П) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
-        folder: 'nesilovie-prjamostoi',
-        label: 'ОГН-П'
-      }
-    };
-    const galleryGrid = document.getElementById('factoryGalleryGrid');
-    const lightbox = document.getElementById('photoLightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-
-    function renderGallery(key) {
-      const g = galleryData[key];
-      document.getElementById('galleryDesc').textContent = g.desc;
-      galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
-        const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.folder}/${n}-242x242.jpg`;
-        const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.folder}/${n}.jpg`;
-        const alt = `Опора ${g.label} на заводе Иристон — фото ${n}`;
-        return `
-          <button type="button" class="factory-photo-card" data-full="${full}" data-caption="${alt}">
-            <img src="${thumb}" alt="${alt}" loading="lazy" />
-            <span class="factory-photo-badge">${g.label} · #${n}</span>
-          </button>
-        `;
-      }).join('');
-      galleryGrid.querySelectorAll('.factory-photo-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          lightboxImg.src = card.dataset.full;
-          lightboxCaption.textContent = card.dataset.caption;
-          lightbox.classList.add('open');
-        });
-      });
+    // Modal wiring
+    const modal = document.getElementById('kpModal');
+    const kpStatus = document.getElementById('kpStatus');
+    function openKp() {
+      document.getElementById('kpSummary').textContent = 'Запрос коммерческого предложения на опоры освещения ZZIR.';
+      kpStatus.style.display = 'none';
+      modal.classList.add('open');
     }
-    document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
-    renderGallery('ognf');
-
-      // Bracket & Horns Selection
-      function updateBracketSummary() {
-        document.getElementById('selectedBracketSummary').textContent = `${bracketForm} · ${bracketHorns}`;
-      }
-      document.querySelectorAll('#bracketCards .bracket-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          bracketForm = card.dataset.bform;
-          document.querySelectorAll('#bracketCards .bracket-card').forEach((c) => c.classList.toggle('selected', c === card));
-          updateBracketSummary();
-        });
-      });
-      document.querySelectorAll('#hornsTabs .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          bracketHorns = btn.dataset.horns;
-          document.querySelectorAll('#hornsTabs .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          updateBracketSummary();
-        });
-      });
-
-      // Real Tables Data from zzir.ru
-      const tablesData = {
-        ognp: {
-          headers: ['Наименование опоры', 'Высота ствола H, м', 'Подземная часть L, м', 'Толщина стенки t, мм', 'Нагрузка P, кгс'],
-          rows: [
-            ['ОГН-П-3,0/3,8-02','3,8','0,8','3','100'],
-            ['ОГН-П-4,0/4,8-02','4,8','0,8','3','100'],
-            ['ОГН-П-5,0/6,0-02','6,0','1,0','3','100'],
-            ['ОГН-П-5,0/6,25-02','6,25','1,25','4','100'],
-            ['ОГН-П-6,0/7,0-02','7,0','1,0','3','100'],
-            ['ОГН-П-6,0/7,25-02','7,25','1,25','3','100'],
-            ['ОГН-П-6,0/7,5-02','7,5','1,5','3','100'],
-            ['ОГН-П-7,0/8,5-02','8,5','1,5','3','100'],
-            ['ОГН-П-7,0/8,5-02','8,5','1,5','4','100'],
-            ['ОГН-П-8,0/9,5-02','9,5','1,5','4','120'],
-            ['ОГН-П-8,0/10,0-02','10,0','2,0','4','100'],
-            ['ОГН-П-9,0/11,0-02','11,0','2,0','3','100'],
-            ['ОГН-П-9,0/11,0-02','11,0','2,0','4','100'],
-            ['ОГН-П-9,0/12,0-02','12,0','3,0','4','100'],
-            ['ОГН-П-10,0/12,0-02','12,0','2,0','4','100'],
-            ['ОГН-П-14,0/17,0-02','17,0','3,0','4','120']
-          ]
-        },
-        ognf: {
-          headers: ['Наименование опоры', 'Высота H, м', 'Стенка t, мм', 'Фланец A, мм', 'Межцентровое расстояние B, мм', 'Толщина C, мм', 'Отв. d1, мм', 'Нагрузка P, кгс'],
-          rows: [
-            ['ОГН-Ф-3,0-02','3,0','3','190','140','10','20','100'],
-            ['ОГН-Ф-4,0-03','4,0','3','190','140','10','20','100'],
-            ['ОГН-Ф-4,5-04','4,5','3','190','140','12','20','100'],
-            ['ОГН-Ф-5,0-05','5,0','3','250','180','12','20','100'],
-            ['ОГН-Ф-6,0-06','6,0','3','250','180','16','20','100'],
-            ['ОГН-Ф-7,0-07','7,0','3','320','230','20','34','100'],
-            ['ОГН-Ф-7,0-08','7,0','4','320','230','20','34','120'],
-            ['ОГН-Ф-8,0-09','8,0','4','320','230','20','34','100'],
-            ['ОГН-Ф-9,0-10','9,0','4','400','300','20','34','100'],
-            ['ОГН-Ф-10,0-11','10,0','3','320','230','20','28','120'],
-            ['ОГН-Ф-10,0-12','10,0','4','400','300','20','34','100'],
-            ['ОГН-Ф-11,5-13','11,5','4','400','300','20','34','100'],
-            ['ОГН-Ф-12,0-14','12,0','4','400','300','20','34','120'],
-            ['ОГН-Ф-14,0-15','14,0','4','500','400','30','38','120'],
-            ['ОГН-Ф-16,0-16','16,0','3','500','400','30','38','120']
-          ]
-        }
-      };
-
-      function renderTable(key) {
-        const t = tablesData[key];
-        document.getElementById('specHead').innerHTML = `<tr>${t.headers.map((h) => `<th>${h}</th>`).join('')}</tr>`;
-        document.getElementById('specBody').innerHTML = t.rows.map((r) => `
-          <tr>${r.map((cell, i) => `<td data-label="${t.headers[i]}">${i === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join('')}</tr>
-        `).join('');
-      }
-      document.querySelectorAll('#tableTabs .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#tableTabs .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          renderTable(btn.dataset.tbl);
-        });
-      });
-      renderTable('ognp');
-
-      // OGS Tabs
-      document.querySelectorAll('[data-ogs]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const isP = btn.dataset.ogs === 'ogsp';
-          document.getElementById('ogsBadge').textContent = isP ? 'ОГС-П · Силовая прямостоечная' : 'ОГС-Ф · Силовая фланцевая';
-          document.getElementById('ogsTitle').textContent = isP ? 'Опора гранёная силовая прямостоечная (ОГС-П)' : 'Опора гранёная силовая фланцевая (ОГС-Ф)';
-          document.getElementById('ogsH').textContent = isP ? '8,0 – 14,0 м' : '6,0 – 14,0 м';
-          document.getElementById('ogsMount').textContent = isP ? 'Прямостоечный (бетонирование в грунт)' : 'Фланцевый (анкерный фундамент)';
-          document.querySelectorAll('[data-ogs]').forEach((b) => b.classList.toggle('active', b === btn));
-        });
-      });
-
-      // KP Modal
-      const modal = document.getElementById('kpModal');
-      const kpStatus = document.getElementById('kpStatus');
-      function openKp(typeText) {
-        document.getElementById('kpSummary').textContent = `Конфигурация: ${typeText} · Кронштейн: ${bracketForm} (${bracketHorns}).`;
-        kpStatus.style.display = 'none';
-        modal.classList.add('open');
-      }
-      document.getElementById('openKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
-      document.getElementById('markingKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
-      document.getElementById('openOgsKpBtn').addEventListener('click', () => openKp('Силовые опоры ОГС'));
-      document.getElementById('headerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
-      document.getElementById('footerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
-      document.getElementById('kpCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
-      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-      document.getElementById('kpSubmitBtn').addEventListener('click', () => {
-        kpStatus.textContent = `Запрос КП (${document.getElementById('kpHeight').value}, ${document.getElementById('kpQty').value} шт.) сформирован.`;
-        kpStatus.style.display = 'block';
-      });
+    document.getElementById('headerWriteBtn').addEventListener('click', openKp);
+    document.getElementById('footerWriteBtn').addEventListener('click', openKp);
+    document.getElementById('markingKpBtn').addEventListener('click', openKp);
+    document.getElementById('kpCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.getElementById('kpSubmitBtn').addEventListener('click', () => {
+      kpStatus.textContent = `Запрос КП (${document.getElementById('kpHeight').value}, ${document.getElementById('kpQty').value} шт.) сформирован.`;
+      kpStatus.style.display = 'block';
+    });
   </script>
 <script>
 (function(){
