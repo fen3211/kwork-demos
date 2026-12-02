@@ -586,18 +586,17 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #F8FBFF; }
 
-    .marking-banner {
+    .factory-marking-band {
       width: 100%;
       position: relative;
-      background: linear-gradient(90deg, #0F3D70 0%, #165090 50%, #0A2C52 100%);
-      color: #FFFFFF;
-      padding: 22px 24px;
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-      font-weight: 700;
-      text-align: center;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(95deg, rgba(7, 26, 52, 0.92) 0%, rgba(10, 38, 74, 0.74) 44%, rgba(10, 38, 74, 0.14) 78%, rgba(10, 38, 74, 0.05) 100%),
+        url('https://zzir.ru/catalog/view/theme/default/image/prodmarker.jpg') center 42% / cover no-repeat;
     }
-    .marking-banner::before {
+    .factory-marking-band::before {
       content: '';
       position: absolute;
       left: 0;
@@ -606,6 +605,22 @@
       height: 3px;
       background: repeating-linear-gradient(90deg, #FF612E 0 46px, transparent 46px 78px);
       opacity: 0.9;
+    }
+    .factory-marking-content {
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .factory-marking-band h2 {
+      color: #FFFFFF;
+    }
+    .factory-marking-band p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+      line-height: 1.55;
+      margin: 0;
     }
 
     /* Power Poles Unified Light Block */
@@ -746,6 +761,12 @@
     @media (max-width: 640px) {
       .page-wrap { padding: 0; }
       .band-inner { padding: 28px 14px; }
+      .factory-marking-band {
+        min-height: 290px;
+        background:
+          linear-gradient(180deg, rgba(7, 26, 52, 0.88) 0%, rgba(10, 38, 74, 0.72) 65%, rgba(10, 38, 74, 0.45) 100%),
+          url('https://zzir.ru/catalog/view/theme/default/image/prodmarker.jpg') center 42% / cover no-repeat;
+      }
       .factory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .kpi-box { padding: 0 8px; }
       .kpi-val { font-size: 1rem; }
@@ -1192,10 +1213,12 @@ footer .f_phone .f_text{margin-left:46px}
       </div>
     </section>
 
-    <section class="band band-white">
-      <div class="band-inner" style="padding-top: 12px; padding-bottom: 12px;">
-        <div class="prodmarker p10 p-md-6 p-sm4 p-xs3" style="border-radius: 12px; overflow: hidden;">
-          <div class="title">Перед отправкой заказчику <strong>продукция маркируется!</strong></div>
+    <section class="factory-marking-band">
+      <div class="band-inner" style="width:100%;">
+        <div class="factory-marking-content">
+          <h2>Перед отправкой заказчику продукция маркируется</h2>
+          <p>Каждая опора проходит контроль ОТК на заводе в Златоусте, получает заводской паспорт, маркировку по ГОСТ и упаковывается под отгрузку.</p>
+          <button type="button" class="btn-orange" id="markingKpBtn">Запросить КП</button>
         </div>
       </div>
     </section>
@@ -2114,6 +2137,7 @@ footer .f_phone .f_text{margin-left:46px}
         modal.classList.add('open');
       }
       document.getElementById('openKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
+      document.getElementById('markingKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
       document.getElementById('openOgsKpBtn').addEventListener('click', () => openKp('Силовые опоры ОГС'));
       document.getElementById('headerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
       document.getElementById('footerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
