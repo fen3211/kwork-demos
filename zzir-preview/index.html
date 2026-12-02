@@ -35,32 +35,42 @@
     .page-wrap h1, .page-wrap h2, .page-wrap h3, .page-wrap p { margin: 0; }
 
     html, body {
-      background: var(--bg-page);
+      background: #FFFFFF;
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       max-width: 100%;
     }
-    .page-wrap { font-family: var(--font-body); font-size: 16px; }
+    .page-wrap {
+      font-family: var(--font-body);
+      font-size: 16px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
     body { font-size: 14px; }
     .zzir-bc-wrap { padding-top: 18px; }
     .zzir-bc-wrap .breadcrumb { margin-bottom: 0; background: transparent; padding-left: 0; }
 
-    .page-wrap {
+    /* Full-bleed architectural bands instead of nested bordered cards */
+    .band {
+      width: 100%;
+      position: relative;
+    }
+    .band-white {
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'%3E%3Cpolygon points='0,0 260,0 120,400 0,400' fill='%23104781' fill-opacity='0.025'/%3E%3Cpolygon points='460,0 640,0 640,280' fill='%23104781' fill-opacity='0.03'/%3E%3C/svg%3E");
+      background-size: 640px 400px;
+    }
+    .band-steel {
+      background: linear-gradient(180deg, #F0F5FA 0%, #E7EFF8 100%);
+      border-top: 1px solid #D9E4F0;
+      border-bottom: 1px solid #D9E4F0;
+    }
+    .band-inner {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 28px 24px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
-
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 30px;
-      box-shadow: 0 10px 30px rgba(16, 71, 129, 0.05);
+      padding: 48px 24px;
     }
 
     .head-row {
@@ -68,37 +78,34 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
-    }
-
-    .tag-pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: #EAF1F9;
-      color: var(--blue);
-      font-family: var(--font-display);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
     }
 
     h1, h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--ink);
       line-height: 1.18;
+      position: relative;
+      padding-top: 14px;
+    }
+    h1::before, h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 38px;
+      height: 3px;
+      background: var(--orange);
+      border-radius: 2px;
     }
 
     .seg-tabs {
       display: inline-flex;
-      background: #EAF0F7;
-      border: 1px solid var(--border);
+      background: #E8EFF7;
       padding: 4px;
       border-radius: 8px;
       gap: 4px;
@@ -126,22 +133,50 @@
 
     .main-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 26px;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 34px;
       align-items: stretch;
     }
 
-    /* ========== BLUE STUDIO 3D STAGE (NO GRID CELLS!) ========== */
+    /* ========== ATMOSPHERIC BLUE STUDIO 3D STAGE (NO GRID CELLS!) ========== */
     .stage-frame {
       position: relative;
-      border-radius: 12px;
-      border: 1px solid #0C3563;
-      background: radial-gradient(circle at 50% 34%, #1E61A8 0%, #104781 54%, #071F3B 100%);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #061830 0%, #0D315E 48%, #18518F 76%, #0B2547 100%);
+      box-shadow: 0 22px 48px rgba(8, 30, 62, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       min-height: 560px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+    }
+
+    .stage-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .stage-backdrop svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .stage-ground-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 58px;
+      width: 340px;
+      height: 90px;
+      transform: translateX(-42%);
+      background: radial-gradient(ellipse at center, rgba(255, 232, 168, 0.36) 0%, rgba(255, 220, 140, 0.12) 48%, rgba(255, 220, 140, 0) 76%);
+      filter: blur(8px);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .stage-ground-glow.off {
+      opacity: 0;
     }
 
     .height-ruler {
@@ -248,20 +283,23 @@
       box-shadow: 0 3px 12px rgba(7, 31, 59, 0.35);
     }
 
-    /* Bottom Floating Dock */
+    /* Bottom Floating Glass Dock */
     .stage-dock {
       position: relative;
       z-index: 4;
-      margin: 12px;
+      margin: 14px;
       padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(7, 25, 50, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      box-shadow: 0 8px 24px rgba(7, 31, 59, 0.28);
+      box-shadow: 0 10px 28px rgba(4, 15, 32, 0.36);
     }
 
     .dock-pills {
@@ -271,11 +309,11 @@
     }
 
     .dock-btn {
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #F4F8FD;
-      color: var(--blue-deep);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.92);
       font-family: var(--font-display);
       font-size: 0.82rem;
       font-weight: 700;
@@ -283,20 +321,23 @@
       transition: all 0.15s ease;
     }
 
-    .dock-btn:hover { border-color: var(--blue); }
+    .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
 
     .dock-btn.active {
-      background: var(--blue);
-      color: #FFFFFF;
-      border-color: var(--blue);
+      background: #FFFFFF;
+      color: var(--blue-deep);
+      border-color: #FFFFFF;
     }
 
     .light-toggle-btn {
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 6px;
-      border: 1px solid #F5B79E;
-      background: #FFF4EF;
-      color: #B93A10;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
       font-family: var(--font-display);
       font-size: 0.82rem;
       font-weight: 700;
@@ -309,38 +350,41 @@
       color: #FFFFFF;
     }
 
-    /* Right Engineering Panel */
+    /* Right Engineering Panel — Clean Open Typography (No Nested Borders) */
     .info-panel {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
+      padding: 4px 0;
     }
 
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      border-top: 1px solid #DCE6F2;
+      border-bottom: 1px solid #DCE6F2;
+      padding: 14px 0;
     }
 
     .kpi-box {
-      background: #F4F8FD;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 10px;
+      padding: 0 14px;
+      border-right: 1px solid #DCE6F2;
     }
+    .kpi-box:first-child { padding-left: 0; }
+    .kpi-box:last-child { border-right: none; padding-right: 0; }
 
     .kpi-val {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.04rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--blue);
     }
 
     .kpi-lbl {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--muted);
       margin-top: 3px;
     }
@@ -352,27 +396,24 @@
     }
 
     .spec-card {
-      background: #F9FBFE;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
+      padding: 4px 0;
     }
 
     .spec-card h3 {
       font-family: var(--font-display);
-      font-size: 1.02rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--blue-deep);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .spec-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid #E5EDF6;
-      font-size: 0.9rem;
+      padding: 10px 0;
+      border-bottom: 1px solid #E4ECF5;
+      font-size: 0.92rem;
     }
 
     .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
@@ -380,14 +421,10 @@
     .spec-row strong { color: var(--ink); text-align: right; }
 
     .node-callout {
-      background: #FFF7F4;
-      border: 1px solid #FAD5C8;
-      border-left: 4px solid var(--orange);
-      border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      color: var(--ink);
+      font-size: 0.86rem;
+      color: var(--muted);
       line-height: 1.45;
+      padding-top: 2px;
     }
 
     .actions-row {
@@ -491,15 +528,12 @@
     .schemes-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
+      gap: 32px;
+      align-items: center;
     }
 
     .scheme-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      background: #FFFFFF;
+      padding: 8px 0;
       text-align: center;
     }
 
@@ -507,42 +541,42 @@
       max-width: 100%;
       max-height: 300px;
       object-fit: contain;
+      border-radius: 8px;
     }
 
     .marking-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
     }
 
     .marking-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: #F4F8FD;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-size: 0.94rem;
+      gap: 14px;
+      border-bottom: 1px solid #E4ECF5;
+      padding: 14px 0;
+      font-size: 0.95rem;
     }
+    .marking-item:last-child { border-bottom: none; }
 
     .marking-code {
-      min-width: 58px;
+      min-width: 56px;
       text-align: center;
-      padding: 4px 8px;
+      padding: 5px 10px;
       background: var(--blue);
       color: #FFFFFF;
       border-radius: 4px;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
     }
 
     /* ========== TABLES ========== */
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: #FFFFFF;
+      border-top: 2px solid var(--blue);
+      border-bottom: 1px solid var(--border);
       margin-top: 18px;
     }
 
@@ -552,12 +586,12 @@
     }
 
     th {
-      background: #EAF1F9;
+      background: #F4F8FD;
       color: var(--blue-deep);
       font-family: var(--font-display);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 12px 14px;
+      padding: 13px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
     }
@@ -572,23 +606,33 @@
     tr:hover td { background: #F8FBFF; }
 
     .marking-banner {
-      background: linear-gradient(90deg, #104781 0%, #1C5A9E 100%);
+      width: 100%;
+      position: relative;
+      background: linear-gradient(90deg, #0F3D70 0%, #165090 50%, #0A2C52 100%);
       color: #FFFFFF;
-      border-radius: 10px;
-      padding: 18px 24px;
+      padding: 22px 24px;
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 700;
       text-align: center;
+    }
+    .marking-banner::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #FF612E 0 46px, transparent 46px 78px);
+      opacity: 0.9;
     }
 
     /* Power Poles Unified Light Block */
     .power-stage {
       border-radius: 12px;
-      border: 1px dashed #92ACC8;
-      background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #EAF2FA 100%);
-      min-height: 300px;
-      padding: 28px;
+      background: linear-gradient(135deg, #F4F8FD 0%, #E9F1FA 100%);
+      min-height: 290px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -719,9 +763,11 @@
     }
 
     @media (max-width: 640px) {
-      .page-wrap { padding: 14px 12px 36px; gap: 20px; }
-      .section-card { padding: 18px 14px; }
+      .page-wrap { padding: 0; }
+      .band-inner { padding: 28px 14px; }
       .factory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-box { padding: 0 8px; }
+      .kpi-val { font-size: 1rem; }
       .seg-tabs { width: 100%; }
       .seg-btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.84rem; }
       .stage-frame { min-height: auto; }
@@ -963,21 +1009,45 @@ footer .f_phone .f_text{margin-left:46px}
   <main class="page-wrap">
 
     <!-- ========== 1. 3D КОНФИГУРАТОР НЕСИЛОВЫХ ОПОР ========== -->
-    <section class="section-card">
-      <div class="head-row">
-        <div>
-          <span class="tag-pill">Опоры стационарного электрического освещения</span>
-          <h1>Несиловые опоры освещения (ОГН)</h1>
+    <section class="band band-white">
+      <div class="band-inner" style="padding-top: 26px;">
+        <div class="head-row">
+          <div>
+            <h1>Несиловые опоры освещения (ОГН)</h1>
+          </div>
+          <div class="seg-tabs" role="tablist">
+            <button type="button" class="seg-btn active" data-ogn="ognf">ОГН-Ф (фланцевая)</button>
+            <button type="button" class="seg-btn" data-ogn="ognp">ОГН-П (прямостоечная)</button>
+          </div>
         </div>
-        <div class="seg-tabs" role="tablist">
-          <button type="button" class="seg-btn active" data-ogn="ognf">ОГН-Ф (фланцевая)</button>
-          <button type="button" class="seg-btn" data-ogn="ognp">ОГН-П (прямостоечная)</button>
-        </div>
-      </div>
 
-      <div class="main-grid">
-        <div class="stage-frame">
-          <div class="height-ruler" aria-hidden="true">
+        <div class="main-grid">
+          <div class="stage-frame">
+            <div class="stage-backdrop" aria-hidden="true">
+              <svg viewBox="0 0 800 560" preserveAspectRatio="none">
+                <defs>
+                  <radialGradient id="stageHorizon" cx="50%" cy="68%" r="60%">
+                    <stop offset="0%" stop-color="#2773C2" stop-opacity="0.48" />
+                    <stop offset="55%" stop-color="#12457D" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#061830" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="stageFloor" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0E3463" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#051327" stop-opacity="0.96" />
+                  </linearGradient>
+                </defs>
+                <!-- Фирменные геометрические грани Иристон на фоне -->
+                <polygon points="0,0 260,0 90,420 0,420" fill="#FFFFFF" fill-opacity="0.03" />
+                <polygon points="560,0 800,0 800,320 650,210" fill="#FFFFFF" fill-opacity="0.035" />
+                <ellipse cx="400" cy="390" rx="460" ry="210" fill="url(#stageHorizon)" />
+                <!-- Студийный подиум / горизонт -->
+                <path d="M 0 432 Q 400 416 800 432 L 800 560 L 0 560 Z" fill="url(#stageFloor)" />
+                <path d="M 0 432 Q 400 416 800 432" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2" />
+              </svg>
+              <div class="stage-ground-glow" id="stageGroundGlow"></div>
+            </div>
+
+            <div class="height-ruler" aria-hidden="true">
             <span class="ruler-mark">4,0 м</span>
             <span class="ruler-mark">3,0 м</span>
             <span class="ruler-mark">2,0 м</span>
@@ -1100,119 +1170,120 @@ footer .f_phone .f_text{margin-left:46px}
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- ========== 1.5 ФОТОГРАФИИ ОПОР С ЗАВОДА ========== -->
-    <section class="section-card" id="factoryGallerySection">
-      <div class="head-row">
-        <div>
-          <span class="tag-pill">Завод Иристон · Реальные фото</span>
-          <h2>Фотографии опор с производства</h2>
+    <section class="band band-steel" id="factoryGallerySection">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Фотографии опор с производства</h2>
+          </div>
         </div>
-        <div class="seg-tabs" id="galleryTabs">
-          <button type="button" class="seg-btn active" data-gallery="ognf">ОГН-Ф (фланцевые)</button>
-          <button type="button" class="seg-btn" data-gallery="ognp">ОГН-П (прямостоечные)</button>
-        </div>
+        <p class="desc-text" id="galleryDesc">
+          Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.
+        </p>
+        <div class="factory-gallery" id="factoryGalleryGrid"></div>
       </div>
-      <p class="desc-text" id="galleryDesc">
-        Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.
-      </p>
-      <div class="factory-gallery" id="factoryGalleryGrid"></div>
     </section>
 
     <!-- ========== 2. ВЫБОР КРОНШТЕЙНОВ (С РЕАЛЬНЫМИ ФОТО) ========== -->
-    <section class="section-card">
-      <div class="head-row">
-        <div>
-          <span class="tag-pill">Комплектация опоры</span>
-          <h2>Виды и выбор кронштейнов</h2>
+    <section class="band band-white">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Виды и выбор кронштейнов</h2>
+          </div>
         </div>
-      </div>
-      <p class="desc-text">
-        Кронштейны предназначены для монтажа осветительных приборов и позволяют скорректировать направление светового потока без изменений конструкции ствола. Выберите форму и количество рожков для включения в КП:
-      </p>
+        <p class="desc-text">
+          Кронштейны предназначены для монтажа осветительных приборов и позволяют скорректировать направление светового потока без изменений конструкции ствола. Выберите форму и количество рожков для включения в КП:
+        </p>
 
-      <div class="cards-3" id="bracketCards">
-        <article class="bracket-card selected" data-bform="Г-образный">
-          <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-g.jpg" alt="Г-образные кронштейны" />
-          <div class="bracket-body">
-            <h3>Г-образные кронштейны</h3>
-            <p>Могут иметь плавный изгиб (радиусные) и ломаный контур (угловые). Стандартное отклонение от плоскости 15 градусов, допустимы и другие углы.</p>
-          </div>
-        </article>
+        <div class="cards-3" id="bracketCards">
+          <article class="bracket-card selected" data-bform="Г-образный">
+            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-g.jpg" alt="Г-образные кронштейны" />
+            <div class="bracket-body">
+              <h3>Г-образные кронштейны</h3>
+              <p>Могут иметь плавный изгиб (радиусные) и ломаный контур (угловые). Стандартное отклонение от плоскости 15 градусов, допустимы и другие углы.</p>
+            </div>
+          </article>
 
-        <article class="bracket-card" data-bform="Т-образный">
-          <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-t.jpg" alt="Т-образные кронштейны" />
-          <div class="bracket-body">
-            <h3>Т-образные кронштейны</h3>
-            <p>Имеют более широкий радиус освещения. Предпочтительны для установки на разделительных полосах дорог и автомагистралей.</p>
-          </div>
-        </article>
+          <article class="bracket-card" data-bform="Т-образный">
+            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-t.jpg" alt="Т-образные кронштейны" />
+            <div class="bracket-body">
+              <h3>Т-образные кронштейны</h3>
+              <p>Имеют более широкий радиус освещения. Предпочтительны для установки на разделительных полосах дорог и автомагистралей.</p>
+            </div>
+          </article>
 
-        <article class="bracket-card" data-bform="Декоративный">
-          <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-decor.jpg" alt="Декоративные кронштейны" />
-          <div class="bracket-body">
-            <h3>Декоративные кронштейны</h3>
-            <p>Эстетичный внешний вид. Преимущественно устанавливаются на опоры в парках, скверах и на городских набережных.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="horns-bar">
-        <div>
-          <strong style="font-family: var(--font-display); font-size: 1rem;">Количество установочных мест:</strong>
+          <article class="bracket-card" data-bform="Декоративный">
+            <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-decor.jpg" alt="Декоративные кронштейны" />
+            <div class="bracket-body">
+              <h3>Декоративные кронштейны</h3>
+              <p>Эстетичный внешний вид. Преимущественно устанавливаются на опоры в парках, скверах и на городских набережных.</p>
+            </div>
+          </article>
         </div>
-        <div class="seg-tabs" id="hornsTabs">
-          <button type="button" class="seg-btn active" data-horns="Одинарный">Одинарные</button>
-          <button type="button" class="seg-btn" data-horns="Двухрожковый">Двухрожковые</button>
-          <button type="button" class="seg-btn" data-horns="Трёхрожковый">Трёхрожковые</button>
-          <button type="button" class="seg-btn" data-horns="Четырёхрожковый">Четырёхрожковые</button>
+
+        <div class="horns-bar">
+          <div>
+            <strong style="font-family: var(--font-display); font-size: 1rem;">Количество установочных мест:</strong>
+          </div>
+          <div class="seg-tabs" id="hornsTabs">
+            <button type="button" class="seg-btn active" data-horns="Одинарный">Одинарные</button>
+            <button type="button" class="seg-btn" data-horns="Двухрожковый">Двухрожковые</button>
+            <button type="button" class="seg-btn" data-horns="Трёхрожковый">Трёхрожковые</button>
+            <button type="button" class="seg-btn" data-horns="Четырёхрожковый">Четырёхрожковые</button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========== 3. ЧЕРТЕЖИ И УСЛОВНЫЕ ОБОЗНАЧЕНИЯ ========== -->
-    <section class="section-card">
-      <div class="head-row">
-        <div>
-          <span class="tag-pill">Документация и маркировка</span>
-          <h2>Схемы опор и условные обозначения</h2>
-        </div>
-      </div>
-
-      <div class="schemes-grid">
-        <div class="scheme-box">
-          <img id="schemeImg" src="https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg" alt="Схема опоры ОГН-Ф" />
-          <p style="margin-top:10px; font-weight:700; color:var(--blue);" id="schemeCaption">Схема исполнения: ОГН-Ф (фланцевая)</p>
+    <section class="band band-steel">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Схемы опор и условные обозначения</h2>
+          </div>
         </div>
 
-        <div class="marking-list">
-          <div class="marking-item"><span class="marking-code">О</span><span>Обозначение изделия (О — опора)</span></div>
-          <div class="marking-item"><span class="marking-code">Г</span><span>Форма сечения ствола (Г — гранёная)</span></div>
-          <div class="marking-item"><span class="marking-code">Н / С</span><span>Тип опоры (Н — несиловая, С — силовая)</span></div>
-          <div class="marking-item"><span class="marking-code">Ф / П</span><span>Способ установки (Ф — фланцевая, П — прямостоечная)</span></div>
+        <div class="schemes-grid">
+          <div class="scheme-box">
+            <img id="schemeImg" src="https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg" alt="Схема опоры ОГН-Ф" />
+            <p style="margin-top:12px; font-weight:700; color:var(--blue);" id="schemeCaption">Схема исполнения: ОГН-Ф (фланцевая)</p>
+          </div>
+
+          <div class="marking-list">
+            <div class="marking-item"><span class="marking-code">О</span><span>Обозначение изделия (О — опора)</span></div>
+            <div class="marking-item"><span class="marking-code">Г</span><span>Форма сечения ствола (Г — гранёная)</span></div>
+            <div class="marking-item"><span class="marking-code">Н / С</span><span>Тип опоры (Н — несиловая, С — силовая)</span></div>
+            <div class="marking-item"><span class="marking-code">Ф / П</span><span>Способ установки (Ф — фланцевая, П — прямостоечная)</span></div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========== 4. ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ И ТИПОРАЗМЕРЫ ========== -->
-    <section class="section-card">
-      <div class="head-row">
-        <div>
-          <span class="tag-pill">Номенклатура серии ОГН</span>
-          <h2>Типоразмеры несиловых опор</h2>
+    <section class="band band-white">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Типоразмеры несиловых опор</h2>
+          </div>
+          <div class="seg-tabs" id="tableTabs">
+            <button type="button" class="seg-btn active" data-tbl="ognp">ОГН-П (прямостоечные)</button>
+            <button type="button" class="seg-btn" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
+          </div>
         </div>
-        <div class="seg-tabs" id="tableTabs">
-          <button type="button" class="seg-btn active" data-tbl="ognp">ОГН-П (прямостоечные)</button>
-          <button type="button" class="seg-btn" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
-        </div>
-      </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead id="specHead"></thead>
-          <tbody id="specBody"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead id="specHead"></thead>
+            <tbody id="specBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -1220,39 +1291,40 @@ footer .f_phone .f_text{margin-left:46px}
       Перед отправкой заказчику продукция маркируется!
     </div>
 
-    <!-- ========== 5. СИЛОВЫЕ ОПОРЫ (ЕДИНЫЙ СВЕТЛЫЙ БЛОК БЕЗ ТЁМНЫХ ВСТАВОК) ========== -->
-    <section class="section-card">
-      <div class="head-row">
-        <div>
-          <span class="tag-pill">Единый светлый блок · Без тёмных вставок</span>
-          <h2>Силовые опоры освещения (ОГС)</h2>
-        </div>
-        <div class="seg-tabs">
-          <button type="button" class="seg-btn active" data-ogs="ogsf">ОГС-Ф (фланцевая)</button>
-          <button type="button" class="seg-btn" data-ogs="ogsp">ОГС-П (прямостоечная)</button>
-        </div>
-      </div>
-
-      <div class="main-grid">
-        <div class="power-stage">
-          <span class="tag-pill" id="ogsBadge">ОГС-Ф · Силовая фланцевая</span>
-          <h3 style="font-family:var(--font-display); font-size:1.25rem;">3D-модель силовой опоры в подготовке</h3>
-          <p class="desc-text" style="max-width:380px;">
-            Ошибочные 3D-вставки и тёмная страница убраны. Блок переработан в едином светлом стиле и готов к подключению моделей серии ОГС.
-          </p>
-        </div>
-
-        <div class="info-panel">
-          <p class="desc-text" id="ogsDesc">
-            Усиленные опоры с повышенной прочностью для дорог общего пользования, транспортных развязок, автомагистралей, подвеса кабелей СИП и рекламных конструкций.
-          </p>
-          <div class="spec-card">
-            <h3 id="ogsTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
-            <div class="spec-row"><span>Высота ствола</span><strong id="ogsH">6,0 – 14,0 м</strong></div>
-            <div class="spec-row"><span>Способ установки</span><strong id="ogsMount">Фланцевый (анкерный фундамент)</strong></div>
-            <div class="spec-row"><span>Допустимая нагрузка</span><strong>до 1 500 кгс</strong></div>
+    <!-- ========== 5. СИЛОВЫЕ ОПОРЫ ========== -->
+    <section class="band band-white">
+      <div class="band-inner">
+        <div class="head-row">
+          <div>
+            <h2>Силовые опоры освещения (ОГС)</h2>
           </div>
-          <button type="button" class="btn-orange" id="openOgsKpBtn">Запросить КП</button>
+          <div class="seg-tabs">
+            <button type="button" class="seg-btn active" data-ogs="ogsf">ОГС-Ф (фланцевая)</button>
+            <button type="button" class="seg-btn" data-ogs="ogsp">ОГС-П (прямостоечная)</button>
+          </div>
+        </div>
+
+        <div class="main-grid">
+          <div class="power-stage">
+            <strong id="ogsBadge" style="font-family:var(--font-display); font-size:0.86rem; color:var(--blue); text-transform:uppercase; letter-spacing:0.04em;">ОГС-Ф · Силовая фланцевая</strong>
+            <h3 style="font-family:var(--font-display); font-size:1.25rem;">3D-модель силовой опоры в подготовке</h3>
+            <p class="desc-text" style="max-width:380px;">
+              Блок оформлен в едином светлом стиле и готов к подключению 3D-моделей серии ОГС.
+            </p>
+          </div>
+
+          <div class="info-panel">
+            <p class="desc-text" id="ogsDesc">
+              Усиленные опоры с повышенной прочностью для дорог общего пользования, транспортных развязок, автомагистралей, подвеса кабелей СИП и рекламных конструкций.
+            </p>
+            <div class="spec-card">
+              <h3 id="ogsTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
+              <div class="spec-row"><span>Высота ствола</span><strong id="ogsH">6,0 – 14,0 м</strong></div>
+              <div class="spec-row"><span>Способ установки</span><strong id="ogsMount">Фланцевый (анкерный фундамент)</strong></div>
+              <div class="spec-row"><span>Допустимая нагрузка</span><strong>до 1 500 кгс</strong></div>
+            </div>
+            <button type="button" class="btn-orange" id="openOgsKpBtn">Запросить КП</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1462,6 +1534,8 @@ footer .f_phone .f_text{margin-left:46px}
       lightBtn.addEventListener('click', () => {
         lightOn = !lightOn;
         lampFx.classList.toggle('off', !lightOn);
+        const groundGlow = document.getElementById('stageGroundGlow');
+        if (groundGlow) groundGlow.classList.toggle('off', !lightOn);
         lightBtn.classList.toggle('on', lightOn);
         lightBtn.textContent = lightOn ? 'Свет: Вкл' : 'Свет: Выкл';
         applyLampEmissive();
@@ -1520,7 +1594,6 @@ footer .f_phone .f_text{margin-left:46px}
       function renderGallery(key) {
         const g = galleryData[key];
         document.getElementById('galleryDesc').textContent = g.desc;
-        document.querySelectorAll('#galleryTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.gallery === key));
         galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
           const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.folder}/${n}-242x242.jpg`;
           const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.folder}/${n}.jpg`;
@@ -1540,9 +1613,6 @@ footer .f_phone .f_text{margin-left:46px}
           });
         });
       }
-      document.querySelectorAll('#galleryTabs .seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => renderGallery(btn.dataset.gallery));
-      });
       document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
