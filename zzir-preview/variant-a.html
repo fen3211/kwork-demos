@@ -1361,6 +1361,7 @@ footer .f_phone .f_text{margin-left:46px}
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     const stageFrame = document.getElementById('stageFrame');
@@ -1385,7 +1386,7 @@ footer .f_phone .f_text{margin-left:46px}
         coneRadius: 2.3,
         coneHeight: 3.95,
         podiumScale: 1.0,
-        fogDensity: 0.022,
+        fogDensity: 0.036,
         minDist: 1.35,
         maxDist: 18,
         scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg',
@@ -1415,7 +1416,7 @@ footer .f_phone .f_text{margin-left:46px}
         coneRadius: 5.2,
         coneHeight: 11.9,
         podiumScale: 1.65,
-        fogDensity: 0.0085,
+        fogDensity: 0.014,
         minDist: 2.0,
         maxDist: 38,
         scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-p.jpg',
@@ -1455,7 +1456,8 @@ footer .f_phone .f_text{margin-left:46px}
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x071d3a, 0.022);
+    scene.background = new THREE.Color(0x0a2242);
+    scene.fog = new THREE.FogExp2(0x0a2242, 0.036);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -1471,14 +1473,14 @@ footer .f_phone .f_text{margin-left:46px}
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.9;
 
-    // 3D Sky Dome (rotates in real 3D with camera)
+    // 3D Sky Dome (seamless studio gradient without harsh horizon)
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
-        uTop: { value: new THREE.Color(0x041226) },
-        uMid: { value: new THREE.Color(0x134782) },
-        uBot: { value: new THREE.Color(0x061933) }
+        uTop: { value: new THREE.Color(0x071b36) },
+        uMid: { value: new THREE.Color(0x0a2242) },
+        uBot: { value: new THREE.Color(0x0a2242) }
       },
       vertexShader: `
         varying vec3 vWorldPos;
@@ -1495,8 +1497,8 @@ footer .f_phone .f_text{margin-left:46px}
         uniform vec3 uBot;
         void main() {
           float h = normalize(vWorldPos).y;
-          vec3 col = mix(uBot, uMid, smoothstep(-0.18, 0.18, h));
-          col = mix(col, uTop, smoothstep(0.18, 0.72, h));
+          vec3 col = mix(uBot, uMid, smoothstep(-0.3, 0.15, h));
+          col = mix(col, uTop, smoothstep(0.15, 0.85, h));
           gl_FragColor = vec4(col, 1.0);
         }
       `
@@ -1530,13 +1532,28 @@ footer .f_phone .f_text{margin-left:46px}
     cursorLight.position.set(2.5, 2.5, 4.0);
     scene.add(cursorLight);
 
-    // Semi-gloss 3D Studio Floor
+    // Seamless radial studio floor (fades smoothly into background, no horizon line)
+    function makeRadialAlphaTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(128, 128, 12, 128, 128, 126);
+      g.addColorStop(0.0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.5, 'rgba(200, 200, 200, 0.65)');
+      g.addColorStop(0.85, 'rgba(70, 70, 70, 0.15)');
+      g.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x081e3b,
-      roughness: 0.28,
-      metalness: 0.42
+      color: 0x0b264a,
+      roughness: 0.26,
+      metalness: 0.42,
+      transparent: true,
+      alphaMap: makeRadialAlphaTexture()
     });
-    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), floorMat);
+    const floorMesh = new THREE.Mesh(new THREE.CircleGeometry(24, 64), floorMat);
     floorMesh.rotation.x = -Math.PI / 2;
     floorMesh.receiveShadow = true;
     scene.add(floorMesh);
@@ -1664,8 +1681,11 @@ footer .f_phone .f_text{margin-left:46px}
     const lightParticles = new THREE.Points(pGeo, particleMat);
     scene.add(lightParticles);
 
-    // Model loading & cache
+    // Model loading & cache (with Draco support)
     const loader = new GLTFLoader();
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    loader.setDRACOLoader(dracoLoader);
     const modelCache = {};
     const poleHolder = new THREE.Group();
     scene.add(poleHolder);
@@ -1720,10 +1740,17 @@ footer .f_phone .f_text{margin-left:46px}
       if (modelCache[key]) {
         setupModel(modelCache[key]);
       } else {
-        loader.load(d.src, (gltf) => {
-          modelCache[key] = gltf.scene;
-          if (activeOgn === key) setupModel(gltf.scene);
-        });
+        loader.load(
+          d.src,
+          (gltf) => {
+            modelCache[key] = gltf.scene;
+            if (activeOgn === key) setupModel(gltf.scene);
+          },
+          undefined,
+          (err) => {
+            console.error('GLTF load error:', err);
+          }
+        );
       }
     }
 
