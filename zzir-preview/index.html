@@ -1645,42 +1645,6 @@ footer .f_phone .f_text{margin-left:46px}
     const volumetricCone = new THREE.Mesh(baseConeGeo, coneMat);
     scene.add(volumetricCone);
 
-    // Floating dust particles inside light beam
-    const PARTICLE_COUNT = 90;
-    const pPositions = new Float32Array(PARTICLE_COUNT * 3);
-    const pSeeds = new Float32Array(PARTICLE_COUNT * 3);
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      pSeeds[i * 3] = Math.random();      // normalized height 0..1
-      pSeeds[i * 3 + 1] = Math.random() * Math.PI * 2; // angle
-      pSeeds[i * 3 + 2] = 0.2 + Math.random() * 0.7;   // radial factor
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-
-    function makeSoftDotTexture() {
-      const c = document.createElement('canvas');
-      c.width = 32; c.height = 32;
-      const ctx = c.getContext('2d');
-      const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      g.addColorStop(0, 'rgba(255, 248, 225, 1)');
-      g.addColorStop(0.4, 'rgba(255, 232, 175, 0.5)');
-      g.addColorStop(1, 'rgba(255, 232, 175, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 32, 32);
-      return new THREE.CanvasTexture(c);
-    }
-
-    const particleMat = new THREE.PointsMaterial({
-      size: 0.14,
-      map: makeSoftDotTexture(),
-      transparent: true,
-      opacity: 0.65,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-    const lightParticles = new THREE.Points(pGeo, particleMat);
-    scene.add(lightParticles);
-
     // Model loading & cache (with Draco support)
     const loader = new GLTFLoader();
     const dracoLoader = new DRACOLoader();
@@ -1716,7 +1680,6 @@ footer .f_phone .f_text{margin-left:46px}
 
       volumetricCone.position.set(d.lampPos[0], d.lampPos[1] - 0.02, d.lampPos[2]);
       volumetricCone.scale.set(d.coneRadius, d.coneHeight, d.coneRadius);
-      particleMat.size = key === 'ognf' ? 0.12 : 0.24;
 
       const setupModel = (gltfScene) => {
         const clone = gltfScene.clone(true);
@@ -1881,28 +1844,10 @@ footer .f_phone .f_text{margin-left:46px}
       coneUniforms.uIntensity.value = 0.42 * lightLevel;
       coneUniforms.uTime.value = t;
       volumetricCone.visible = lightLevel > 0.01;
-      particleMat.opacity = 0.65 * lightLevel;
-      lightParticles.visible = lightLevel > 0.01;
       applyGlassEmissive(lightLevel);
 
       // Pulse podium LED ring subtly
       ledRingMat.emissiveIntensity = 1.55 + Math.sin(t * 1.8) * 0.25;
-
-      // Update particles inside light cone
-      const d = ognData[activeOgn];
-      const posAttr = pGeo.attributes.position;
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
-        const hNorm = (pSeeds[i * 3] + t * 0.035) % 1.0;
-        const ang = pSeeds[i * 3 + 1] + t * 0.18 * (i % 2 === 0 ? 1 : -1);
-        const r = d.coneRadius * hNorm * pSeeds[i * 3 + 2] * 0.82;
-        posAttr.setXYZ(
-          i,
-          d.lampPos[0] + Math.cos(ang) * r,
-          d.lampPos[1] - hNorm * d.coneHeight,
-          d.lampPos[2] + Math.sin(ang) * r
-        );
-      }
-      posAttr.needsUpdate = true;
 
       // Smooth cursor light follow
       cursorLight.position.lerp(cursorTarget3D, 0.08);
