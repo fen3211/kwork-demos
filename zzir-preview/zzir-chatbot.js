@@ -420,7 +420,7 @@
   }
 
   var HOME_PROMPTS = [
-    { title: 'Опоры освещения', sub: 'ОГН / ОГС, 3–16 м', accent: true, fn: startPolesFlow },
+    { title: 'Опоры освещения', sub: 'ОГН / ОГС, 3–16 м', fn: startPolesFlow },
     { title: 'Барьерные ограждения', sub: 'Дорожные 11ДО / 11ДД', fn: startBarrierFlow },
     { title: 'Мостовые ограждения', sub: 'Конструкции 11МО / 11МД', fn: startBridgeFlow },
     { title: 'Пешеходные ограждения', sub: 'Перильные и секционные', fn: startPedestrianFlow },
