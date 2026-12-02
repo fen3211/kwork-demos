@@ -14,7 +14,7 @@
 
   var CSS = [
     '.zzb-root,.zzb-root *,.zzb-root *::before,.zzb-root *::after{box-sizing:border-box;font-family:var(--font-body,"PT Sans",system-ui,-apple-system,sans-serif)}',
-    '.zzb-launcher{position:fixed;right:24px;bottom:86px;z-index:940;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#104781 0%,#0B3563 100%);color:#fff;cursor:pointer;box-shadow:0 12px 28px rgba(11,53,99,.34),0 0 0 1px rgba(255,255,255,.14);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}',
+    '.zzb-launcher{position:fixed;right:86px;bottom:24px;z-index:940;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#104781 0%,#0B3563 100%);color:#fff;cursor:pointer;box-shadow:0 12px 28px rgba(11,53,99,.34),0 0 0 1px rgba(255,255,255,.14);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}',
     '.zzb-launcher:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(11,53,99,.42)}',
     '.zzb-launcher:focus-visible{outline:2px solid #FF612E;outline-offset:3px}',
     '.zzb-launcher-dot{width:10px;height:10px;border-radius:50%;background:#FF612E;box-shadow:0 0 0 4px rgba(255,97,46,.28);flex:none}',
@@ -57,7 +57,7 @@
     '.zzb-send{width:38px;height:38px;border:0;border-radius:8px;background:#104781;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none;transition:background .15s ease}',
     '.zzb-send:hover{background:#0B3563}',
     '.zzb-send:focus-visible{outline:2px solid #FF612E;outline-offset:1px}',
-    '@media (max-width:767px){.zzb-launcher{right:14px;bottom:72px;padding:11px 15px}.zzb-launcher-lbl{font-size:13px}}',
+    '@media (max-width:767px){.zzb-launcher{right:68px;bottom:14px;padding:11px 15px}.zzb-launcher-lbl{font-size:13px}}',
     '@media (max-width:639px){.zzb-window{left:12px;right:12px;bottom:12px;width:auto;height:auto;max-height:82vh}}'
   ].join('\n');
 
