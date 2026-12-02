@@ -873,6 +873,22 @@ footer .f_phone .f_text{margin-left:46px}
   footer.zf-js .item_footer,footer.zf-js .bottom_footer .wrapper>div{opacity:1;transform:none;transition:none}
 }
 </style>
+  <style>
+    @font-face {
+      font-family: 'Futuris';
+      src: url('./fonts/futuriscyrillic.woff2') format('woff2'), url('./fonts/futuriscyrillic.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Futuris';
+      src: url('./fonts/futurisbold.woff2') format('woff2'), url('./fonts/futurisbold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -1675,5 +1691,108 @@ footer .f_phone .f_text{margin-left:46px}
       });
     })();
   </script>
+<script>
+(function(){
+  function init(){
+    var f=document.querySelector('footer'); if(!f||f.classList.contains('zf-js'))return;
+    var NS='http://www.w3.org/2000/svg';
+    var THEME='zf-t4';
+
+    f.classList.add('zf-js'); if(THEME)f.classList.add(THEME);
+
+    // Дорожная разметка больше НЕ DOM-элемент — рисуется через footer::before.
+    // Псевдоэлемент не участвует в раскладке и не сбивает flex.
+
+    // Сцена — вставляем как прямой потомок <footer>.
+    // Поднимаемся от .bottom_footer до первого предка, чей родитель сам <footer>.
+    var scene=document.createElement('div'); scene.className='zf-scene'; scene.setAttribute('aria-hidden','true');
+
+    var anchor = f.querySelector('.bottom_footer') || f.querySelector('.it_footer');
+    while (anchor && anchor.parentNode && anchor.parentNode !== f) anchor = anchor.parentNode;
+    if (anchor && anchor.parentNode === f) {
+      f.insertBefore(scene, anchor);
+    } else {
+      f.appendChild(scene);
+    }
+
+    var hots=[];
+
+    function build(){
+      var W = f.clientWidth;
+      var mob = W < 768;
+      var H    = mob ? 120 : 180;
+      var step = mob ? 130 : 240;
+      var base = H - 6, rail = base - 34;
+
+      scene.style.setProperty('--zf-h', H + 'px');
+
+      var s = '<svg xmlns="'+NS+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs>'+
+        '<radialGradient id="zfGlow"><stop offset="0" stop-color="#FFC266" stop-opacity=".9"/>'+
+        '<stop offset=".45" stop-color="#FFB547" stop-opacity=".35"/>'+
+        '<stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient></defs>';
+
+      for(var x=10;x<W;x+=(mob?40:60)){s+='<line class="zf-line" x1="'+x+'" y1="'+base+'" x2="'+x+'" y2="'+(rail-6)+'"/>';}
+      s+='<rect class="zf-fill" x="0" y="'+(rail-8)+'" width="'+W+'" height="16"/>';
+      s+='<line class="zf-line" x1="0" y1="'+(rail-8)+'" x2="'+W+'" y2="'+(rail-8)+'"/>';
+      s+='<line class="zf-line" x1="0" y1="'+(rail+8)+'" x2="'+W+'" y2="'+(rail+8)+'"/>';
+      s+='<line class="zf-line" x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'"/>';
+      s+='<line class="zf-refl" x1="0" y1="'+rail+'" x2="'+W+'" y2="'+rail+'"/>';
+
+      var n=0, top=mob?40:20;
+      for(var px=step/2;px<W;px+=step){
+        n++;
+        var dir=1, ax=px+dir*(mob?26:36);
+        s+='<g class="zf-lamp" style="--d:'+n+'">';
+        s+='<path class="zf-line" d="M'+px+' '+base+' L'+px+' '+(top+18)+' Q'+px+' '+top+' '+(px+dir*14)+' '+top+' L'+ax+' '+top+'"/>';
+        s+='<rect class="zf-line" x="'+(px-5)+'" y="'+(base-14)+'" width="10" height="14"/>';
+        s+='<circle class="zf-glow" cx="'+ax+'" cy="'+(top+30)+'" r="'+(mob?30:38)+'" style="transition-delay:'+(0.25*n+0.2)+'s"/>';
+        s+='<circle class="zf-hot" cx="'+ax+'" cy="'+(top+30)+'" r="'+(mob?40:56)+'"/>';
+        s+='<path class="zf-line" d="M'+(ax-9)+' '+(top+1)+' h18 l-4 6 h-10 z"/>';
+        s+='<rect class="zf-bulb" x="'+(ax-5)+'" y="'+(top+6)+'" width="10" height="3" style="transition-delay:'+(0.25*n+0.2)+'s"/>';
+        s+='</g>';
+      }
+      scene.innerHTML=s+'</svg>';
+      hots=[].slice.call(scene.querySelectorAll('.zf-hot'));
+    }
+    build();
+
+    f.addEventListener('mousemove',function(e){var r=scene.getBoundingClientRect(),sx=r.width/(scene.clientWidth||1);
+      for(var i=0;i<hots.length;i++){var h=hots[i],cx=+h.getAttribute('cx')*sx+r.left,cy=+h.getAttribute('cy')+r.top,d=Math.sqrt((e.clientX-cx)*(e.clientX-cx)+(e.clientY-cy)*(e.clientY-cy));h.style.opacity=Math.max(0,1-d/260).toFixed(2);}});
+    f.addEventListener('mouseleave',function(){for(var i=0;i<hots.length;i++)hots[i].style.opacity=0;});
+    var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,150);});
+    window.addEventListener('load',function(){ setTimeout(build,0); });
+
+    var items=f.querySelectorAll('.item_footer,.bottom_footer .wrapper>div');
+    for(var i=0;i<items.length;i++){items[i].style.transitionDelay=(i*0.12)+'s';}
+
+    var ph=f.querySelector('.f_phone a');
+    if(ph&&!ph.querySelector('.zf-tel')){
+      var t=document.createElement('span'); t.className='zf-tel'; t.setAttribute('aria-hidden','true');
+      t.innerHTML='<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+      ph.insertBefore(t,ph.firstChild);
+    }
+
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vis=false,pos=0,last=0,lastY=window.pageYOffset;
+    function loop(t){ if(!vis)return; var dt=last?Math.min(.05,(t-last)/1000):0; last=t;
+      var y=window.pageYOffset; pos+=dt*26+Math.min(80,Math.abs(y-lastY))*.9; lastY=y;
+      f.style.setProperty('--zf-road-pos',(pos%78).toFixed(1)+'px');
+      requestAnimationFrame(loop); }
+    function setVis(v){ if(v===vis)return; vis=v; f.classList.toggle('zf-vis',v); if(v&&!reduce){last=0;lastY=window.pageYOffset;requestAnimationFrame(loop);} }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){ var x=e[0].isIntersecting; if(x&&e[0].intersectionRatio>=.15)f.classList.add('zf-on'); setVis(x); },{threshold:[0,.15]}).observe(f);
+    } else { f.classList.add('zf-on'); setVis(true); }
+
+    var up=document.createElement('button'); up.className='zf-up'; up.type='button'; up.setAttribute('aria-label','Наверх');
+    up.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    up.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+    if(THEME)up.classList.add(THEME);
+    document.body.appendChild(up);
+    var tick=function(){var y=window.pageYOffset;up.classList.toggle('zf-show',y>window.innerHeight*1.2);up.classList.toggle('zf-raise',y+window.innerHeight>document.documentElement.scrollHeight-70);};
+    window.addEventListener('scroll',tick,{passive:true}); tick();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>
