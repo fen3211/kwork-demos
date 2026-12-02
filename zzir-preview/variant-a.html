@@ -180,33 +180,24 @@
       width: 1px;
       height: 1px;
       opacity: 1;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.28s ease;
     }
 
     .light-fx.off {
       opacity: 0;
     }
 
-    .light-core {
+    .light-svg {
       position: absolute;
-      left: -26px;
-      top: -18px;
-      width: 52px;
-      height: 36px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 249, 224, 0.96) 0%, rgba(255, 225, 148, 0.58) 45%, rgba(255, 210, 120, 0) 75%);
-      filter: blur(2px);
-    }
-
-    .light-beam {
-      position: absolute;
-      left: -82px;
-      top: 0;
-      width: 164px;
-      height: 220px;
-      background: linear-gradient(180deg, rgba(255, 240, 190, 0.42) 0%, rgba(255, 232, 170, 0.14) 55%, rgba(255, 232, 170, 0) 100%);
-      clip-path: polygon(38% 0%, 62% 0%, 100% 100%, 0% 100%);
-      filter: blur(4px);
+      left: -160px;
+      top: -44px;
+      width: 320px;
+      height: 380px;
+      overflow: visible;
+      mix-blend-mode: screen;
+      transform-origin: 160px 44px;
+      transform: scale(var(--light-scale, 1));
+      pointer-events: none;
     }
 
     /* 3D Hotspots on Model */
@@ -621,14 +612,301 @@
     .modal-field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
     .modal-field input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.94rem; }
 
+    /* ========== SITE HEADER (ZZIR.RU) ========== */
+    .site-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .header-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .header-address {
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .header-address span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .header-phone {
+      text-align: right;
+    }
+    .header-phone a {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-phone a:hover { color: var(--blue); }
+    .header-phone small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .header-nav-bar {
+      background: var(--blue);
+    }
+    .header-nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .header-nav-inner::-webkit-scrollbar { display: none; }
+    .header-nav-link {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 13px 16px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .header-nav-link:hover,
+    .header-nav-link.active {
+      background: #0B3664;
+      color: #FFFFFF;
+    }
+
+    /* ========== BREADCRUMBS ========== */
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .breadcrumbs a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .breadcrumbs span[aria-hidden="true"] { color: #9BB0C7; }
+
+    /* ========== FACTORY GALLERY ========== */
+    .factory-gallery {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .factory-photo-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F4F8FD;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .factory-photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 22px rgba(16, 71, 129, 0.14);
+    }
+    .factory-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .factory-photo-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(8, 35, 66, 0.78);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* ========== PHOTO LIGHTBOX ========== */
+    .lightbox-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 25, 48, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .lightbox-bg.open { display: flex; }
+    .lightbox-card {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-card img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #F4F8FD;
+      display: block;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* ========== SITE FOOTER (ZZIR.RU) ========== */
+    .site-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    .footer-main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 36px 24px 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 0.9fr 1.4fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .footer-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .footer-text {
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .footer-link-strong {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue);
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .footer-link-strong:hover { text-decoration: underline; }
+    .footer-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .footer-menu a {
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .footer-menu a:hover,
+    .footer-menu a.active {
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .footer-bottom {
+      background: #F0F5FA;
+      border-top: 1px solid var(--border);
+    }
+    .footer-bottom-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom-links a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .footer-bottom-links a:hover { text-decoration: underline; }
+
     @media (max-width: 980px) {
       .main-grid, .cards-3, .schemes-grid { grid-template-columns: 1fr; }
       .stage-frame { min-height: 470px; }
+      .factory-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .header-address { display: none; }
     }
 
     @media (max-width: 640px) {
+      .header-top { padding: 12px 14px; gap: 10px; }
+      .header-logo img { height: 34px; }
+      .header-phone { text-align: left; }
+      .header-phone a { font-size: 0.98rem; }
+      .header-nav-inner { padding: 0 8px; }
+      .header-nav-link { padding: 11px 12px; font-size: 0.84rem; }
       .page-wrap { padding: 14px 12px 36px; gap: 20px; }
       .section-card { padding: 18px 14px; }
+      .factory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .footer-main { grid-template-columns: 1fr; padding: 24px 14px; gap: 18px; }
+      .footer-bottom-inner { padding: 14px; }
       .seg-tabs { width: 100%; }
       .seg-btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.84rem; }
       .stage-frame { min-height: auto; }
@@ -666,7 +944,44 @@
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="https://zzir.ru/" class="header-logo" target="_blank" rel="noopener">
+        <img src="https://zzir.ru/image/catalog/logo.svg" alt="Иристон — Завод металлоконструкций" />
+      </a>
+      <div class="header-address">
+        <span>Россия, 456200, Челябинская обл.,</span>
+        г. Златоуст, пр. Мира, 28А
+      </div>
+      <div class="header-phone">
+        <a href="tel:88005506907">8 800 550 69 07</a>
+        <small>бесплатно по России</small>
+      </div>
+      <button type="button" class="btn-orange" id="headerWriteBtn" style="padding:10px 18px; font-size:0.86rem;">Написать нам</button>
+    </div>
+    <nav class="header-nav-bar" aria-label="Главное меню">
+      <div class="header-nav-inner">
+        <a href="https://zzir.ru/about/" class="header-nav-link" target="_blank" rel="noopener">О компании</a>
+        <a href="https://zzir.ru/production/" class="header-nav-link active" target="_blank" rel="noopener">Продукция</a>
+        <a href="https://zzir.ru/services/" class="header-nav-link" target="_blank" rel="noopener">Услуги</a>
+        <a href="https://zzir.ru/news/" class="header-nav-link" target="_blank" rel="noopener">Новости</a>
+        <a href="https://zzir.ru/career/" class="header-nav-link" target="_blank" rel="noopener">Карьера</a>
+        <a href="https://zzir.ru/contacts/" class="header-nav-link" target="_blank" rel="noopener">Контакты</a>
+      </div>
+    </nav>
+  </header>
+
   <main class="page-wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="https://zzir.ru/" target="_blank" rel="noopener">Иристон</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://zzir.ru/production/" target="_blank" rel="noopener">Продукция</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/" target="_blank" rel="noopener">Опоры стационарного электрического освещения</a>
+      <span aria-hidden="true">/</span>
+      <span>Несиловые опоры освещения</span>
+    </nav>
+
     <!-- ========== 1. 3D КОНФИГУРАТОР НЕСИЛОВЫХ ОПОР ========== -->
     <section class="section-card">
       <div class="head-row">
@@ -711,12 +1026,41 @@
             interaction-prompt="none"
           >
             <!-- Lamp Glow Effect -->
-            <div class="light-fx" id="lampLightFx" slot="hotspot-light" data-position="0.44m 3.94m 0m" data-normal="0m -1m 0m">
-              <div class="light-core"></div>
-              <div class="light-beam"></div>
+            <div class="light-fx" id="lampLightFx" slot="hotspot-light" data-position="0.47m 3.96m 0m" data-normal="0m -1m 0m">
+              <svg class="light-svg" viewBox="0 0 320 380" aria-hidden="true">
+                <defs>
+                  <radialGradient id="lampCoreGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFFDF0" stop-opacity="0.96" />
+                    <stop offset="45%" stop-color="#FFE6A3" stop-opacity="0.62" />
+                    <stop offset="100%" stop-color="#FFD47A" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="lampHaloGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.48" />
+                    <stop offset="55%" stop-color="#FFDF94" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#FFD47A" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lampBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFF4CD" stop-opacity="0.42" />
+                    <stop offset="45%" stop-color="#FFE8AF" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#FFE8AF" stop-opacity="0" />
+                  </linearGradient>
+                  <filter id="blurCore" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="7" />
+                  </filter>
+                  <filter id="blurHalo" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="16" />
+                  </filter>
+                  <filter id="blurBeam" x="-40%" y="-20%" width="180%" height="140%">
+                    <feGaussianBlur stdDeviation="18" />
+                  </filter>
+                </defs>
+                <path d="M 136 42 Q 160 28 184 42 L 296 360 Q 160 378 24 360 Z" fill="url(#lampBeamGrad)" filter="url(#blurBeam)" />
+                <ellipse cx="160" cy="54" rx="64" ry="42" fill="url(#lampHaloGrad)" filter="url(#blurHalo)" />
+                <ellipse cx="160" cy="44" rx="34" ry="20" fill="url(#lampCoreGrad)" filter="url(#blurCore)" />
+              </svg>
             </div>
 
-            <button type="button" class="hotspot" slot="hotspot-1" data-position="0.43m 4.07m 0.02m" data-normal="0m 0m 1m" data-view="top" aria-label="Кронштейн">
+            <button type="button" class="hotspot" slot="hotspot-1" data-position="0.20m 3.98m 0.02m" data-normal="0m 0m 1m" data-view="top" aria-label="Кронштейн">
               <span class="hotspot-tag">Кронштейн</span>
             </button>
             <button type="button" class="hotspot" slot="hotspot-2" data-position="-0.526m 0.64m 0.045m" data-normal="0m 0m 1m" data-view="hatch" aria-label="Лючок">
@@ -776,6 +1120,24 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ========== 1.5 ФОТОГРАФИИ ОПОР С ЗАВОДА ========== -->
+    <section class="section-card" id="factoryGallerySection">
+      <div class="head-row">
+        <div>
+          <span class="tag-pill">Завод Иристон · Реальные фото</span>
+          <h2>Фотографии опор с производства</h2>
+        </div>
+        <div class="seg-tabs" id="galleryTabs">
+          <button type="button" class="seg-btn active" data-gallery="ognf">ОГН-Ф (фланцевые)</button>
+          <button type="button" class="seg-btn" data-gallery="ognp">ОГН-П (прямостоечные)</button>
+        </div>
+      </div>
+      <p class="desc-text" id="galleryDesc">
+        Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.
+      </p>
+      <div class="factory-gallery" id="factoryGalleryGrid"></div>
     </section>
 
     <!-- ========== 2. ВЫБОР КРОНШТЕЙНОВ (С РЕАЛЬНЫМИ ФОТО) ========== -->
@@ -916,6 +1278,62 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-logo">
+        <a href="https://zzir.ru/" target="_blank" rel="noopener">
+          <img src="https://zzir.ru/image/catalog/logo.svg" alt="Иристон" />
+        </a>
+        <div class="footer-text">Завод металлоконструкций и дорожных ограждений в Златоусте.</div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Адрес и почта</div>
+        <div class="footer-text">
+          Россия, 456200, Челябинская обл.,<br />
+          г. Златоуст, пр. Мира, 28А
+        </div>
+        <a href="mailto:office@zzir.ru" class="footer-link-strong">office@zzir.ru</a>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Телефон</div>
+        <a href="tel:88005506907" class="footer-link-strong" style="margin-top:0; font-size:1.12rem; color:var(--blue-deep);">8 800 550 69 07</a>
+        <div class="footer-text" style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">бесплатно по России</div>
+        <button type="button" class="btn-outline" id="footerWriteBtn" style="padding:9px 16px;">Обратная связь</button>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Продукция</div>
+        <ul class="footer-menu">
+          <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/" class="active" target="_blank" rel="noopener">Опоры стационарного электрического освещения</a></li>
+          <li><a href="https://zzir.ru/production/dorozhnye-i-mostovye-ograzhdeniya/" target="_blank" rel="noopener">Барьерные ограждения</a></li>
+          <li><a href="https://zzir.ru/production/peshehodnye-ograzhdeniya/" target="_blank" rel="noopener">Пешеходные ограждения</a></li>
+          <li><a href="https://zzir.ru/production/opory-svetoforov-i-dorozhnyh-znakov/" target="_blank" rel="noopener">Опоры светофоров и дорожных знаков</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© ООО «ПКФ ИРИСТОН», 2026</span>
+        <div class="footer-bottom-links">
+          <a href="https://zzir.ru/politika" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox-bg" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="Фотография опоры освещения с завода" />
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <button type="button" class="btn-outline" id="lightboxCloseBtn" style="padding:8px 14px;">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
   <!-- КП Modal -->
   <div class="modal-bg" id="kpModal">
     <div class="modal-card">
@@ -956,8 +1374,8 @@
           cable: 'Через сквозное отверстие внизу',
           baseLabel: 'Фланец',
           hotspots: {
-            'hotspot-light': '0.44m 3.94m 0m',
-            'hotspot-1': '0.43m 4.07m 0.02m',
+            'hotspot-light': '0.47m 3.96m 0m',
+            'hotspot-1': '0.20m 3.98m 0.02m',
             'hotspot-2': '-0.526m 0.64m 0.045m',
             'hotspot-3': '-0.525m 0.06m 0.095m'
           },
@@ -979,8 +1397,8 @@
           cable: 'Через окно подземной части',
           baseLabel: 'Подземная часть',
           hotspots: {
-            'hotspot-light': '0.91m 12.02m 0m',
-            'hotspot-1': '0.90m 12.16m 0.02m',
+            'hotspot-light': '0.92m 12.07m 0m',
+            'hotspot-1': '0.55m 12.06m 0.02m',
             'hotspot-2': '-1.03m 2.63m 0.05m',
             'hotspot-3': '-1.025m 0.45m 0.05m'
           },
@@ -998,11 +1416,30 @@
       let bracketForm = 'Г-образный';
       let bracketHorns = 'Одинарный';
 
+      function applyLampEmissive() {
+        if (!viewer.model || !viewer.model.materials) return;
+        const mats = viewer.model.materials;
+        const glassMat = mats.find((m) => m.name && m.name.includes('Стекло')) || mats[1];
+        if (!glassMat) return;
+        if (lightOn) {
+          if (glassMat.setEmissiveFactor) glassMat.setEmissiveFactor([1.0, 0.92, 0.72]);
+          if (glassMat.pbrMetallicRoughness && glassMat.pbrMetallicRoughness.setBaseColorFactor) {
+            glassMat.pbrMetallicRoughness.setBaseColorFactor([1.0, 0.97, 0.88, 0.96]);
+          }
+        } else {
+          if (glassMat.setEmissiveFactor) glassMat.setEmissiveFactor([0, 0, 0]);
+          if (glassMat.pbrMetallicRoughness && glassMat.pbrMetallicRoughness.setBaseColorFactor) {
+            glassMat.pbrMetallicRoughness.setBaseColorFactor([0.85, 0.9, 0.95, 0.45]);
+          }
+        }
+      }
+
       lightBtn.addEventListener('click', () => {
         lightOn = !lightOn;
         lampFx.classList.toggle('off', !lightOn);
         lightBtn.classList.toggle('on', lightOn);
         lightBtn.textContent = lightOn ? 'Свет: Вкл' : 'Свет: Выкл';
+        applyLampEmissive();
       });
 
       function applyView(vKey) {
@@ -1032,9 +1469,59 @@
             if (viewer.updateHotspot) viewer.updateHotspot({ name: slot, position: pos });
           });
           document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderGallery(activeOgn);
           applyView('all');
         });
       });
+
+      // Factory Photo Gallery
+      const galleryData = {
+        ognf: {
+          desc: 'Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
+          folder: 'nesilovie-flanec',
+          label: 'ОГН-Ф'
+        },
+        ognp: {
+          desc: 'Готовые несиловые прямостоечные опоры освещения (ОГН-П) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
+          folder: 'nesilovie-prjamostoi',
+          label: 'ОГН-П'
+        }
+      };
+      const galleryGrid = document.getElementById('factoryGalleryGrid');
+      const lightbox = document.getElementById('photoLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+
+      function renderGallery(key) {
+        const g = galleryData[key];
+        document.getElementById('galleryDesc').textContent = g.desc;
+        document.querySelectorAll('#galleryTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.gallery === key));
+        galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
+          const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.folder}/${n}-242x242.jpg`;
+          const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.folder}/${n}.jpg`;
+          const alt = `Опора ${g.label} на заводе Иристон — фото ${n}`;
+          return `
+            <button type="button" class="factory-photo-card" data-full="${full}" data-caption="${alt}">
+              <img src="${thumb}" alt="${alt}" loading="lazy" />
+              <span class="factory-photo-badge">${g.label} · #${n}</span>
+            </button>
+          `;
+        }).join('');
+        galleryGrid.querySelectorAll('.factory-photo-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            lightboxImg.src = card.dataset.full;
+            lightboxCaption.textContent = card.dataset.caption;
+            lightbox.classList.add('open');
+          });
+        });
+      }
+      document.querySelectorAll('#galleryTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => renderGallery(btn.dataset.gallery));
+      });
+      document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+      renderGallery('ognf');
 
       document.querySelectorAll('#ognViews .dock-btn').forEach((btn) => {
         btn.addEventListener('click', () => applyView(btn.dataset.view));
@@ -1058,9 +1545,15 @@
           const val = Math.max(0, t.y + fracs[idx] * span);
           el.textContent = `${val.toFixed(digits).replace('.', ',')} м`;
         });
+        const baseR = activeOgn === 'ognf' ? 8.5 : 26.5;
+        const s = Math.max(0.55, Math.min(1.65, baseR / Math.max(1.2, o.radius)));
+        lampFx.style.setProperty('--light-scale', s.toFixed(3));
       }
       viewer.addEventListener('camera-change', updateRuler);
-      viewer.addEventListener('load', () => setTimeout(updateRuler, 80));
+      viewer.addEventListener('load', () => {
+        applyLampEmissive();
+        setTimeout(updateRuler, 80);
+      });
 
       // Bracket & Horns Selection
       function updateBracketSummary() {
@@ -1163,6 +1656,8 @@
       }
       document.getElementById('openKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
       document.getElementById('openOgsKpBtn').addEventListener('click', () => openKp('Силовые опоры ОГС'));
+      document.getElementById('headerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
+      document.getElementById('footerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
       document.getElementById('kpCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
       document.getElementById('kpSubmitBtn').addEventListener('click', () => {

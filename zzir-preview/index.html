@@ -3,108 +3,1668 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Варианты оформления 3D-блоков для zzir.ru</title>
+  <title>Несиловые и силовые опоры освещения — ZZIR (Иристон)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; font-family: 'Manrope', -apple-system, sans-serif; background: #EDF2F7; color: #111B27; }
-    body { display: flex; flex-direction: column; }
-    .topbar {
+    :root {
+      --blue: #104781;
+      --blue-deep: #082342;
+      --orange: #FF612E;
+      --orange-hover: #E24F20;
+      --bg-page: #F6F9FC;
+      --surface: #FFFFFF;
+      --border: #D6E1EE;
+      --ink: #121E2C;
+      --muted: #4F6074;
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font-body);
+      background: var(--bg-page);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .page-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(16, 71, 129, 0.05);
+    }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #EAF1F9;
+      color: var(--blue);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: #EAF0F7;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--blue-deep);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(16, 71, 129, 0.24);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    /* ========== BLUE STUDIO 3D STAGE (NO GRID CELLS!) ========== */
+    .stage-frame {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid #0C3563;
+      background: radial-gradient(circle at 50% 34%, #1E61A8 0%, #104781 54%, #071F3B 100%);
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .height-ruler {
+      position: absolute;
+      left: 16px;
+      top: 24px;
+      bottom: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ruler-mark {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .ruler-mark::before {
+      content: '';
+      width: 10px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    model-viewer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: calc(100% - 64px);
+      background: transparent;
+      --poster-color: transparent;
+      touch-action: pan-y;
+      z-index: 3;
+    }
+
+    /* Lamp Light Glow Effect Hotspot */
+    .light-fx {
+      pointer-events: none;
+      position: relative;
+      width: 1px;
+      height: 1px;
+      opacity: 1;
+      transition: opacity 0.28s ease;
+    }
+
+    .light-fx.off {
+      opacity: 0;
+    }
+
+    .light-svg {
+      position: absolute;
+      left: -160px;
+      top: -44px;
+      width: 320px;
+      height: 380px;
+      overflow: visible;
+      mix-blend-mode: screen;
+      transform-origin: 160px 44px;
+      transform: scale(var(--light-scale, 1));
+      pointer-events: none;
+    }
+
+    /* 3D Hotspots on Model */
+    .hotspot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      background: var(--orange);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+      position: relative;
+    }
+
+    .hotspot:hover, .hotspot.active {
       background: #FFFFFF;
-      border-bottom: 1px solid #CFD9E4;
-      padding: 12px 24px;
+      border-color: var(--orange);
+      transform: scale(1.22);
+    }
+
+    .hotspot-tag {
+      position: absolute;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 3px 12px rgba(7, 31, 59, 0.35);
+    }
+
+    /* Bottom Floating Dock */
+    .stage-dock {
+      position: relative;
+      z-index: 4;
+      margin: 12px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(7, 31, 59, 0.28);
+    }
+
+    .dock-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dock-btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #F4F8FD;
+      color: var(--blue-deep);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .dock-btn:hover { border-color: var(--blue); }
+
+    .dock-btn.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .light-toggle-btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #F5B79E;
+      background: #FFF4EF;
+      color: #B93A10;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .light-toggle-btn.on {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    /* Right Engineering Panel */
+    .info-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: #F4F8FD;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 10px;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .kpi-lbl {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .desc-text {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .spec-card {
+      background: #F9FBFE;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .spec-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 10px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #E5EDF6;
+      font-size: 0.9rem;
+    }
+
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row span { color: var(--muted); }
+    .spec-row strong { color: var(--ink); text-align: right; }
+
+    .node-callout {
+      background: #FFF7F4;
+      border: 1px solid #FAD5C8;
+      border-left: 4px solid var(--orange);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-orange {
+      padding: 14px 18px;
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-orange:hover { background: var(--orange-hover); }
+
+    .btn-outline {
+      padding: 14px 14px;
+      background: #FFFFFF;
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ========== BRACKETS SECTION (PHOTO + SELECTION) ========== */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .bracket-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bracket-card:hover { border-color: #8BA7C7; }
+
+    .bracket-card.selected {
+      border-color: var(--blue);
+      box-shadow: 0 8px 24px rgba(16, 71, 129, 0.12);
+    }
+
+    .bracket-img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bracket-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bracket-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .bracket-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .horns-bar {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
     }
-    .topbar-left {
+
+    /* ========== DRAWINGS & MARKING ========== */
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .scheme-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #FFFFFF;
+      text-align: center;
+    }
+
+    .scheme-box img {
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+    }
+
+    .marking-list {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
     }
-    .brand-tag {
-      background: #104781;
-      color: #FFFFFF;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 4px 8px;
-      border-radius: 4px;
-    }
-    .topbar-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #111B27;
-    }
-    .switcher {
-      display: inline-flex;
-      background: #EDF2F7;
-      border: 1px solid #CFD9E4;
-      padding: 3px;
+
+    .marking-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #F4F8FD;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      gap: 4px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+    }
+
+    .marking-code {
+      min-width: 58px;
+      text-align: center;
+      padding: 4px 8px;
+      background: var(--blue);
+      color: #FFFFFF;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    /* ========== TABLES ========== */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #EAF1F9;
+      color: var(--blue-deep);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #EDF2F7;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #F8FBFF; }
+
+    .marking-banner {
+      background: linear-gradient(90deg, #104781 0%, #1C5A9E 100%);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 18px 24px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Power Poles Unified Light Block */
+    .power-stage {
+      border-radius: 12px;
+      border: 1px dashed #92ACC8;
+      background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #EAF2FA 100%);
+      min-height: 300px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 35, 66, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 26px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 24px 48px rgba(8, 35, 66, 0.3);
+    }
+    .modal-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 8px; }
+    .modal-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .modal-field { margin-bottom: 12px; }
+    .modal-field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .modal-field input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.94rem; }
+
+    /* ========== SITE HEADER (ZZIR.RU) ========== */
+    .site-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
       flex-wrap: wrap;
     }
-    .sw-btn {
-      padding: 8px 16px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: #46586D;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .header-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
     }
-    .sw-btn.active {
-      background: #104781;
+    .header-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .header-address {
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .header-address span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .header-phone {
+      text-align: right;
+    }
+    .header-phone a {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .header-phone a:hover { color: var(--blue); }
+    .header-phone small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .header-nav-bar {
+      background: var(--blue);
+    }
+    .header-nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .header-nav-inner::-webkit-scrollbar { display: none; }
+    .header-nav-link {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 13px 16px;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .header-nav-link:hover,
+    .header-nav-link.active {
+      background: #0B3664;
       color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(16, 71, 129, 0.2);
     }
-    .open-link {
+
+    /* ========== BREADCRUMBS ========== */
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 0.84rem;
-      font-weight: 700;
-      color: #FF612E;
+      color: var(--muted);
+    }
+    .breadcrumbs a {
+      color: var(--blue);
       text-decoration: none;
     }
-    iframe {
-      flex: 1;
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .breadcrumbs span[aria-hidden="true"] { color: #9BB0C7; }
+
+    /* ========== FACTORY GALLERY ========== */
+    .factory-gallery {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .factory-photo-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #F4F8FD;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .factory-photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 22px rgba(16, 71, 129, 0.14);
+    }
+    .factory-photo-card img {
       width: 100%;
-      border: none;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .factory-photo-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(8, 35, 66, 0.78);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* ========== PHOTO LIGHTBOX ========== */
+    .lightbox-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 25, 48, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .lightbox-bg.open { display: flex; }
+    .lightbox-card {
+      position: relative;
+      max-width: 860px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-card img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #F4F8FD;
+      display: block;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+    .lightbox-caption {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    /* ========== SITE FOOTER (ZZIR.RU) ========== */
+    .site-footer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    .footer-main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 36px 24px 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 0.9fr 1.4fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .footer-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .footer-text {
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .footer-link-strong {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue);
+      text-decoration: none;
+      margin-top: 8px;
+    }
+    .footer-link-strong:hover { text-decoration: underline; }
+    .footer-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .footer-menu a {
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .footer-menu a:hover,
+    .footer-menu a.active {
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .footer-bottom {
+      background: #F0F5FA;
+      border-top: 1px solid var(--border);
+    }
+    .footer-bottom-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom-links a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .footer-bottom-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .main-grid, .cards-3, .schemes-grid { grid-template-columns: 1fr; }
+      .stage-frame { min-height: 470px; }
+      .factory-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .header-address { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .header-top { padding: 12px 14px; gap: 10px; }
+      .header-logo img { height: 34px; }
+      .header-phone { text-align: left; }
+      .header-phone a { font-size: 0.98rem; }
+      .header-nav-inner { padding: 0 8px; }
+      .header-nav-link { padding: 11px 12px; font-size: 0.84rem; }
+      .page-wrap { padding: 14px 12px 36px; gap: 20px; }
+      .section-card { padding: 18px 14px; }
+      .factory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .footer-main { grid-template-columns: 1fr; padding: 24px 14px; gap: 18px; }
+      .footer-bottom-inner { padding: 14px; }
+      .seg-tabs { width: 100%; }
+      .seg-btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.84rem; }
+      .stage-frame { min-height: auto; }
+      model-viewer { position: relative; inset: auto; height: 350px; }
+      .height-ruler, .hotspot-tag { display: none; }
+      .actions-row { grid-template-columns: 1fr; }
+      .dock-btn, .light-toggle-btn { flex: 1; text-align: center; min-height: 38px; }
+
+      .table-wrap { border: none; overflow: visible; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        background: #FFFFFF;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid #F0F4F9;
+        text-align: right;
+        gap: 10px;
+      }
+      tbody td:last-child { border-bottom: none; }
+      tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        text-align: left;
+        font-size: 0.8rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <span class="brand-tag">ZZIR</span>
-      <span class="topbar-title">Обновлённый раздел опор освещения (ОГН-Ф, ОГН-П + выбор кронштейнов)</span>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="https://zzir.ru/" class="header-logo" target="_blank" rel="noopener">
+        <img src="https://zzir.ru/image/catalog/logo.svg" alt="Иристон — Завод металлоконструкций" />
+      </a>
+      <div class="header-address">
+        <span>Россия, 456200, Челябинская обл.,</span>
+        г. Златоуст, пр. Мира, 28А
+      </div>
+      <div class="header-phone">
+        <a href="tel:88005506907">8 800 550 69 07</a>
+        <small>бесплатно по России</small>
+      </div>
+      <button type="button" class="btn-orange" id="headerWriteBtn" style="padding:10px 18px; font-size:0.86rem;">Написать нам</button>
     </div>
-    <div class="switcher">
-      <button type="button" class="sw-btn active" data-src="./variant-a.html">Инженерный вариант (объединённый)</button>
-      <button type="button" class="sw-btn" data-src="./variant-b.html">Вариант Б (шоукейс)</button>
-    </div>
-    <a class="open-link" id="directLink" href="./variant-a.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+    <nav class="header-nav-bar" aria-label="Главное меню">
+      <div class="header-nav-inner">
+        <a href="https://zzir.ru/about/" class="header-nav-link" target="_blank" rel="noopener">О компании</a>
+        <a href="https://zzir.ru/production/" class="header-nav-link active" target="_blank" rel="noopener">Продукция</a>
+        <a href="https://zzir.ru/services/" class="header-nav-link" target="_blank" rel="noopener">Услуги</a>
+        <a href="https://zzir.ru/news/" class="header-nav-link" target="_blank" rel="noopener">Новости</a>
+        <a href="https://zzir.ru/career/" class="header-nav-link" target="_blank" rel="noopener">Карьера</a>
+        <a href="https://zzir.ru/contacts/" class="header-nav-link" target="_blank" rel="noopener">Контакты</a>
+      </div>
+    </nav>
   </header>
 
-  <iframe id="previewFrame" src="./variant-a.html" title="Предпросмотр вариантов для zzir.ru"></iframe>
+  <main class="page-wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="https://zzir.ru/" target="_blank" rel="noopener">Иристон</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://zzir.ru/production/" target="_blank" rel="noopener">Продукция</a>
+      <span aria-hidden="true">/</span>
+      <a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/" target="_blank" rel="noopener">Опоры стационарного электрического освещения</a>
+      <span aria-hidden="true">/</span>
+      <span>Несиловые опоры освещения</span>
+    </nav>
+
+    <!-- ========== 1. 3D КОНФИГУРАТОР НЕСИЛОВЫХ ОПОР ========== -->
+    <section class="section-card">
+      <div class="head-row">
+        <div>
+          <span class="tag-pill">Опоры стационарного электрического освещения</span>
+          <h1>Несиловые опоры освещения (ОГН)</h1>
+        </div>
+        <div class="seg-tabs" role="tablist">
+          <button type="button" class="seg-btn active" data-ogn="ognf">ОГН-Ф (фланцевая)</button>
+          <button type="button" class="seg-btn" data-ogn="ognp">ОГН-П (прямостоечная)</button>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="stage-frame">
+          <div class="height-ruler" aria-hidden="true">
+            <span class="ruler-mark">4,0 м</span>
+            <span class="ruler-mark">3,0 м</span>
+            <span class="ruler-mark">2,0 м</span>
+            <span class="ruler-mark">1,0 м</span>
+            <span class="ruler-mark">0,0 м</span>
+          </div>
+
+          <model-viewer
+            id="ognViewer"
+            src="./ogn-f.glb"
+            alt="3D-модель несиловой опоры освещения"
+            camera-controls
+            disable-pan
+            auto-rotate
+            auto-rotate-delay="2000"
+            rotation-per-second="12deg"
+            environment-image="./studio-env.jpg"
+            tone-mapping="commerce"
+            shadow-intensity="1.25"
+            shadow-softness="0.88"
+            exposure="1.05"
+            field-of-view="30deg"
+            camera-orbit="24deg 78deg auto"
+            min-camera-orbit="auto 22deg 1.2m"
+            max-camera-orbit="auto 115deg 42m"
+            interaction-prompt="none"
+          >
+            <!-- Lamp Glow Effect -->
+            <div class="light-fx" id="lampLightFx" slot="hotspot-light" data-position="0.47m 3.96m 0m" data-normal="0m -1m 0m">
+              <svg class="light-svg" viewBox="0 0 320 380" aria-hidden="true">
+                <defs>
+                  <radialGradient id="lampCoreGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFFDF0" stop-opacity="0.96" />
+                    <stop offset="45%" stop-color="#FFE6A3" stop-opacity="0.62" />
+                    <stop offset="100%" stop-color="#FFD47A" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="lampHaloGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.48" />
+                    <stop offset="55%" stop-color="#FFDF94" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#FFD47A" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lampBeamGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FFF4CD" stop-opacity="0.42" />
+                    <stop offset="45%" stop-color="#FFE8AF" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#FFE8AF" stop-opacity="0" />
+                  </linearGradient>
+                  <filter id="blurCore" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="7" />
+                  </filter>
+                  <filter id="blurHalo" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="16" />
+                  </filter>
+                  <filter id="blurBeam" x="-40%" y="-20%" width="180%" height="140%">
+                    <feGaussianBlur stdDeviation="18" />
+                  </filter>
+                </defs>
+                <path d="M 136 42 Q 160 28 184 42 L 296 360 Q 160 378 24 360 Z" fill="url(#lampBeamGrad)" filter="url(#blurBeam)" />
+                <ellipse cx="160" cy="54" rx="64" ry="42" fill="url(#lampHaloGrad)" filter="url(#blurHalo)" />
+                <ellipse cx="160" cy="44" rx="34" ry="20" fill="url(#lampCoreGrad)" filter="url(#blurCore)" />
+              </svg>
+            </div>
+
+            <button type="button" class="hotspot" slot="hotspot-1" data-position="0.20m 3.98m 0.02m" data-normal="0m 0m 1m" data-view="top" aria-label="Кронштейн">
+              <span class="hotspot-tag">Кронштейн</span>
+            </button>
+            <button type="button" class="hotspot" slot="hotspot-2" data-position="-0.526m 0.64m 0.045m" data-normal="0m 0m 1m" data-view="hatch" aria-label="Лючок">
+              <span class="hotspot-tag">Лючок</span>
+            </button>
+            <button type="button" class="hotspot" slot="hotspot-3" data-position="-0.525m 0.06m 0.095m" data-normal="0m 0m 1m" data-view="base" aria-label="Основание">
+              <span class="hotspot-tag" id="hsBaseTag">Фланец</span>
+            </button>
+          </model-viewer>
+
+          <div class="stage-dock">
+            <div class="dock-pills" id="ognViews">
+              <button type="button" class="dock-btn active" data-view="all">Общий вид</button>
+              <button type="button" class="dock-btn" data-view="top">Кронштейн</button>
+              <button type="button" class="dock-btn" data-view="hatch">Лючок</button>
+              <button type="button" class="dock-btn" data-view="base">Основание</button>
+            </div>
+            <button type="button" class="light-toggle-btn on" id="lightToggleBtn">Свет: Вкл</button>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val" id="kpiH">3 – 16 м</span>
+              <span class="kpi-lbl">Высота опоры</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">I–VII</span>
+              <span class="kpi-lbl">Ветровой район</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">ГОСТ 9.307</span>
+              <span class="kpi-lbl">Горячий цинк</span>
+            </div>
+          </div>
+
+          <p class="desc-text" id="ognDesc">
+            Предназначены для установки исключительно осветительного оборудования. Используются для освещения мостов, дорог, парков, автостоянок и других объектов в I–VII ветровом районе.
+          </p>
+
+          <div class="spec-card">
+            <h3 id="ognTitle">Опора гранёная несиловая фланцевая (ОГН-Ф)</h3>
+            <div class="spec-row"><span>Способ установки</span><strong id="ognMount">Фланцевый (ЗДФ)</strong></div>
+            <div class="spec-row"><span>Подвод кабеля</span><strong id="ognCable">Через сквозное отверстие внизу</strong></div>
+            <div class="spec-row"><span>Выбранный кронштейн</span><strong id="selectedBracketSummary">Г-образный · Одинарный</strong></div>
+            <div class="spec-row"><span>Защитное покрытие</span><strong>Горячее цинкование / порошок RAL</strong></div>
+          </div>
+
+          <div class="node-callout" id="ognNodeNote">
+            Выбран ракурс: общий вид. Модель зафиксирована по центру, не улетает за границы окна.
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn-orange" id="openKpBtn">Запросить КП</button>
+            <button type="button" class="btn-outline" id="ognResetBtn">Вернуть в центр</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 1.5 ФОТОГРАФИИ ОПОР С ЗАВОДА ========== -->
+    <section class="section-card" id="factoryGallerySection">
+      <div class="head-row">
+        <div>
+          <span class="tag-pill">Завод Иристон · Реальные фото</span>
+          <h2>Фотографии опор с производства</h2>
+        </div>
+        <div class="seg-tabs" id="galleryTabs">
+          <button type="button" class="seg-btn active" data-gallery="ognf">ОГН-Ф (фланцевые)</button>
+          <button type="button" class="seg-btn" data-gallery="ognp">ОГН-П (прямостоечные)</button>
+        </div>
+      </div>
+      <p class="desc-text" id="galleryDesc">
+        Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.
+      </p>
+      <div class="factory-gallery" id="factoryGalleryGrid"></div>
+    </section>
+
+    <!-- ========== 2. ВЫБОР КРОНШТЕЙНОВ (С РЕАЛЬНЫМИ ФОТО) ========== -->
+    <section class="section-card">
+      <div class="head-row">
+        <div>
+          <span class="tag-pill">Комплектация опоры</span>
+          <h2>Виды и выбор кронштейнов</h2>
+        </div>
+      </div>
+      <p class="desc-text">
+        Кронштейны предназначены для монтажа осветительных приборов и позволяют скорректировать направление светового потока без изменений конструкции ствола. Выберите форму и количество рожков для включения в КП:
+      </p>
+
+      <div class="cards-3" id="bracketCards">
+        <article class="bracket-card selected" data-bform="Г-образный">
+          <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-g.jpg" alt="Г-образные кронштейны" />
+          <div class="bracket-body">
+            <h3>Г-образные кронштейны</h3>
+            <p>Могут иметь плавный изгиб (радиусные) и ломаный контур (угловые). Стандартное отклонение от плоскости 15 градусов, допустимы и другие углы.</p>
+          </div>
+        </article>
+
+        <article class="bracket-card" data-bform="Т-образный">
+          <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-t.jpg" alt="Т-образные кронштейны" />
+          <div class="bracket-body">
+            <h3>Т-образные кронштейны</h3>
+            <p>Имеют более широкий радиус освещения. Предпочтительны для установки на разделительных полосах дорог и автомагистралей.</p>
+          </div>
+        </article>
+
+        <article class="bracket-card" data-bform="Декоративный">
+          <img class="bracket-img" src="https://zzir.ru/image/catalog/kronshtein-decor.jpg" alt="Декоративные кронштейны" />
+          <div class="bracket-body">
+            <h3>Декоративные кронштейны</h3>
+            <p>Эстетичный внешний вид. Преимущественно устанавливаются на опоры в парках, скверах и на городских набережных.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="horns-bar">
+        <div>
+          <strong style="font-family: var(--font-display); font-size: 1rem;">Количество установочных мест:</strong>
+        </div>
+        <div class="seg-tabs" id="hornsTabs">
+          <button type="button" class="seg-btn active" data-horns="Одинарный">Одинарные</button>
+          <button type="button" class="seg-btn" data-horns="Двухрожковый">Двухрожковые</button>
+          <button type="button" class="seg-btn" data-horns="Трёхрожковый">Трёхрожковые</button>
+          <button type="button" class="seg-btn" data-horns="Четырёхрожковый">Четырёхрожковые</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. ЧЕРТЕЖИ И УСЛОВНЫЕ ОБОЗНАЧЕНИЯ ========== -->
+    <section class="section-card">
+      <div class="head-row">
+        <div>
+          <span class="tag-pill">Документация и маркировка</span>
+          <h2>Схемы опор и условные обозначения</h2>
+        </div>
+      </div>
+
+      <div class="schemes-grid">
+        <div class="scheme-box">
+          <img id="schemeImg" src="https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg" alt="Схема опоры ОГН-Ф" />
+          <p style="margin-top:10px; font-weight:700; color:var(--blue);" id="schemeCaption">Схема исполнения: ОГН-Ф (фланцевая)</p>
+        </div>
+
+        <div class="marking-list">
+          <div class="marking-item"><span class="marking-code">О</span><span>Обозначение изделия (О — опора)</span></div>
+          <div class="marking-item"><span class="marking-code">Г</span><span>Форма сечения ствола (Г — гранёная)</span></div>
+          <div class="marking-item"><span class="marking-code">Н / С</span><span>Тип опоры (Н — несиловая, С — силовая)</span></div>
+          <div class="marking-item"><span class="marking-code">Ф / П</span><span>Способ установки (Ф — фланцевая, П — прямостоечная)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. ТЕХНИЧЕСКИЕ ХАРАКТЕРИСТИКИ И ТИПОРАЗМЕРЫ ========== -->
+    <section class="section-card">
+      <div class="head-row">
+        <div>
+          <span class="tag-pill">Номенклатура серии ОГН</span>
+          <h2>Типоразмеры несиловых опор</h2>
+        </div>
+        <div class="seg-tabs" id="tableTabs">
+          <button type="button" class="seg-btn active" data-tbl="ognp">ОГН-П (прямостоечные)</button>
+          <button type="button" class="seg-btn" data-tbl="ognf">ОГН-Ф (фланцевые)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="specHead"></thead>
+          <tbody id="specBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="marking-banner">
+      Перед отправкой заказчику продукция маркируется!
+    </div>
+
+    <!-- ========== 5. СИЛОВЫЕ ОПОРЫ (ЕДИНЫЙ СВЕТЛЫЙ БЛОК БЕЗ ТЁМНЫХ ВСТАВОК) ========== -->
+    <section class="section-card">
+      <div class="head-row">
+        <div>
+          <span class="tag-pill">Единый светлый блок · Без тёмных вставок</span>
+          <h2>Силовые опоры освещения (ОГС)</h2>
+        </div>
+        <div class="seg-tabs">
+          <button type="button" class="seg-btn active" data-ogs="ogsf">ОГС-Ф (фланцевая)</button>
+          <button type="button" class="seg-btn" data-ogs="ogsp">ОГС-П (прямостоечная)</button>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="power-stage">
+          <span class="tag-pill" id="ogsBadge">ОГС-Ф · Силовая фланцевая</span>
+          <h3 style="font-family:var(--font-display); font-size:1.25rem;">3D-модель силовой опоры в подготовке</h3>
+          <p class="desc-text" style="max-width:380px;">
+            Ошибочные 3D-вставки и тёмная страница убраны. Блок переработан в едином светлом стиле и готов к подключению моделей серии ОГС.
+          </p>
+        </div>
+
+        <div class="info-panel">
+          <p class="desc-text" id="ogsDesc">
+            Усиленные опоры с повышенной прочностью для дорог общего пользования, транспортных развязок, автомагистралей, подвеса кабелей СИП и рекламных конструкций.
+          </p>
+          <div class="spec-card">
+            <h3 id="ogsTitle">Опора гранёная силовая фланцевая (ОГС-Ф)</h3>
+            <div class="spec-row"><span>Высота ствола</span><strong id="ogsH">6,0 – 14,0 м</strong></div>
+            <div class="spec-row"><span>Способ установки</span><strong id="ogsMount">Фланцевый (анкерный фундамент)</strong></div>
+            <div class="spec-row"><span>Допустимая нагрузка</span><strong>до 1 500 кгс</strong></div>
+          </div>
+          <button type="button" class="btn-orange" id="openOgsKpBtn">Запросить КП</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-logo">
+        <a href="https://zzir.ru/" target="_blank" rel="noopener">
+          <img src="https://zzir.ru/image/catalog/logo.svg" alt="Иристон" />
+        </a>
+        <div class="footer-text">Завод металлоконструкций и дорожных ограждений в Златоусте.</div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Адрес и почта</div>
+        <div class="footer-text">
+          Россия, 456200, Челябинская обл.,<br />
+          г. Златоуст, пр. Мира, 28А
+        </div>
+        <a href="mailto:office@zzir.ru" class="footer-link-strong">office@zzir.ru</a>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Телефон</div>
+        <a href="tel:88005506907" class="footer-link-strong" style="margin-top:0; font-size:1.12rem; color:var(--blue-deep);">8 800 550 69 07</a>
+        <div class="footer-text" style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">бесплатно по России</div>
+        <button type="button" class="btn-outline" id="footerWriteBtn" style="padding:9px 16px;">Обратная связь</button>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Продукция</div>
+        <ul class="footer-menu">
+          <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/" class="active" target="_blank" rel="noopener">Опоры стационарного электрического освещения</a></li>
+          <li><a href="https://zzir.ru/production/dorozhnye-i-mostovye-ograzhdeniya/" target="_blank" rel="noopener">Барьерные ограждения</a></li>
+          <li><a href="https://zzir.ru/production/peshehodnye-ograzhdeniya/" target="_blank" rel="noopener">Пешеходные ограждения</a></li>
+          <li><a href="https://zzir.ru/production/opory-svetoforov-i-dorozhnyh-znakov/" target="_blank" rel="noopener">Опоры светофоров и дорожных знаков</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© ООО «ПКФ ИРИСТОН», 2026</span>
+        <div class="footer-bottom-links">
+          <a href="https://zzir.ru/politika" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox-bg" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="Фотография опоры освещения с завода" />
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightboxCaption"></span>
+        <button type="button" class="btn-outline" id="lightboxCloseBtn" style="padding:8px 14px;">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- КП Modal -->
+  <div class="modal-bg" id="kpModal">
+    <div class="modal-card">
+      <h3 id="kpTitle">Запросить КП</h3>
+      <p id="kpSummary">Выбрано: ОГН-Ф · Г-образный · Одинарный.</p>
+      <div class="modal-field">
+        <label for="kpHeight">Высота опоры (м)</label>
+        <input type="text" id="kpHeight" value="9 м" />
+      </div>
+      <div class="modal-field">
+        <label for="kpQty">Количество (шт.)</label>
+        <input type="number" id="kpQty" value="20" min="1" />
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn-orange" id="kpSubmitBtn">Отправить заявку</button>
+        <button type="button" class="btn-outline" id="kpCloseBtn">Закрыть</button>
+      </div>
+      <p id="kpStatus" style="margin-top:12px; margin-bottom:0; color:#0F766E; font-weight:700; display:none;"></p>
+    </div>
+  </div>
 
   <script>
-    const frame = document.getElementById('previewFrame');
-    const directLink = document.getElementById('directLink');
-    document.querySelectorAll('.sw-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const src = btn.dataset.src;
-        frame.src = src;
-        directLink.href = src;
-        document.querySelectorAll('.sw-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    (function () {
+      const viewer = document.getElementById('ognViewer');
+      const note = document.getElementById('ognNodeNote');
+      const lampFx = document.getElementById('lampLightFx');
+      const lightBtn = document.getElementById('lightToggleBtn');
+
+      const ognData = {
+        ognf: {
+          src: './ogn-f.glb',
+          scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-f.jpg',
+          schemeText: 'Схема исполнения: ОГН-Ф (фланцевая)',
+          title: 'Опора гранёная несиловая фланцевая (ОГН-Ф)',
+          desc: 'Предназначены для установки исключительно осветительного оборудования. Монтаж на закладной фундамент через квадратный фланец с 4 анкерными болтами.',
+          kpiH: '3 – 16 м',
+          mount: 'Фланцевый (ЗДФ)',
+          cable: 'Через сквозное отверстие внизу',
+          baseLabel: 'Фланец',
+          hotspots: {
+            'hotspot-light': '0.47m 3.96m 0m',
+            'hotspot-1': '0.20m 3.98m 0.02m',
+            'hotspot-2': '-0.526m 0.64m 0.045m',
+            'hotspot-3': '-0.525m 0.06m 0.095m'
+          },
+          views: {
+            all: { orbit: '24deg 78deg auto', target: 'auto auto auto', autoRotate: true, text: 'Выбран ракурс: общий вид ОГН-Ф. Модель зафиксирована по центру.' },
+            top: { orbit: '26deg 78deg 1.6m', target: '0.35m 4.05m 0m', autoRotate: false, text: 'Узел кронштейна: монтаж светильника и посадочный оголовок.' },
+            hatch: { orbit: '10deg 85deg 1.3m', target: '-0.526m 0.64m 0m', autoRotate: false, text: 'Ревизионный лючок: доступ к клеммной колодке и автоматике.' },
+            base: { orbit: '32deg 65deg 1.3m', target: '-0.525m 0.06m 0m', autoRotate: false, text: 'Фланцевый узел: опорная плита с отверстиями под фундаментные болты.' }
+          }
+        },
+        ognp: {
+          src: './ogn-p.glb',
+          scheme: 'https://zzir.ru/image/catalog/categories/opora-stacionarnaja/ogn-p.jpg',
+          schemeText: 'Схема исполнения: ОГН-П (прямостоечная)',
+          title: 'Опора гранёная несиловая прямостоечная (ОГН-П)',
+          desc: 'Цельный ствол с подземной частью, бетонируемой непосредственно в котлован без использования отдельного фланцевого фундамента.',
+          kpiH: '3,8 – 17 м',
+          mount: 'Прямостоечный (в грунт)',
+          cable: 'Через окно подземной части',
+          baseLabel: 'Подземная часть',
+          hotspots: {
+            'hotspot-light': '0.92m 12.07m 0m',
+            'hotspot-1': '0.55m 12.06m 0.02m',
+            'hotspot-2': '-1.03m 2.63m 0.05m',
+            'hotspot-3': '-1.025m 0.45m 0.05m'
+          },
+          views: {
+            all: { orbit: '24deg 78deg 26.5m', target: '-0.05m 6.15m 0m', autoRotate: true, text: 'Выбран ракурс: общий вид прямостоечной опоры ОГН-П.' },
+            top: { orbit: '24deg 78deg 2.8m', target: '0.65m 12.0m 0m', autoRotate: false, text: 'Узел кронштейна: оголовок со светильником и посадочным местом.' },
+            hatch: { orbit: '10deg 85deg 1.6m', target: '-1.03m 2.63m 0m', autoRotate: false, text: 'Ревизионный лючок обслуживания в нижней надземной части ствола.' },
+            base: { orbit: '30deg 72deg 2.2m', target: '-1.025m 0.45m 0m', autoRotate: false, text: 'Подземная хвостовая часть с окном ввода питающего кабеля.' }
+          }
+        }
+      };
+
+      let activeOgn = 'ognf';
+      let lightOn = true;
+      let bracketForm = 'Г-образный';
+      let bracketHorns = 'Одинарный';
+
+      function applyLampEmissive() {
+        if (!viewer.model || !viewer.model.materials) return;
+        const mats = viewer.model.materials;
+        const glassMat = mats.find((m) => m.name && m.name.includes('Стекло')) || mats[1];
+        if (!glassMat) return;
+        if (lightOn) {
+          if (glassMat.setEmissiveFactor) glassMat.setEmissiveFactor([1.0, 0.92, 0.72]);
+          if (glassMat.pbrMetallicRoughness && glassMat.pbrMetallicRoughness.setBaseColorFactor) {
+            glassMat.pbrMetallicRoughness.setBaseColorFactor([1.0, 0.97, 0.88, 0.96]);
+          }
+        } else {
+          if (glassMat.setEmissiveFactor) glassMat.setEmissiveFactor([0, 0, 0]);
+          if (glassMat.pbrMetallicRoughness && glassMat.pbrMetallicRoughness.setBaseColorFactor) {
+            glassMat.pbrMetallicRoughness.setBaseColorFactor([0.85, 0.9, 0.95, 0.45]);
+          }
+        }
+      }
+
+      lightBtn.addEventListener('click', () => {
+        lightOn = !lightOn;
+        lampFx.classList.toggle('off', !lightOn);
+        lightBtn.classList.toggle('on', lightOn);
+        lightBtn.textContent = lightOn ? 'Свет: Вкл' : 'Свет: Выкл';
+        applyLampEmissive();
       });
-    });
+
+      function applyView(vKey) {
+        const v = ognData[activeOgn].views[vKey];
+        viewer.autoRotate = v.autoRotate;
+        viewer.cameraTarget = v.target;
+        viewer.cameraOrbit = v.orbit;
+        note.textContent = v.text;
+        document.querySelectorAll('#ognViews .dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === vKey));
+        document.querySelectorAll('.hotspot').forEach((h) => h.classList.toggle('active', h.dataset.view === vKey));
+      }
+
+      document.querySelectorAll('[data-ogn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeOgn = btn.dataset.ogn;
+          const d = ognData[activeOgn];
+          viewer.src = d.src;
+          document.getElementById('ognTitle').textContent = d.title;
+          document.getElementById('ognDesc').textContent = d.desc;
+          document.getElementById('kpiH').textContent = d.kpiH;
+          document.getElementById('ognMount').textContent = d.mount;
+          document.getElementById('ognCable').textContent = d.cable;
+          document.getElementById('hsBaseTag').textContent = d.baseLabel;
+          document.getElementById('schemeImg').src = d.scheme;
+          document.getElementById('schemeCaption').textContent = d.schemeText;
+          Object.entries(d.hotspots).forEach(([slot, pos]) => {
+            if (viewer.updateHotspot) viewer.updateHotspot({ name: slot, position: pos });
+          });
+          document.querySelectorAll('[data-ogn]').forEach((b) => b.classList.toggle('active', b === btn));
+          renderGallery(activeOgn);
+          applyView('all');
+        });
+      });
+
+      // Factory Photo Gallery
+      const galleryData = {
+        ognf: {
+          desc: 'Готовые несиловые фланцевые опоры освещения (ОГН-Ф) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
+          folder: 'nesilovie-flanec',
+          label: 'ОГН-Ф'
+        },
+        ognp: {
+          desc: 'Готовые несиловые прямостоечные опоры освещения (ОГН-П) на производстве и отгрузке. Нажмите на фотографию, чтобы открыть в полном размере.',
+          folder: 'nesilovie-prjamostoi',
+          label: 'ОГН-П'
+        }
+      };
+      const galleryGrid = document.getElementById('factoryGalleryGrid');
+      const lightbox = document.getElementById('photoLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+
+      function renderGallery(key) {
+        const g = galleryData[key];
+        document.getElementById('galleryDesc').textContent = g.desc;
+        document.querySelectorAll('#galleryTabs .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.gallery === key));
+        galleryGrid.innerHTML = [1, 2, 3, 4, 5, 6].map((n) => {
+          const thumb = `https://zzir.ru/image/cache/catalog/categories/opora-stacionarnaja/${g.folder}/${n}-242x242.jpg`;
+          const full = `https://zzir.ru/image/catalog/categories/opora-stacionarnaja/${g.folder}/${n}.jpg`;
+          const alt = `Опора ${g.label} на заводе Иристон — фото ${n}`;
+          return `
+            <button type="button" class="factory-photo-card" data-full="${full}" data-caption="${alt}">
+              <img src="${thumb}" alt="${alt}" loading="lazy" />
+              <span class="factory-photo-badge">${g.label} · #${n}</span>
+            </button>
+          `;
+        }).join('');
+        galleryGrid.querySelectorAll('.factory-photo-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            lightboxImg.src = card.dataset.full;
+            lightboxCaption.textContent = card.dataset.caption;
+            lightbox.classList.add('open');
+          });
+        });
+      }
+      document.querySelectorAll('#galleryTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => renderGallery(btn.dataset.gallery));
+      });
+      document.getElementById('lightboxCloseBtn').addEventListener('click', () => lightbox.classList.remove('open'));
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+      renderGallery('ognf');
+
+      document.querySelectorAll('#ognViews .dock-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyView(btn.dataset.view));
+      });
+      document.querySelectorAll('.hotspot').forEach((hs) => {
+        hs.addEventListener('click', () => applyView(hs.dataset.view));
+      });
+      document.getElementById('ognResetBtn').addEventListener('click', () => applyView('all'));
+
+      // Dynamic Height Ruler
+      const rulerMarks = Array.from(document.querySelectorAll('.height-ruler .ruler-mark'));
+      function updateRuler() {
+        if (!viewer.loaded || !viewer.getCameraTarget || !viewer.getCameraOrbit) return;
+        const t = viewer.getCameraTarget();
+        const o = viewer.getCameraOrbit();
+        const fovDeg = viewer.getFieldOfView ? viewer.getFieldOfView() : 30;
+        const span = 2 * o.radius * Math.tan((fovDeg * Math.PI) / 360);
+        const fracs = [0.42, 0.21, 0, -0.21, -0.42];
+        const digits = span < 2.4 ? 2 : 1;
+        rulerMarks.forEach((el, idx) => {
+          const val = Math.max(0, t.y + fracs[idx] * span);
+          el.textContent = `${val.toFixed(digits).replace('.', ',')} м`;
+        });
+        const baseR = activeOgn === 'ognf' ? 8.5 : 26.5;
+        const s = Math.max(0.55, Math.min(1.65, baseR / Math.max(1.2, o.radius)));
+        lampFx.style.setProperty('--light-scale', s.toFixed(3));
+      }
+      viewer.addEventListener('camera-change', updateRuler);
+      viewer.addEventListener('load', () => {
+        applyLampEmissive();
+        setTimeout(updateRuler, 80);
+      });
+
+      // Bracket & Horns Selection
+      function updateBracketSummary() {
+        document.getElementById('selectedBracketSummary').textContent = `${bracketForm} · ${bracketHorns}`;
+      }
+      document.querySelectorAll('#bracketCards .bracket-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          bracketForm = card.dataset.bform;
+          document.querySelectorAll('#bracketCards .bracket-card').forEach((c) => c.classList.toggle('selected', c === card));
+          updateBracketSummary();
+        });
+      });
+      document.querySelectorAll('#hornsTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          bracketHorns = btn.dataset.horns;
+          document.querySelectorAll('#hornsTabs .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          updateBracketSummary();
+        });
+      });
+
+      // Real Tables Data from zzir.ru
+      const tablesData = {
+        ognp: {
+          headers: ['Наименование опоры', 'Высота ствола H, м', 'Подземная часть L, м', 'Толщина стенки t, мм', 'Нагрузка P, кгс'],
+          rows: [
+            ['ОГН-П-3,0/3,8-02','3,8','0,8','3','100'],
+            ['ОГН-П-4,0/4,8-02','4,8','0,8','3','100'],
+            ['ОГН-П-5,0/6,0-02','6,0','1,0','3','100'],
+            ['ОГН-П-5,0/6,25-02','6,25','1,25','4','100'],
+            ['ОГН-П-6,0/7,0-02','7,0','1,0','3','100'],
+            ['ОГН-П-6,0/7,25-02','7,25','1,25','3','100'],
+            ['ОГН-П-6,0/7,5-02','7,5','1,5','3','100'],
+            ['ОГН-П-7,0/8,5-02','8,5','1,5','3','100'],
+            ['ОГН-П-7,0/8,5-02','8,5','1,5','4','100'],
+            ['ОГН-П-8,0/9,5-02','9,5','1,5','4','120'],
+            ['ОГН-П-8,0/10,0-02','10,0','2,0','4','100'],
+            ['ОГН-П-9,0/11,0-02','11,0','2,0','3','100'],
+            ['ОГН-П-9,0/11,0-02','11,0','2,0','4','100'],
+            ['ОГН-П-9,0/12,0-02','12,0','3,0','4','100'],
+            ['ОГН-П-10,0/12,0-02','12,0','2,0','4','100'],
+            ['ОГН-П-14,0/17,0-02','17,0','3,0','4','120']
+          ]
+        },
+        ognf: {
+          headers: ['Наименование опоры', 'Высота H, м', 'Стенка t, мм', 'Фланец A, мм', 'Межцентровое расстояние B, мм', 'Толщина C, мм', 'Отв. d1, мм', 'Нагрузка P, кгс'],
+          rows: [
+            ['ОГН-Ф-3,0-02','3,0','3','190','140','10','20','100'],
+            ['ОГН-Ф-4,0-03','4,0','3','190','140','10','20','100'],
+            ['ОГН-Ф-4,5-04','4,5','3','190','140','12','20','100'],
+            ['ОГН-Ф-5,0-05','5,0','3','250','180','12','20','100'],
+            ['ОГН-Ф-6,0-06','6,0','3','250','180','16','20','100'],
+            ['ОГН-Ф-7,0-07','7,0','3','320','230','20','34','100'],
+            ['ОГН-Ф-7,0-08','7,0','4','320','230','20','34','120'],
+            ['ОГН-Ф-8,0-09','8,0','4','320','230','20','34','100'],
+            ['ОГН-Ф-9,0-10','9,0','4','400','300','20','34','100'],
+            ['ОГН-Ф-10,0-11','10,0','3','320','230','20','28','120'],
+            ['ОГН-Ф-10,0-12','10,0','4','400','300','20','34','100'],
+            ['ОГН-Ф-11,5-13','11,5','4','400','300','20','34','100'],
+            ['ОГН-Ф-12,0-14','12,0','4','400','300','20','34','120'],
+            ['ОГН-Ф-14,0-15','14,0','4','500','400','30','38','120'],
+            ['ОГН-Ф-16,0-16','16,0','3','500','400','30','38','120']
+          ]
+        }
+      };
+
+      function renderTable(key) {
+        const t = tablesData[key];
+        document.getElementById('specHead').innerHTML = `<tr>${t.headers.map((h) => `<th>${h}</th>`).join('')}</tr>`;
+        document.getElementById('specBody').innerHTML = t.rows.map((r) => `
+          <tr>${r.map((cell, i) => `<td data-label="${t.headers[i]}">${i === 0 ? `<strong>${cell}</strong>` : cell}</td>`).join('')}</tr>
+        `).join('');
+      }
+      document.querySelectorAll('#tableTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tableTabs .seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderTable(btn.dataset.tbl);
+        });
+      });
+      renderTable('ognp');
+
+      // OGS Tabs
+      document.querySelectorAll('[data-ogs]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isP = btn.dataset.ogs === 'ogsp';
+          document.getElementById('ogsBadge').textContent = isP ? 'ОГС-П · Силовая прямостоечная' : 'ОГС-Ф · Силовая фланцевая';
+          document.getElementById('ogsTitle').textContent = isP ? 'Опора гранёная силовая прямостоечная (ОГС-П)' : 'Опора гранёная силовая фланцевая (ОГС-Ф)';
+          document.getElementById('ogsH').textContent = isP ? '8,0 – 14,0 м' : '6,0 – 14,0 м';
+          document.getElementById('ogsMount').textContent = isP ? 'Прямостоечный (бетонирование в грунт)' : 'Фланцевый (анкерный фундамент)';
+          document.querySelectorAll('[data-ogs]').forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // KP Modal
+      const modal = document.getElementById('kpModal');
+      const kpStatus = document.getElementById('kpStatus');
+      function openKp(typeText) {
+        document.getElementById('kpSummary').textContent = `Конфигурация: ${typeText} · Кронштейн: ${bracketForm} (${bracketHorns}).`;
+        kpStatus.style.display = 'none';
+        modal.classList.add('open');
+      }
+      document.getElementById('openKpBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
+      document.getElementById('openOgsKpBtn').addEventListener('click', () => openKp('Силовые опоры ОГС'));
+      document.getElementById('headerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
+      document.getElementById('footerWriteBtn').addEventListener('click', () => openKp(activeOgn === 'ognf' ? 'ОГН-Ф' : 'ОГН-П'));
+      document.getElementById('kpCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.getElementById('kpSubmitBtn').addEventListener('click', () => {
+        kpStatus.textContent = `Запрос КП (${document.getElementById('kpHeight').value}, ${document.getElementById('kpQty').value} шт.) сформирован.`;
+        kpStatus.style.display = 'block';
+      });
+    })();
   </script>
 </body>
 </html>
