@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/javascript/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/fonts.css?1889cbde73cdbfd262e02bdc8a92921c" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/pt-sans-forced.css?997a1d8ad64daf01558458b4993d49d7" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/yumenu/dhm.css?f87a4791cbdd5900df9c1205866205ab" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/stylesheet.css?7212949d1511ef32bb47e3430717b7b9" />
+  <link rel="stylesheet" href="https://zzir.ru/catalog/view/theme/default/stylesheet/mobile.css?35cd243d4ca4a9cde09c2cf4ae17d4d9" />
   <style>
     :root {
       --blue: #104781;
@@ -23,16 +29,21 @@
       --font-body: 'PT Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px !important; }
+    .page-wrap, .page-wrap *, .page-wrap *::before, .page-wrap *::after, .modal-bg *, .lightbox-bg * { box-sizing: border-box; }
+    .page-wrap h1, .page-wrap h2, .page-wrap h3, .page-wrap p { margin: 0; }
 
     html, body {
-      font-family: var(--font-body);
       background: var(--bg-page);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       max-width: 100%;
     }
+    .page-wrap { font-family: var(--font-body); font-size: 16px; }
+    header.js-header, footer { font-size: 14px; }
+    .zzir-bc-wrap { padding-top: 18px; }
+    .zzir-bc-wrap .breadcrumb { margin-bottom: 0; background: transparent; padding-left: 0; }
 
     .page-wrap {
       max-width: 1260px;
@@ -612,149 +623,6 @@
     .modal-field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
     .modal-field input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.94rem; }
 
-    /* ========== EXACT ZZIR.RU HEADER ========== */
-    header.js-header {
-      background: #FFFFFF;
-      width: 100%;
-    }
-    header.js-header .header-row1 {
-      background: #FFFFFF;
-    }
-    .zzir-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      width: 100%;
-      margin: 0 auto;
-      max-width: 1440px;
-      padding: 0 24px;
-    }
-    header.js-header .header-row1 .zzir-wrapper {
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 24px;
-      gap: 24px;
-    }
-    .zzir-logotype img {
-      height: 52px;
-      width: auto;
-      display: block;
-    }
-    .h_address address {
-      margin: 0;
-      font-style: normal;
-      font-size: 19px;
-      color: #000000;
-      line-height: 1.3;
-    }
-    .h_address address span { display: none; }
-    .h_phone-item {
-      display: flex;
-      align-items: center;
-    }
-    .h_phone a {
-      line-height: 1.1;
-      font-size: 20px;
-      font-weight: 700;
-      color: #000000;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .h_phone a:hover { color: var(--blue); }
-    .h_phone .phone_text {
-      font-size: 14px;
-      color: #BBBBBB;
-      margin-top: 2px;
-    }
-    .zzir-btn2 {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      border-radius: 6px;
-      color: #FFFFFF;
-      font-family: var(--font-body);
-      font-size: 15px;
-      font-weight: 700;
-      padding: 12px 30px;
-      cursor: pointer;
-      text-decoration: none;
-      background: linear-gradient(90deg, #FF613D 0%, #FF612E 100%);
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
-    .zzir-btn2:hover {
-      color: #FFFFFF;
-      background: linear-gradient(90deg, #FF612E 0%, #FF613D 100%);
-    }
-    header.js-header .catalog_menu {
-      background: #104781;
-    }
-    .zzir-nav-list {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
-    .zzir-nav-list > li {
-      position: relative;
-    }
-    .zzir-nav-list > li > a {
-      display: block;
-      font-family: var(--font-body);
-      font-size: 20px;
-      font-weight: 700;
-      padding: 24px 26px;
-      color: #FFFFFF;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color 0.16s ease;
-    }
-    .zzir-nav-list > li:first-child > a { padding-left: 0; }
-    .zzir-nav-list > li.selected > a,
-    .zzir-nav-list > li:hover > a {
-      color: #D2E4FF;
-    }
-    .zzir-nav-list > li.single-list > ul {
-      display: none;
-      position: absolute;
-      left: 0;
-      top: 100%;
-      min-width: 210px;
-      background: #FFFFFF;
-      border-top: 5px solid #FF612E;
-      box-shadow: 0 12px 28px rgba(8, 35, 66, 0.18);
-      padding: 16px 0;
-      list-style: none;
-      z-index: 30;
-    }
-    .zzir-nav-list > li.single-list:hover > ul { display: block; }
-    .zzir-nav-list > li.single-list > ul li a {
-      display: block;
-      padding: 9px 24px;
-      font-size: 17px;
-      color: #121E2C;
-      text-decoration: none;
-    }
-    .zzir-nav-list > li.single-list > ul li a:hover { color: #104781; }
-
-    /* ========== BREADCRUMBS ========== */
-    .breadcrumbs {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-    .breadcrumbs a {
-      color: var(--blue);
-      text-decoration: none;
-    }
-    .breadcrumbs a:hover { text-decoration: underline; }
-    .breadcrumbs span[aria-hidden="true"] { color: #9BB0C7; }
-
     /* ========== FACTORY GALLERY ========== */
     .factory-gallery {
       display: grid;
@@ -843,150 +711,16 @@
       color: var(--ink);
     }
 
-    /* ========== EXACT ZZIR.RU FOOTER ========== */
-    footer.zzir-footer {
-      background: #FFFFFF;
-      border-top: 1px solid #EFEFEF;
-      margin-top: 24px;
-      padding-top: 46px;
-    }
-    .zzir-footer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr 0.9fr 1.45fr;
-      gap: 32px;
-      width: 100%;
-      align-items: start;
-    }
-    .item_footer {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-    .f_logotype img {
-      height: 52px;
-      width: auto;
-      display: block;
-    }
-    .f_address address {
-      font-style: normal;
-      font-size: 16px;
-      line-height: 1.45;
-      color: #000000;
-    }
-    .f_address address span { display: block; }
-    .f_email a,
-    .f_phone a {
-      display: block;
-      color: #000000;
-      font-weight: 700;
-      font-size: 18px;
-      text-decoration: none;
-      margin-bottom: 4px;
-    }
-    .f_phone a:hover,
-    .f_email a:hover { color: #FF612E; }
-    .f_text {
-      font-size: 14px;
-      color: #BBBBBB;
-    }
-    .f_menu ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .f_menu ul li a {
-      font-size: 15px;
-      color: #121E2C;
-      text-decoration: none;
-    }
-    .f_menu ul li.selected a,
-    .f_menu ul li a:hover {
-      color: #104781;
-      font-weight: 700;
-    }
-    .bottom_footer {
-      margin-top: 38px;
-    }
-    .bottom_footer .zzir-wrapper {
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .f_socseti {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-    }
-    .item_soc a {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #F2F5F9;
-      color: #104781;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .item_soc a:hover {
-      background: #104781;
-      color: #FFFFFF;
-    }
-    .it_footer-content {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 28px;
-      width: 100%;
-      padding: 20px 0;
-      border-top: 1px solid #EFEFEF;
-      font-size: 14px;
-      color: #4F6074;
-    }
-    .it_footer-content a {
-      color: #104781;
-      text-decoration: none;
-    }
-    .it_footer-content a:hover { text-decoration: underline; }
-    .cronos a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #4F6074;
-    }
-    .cronos_text { font-weight: 700; color: #104781; }
-
     @media (max-width: 980px) {
       .main-grid, .cards-3, .schemes-grid { grid-template-columns: 1fr; }
       .stage-frame { min-height: 470px; }
       .factory-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .zzir-footer-grid { grid-template-columns: 1fr 1fr; }
-      .h_address { display: none; }
-      .zzir-nav-list > li > a { font-size: 16px; padding: 16px 14px; }
     }
 
     @media (max-width: 640px) {
-      header.js-header .header-row1 .zzir-wrapper { padding: 14px 14px; gap: 12px; }
-      .zzir-logotype img { height: 38px; }
-      .h_phone a { font-size: 16px; }
-      .zzir-btn2 { padding: 10px 16px; font-size: 13px; }
-      .zzir-wrapper { padding: 0 14px; }
-      .zzir-nav-list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      .zzir-nav-list::-webkit-scrollbar { display: none; }
-      .zzir-nav-list > li > a { font-size: 15px; padding: 14px 12px; }
-      .zzir-nav-list > li:first-child > a { padding-left: 4px; }
       .page-wrap { padding: 14px 12px 36px; gap: 20px; }
       .section-card { padding: 18px 14px; }
       .factory-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .zzir-footer-grid { grid-template-columns: 1fr; gap: 20px; }
-      .item_footer { gap: 14px; }
       .seg-tabs { width: 100%; }
       .seg-btn { flex: 1; text-align: center; padding: 10px 8px; font-size: 0.84rem; }
       .stage-frame { min-height: auto; }
@@ -1024,62 +758,66 @@
   </style>
 </head>
 <body>
-  <header class="js-header">
-    <div class="header-row1">
-      <div class="zzir-wrapper">
-        <div id="logo" class="zzir-logotype">
-          <a href="https://zzir.ru/" target="_blank" rel="noopener">
-            <img src="https://zzir.ru/image/catalog/logo.svg" title="Иристон" alt="Иристон" />
-          </a>
-        </div>
-        <div class="h_address">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="mobile_phone" viewBox="0 0 32 32" fill="currentColor"><path d="m23.45 20.93a3 3 0 0 0 -4.25 0l-1.45 1.45a26.14 26.14 0 0 1 -4.51-3.62 26.62 26.62 0 0 1 -3.62-4.51l1.45-1.45a3 3 0 0 0 0-4.25l-2.83-2.82a2.93 2.93 0 0 0 -2.11-.88 3 3 0 0 0 -2.13.88l-1.36 1.35a6.37 6.37 0 0 0 -1.64 5.25c.32 3.75 2.78 8.26 6.57 12.06s8.35 6.25 12.1 6.61a7.87 7.87 0 0 0 .84 0 6.07 6.07 0 0 0 4.41-1.64l1.35-1.36a3 3 0 0 0 .88-2.13 2.93 2.93 0 0 0 -.88-2.11zm1.41 5.66-1.36 1.35a4.57 4.57 0 0 1 -3.66 1c-3.25-.28-7.39-2.58-10.81-6s-5.72-7.53-6.03-10.78a4.53 4.53 0 0 1 1-3.66l1.41-1.36a1 1 0 0 1 .71-.29 1 1 0 0 1 .71.29l2.83 2.86a1 1 0 0 1 0 1.41l-2 2a1 1 0 0 0 -.16 1.21 27.49 27.49 0 0 0 4.33 5.58 27.49 27.49 0 0 0 5.58 4.33 1 1 0 0 0 1.21-.16l2-2a1 1 0 0 1 1.41 0l2.83 2.83a1 1 0 0 1 .29.71 1 1 0 0 1 -.29.68z"></path><path d="m26.6 5.39a14.92 14.92 0 0 0 -10.6-4.39 1 1 0 1 0 0 2 13 13 0 0 1 13 13.11 1 1 0 0 0 1 1 1 1 0 0 0 1-1 14.91 14.91 0 0 0 -4.4-10.72z"></path><path d="m20.91 11.11a6 6 0 0 1 1.77 4.31 1 1 0 0 0 1 1 1 1 0 0 0 1-1 8 8 0 0 0 -8-8.1 1 1 0 1 0 0 2 6 6 0 0 1 4.23 1.79z"></path></symbol>
+<symbol id="cronos" viewBox="0 0 18 15">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0.428711 14.5371H9.66819C9.67484 14.5364 9.68126 14.5359 9.68768 14.5352C10.1636 14.4834 10.5535 14.2705 10.9008 13.9655L11.0886 13.7919C11.5764 13.3031 12.0369 12.7218 12.1168 11.9815C12.1451 11.722 12.1165 11.7274 12.026 11.7284L9.51509 11.7295C7.60924 11.7295 5.70338 11.7295 3.79753 11.7295L4.44439 8.67048C4.47767 8.52887 4.50643 8.38158 4.539 8.23002C4.66286 7.65316 4.7917 7.0583 4.91009 6.4741C4.96881 6.18425 5.03537 5.88541 5.09599 5.6029C5.20416 5.09992 5.3002 4.87566 5.61971 4.53348C5.64823 4.50293 5.65108 4.49038 5.67961 4.4596C5.78588 4.34522 5.90617 4.24884 6.02241 4.14583C6.05047 4.12096 6.06592 4.1122 6.09611 4.08544C6.35808 3.85266 6.66808 3.65493 6.99543 3.52421C7.61447 3.27722 12.1032 3.42689 13.0315 3.42689C13.7076 3.42689 14.3621 3.85361 14.6326 4.47925C14.8884 5.07127 14.7745 5.59413 14.2644 5.97871C14.2088 6.02062 13.9936 6.15726 13.9252 6.17549C13.84 6.19823 9.23101 6.18118 8.61577 6.18118C8.1427 6.18118 7.66368 6.26998 7.24528 6.42011C6.76341 6.59322 6.28011 6.93635 6.01195 7.31737C5.66559 7.80922 5.52889 8.32261 5.52889 8.96199H13.0853C13.2032 8.96199 13.3441 8.94423 13.4364 9.01314C13.5151 9.07187 13.5681 9.13036 13.6297 9.20827C13.8329 9.46425 13.8729 9.49977 13.8156 9.75647L13.5336 11.0667C13.5077 11.183 13.4887 11.2919 13.4637 11.398C13.3793 11.753 13.2393 12.3507 13.1865 12.713C13.1138 13.2124 13.401 13.6247 13.7326 13.919C13.7756 13.9572 13.7939 13.9737 13.8424 14.01C14.0048 14.1308 14.1536 14.2271 14.3376 14.319C14.6833 14.4912 15.1017 14.5722 15.4901 14.513C15.5759 14.4997 15.5864 14.5101 15.6037 14.4256C15.7157 13.8769 15.8362 13.3299 15.9539 12.7824C16.1717 11.689 16.4298 10.6118 16.6474 9.51564C16.7008 9.24663 16.7099 9.07305 16.663 8.79386C16.6281 8.58712 16.417 7.74694 16.3198 7.54494C16.4427 7.46277 16.8675 6.85086 16.9697 6.68178C17.0883 6.48547 17.187 6.28016 17.2816 6.06964C17.5685 5.42979 17.6308 4.64265 17.5201 3.95591C17.4012 3.21755 17.0562 2.43822 16.5378 1.88623C16.2901 1.62266 16.0371 1.34844 15.72 1.16326C15.3641 0.955342 15.0586 0.80497 14.6388 0.716168C14.4886 0.684436 14.2627 0.64489 14.092 0.646074C12.6647 0.646074 11.2367 0.632812 9.81035 0.632812H8.11678C7.8144 0.64039 7.55313 0.655783 7.40669 0.68491C6.27583 0.910349 5.44807 1.42374 4.55493 2.12256C4.38139 2.25825 4.22401 2.40602 4.0626 2.55473L3.47113 3.18227C3.33373 3.35206 3.19751 3.5325 3.0853 3.72029C2.97048 3.91281 2.86683 4.12191 2.77293 4.33148C2.29154 5.40611 2.15247 6.29982 1.92187 7.45472L1.59951 8.9653C1.49135 9.46899 1.39459 9.99304 1.27692 10.4889L0.742985 13.0052C0.725156 13.0957 0.709941 13.1684 0.689021 13.2588C0.644091 13.4528 0.428711 14.3891 0.428711 14.5371H0.428711Z"/>
+</symbol>
+<symbol id="vk" viewBox="0 0 20 13">
+		<path fill-rule="evenodd" clip-rule="evenodd" d="M19.5411 1.33355C19.6802 0.870002 19.5411 0.529297 18.8794 0.529297H16.6914C16.135 0.529297 15.8787 0.823584 15.7396 1.14819C15.7396 1.14819 14.6269 3.86023 13.0505 5.62189C12.5406 6.13186 12.3088 6.29392 12.0306 6.29392C11.8915 6.29392 11.6902 6.13186 11.6902 5.66831V1.33355C11.6902 0.777168 11.5288 0.529297 11.0651 0.529297H7.62678C7.2792 0.529297 7.07009 0.787483 7.07009 1.03223C7.07009 1.55969 7.85808 1.68128 7.93935 3.16476V6.38692C7.93935 7.09333 7.81182 7.22148 7.53363 7.22148C6.7919 7.22148 4.98773 4.4971 3.91748 1.37996C3.70774 0.774042 3.49738 0.529297 2.93819 0.529297H0.750175C0.125029 0.529297 0 0.823584 0 1.14819C0 1.7277 0.741892 4.60212 3.45393 8.40364C5.26217 10.9996 7.80932 12.4071 10.1274 12.4071C11.5183 12.4071 11.6902 12.0945 11.6902 11.5561V9.59391C11.6902 8.96877 11.822 8.84405 12.2622 8.84405C12.587 8.84405 13.1432 9.00628 14.4415 10.258C15.925 11.7413 16.1694 12.4071 17.004 12.4071H19.192C19.8171 12.4071 20.1297 12.0945 19.9493 11.4776C19.7521 10.8628 19.0438 9.97103 18.1039 8.9136C17.594 8.3108 16.8289 7.66174 16.5973 7.33729C16.2727 6.92001 16.3654 6.73465 16.5973 6.36394C16.5973 6.36394 19.2629 2.60869 19.5411 1.3337V1.33355Z" />
+	</symbol>
+<symbol id="instagram" viewBox="0 0 511 511.9"><path d="m510.949219 150.5c-1.199219-27.199219-5.597657-45.898438-11.898438-62.101562-6.5-17.199219-16.5-32.597657-29.601562-45.398438-12.800781-13-28.300781-23.101562-45.300781-29.5-16.296876-6.300781-34.898438-10.699219-62.097657-11.898438-27.402343-1.300781-36.101562-1.601562-105.601562-1.601562s-78.199219.300781-105.5 1.5c-27.199219 1.199219-45.898438 5.601562-62.097657 11.898438-17.203124 6.5-32.601562 16.5-45.402343 29.601562-13 12.800781-23.097657 28.300781-29.5 45.300781-6.300781 16.300781-10.699219 34.898438-11.898438 62.097657-1.300781 27.402343-1.601562 36.101562-1.601562 105.601562s.300781 78.199219 1.5 105.5c1.199219 27.199219 5.601562 45.898438 11.902343 62.101562 6.5 17.199219 16.597657 32.597657 29.597657 45.398438 12.800781 13 28.300781 23.101562 45.300781 29.5 16.300781 6.300781 34.898438 10.699219 62.101562 11.898438 27.296876 1.203124 36 1.5 105.5 1.5s78.199219-.296876 105.5-1.5c27.199219-1.199219 45.898438-5.597657 62.097657-11.898438 34.402343-13.300781 61.601562-40.5 74.902343-74.898438 6.296876-16.300781 10.699219-34.902343 11.898438-62.101562 1.199219-27.300781 1.5-36 1.5-105.5s-.101562-78.199219-1.300781-105.5zm-46.097657 209c-1.101562 25-5.300781 38.5-8.800781 47.5-8.601562 22.300781-26.300781 40-48.601562 48.601562-9 3.5-22.597657 7.699219-47.5 8.796876-27 1.203124-35.097657 1.5-103.398438 1.5s-76.5-.296876-103.402343-1.5c-25-1.097657-38.5-5.296876-47.5-8.796876-11.097657-4.101562-21.199219-10.601562-29.398438-19.101562-8.5-8.300781-15-18.300781-19.101562-29.398438-3.5-9-7.699219-22.601562-8.796876-47.5-1.203124-27-1.5-35.101562-1.5-103.402343s.296876-76.5 1.5-103.398438c1.097657-25 5.296876-38.5 8.796876-47.5 4.101562-11.101562 10.601562-21.199219 19.203124-29.402343 8.296876-8.5 18.296876-15 29.398438-19.097657 9-3.5 22.601562-7.699219 47.5-8.800781 27-1.199219 35.101562-1.5 103.398438-1.5 68.402343 0 76.5.300781 103.402343 1.5 25 1.101562 38.5 5.300781 47.5 8.800781 11.097657 4.097657 21.199219 10.597657 29.398438 19.097657 8.5 8.300781 15 18.300781 19.101562 29.402343 3.5 9 7.699219 22.597657 8.800781 47.5 1.199219 27 1.5 35.097657 1.5 103.398438s-.300781 76.300781-1.5 103.300781zm0 0"/><path d="m256.449219 124.5c-72.597657 0-131.5 58.898438-131.5 131.5s58.902343 131.5 131.5 131.5c72.601562 0 131.5-58.898438 131.5-131.5s-58.898438-131.5-131.5-131.5zm0 216.800781c-47.097657 0-85.300781-38.199219-85.300781-85.300781s38.203124-85.300781 85.300781-85.300781c47.101562 0 85.300781 38.199219 85.300781 85.300781s-38.199219 85.300781-85.300781 85.300781zm0 0"/><path d="m423.851562 119.300781c0 16.953125-13.746093 30.699219-30.703124 30.699219-16.953126 0-30.699219-13.746094-30.699219-30.699219 0-16.957031 13.746093-30.699219 30.699219-30.699219 16.957031 0 30.703124 13.742188 30.703124 30.699219zm0 0"/></symbol>
+<symbol id="telegram" viewBox="0 0 24 24"><path d="m9.417 15.181-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></symbol>
+</svg>
+<header class="js-header">
+  <div class="header-row1">
+    <div class="wrapper">
+            <div id="logo" class="logotype">
+                              <a href="https://zzir.ru/"><img src="https://zzir.ru/image/catalog/logo.svg" title="Иристон" alt="Иристон" class="img-responsive" /></a>
+                        </div>
+              <div class="h_address">
           <address><span>Россия, 456200, Челябинская обл.,</span> г. Златоуст, пр. Мира, 28А</address>
+          <div class="h_open"></div>
         </div>
-        <div class="h_phone">
-          <div class="h_phone-item">
-            <a href="tel:88005506907">8 800 550 69 07</a>
-          </div>
-          <div class="h_phone-item phone_text">бесплатно по России</div>
-        </div>
-        <div class="h_callback">
-          <button type="button" class="zzir-btn2" id="headerWriteBtn">Написать нам</button>
-        </div>
+            
+      <div class="h_phone">
+        <div class="h_phone-item phoneclone">
+                    <a href="tel:8 800 550 69 07" class="reghref phone1">
+           <span class="mob_icon"><svg class="icon_svg"><use xlink:href="#mobile_phone" href="#mobile_phone"></use></svg></span>
+           <span class="mob_phone">8 800 550 69 07</span>
+          </a>
+                                      </div>
+        <div class="h_phone-item phone_text">бесплатно по России</div>
+        
       </div>
-    </div>
-
-    <div class="catalog_menu">
-      <div class="zzir-wrapper">
-        <nav aria-label="Главное меню">
-          <ul class="zzir-nav-list">
-            <li class="single-list">
-              <a href="https://zzir.ru/about/" target="_blank" rel="noopener">О компании</a>
-              <ul>
-                <li><a href="https://zzir.ru/diploms" target="_blank" rel="noopener">Дипломы</a></li>
-                <li><a href="https://zzir.ru/rekvizity/" target="_blank" rel="noopener">Реквизиты</a></li>
-                <li><a href="https://zzir.ru/documents/" target="_blank" rel="noopener">Документы</a></li>
-              </ul>
-            </li>
-            <li class="selected"><a href="https://zzir.ru/production/" target="_blank" rel="noopener">Продукция</a></li>
-            <li><a href="https://zzir.ru/services/" target="_blank" rel="noopener">Услуги</a></li>
-            <li><a href="https://zzir.ru/news/" target="_blank" rel="noopener">Новости</a></li>
-            <li><a href="https://zzir.ru/career/" target="_blank" rel="noopener">Карьера</a></li>
-            <li><a href="https://zzir.ru/contacts/" target="_blank" rel="noopener">Контакты</a></li>
-          </ul>
-        </nav>
+      <div class="h_callback">
+        <a href="javascript:void(0)" id="headerWriteBtn" class="btn btn2"><span class="mob_icon"><svg class="icon_svg"><use xlink:href="#mobile_write" href="#mobile_write"></use></svg></span>
+           <span class="mob_phone">Написать нам</span></a>
       </div>
+      
     </div>
-  </header>
+  </div>
 
+  <div class="catalog_menu">
+    <div class="wrapper yum-wrapper">
+          <div class="yum hmenu main_menu">
+  <div class="hidn"><span class="nav-bars"></span></div>
+  <nav>
+    <ul class="list-overflow">
+      <li class="single-list"><div><a href="https://zzir.ru/about/"><span class="title">О компании</span></a><span class="toggle"></span></div><ul><li><div><a href="https://zzir.ru/diploms"><span class="title">Дипломы</span></a></div></li><li><div><a href="https://zzir.ru/rekvizity/"><span class="title">Реквизиты</span></a></div></li><li><div><a href="https://zzir.ru/documents/"><span class="title">Документы</span></a></div></li></ul></li><li class="selected"><div><a href="https://zzir.ru/production/"><span class="title">Продукция</span></a></div></li><li><div><a href="https://zzir.ru/services/"><span class="title">Услуги</span></a></div></li><li><div><a href="https://zzir.ru/news/"><span class="title">Новости</span></a></div></li><li><div><a href="https://zzir.ru/career/"><span class="title">Карьера</span></a></div></li><li><div><a href="https://zzir.ru/contacts/"><span class="title">Контакты</span></a></div></li>    </ul>
+  </nav>
+</div>        </div>
+  </div>
+</header>
+  <div class="wrapper zzir-bc-wrap">
+    <ul class="breadcrumb">
+        <li><a href="https://zzir.ru/">Иристон</a></li>
+        <li><a href="https://zzir.ru/production/">Продукция</a></li>
+        <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/">Опоры стационарного электрического освещения </a></li>
+        <li><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/nesilovye-opory-osvesheniya/">Несиловые опоры освещения </a></li>
+      </ul>
+  </div>
   <main class="page-wrap">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a href="https://zzir.ru/" target="_blank" rel="noopener">Иристон</a>
-      <span aria-hidden="true">/</span>
-      <a href="https://zzir.ru/production/" target="_blank" rel="noopener">Продукция</a>
-      <span aria-hidden="true">/</span>
-      <a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/" target="_blank" rel="noopener">Опоры стационарного электрического освещения</a>
-      <span aria-hidden="true">/</span>
-      <span>Несиловые опоры освещения</span>
-    </nav>
 
     <!-- ========== 1. 3D КОНФИГУРАТОР НЕСИЛОВЫХ ОПОР ========== -->
     <section class="section-card">
@@ -1377,87 +1115,89 @@
     </section>
   </main>
 
-  <footer class="zzir-footer">
-    <div class="zzir-wrapper">
-      <div class="zzir-footer-grid">
-        <div class="item_footer f_logotype">
-          <a href="https://zzir.ru/" target="_blank" rel="noopener">
-            <img src="https://zzir.ru/image/catalog/logo.svg" title="Иристон" alt="Иристон" />
+  <footer class="mt10 mt-md6 mt-sm4 mt-xs4 pt10 pt-md6 pt-sm4 pt-xs4">
+    <div class="wrapper">
+    <div class="item_footer f_logotype">
+      <div id="logo">
+                              <a href="https://zzir.ru/"><img src="https://zzir.ru/image/catalog/logo.svg" title="Иристон" alt="Иристон" class="img-responsive" /></a>
+                        </div>
+    </div>
+    <div class="item_footer f_contacts">
+      <div class="f_address">
+        <address><span>Россия, 456200, Челябинская обл.,</span> г. Златоуст, пр. Мира, 28А</address>
+      </div>
+              <div class="f_email">
+          <a href="mailto:office@zzir.ru">office@zzir.ru</a>
+          <div class="f_text">электронная почта</div>
+        </div>
+          </div>
+    <div class="item_footer f_phones">
+              <div class="f_phone">
+          <a href="tel:8 800 550 69 07" class="reghref">8 800 550 69 07</a>
+          <div class="f_text">бесплатно по России</div>
+        </div>
+      
+                </div>
+    <div class="item_footer f_link"><div class="f_menu ">
+  <nav>
+    <ul>
+      <li class="selected"><div><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/">Опоры стационарного электрического освещения </a></div></li><li><div><a href="https://zzir.ru/production/dorozhnye-i-mostovye-ograzhdeniya/">Барьерные ограждения</a></div></li><li><div><a>Мостовые ограждения (МО)</a></div></li><li><div><a href="https://zzir.ru/production/peshehodnye-ograzhdeniya/">Пешеходные ограждения </a></div></li><li><div><a href="https://zzir.ru/production/opory-svetoforov-i-dorozhnyh-znakov/">Опоры светофоров и дорожных знаков </a></div></li><li><div><a>Шумозащитные экраны</a></div></li>    </ul>
+  </nav>
+</div>
+</div>
+  </div>
+  <div class="bottom_footer">
+    <div class="wrapper">
+      <div class="copyright">
+                  <div class="f_socseti soc_wrapper">
+                          <div class="item_soc insta">
+                <a href="https://instagram.com/iriston.zavod" rel="nofollow" target="_blank">
+                  <svg class="icon_svg">
+                    <use xlink:href="#instagram" href="#instagram"></use>
+                  </svg>
+                </a>
+              </div>
+                                      <div class="item_soc vk">
+                <a href="https://vk.com/iriston.zavod" rel="nofollow" target="_blank">
+                  <svg class="icon_svg">
+                    <use xlink:href="#vk" href="#vk"></use>
+                  </svg>
+                </a>
+              </div>
+                                                                          <div class="item_soc telegram">
+                <a href="https://t.me/iristonzavod" rel="nofollow" target="_blank">
+                  <svg class="icon_svg">
+                    <use xlink:href="#telegram" href="#telegram"></use>
+                  </svg>
+                </a>
+              </div>
+                      </div>
+              </div>
+      <div class="f_callback">
+        <a href="javascript:void(0)" id="footerWriteBtn" class="btn btn2">Обратная связь</a>
+      </div>
+    </div>
+  </div>
+  <div class="it_footer">
+    <div class="wrapper">
+      <div class="it_footer-content">
+        <div class="copyright">
+          © ООО «ПКФ ИРИСТОН», 2026          <div class="f_link mt1">
+            <a href="https://zzir.ru/politika">Политика обработки персональных данных</a>
+          </div>
+        </div>
+        <div class="cronos">
+          <a href="https://cronos74.ru" target="_blank">
+            <span class="logo_cronos"><svg class="icon_svg">
+                <use xlink:href="#cronos" href="#cronos"></use>
+              </svg></span>
+            Разработка сайта - <span class="cronos_text">CRONOS</span>
           </a>
         </div>
-
-        <div class="item_footer f_contacts">
-          <div class="f_address">
-            <address><span>Россия, 456200, Челябинская обл.,</span> г. Златоуст, пр. Мира, 28А</address>
-          </div>
-          <div class="f_email">
-            <a href="mailto:office@zzir.ru">office@zzir.ru</a>
-            <div class="f_text">электронная почта</div>
-          </div>
-        </div>
-
-        <div class="item_footer f_phones">
-          <div class="f_phone">
-            <a href="tel:88005506907">8 800 550 69 07</a>
-            <div class="f_text">бесплатно по России</div>
-          </div>
-        </div>
-
-        <div class="item_footer f_link">
-          <div class="f_menu">
-            <nav>
-              <ul>
-                <li class="selected"><a href="https://zzir.ru/production/opory-stacionarnogo-elektricheskogo-osvesheniya/" target="_blank" rel="noopener">Опоры стационарного электрического освещения</a></li>
-                <li><a href="https://zzir.ru/production/dorozhnye-i-mostovye-ograzhdeniya/" target="_blank" rel="noopener">Барьерные ограждения</a></li>
-                <li><a href="https://zzir.ru/production/" target="_blank" rel="noopener">Мостовые ограждения (МО)</a></li>
-                <li><a href="https://zzir.ru/production/peshehodnye-ograzhdeniya/" target="_blank" rel="noopener">Пешеходные ограждения</a></li>
-                <li><a href="https://zzir.ru/production/opory-svetoforov-i-dorozhnyh-znakov/" target="_blank" rel="noopener">Опоры светофоров и дорожных знаков</a></li>
-                <li><a href="https://zzir.ru/production/" target="_blank" rel="noopener">Шумозащитные экраны</a></li>
-              </ul>
-            </nav>
-          </div>
-        </div>
       </div>
     </div>
-
-    <div class="bottom_footer">
-      <div class="zzir-wrapper">
-        <div class="f_socseti">
-          <div class="item_soc">
-            <a href="https://vk.com/iriston.zavod" rel="nofollow noopener" target="_blank" aria-label="ВКонтакте">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.19 1.368 1.26 2.182 1.817.616.422 1.084.33 1.084.33l2.177-.03s1.139-.07.599-.966c-.044-.073-.314-.662-1.618-1.872-1.366-1.267-1.183-1.062.462-3.253.998-1.331 1.397-2.144 1.272-2.492-.119-.33-.853-.243-.853-.243l-2.452.015s-.182-.025-.317.056c-.132.079-.217.263-.217.263s-.388 1.033-.905 1.911c-1.09 1.852-1.527 1.95-1.705 1.835-.415-.269-.311-1.08-.311-1.656 0-1.8.273-2.55-.532-2.744-.267-.064-.464-.107-1.147-.114-.877-.009-1.62.003-2.04.209-.28.137-.495.442-.364.46.162.022.529.099.724.364.252.342.243 1.11.243 1.11s.145 2.118-.338 2.382c-.332.18-.788-.188-1.766-1.878-.501-.864-.879-1.82-.879-1.82s-.073-.179-.203-.275c-.158-.116-.379-.153-.379-.153l-2.33.015s-.35.01-.478.162c-.114.135-.009.415-.009.415s1.823 4.267 3.888 6.418c1.894 1.972 4.043 1.842 4.043 1.842h.974z"/></svg>
-            </a>
-          </div>
-          <div class="item_soc">
-            <a href="https://t.me/iristonzavod" rel="nofollow noopener" target="_blank" aria-label="Telegram">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="f_callback">
-          <button type="button" class="zzir-btn2" id="footerWriteBtn">Обратная связь</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="it_footer">
-      <div class="zzir-wrapper">
-        <div class="it_footer-content">
-          <div>
-            © ООО «ПКФ ИРИСТОН», 2026
-            <div style="margin-top:4px;">
-              <a href="https://zzir.ru/politika" target="_blank" rel="noopener">Политика обработки персональных данных</a>
-            </div>
-          </div>
-          <div class="cronos">
-            <a href="https://cronos74.ru" target="_blank" rel="noopener">
-              Разработка сайта - <span class="cronos_text">CRONOS</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </footer>
+  </div>
+</footer>
 
   <!-- Photo Lightbox -->
   <div class="lightbox-bg" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
