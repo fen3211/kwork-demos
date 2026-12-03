@@ -7,11 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="fetch" crossorigin href="./ogn-f.glb" />
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
       }
     }
   </script>
@@ -239,10 +240,44 @@
       box-shadow: 0 3px 12px rgba(7, 31, 59, 0.35);
     }
 
+    /* 3D Loading Overlay */
+    .stage-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(11, 44, 86, 0.72);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .stage-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .stage-spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.24);
+      border-top-color: var(--orange);
+      animation: stageSpin 0.8s linear infinite;
+    }
+    @keyframes stageSpin { to { transform: rotate(360deg); } }
+
     /* Bottom Floating Glass Dock */
     .stage-dock {
       position: relative;
-      z-index: 4;
+      z-index: 20;
+      pointer-events: auto;
       margin: 14px;
       padding: 10px 14px;
       background: rgba(7, 25, 50, 0.72);
@@ -1277,6 +1312,10 @@ footer .f_phone .f_text{margin-left:46px}
           <div class="stage-frame" id="stageFrame">
             <canvas id="ognThreeCanvas" class="three-canvas" aria-label="3D-модель несиловой опоры освещения"></canvas>
             <div class="stage-cursor-glow" id="stageCursorGlow" aria-hidden="true"></div>
+            <div class="stage-loader" id="stageLoader" aria-live="polite">
+              <div class="stage-spinner" aria-hidden="true"></div>
+              <span>Загрузка 3D-модели...</span>
+            </div>
 
             <div class="stage-hotspots" id="stageHotspots">
               <button type="button" class="hotspot" data-hs="top" data-view="top" aria-label="Кронштейн">
@@ -2020,7 +2059,7 @@ footer .f_phone .f_text{margin-left:46px}
     // Model loading & cache (with Draco support)
     const loader = new GLTFLoader();
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    dracoLoader.setDecoderPath('./vendor/three/draco/gltf/');
     loader.setDRACOLoader(dracoLoader);
     const modelCache = {};
     const poleHolder = new THREE.Group();
@@ -2076,11 +2115,15 @@ footer .f_phone .f_text{margin-left:46px}
         });
         poleHolder.add(clone);
         applyGlassEmissive(lightLevel);
+        const ldr = document.getElementById('stageLoader');
+        if (ldr) ldr.classList.add('hidden');
       };
 
+      const ldr = document.getElementById('stageLoader');
       if (modelCache[key]) {
         setupModel(modelCache[key]);
       } else {
+        if (ldr) ldr.classList.remove('hidden');
         loader.load(
           d.src,
           (gltf) => {
@@ -2205,17 +2248,18 @@ footer .f_phone .f_text{margin-left:46px}
       requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      // Smooth lamp ignition / fade
+      // Responsive lamp ignition / fade
       const targetLight = lightOn ? 1.0 : 0.0;
-      lightLevel += (targetLight - lightLevel) * 0.1;
-      lampSpot.intensity = (activeOgn === 'ognf' ? 48 : 96) * lightLevel;
-      lampFill.intensity = 3.2 * lightLevel;
-      coneUniforms.uIntensity.value = 0.22 * lightLevel;
+      lightLevel += (targetLight - lightLevel) * 0.22;
+      if (Math.abs(targetLight - lightLevel) < 0.01) lightLevel = targetLight;
+      lampSpot.intensity = (activeOgn === 'ognf' ? 60 : 115) * lightLevel;
+      lampFill.intensity = 3.8 * lightLevel;
+      coneUniforms.uIntensity.value = 0.28 * lightLevel;
       coneUniforms.uTime.value = t;
       volumetricCone.visible = lightLevel > 0.01;
-      haloMat.opacity = 0.72 * lightLevel;
+      haloMat.opacity = 0.82 * lightLevel;
       lampHaloSprite.visible = lightLevel > 0.01;
-      poolMat.opacity = 0.32 * lightLevel;
+      poolMat.opacity = 0.38 * lightLevel;
       groundLightPool.visible = lightLevel > 0.01;
       applyGlassEmissive(lightLevel);
 
@@ -2242,11 +2286,26 @@ footer .f_phone .f_text{margin-left:46px}
       renderer.render(scene, camera);
     }
 
-    // Wire UI controls
-    lightBtn.addEventListener('click', () => {
+    // Wire UI controls (prevent OrbitControls from swallowing dock clicks)
+    const stageDock = document.querySelector('.stage-dock');
+    if (stageDock) {
+      ['pointerdown', 'mousedown', 'touchstart'].forEach((ev) => {
+        stageDock.addEventListener(ev, (e) => e.stopPropagation());
+      });
+    }
+    lightBtn.setAttribute('aria-pressed', 'true');
+    lightBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       lightOn = !lightOn;
+      lightLevel = lightOn ? 1.0 : 0.0;
       lightBtn.classList.toggle('on', lightOn);
+      lightBtn.setAttribute('aria-pressed', String(lightOn));
       lightBtn.textContent = lightOn ? 'Свет: Вкл' : 'Свет: Выкл';
+      volumetricCone.visible = lightOn;
+      lampHaloSprite.visible = lightOn;
+      groundLightPool.visible = lightOn;
+      applyGlassEmissive(lightLevel);
     });
 
     document.querySelectorAll('#ognViews .dock-btn').forEach((btn) => {
