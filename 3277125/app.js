@@ -3,542 +3,358 @@
 
   const CATALOG_DATA = {
     windows: {
-      code: 'CAT-01',
-      title: 'Пластиковые окна Rehau',
-      desc: 'Тёплые окна для квартир и домов в Йошкар-Оле. Изготовление по вашим размерам от 5 дней, фурнитура Roto NX и Siegenia.',
-      price: 'от 5 490 ₽/м²',
-      links: [
-        'Rehau Blitz New (60 мм, 3 камеры)',
-        'Rehau Blitz Энерго (i-стекло 32 мм)',
-        'Rehau Grazio (70 мм, 5 камер)',
-        'Rehau Delight-Design (+10% света)'
-      ]
+      title: 'Окна',
+      summary: 'Профили Rehau Blitz, Grazio, Delight',
+      desc: 'Металлопластиковые окна для квартир и частных домов на профиле Rehau с двухкамерным или энергосберегающим стеклопакетом.',
+      img: './img/hero.png',
+      alt: 'Установленное окно OKHA LUMEN в интерьере'
     },
-    balconies: {
-      code: 'CAT-02',
-      title: 'Балконы и лоджии под ключ',
-      desc: 'Тёплое ПВХ-остекление или лёгкие раздвижные алюминиевые рамы Alutech. Вынос по подоконнику, утепление и внутренняя отделка.',
-      price: 'от 24 800 ₽',
-      links: [
-        'Тёплое остекление Rehau Blitz 60 мм',
-        'Раздвижное алюминиевое Alutech',
-        'Утепление и внутренняя обшивка',
-        'Вынос балкона и монтаж крыши'
-      ]
+    balcony: {
+      title: 'Балконы и лоджии',
+      summary: 'Тёплое и холодное остекление, отделка',
+      desc: 'Комплексное остекление балконов и лоджий с выносом, утеплением парапета и герметичной установкой откосов.',
+      img: './img/balcony.jpg',
+      alt: 'Остекление балкона и лоджии в Йошкар-Оле'
     },
     doors: {
-      code: 'CAT-03',
       title: 'Двери и перегородки',
-      desc: 'Входные группы для магазинов, офисов и коттеджей. Усиленные петли, доводчики, многозапорные замки и закалённое стекло.',
-      price: 'от 18 900 ₽',
-      links: [
-        'Входные ПВХ-двери для коттеджа',
-        'Тёплые алюминиевые входные группы',
-        'Межкомнатные и балконные двери',
-        'Офисные стеклянные перегородки'
-      ]
+      summary: 'Входные, балконные и офисные группы',
+      desc: 'Усиленный дверной профиль с многозапорными замками, алюминиевым порогом и доводчиками для жилых и коммерческих входных групп.',
+      img: './img/hero.png',
+      alt: 'Балконные и входные двери ПВХ'
     },
     houses: {
-      code: 'CAT-04',
-      title: 'Дома, террасы и фасады',
-      desc: 'Панорамное остекление загородных домов и веранд в Марий Эл. Ламинация под дерево и антрацит, раздвижные порталы.',
-      price: 'от 7 800 ₽/м²',
-      links: [
-        'Остекление коттеджей с ламинацией',
-        'Раздвижные порталы HS / PSK',
-        'Террасы, веранды и беседки',
-        'Арочные и трапециевидные окна'
-      ]
+      title: 'Дома, террасы, фасады',
+      summary: 'Портальные системы и панорамные проёмы',
+      desc: 'Тёплое панорамное остекление коттеджей, раздвижные выходы на террасу и конструкции под нестандартные проёмы.',
+      img: './img/facade.jpg',
+      alt: 'Панорамное остекление фасада и террасы'
     },
     repair: {
-      code: 'CAT-05',
-      title: 'Ремонт и сервис окон',
-      desc: 'Быстрое устранение продувания и промерзания. Выезд мастера по Йошкар-Оле в день обращения с комплектом запчастей.',
-      price: 'от 950 ₽',
-      links: [
-        'Регулировка и смазка фурнитуры',
-        'Замена уплотнителя на EPDM',
-        'Замена треснувшего стеклопакета',
-        'Установка детских замков и ручек'
-      ]
+      title: 'Ремонт окон',
+      summary: 'Регулировка, уплотнители, стеклопакеты',
+      desc: 'Восстановление герметичности створок, замена уплотнительной резины, ремонт фурнитуры и замена повреждённых стеклопакетов.',
+      img: './img/hero.png',
+      alt: 'Сервисный ремонт и регулировка окон'
     },
     blinds: {
-      code: 'CAT-06',
-      title: 'Жалюзи и рулонные шторы',
-      desc: 'Системы с креплением на каждую створку без сверления рамы. Точный замер и монтаж за 1 визит.',
-      price: 'от 1 450 ₽',
-      links: [
-        'Кассетные рулонные шторы UNI-2',
-        'Системы «День-Ночь» (Зебра)',
-        'Горизонтальные алюминиевые жалюзи',
-        'Ткани Blackout для спальни'
-      ]
+      title: 'Жалюзи',
+      summary: 'Рулонные шторы, горизонтальные и вертикальные',
+      desc: 'Изготовление и монтаж солнцезащитных систем точно под размер створки без сверления основного профиля.',
+      img: './img/balcony.jpg',
+      alt: 'Рулонные шторы и жалюзи на окна'
     },
     b2b: {
-      code: 'CAT-07',
-      title: 'Юрлицам и застройщикам',
-      desc: 'Остекление коммерческих объектов, школ, офисов и жилых комплексов. Работаем с НДС по ЭДО, полная исполнительная документация.',
-      price: 'Смета за 24 ч',
-      links: [
-        'Коммерческое предложение по ТЗ',
-        'Тендерное сопровождение 44-ФЗ / 223-ФЗ',
-        'Паспорта качества и сертификаты ГОСТ',
-        'Сервисное обслуживание объектов'
-      ]
+      title: 'Юрлицам',
+      summary: 'Договор, закрывающие документы, монтаж по графику',
+      desc: 'Остекление офисов, торговых помещений и объектов застройки в Йошкар-Оле с работой по безналичному расчёту.',
+      img: './img/facade.jpg',
+      alt: 'Остекление коммерческих объектов'
     }
   };
 
-  const PROFILE_LABELS = {
-    'blitz-std': { name: 'Rehau Blitz Стандарт (60 мм)', baseM2: 5490 },
-    'blitz-energo': { name: 'Rehau Blitz Энерго (60 мм)', baseM2: 6350 },
-    'grazio': { name: 'Rehau Grazio (70 мм)', baseM2: 7600 },
-    'delight': { name: 'Rehau Delight-Design (70 мм)', baseM2: 8450 }
-  };
+  /* 1. Vantage Point-Cloud Canvas (window frame object scan) */
+  function initVantageCloud() {
+    const canvas = document.getElementById('vantage-cloud');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-  const CATEGORY_LABELS = {
-    windows: 'Окна в квартиру',
-    balconies: 'Балкон или лоджия',
-    houses: 'Коттедж, терраса, фасад',
-    doors: 'Двери и перегородки',
-    repair: 'Ремонт окон',
-    blinds: 'Жалюзи и рулонные шторы',
-    b2b: 'Юрлицам'
-  };
+    const styles = getComputedStyle(document.documentElement);
+    const colLo = styles.getPropertyValue('--point-lo').trim() || 'oklch(42% 0.04 245)';
+    const colMid = styles.getPropertyValue('--point-mid').trim() || 'oklch(70% 0.04 232)';
+    const colHi = styles.getPropertyValue('--point-hi').trim() || 'oklch(96% 0.02 215)';
+    const colAccent = styles.getPropertyValue('--color-accent').trim() || 'oklch(89% 0.19 126)';
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const points = [];
 
-  // Toast
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      el.hidden = true;
-    }, 4200);
-  }
-
-  // 1. Level 2 Header Dropdown
-  const catalogDropdown = $('#catalogDropdown');
-  const catalogDropdownContent = $('#catalogDropdownContent');
-  const navItems = $$('.catalog-nav__item');
-  let activeDropdownCat = null;
-
-  function closeDropdown() {
-    if (!catalogDropdown) return;
-    catalogDropdown.hidden = true;
-    activeDropdownCat = null;
-    navItems.forEach((item) => {
-      item.classList.remove('is-open');
-      const btn = $('.catalog-nav__btn', item);
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-    });
-  }
-
-  function openDropdown(catKey) {
-    const data = CATALOG_DATA[catKey];
-    if (!data || !catalogDropdown || !catalogDropdownContent) return;
-
-    if (activeDropdownCat === catKey && !catalogDropdown.hidden) {
-      closeDropdown();
-      return;
-    }
-
-    activeDropdownCat = catKey;
-    navItems.forEach((item) => {
-      const isMatch = item.dataset.cat === catKey;
-      item.classList.toggle('is-open', isMatch);
-      const btn = $('.catalog-nav__btn', item);
-      if (btn) btn.setAttribute('aria-expanded', String(isMatch));
-    });
-
-    catalogDropdownContent.innerHTML = `
-      <div class="dropdown-col">
-        <div class="mono-label">Раздел каталога</div>
-        <h3 class="dropdown-col__title">${data.title}</h3>
-        <p class="dropdown-col__desc">${data.desc}</p>
-      </div>
-      <div class="dropdown-col">
-        <div class="mono-label">Основные позиции</div>
-        <ul class="dropdown-links">
-          ${data.links.map((l) => `<li><a href="#quiz" data-dropdown-pick="${catKey}"><span>${l}</span></a></li>`).join('')}
-        </ul>
-      </div>
-      <div class="dropdown-col">
-        <div class="mono-label">Ориентир стоимости</div>
-        <div class="dropdown-price">${data.price}</div>
-        <button type="button" class="btn btn--primary btn--full" data-dropdown-pick="${catKey}">Рассчитать в квизе</button>
-      </div>
-    `;
-    catalogDropdown.hidden = false;
-  }
-
-  navItems.forEach((item) => {
-    const btn = $('.catalog-nav__btn', item);
-    if (!btn) return;
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openDropdown(item.dataset.cat);
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (catalogDropdown && !catalogDropdown.hidden) {
-      if (!e.target.closest('.header-l2')) closeDropdown();
-    }
-    const pick = e.target.closest('[data-dropdown-pick]');
-    if (pick) {
-      const cat = pick.getAttribute('data-dropdown-pick');
-      selectCategoryInQuiz(cat);
-      renderLedgerInspector(cat);
-      closeDropdown();
-      const quizEl = $('#quiz');
-      if (quizEl) quizEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-
-  // 2. Mobile Drawer
-  const burgerBtn = $('#burgerBtn');
-  const mobileDrawer = $('#mobileDrawer');
-  const drawerClose = $('#drawerClose');
-  const drawerBackdrop = $('#drawerBackdrop');
-
-  function setDrawer(open) {
-    if (!mobileDrawer || !burgerBtn) return;
-    mobileDrawer.hidden = !open;
-    burgerBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-
-  if (burgerBtn) burgerBtn.addEventListener('click', () => setDrawer(true));
-  if (drawerClose) drawerClose.addEventListener('click', () => setDrawer(false));
-  if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => setDrawer(false));
-
-  $$('.mobile-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      const cat = link.getAttribute('data-select-cat');
-      if (cat) {
-        renderLedgerInspector(cat);
-        selectCategoryInQuiz(cat);
-      }
-      setDrawer(false);
-    });
-  });
-
-  // Footer catalog links
-  $$('[data-select-cat]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const cat = el.getAttribute('data-select-cat');
-      if (cat) {
-        renderLedgerInspector(cat);
-        selectCategoryInQuiz(cat);
-      }
-    });
-  });
-
-  // 3. Catalog Ledger & Inspector (Section 01)
-  const ledgerRows = $$('.ledger-row');
-  const catalogInspector = $('#catalogInspector');
-
-  function renderLedgerInspector(catKey) {
-    const data = CATALOG_DATA[catKey];
-    if (!data || !catalogInspector) return;
-
-    ledgerRows.forEach((row) => {
-      const active = row.dataset.ledgerCat === catKey;
-      row.classList.toggle('is-active', active);
-      row.setAttribute('aria-selected', String(active));
-    });
-
-    catalogInspector.innerHTML = `
-      <div>
-        <div class="mono-label">Комплектация</div>
-        <h3 class="inspector__title">${data.title}</h3>
-        <p class="inspector__desc">${data.desc}</p>
-        <ul class="inspector__list">
-          ${data.links.map((item) => `<li><span>${item}</span></li>`).join('')}
-        </ul>
-      </div>
-      <div class="inspector__foot">
-        <div>
-          <div class="mono-label">Стоимость</div>
-          <div class="inspector__price">${data.price}</div>
-        </div>
-        <button type="button" class="btn btn--primary" data-inspector-quiz="${catKey}">Выбрать в спецификацию</button>
-      </div>
-    `;
-  }
-
-  ledgerRows.forEach((row) => {
-    row.addEventListener('click', () => {
-      renderLedgerInspector(row.dataset.ledgerCat);
-    });
-  });
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-inspector-quiz]');
-    if (!btn) return;
-    const cat = btn.getAttribute('data-inspector-quiz');
-    selectCategoryInQuiz(cat);
-    const quizEl = $('#quiz');
-    if (quizEl) quizEl.scrollIntoView({ behavior: 'smooth' });
-  });
-
-  renderLedgerInspector('windows');
-
-  // 4. Engineering Matrix Filter (Section 02)
-  const matrixFilter = $('#matrixFilter');
-  const engMatrix = $('#engMatrix');
-
-  if (matrixFilter && engMatrix) {
-    const filterBtns = $$('.matrix-tab', matrixFilter);
-    const cols = $$('[data-col-profile]', engMatrix);
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.profileFilter;
-        filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-
-        cols.forEach((cell) => {
-          const p = cell.dataset.colProfile;
-          if (target === 'all') {
-            cell.classList.remove('is-highlighted', 'is-dimmed');
-          } else {
-            cell.classList.toggle('is-highlighted', p === target);
-            cell.classList.toggle('is-dimmed', p !== target);
-          }
+    function pushBoxPoints(cx, cy, cz, sx, sy, sz, count, isCorner = false) {
+      for (let i = 0; i < count; i++) {
+        points.push({
+          x: cx + (Math.random() - 0.5) * sx,
+          y: cy + (Math.random() - 0.5) * sy,
+          z: cz + (Math.random() - 0.5) * sz,
+          corner: isCorner
         });
+      }
+    }
+
+    // Outer window frame + mullion + sill (object coordinates)
+    pushBoxPoints(0, -1.1, 0, 2.2, 0.12, 0.18, 220);
+    pushBoxPoints(0, 1.1, 0, 2.2, 0.12, 0.18, 220);
+    pushBoxPoints(-1.05, 0, 0, 0.12, 2.1, 0.18, 220);
+    pushBoxPoints(1.05, 0, 0, 0.12, 2.1, 0.18, 220);
+    pushBoxPoints(0.05, 0, 0, 0.09, 2.1, 0.16, 180);
+    pushBoxPoints(0, 1.22, 0.14, 2.4, 0.06, 0.38, 200);
+    // Corner measurement markers
+    pushBoxPoints(-1.05, -1.1, 0, 0.08, 0.08, 0.12, 18, true);
+    pushBoxPoints(1.05, -1.1, 0, 0.08, 0.08, 0.12, 18, true);
+    pushBoxPoints(-1.05, 1.1, 0, 0.08, 0.08, 0.12, 18, true);
+    pushBoxPoints(1.05, 1.1, 0, 0.08, 0.08, 0.12, 18, true);
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let isVisible = true;
+    let rafId = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawFrame(timeMs) {
+      ctx.clearRect(0, 0, width, height);
+      const t = timeMs * 0.001;
+      const angleY = reducedMotion ? -0.38 : -0.35 + Math.sin(t * 0.09) * 0.25 + tiltX * 0.06;
+      const angleX = reducedMotion ? 0.12 : 0.12 + tiltY * 0.04;
+      const cosY = Math.cos(angleY);
+      const sinY = Math.sin(angleY);
+      const cosX = Math.cos(angleX);
+      const sinX = Math.sin(angleX);
+
+      // Sweep plane travels from -1.4 to +1.4 every 7 seconds
+      const sweepPhase = reducedMotion ? 0.15 : (((t % 7) / 7) * 2.8 - 1.4);
+
+      const scale = Math.min(width, height) * 0.26;
+      const originX = width * 0.54;
+      const originY = height * 0.5;
+
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        const rx = p.x * cosY - p.z * sinY;
+        const rz1 = p.x * sinY + p.z * cosY;
+        const ry = p.y * cosX - rz1 * sinX;
+        const rz = p.y * sinX + rz1 * cosX;
+
+        const depth = 4.2 / (4.2 + rz);
+        const sx = originX + rx * scale * depth;
+        const sy = originY + ry * scale * depth;
+
+        const distToSweep = Math.abs(p.x - sweepPhase);
+        const inSweep = distToSweep < 0.14;
+
+        if (p.corner && inSweep) {
+          ctx.fillStyle = colAccent;
+          ctx.globalAlpha = 0.95;
+          ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3);
+        } else if (inSweep) {
+          ctx.fillStyle = colHi;
+          ctx.globalAlpha = 0.85;
+          ctx.fillRect(sx - 1, sy - 1, 2.2, 2.2);
+        } else {
+          ctx.fillStyle = rz < 0 ? colMid : colLo;
+          ctx.globalAlpha = Math.max(0.18, Math.min(0.65, depth * 0.52));
+          ctx.fillRect(sx, sy, 1.5, 1.5);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function loop(now) {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+      drawFrame(now);
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', () => {
+      resize();
+      if (reducedMotion) drawFrame(0);
+    });
+
+    if (!reducedMotion) {
+      window.addEventListener('pointermove', (e) => {
+        tiltX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        tiltY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+      }, { passive: true });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible && !rafId && !reducedMotion) {
+          rafId = requestAnimationFrame(loop);
+        }
+      });
+      observer.observe(canvas);
+    }
+
+    drawFrame(0);
+    if (!reducedMotion) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  /* 2. Retracting Header & Nav Dropdown */
+  function initNavigation() {
+    const header = document.getElementById('site-header');
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY;
+      if (currentY > 140 && currentY > lastScrollY + 6) {
+        header?.classList.add('is-retracted');
+      } else if (currentY < lastScrollY - 6 || currentY <= 80) {
+        header?.classList.remove('is-retracted');
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    const dropBtn = document.getElementById('catalog-menu-btn');
+    const dropMenu = document.getElementById('catalog-dropdown');
+
+    function closeDropdown() {
+      if (!dropBtn || !dropMenu) return;
+      dropBtn.setAttribute('aria-expanded', 'false');
+      dropMenu.hidden = true;
+    }
+
+    dropBtn?.addEventListener('click', () => {
+      const isOpen = dropBtn.getAttribute('aria-expanded') === 'true';
+      dropBtn.setAttribute('aria-expanded', String(!isOpen));
+      if (dropMenu) dropMenu.hidden = isOpen;
+    });
+
+    document.addEventListener('click', (e) => {
+      if (dropMenu && !dropMenu.hidden && !e.target.closest('.nav-item--dropdown')) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDropdown();
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileBtn?.addEventListener('click', () => {
+      const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      if (mobileNav) mobileNav.hidden = isOpen;
+    });
+
+    mobileNav?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileBtn?.setAttribute('aria-expanded', 'false');
+        if (mobileNav) mobileNav.hidden = true;
+      });
+    });
+
+    document.querySelectorAll('[data-select-cat]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const key = link.getAttribute('data-select-cat');
+        if (key) selectCatalogCategory(key);
+        closeDropdown();
       });
     });
   }
 
-  $$('[data-pick-profile]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const profileVal = btn.getAttribute('data-pick-profile');
-      const radio = $(`input[name="profile"][value="${profileVal}"]`);
-      if (radio) {
-        radio.checked = true;
-        updateQuizSummary();
-      }
-      goToQuizStep(2);
-      const quizEl = $('#quiz');
-      if (quizEl) quizEl.scrollIntoView({ behavior: 'smooth' });
-      showToast('Профиль добавлен в инженерную спецификацию');
+  /* 3. Hero Index & Catalog Tabs Sync */
+  function selectCatalogCategory(key) {
+    const item = CATALOG_DATA[key];
+    if (!item) return;
+
+    document.querySelectorAll('#hero-index-list .index-btn').forEach((btn) => {
+      btn.setAttribute('aria-current', btn.dataset.cat === key ? 'true' : 'false');
     });
-  });
 
-  // 5. Reviews Filter (Section 04)
-  const reviewsFilter = $('#reviewsFilter');
-  const reviewEntries = $$('.review-entry');
+    const readout = document.querySelector('#hero-index-readout span');
+    if (readout) readout.textContent = item.summary;
 
-  if (reviewsFilter) {
-    const revBtns = $$('.filter-btn', reviewsFilter);
-    revBtns.forEach((btn) => {
+    document.querySelectorAll('.catalog-tab').forEach((tab) => {
+      tab.setAttribute('aria-selected', tab.dataset.tab === key ? 'true' : 'false');
+    });
+
+    const titleEl = document.getElementById('catalog-title');
+    const descEl = document.getElementById('catalog-desc');
+    if (titleEl) titleEl.textContent = item.title;
+    if (descEl) descEl.textContent = item.desc;
+
+    if (typeof window.hallmarkSlots === 'function') {
+      window.hallmarkSlots({
+        'catalog-main': { src: item.img, alt: item.alt }
+      });
+    }
+  }
+
+  function initCatalogSync() {
+    document.querySelectorAll('#hero-index-list .index-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const platform = btn.dataset.revFilter;
-        revBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-        reviewEntries.forEach((entry) => {
-          entry.hidden = platform !== 'all' && entry.dataset.platform !== platform;
-        });
+        if (btn.dataset.cat) selectCatalogCategory(btn.dataset.cat);
+      });
+    });
+
+    document.querySelectorAll('.catalog-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.tab) selectCatalogCategory(tab.dataset.tab);
       });
     });
   }
 
-  // 6. Modals (Measure & Video)
-  const measureModal = $('#measureModal');
-  const videoModal = $('#videoModal');
-  const videoStubDesc = $('#videoStubDesc');
-  const videoModalTitle = $('#videoModalTitle');
+  /* 4. Conversational Quiz & Honest Form (Gate 70) */
+  function initQuizAndForm() {
+    let selectedObj = 'Квартира';
+    let selectedProf = 'Rehau Blitz';
 
-  function openModal(modal) {
-    if (!modal) return;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeAllModals() {
-    [measureModal, videoModal].forEach((m) => {
-      if (m) m.hidden = true;
+    document.querySelectorAll('[data-quiz-obj]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedObj = btn.dataset.quizObj || selectedObj;
+        document.querySelectorAll('[data-quiz-obj]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+      });
     });
-    if (mobileDrawer && mobileDrawer.hidden) {
-      document.body.style.overflow = '';
-    }
-  }
 
-  $$('[data-open-measure]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      closeAllModals();
-      openModal(measureModal);
+    document.querySelectorAll('[data-quiz-prof]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedProf = btn.dataset.quizProf || selectedProf;
+        document.querySelectorAll('[data-quiz-prof]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+      });
     });
-  });
 
-  $$('[data-close-modal]').forEach((el) => {
-    el.addEventListener('click', closeAllModals);
-  });
+    const form = document.getElementById('booking-form');
+    const statusEl = document.getElementById('form-status');
 
-  $$('[data-video-title]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const title = btn.getAttribute('data-video-title');
-      if (videoModalTitle) videoModalTitle.textContent = title || 'Видео с объекта';
-      if (videoStubDesc) {
-        videoStubDesc.textContent = `Видеоотчёт «${title}» с объекта в Йошкар-Оле.`;
-      }
-      openModal(videoModal);
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeDropdown();
-      closeAllModals();
-      setDrawer(false);
-    }
-  });
-
-  const measureForm = $('#measureForm');
-  if (measureForm) {
-    measureForm.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = ($('#mName')?.value || '').trim();
-      const phone = ($('#mPhone')?.value || '').trim();
+      const nameInput = document.getElementById('client-name');
+      const phoneInput = document.getElementById('client-phone');
+      const name = nameInput?.value.trim() || '';
+      const phone = phoneInput?.value.trim() || '';
+
       if (!name || phone.length < 6) {
-        showToast('Укажите имя и корректный номер телефона');
-        return;
-      }
-      measureForm.reset();
-      closeAllModals();
-      showToast(`Заявка принята, ${name}. Инженер свяжется с вами в течение 15 минут.`);
-    });
-  }
-
-  // 7. Engineering Spec Sheet Quiz (Section 05)
-  const quizForm = $('#quizForm');
-  const quizSteps = $$('.quiz-step');
-  const stepTabs = $$('.spec-step-tab');
-  const progressFill = $('#quizProgressFill');
-  const areaRange = $('#quizAreaRange');
-  const areaReadout = $('#quizAreaReadout');
-  const presetBtns = $$('.preset-btn');
-  const quizSuccess = $('#quizSuccess');
-  const quizSuccessText = $('#quizSuccessText');
-
-  function goToQuizStep(stepNum) {
-    const clamped = Math.max(1, Math.min(4, Number(stepNum)));
-    quizSteps.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.step) === clamped));
-    stepTabs.forEach((t) => t.classList.toggle('is-active', Number(t.dataset.gotoStep) === clamped));
-    if (progressFill) progressFill.style.width = `${clamped * 25}%`;
-  }
-
-  function selectCategoryInQuiz(catKey) {
-    const mapped = catKey === 'b2b' ? 'houses' : catKey;
-    const radio = $(`input[name="category"][value="${mapped}"]`);
-    if (radio) {
-      radio.checked = true;
-      updateQuizSummary();
-    }
-  }
-
-  function updateQuizSummary() {
-    const catVal = $('input[name="category"]:checked')?.value || 'windows';
-    const profVal = $('input[name="profile"]:checked')?.value || 'blitz-energo';
-    const areaVal = parseFloat(areaRange?.value || '4.5');
-
-    const optGost = $('input[name="optGost"]')?.checked;
-    const optSlopes = $('input[name="optSlopes"]')?.checked;
-    const optMesh = $('input[name="optMesh"]')?.checked;
-
-    const profInfo = PROFILE_LABELS[profVal] || PROFILE_LABELS['blitz-energo'];
-    let baseTotal = profInfo.baseM2 * areaVal;
-
-    if (catVal === 'repair') baseTotal = 1900 + areaVal * 450;
-    if (catVal === 'blinds') baseTotal = 1650 * Math.max(1, Math.round(areaVal / 1.5));
-
-    const opts = [];
-    if (optGost) {
-      opts.push('ГОСТ-монтаж');
-      baseTotal += areaVal * 650;
-    }
-    if (optSlopes) {
-      opts.push('откосы');
-      baseTotal += areaVal * 550;
-    }
-    if (optMesh) {
-      opts.push('сетки');
-      baseTotal += 1400;
-    }
-
-    const discounted = Math.round((baseTotal * 0.93) / 100) * 100;
-    const monthly = Math.round(discounted / 6 / 10) * 10;
-
-    if ($('#sumCat')) $('#sumCat').textContent = CATEGORY_LABELS[catVal] || 'Остекление';
-    if ($('#sumProfile')) $('#sumProfile').textContent = profInfo.name;
-    if ($('#sumArea')) $('#sumArea').textContent = `${areaVal.toFixed(1).replace('.0', '')} м²`;
-    if ($('#sumOpts')) $('#sumOpts').textContent = opts.length ? opts.join(', ') : 'Базовая комплектация';
-    if ($('#sumPrice')) $('#sumPrice').textContent = `${discounted.toLocaleString('ru-RU')} ₽`;
-    if ($('#sumInstallment')) $('#sumInstallment').textContent = `Рассрочка 0%: ~${monthly.toLocaleString('ru-RU')} ₽/мес × 6 мес`;
-    if (areaReadout) areaReadout.textContent = `${areaVal.toFixed(1).replace('.0', '')} м²`;
-  }
-
-  stepTabs.forEach((tab) => {
-    tab.addEventListener('click', () => goToQuizStep(tab.dataset.gotoStep));
-  });
-
-  $('#quizNext1')?.addEventListener('click', () => goToQuizStep(2));
-  $('#quizNext2')?.addEventListener('click', () => goToQuizStep(3));
-  $('#quizNext3')?.addEventListener('click', () => goToQuizStep(4));
-
-  $$('[data-prev-step]').forEach((btn) => {
-    btn.addEventListener('click', () => goToQuizStep(btn.getAttribute('data-prev-step')));
-  });
-
-  if (areaRange) {
-    areaRange.addEventListener('input', () => {
-      presetBtns.forEach((b) => b.classList.toggle('is-active', parseFloat(b.dataset.area) === parseFloat(areaRange.value)));
-      updateQuizSummary();
-    });
-  }
-
-  presetBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (areaRange) areaRange.value = btn.dataset.area;
-      presetBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      updateQuizSummary();
-    });
-  });
-
-  $$('input[name="category"], input[name="profile"], input[name="optGost"], input[name="optSlopes"], input[name="optMesh"]').forEach((input) => {
-    input.addEventListener('change', updateQuizSummary);
-  });
-
-  if (quizForm) {
-    quizForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = ($('#qName')?.value || '').trim();
-      const phone = ($('#qPhone')?.value || '').trim();
-      if (!name || phone.length < 6) {
-        showToast('Укажите имя и телефон для отправки сметы');
+        if (statusEl) {
+          statusEl.classList.remove('is-notice');
+          statusEl.textContent = 'Укажите имя и контактный телефон для записи параметров.';
+        }
         return;
       }
 
-      const price = $('#sumPrice')?.textContent || '';
-      quizSteps.forEach((s) => s.classList.remove('is-active'));
-      if (quizSuccess && quizSuccessText) {
-        quizSuccessText.textContent = `${name}, спецификация на сумму ${price} зафиксирована за номером ${phone}. Инженер OKHA LUMEN свяжется с вами в ближайшие 15 минут.`;
-        quizSuccess.hidden = false;
+      if (statusEl) {
+        statusEl.classList.add('is-notice');
+        statusEl.textContent = `Ничего не отправлено: форма ещё не подключена к серверу. Параметры: ${selectedObj}, ${selectedProf}, ${name}, ${phone}.`;
       }
-      showToast('Спецификация отправлена. Скидка 7% закреплена.');
     });
   }
 
-  $('#quizResetBtn')?.addEventListener('click', () => {
-    if (quizSuccess) quizSuccess.hidden = true;
-    quizForm?.reset();
-    goToQuizStep(1);
-    updateQuizSummary();
-  });
-
-  updateQuizSummary();
+  initVantageCloud();
+  initNavigation();
+  initCatalogSync();
+  initQuizAndForm();
 })();

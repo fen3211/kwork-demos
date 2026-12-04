@@ -3,16 +3,13 @@
 
   const FREE_DELIVERY_THRESHOLD = 2500;
   const BASE_DELIVERY_FEE = 190;
-  const PROMO_CODES = {
-    FIRST15: 0.15,
-  };
+  const PROMO_CODES = { FIRST15: 0.15 };
 
   const ADDRESS_SUGGESTIONS = [
     { address: 'ул. Малая Бронная, 24', district: 'Патрики', etaOffset: 0 },
     { address: 'ул. Большая Никитская, 22', district: 'Тверской', etaOffset: 2 },
     { address: 'ул. Новый Арбат, 15', district: 'Арбат', etaOffset: 3 },
     { address: 'ул. Пятницкая, 31', district: 'Замоскворечье', etaOffset: 4 },
-    { address: 'Комсомольский пр-т, 28', district: 'Хамовники', etaOffset: 5 },
     { address: 'ул. Покровка, 18', district: 'Китай-город', etaOffset: 1 },
   ];
 
@@ -22,28 +19,25 @@
       name: 'Forno Brera',
       cuisine: 'pizza',
       cuisineLabel: 'Неаполитанская печь',
-      rating: 4.9,
-      reviews: 412,
       etaMin: 22,
       minOrder: 900,
       image: './img/pizza.jpg',
       featured: true,
-      description:
-        'Дровяная печь на 450 °C, тесто 48-часовой ферментации на муке Tipo 00 и буратта из собственной сыроварни.',
+      description: 'Дровяная печь, тесто долгой ферментации и сыры собственной сыроварни.',
       menu: [
         {
           category: 'Пицца из печи',
           items: [
-            { id: 'fb-1', name: 'Маргарита с фьор ди латте', weight: '410 г', price: 790, desc: 'Томаты Сан-Марцано, моцарелла фьор ди латте, базилик, оливковое масло.' },
-            { id: 'fb-2', name: 'Дьявола с острой салями', weight: '430 г', price: 940, desc: 'Пикантная калабрийская салями, красный лук, томатный соус, орегано.' },
-            { id: 'fb-3', name: 'Трюфельная с белыми грибами', weight: '420 г', price: 1180, desc: 'Сливочный крем, белые грибы, трюфельная паста, пармезан 24 мес.' },
+            { id: 'fb-1', name: 'Маргарита с фьор ди латте', weight: '410 г', price: 790, desc: 'Томаты Сан-Марцано, моцарелла, свежий базилик.' },
+            { id: 'fb-2', name: 'Дьявола с острой салями', weight: '430 г', price: 940, desc: 'Калабрийская салями, красный лук, томатный соус.' },
+            { id: 'fb-3', name: 'Трюфельная с белыми грибами', weight: '420 г', price: 1180, desc: 'Сливочный крем, белые грибы, трюфельная паста.' },
           ],
         },
         {
-          category: 'Антипасти и напитки',
+          category: 'Закуски и напитки',
           items: [
-            { id: 'fb-4', name: 'Страчателла с печёным перцем', weight: '220 г', price: 690, desc: 'Нежная страчателла, маринованный сладкий перец, фокачча.' },
-            { id: 'fb-5', name: 'Домашний лимонад Юдзу-Базилик', weight: '330 мл', price: 340, desc: 'Свежевыжатый юдзу, лимон, зелёный базилик.' },
+            { id: 'fb-4', name: 'Страчателла с печёным перцем', weight: '220 г', price: 690, desc: 'Страчателла, сладкий перец, тёплая фокачча.' },
+            { id: 'fb-5', name: 'Лимонад Юдзу-Базилик', weight: '330 мл', price: 340, desc: 'Свежий юдзу, лимон и зелёный базилик.' },
           ],
         },
       ],
@@ -53,27 +47,24 @@
       name: 'Osteria Brera',
       cuisine: 'pasta',
       cuisineLabel: 'Паста и бистро',
-      rating: 4.8,
-      reviews: 328,
       etaMin: 25,
       minOrder: 1000,
       image: './img/pasta.jpg',
       featured: false,
-      description:
-        'Камерное бистро в духе Бреры: свежая яичная паста ручной раскатки, томлёные щёчки и тёплый бриошь.',
+      description: 'Яичная паста ручной раскатки, томлёные соусы и домашние десерты.',
       menu: [
         {
           category: 'Свежая паста',
           items: [
-            { id: 'bb-1', name: 'Тальолини Качо э Пепе', weight: '290 г', price: 860, desc: 'Выдержанный пекорино романо, свежемолотый чёрный перец телличерри.' },
-            { id: 'bb-2', name: 'Ригатони с рагу из утки', weight: '320 г', price: 1090, desc: 'Томлёная в красном вине утка, розмарин, выдержанный пармезан.' },
-            { id: 'bb-3', name: 'Равиоли с рикоттой и шалфеем', weight: '270 г', price: 890, desc: 'Коричневое сливочное масло, хрустящий шалфей, кедровый орех.' },
+            { id: 'bb-1', name: 'Тальолини Качо э Пепе', weight: '290 г', price: 860, desc: 'Пекорино романо и свежемолотый чёрный перец.' },
+            { id: 'bb-2', name: 'Ригатони с рагу из утки', weight: '320 г', price: 1090, desc: 'Томлёная утка, розмарин и выдержанный пармезан.' },
+            { id: 'bb-3', name: 'Равиоли с рикоттой и шалфеем', weight: '270 г', price: 890, desc: 'Сливочное масло, хрустящий шалфей, кедровый орех.' },
           ],
         },
         {
           category: 'Десерты',
           items: [
-            { id: 'bb-4', name: 'Баскский чизкейк', weight: '160 г', price: 540, desc: 'Карамелизированная корочка и кремовая сердцевина с мадагаскарской ванилью.' },
+            { id: 'bb-4', name: 'Баскский чизкейк', weight: '160 г', price: 540, desc: 'Карамелизированная корочка и кремовая сердцевина.' },
           ],
         },
       ],
@@ -83,27 +74,24 @@
       name: 'Kuro Izakaya',
       cuisine: 'asian',
       cuisineLabel: 'Азия и рамен',
-      rating: 4.9,
-      reviews: 504,
       etaMin: 24,
       minOrder: 900,
       image: './img/asian.jpg',
       featured: false,
-      description:
-        'Токийский рамен на 14-часовом бульоне тонкоцу, хрустящие гёдза и роллы с охлаждённым лососем.',
+      description: 'Наваристый рамен на долгом бульоне, хрустящие гёдза и закуски к столу.',
       menu: [
         {
           category: 'Рамен и вок',
           items: [
-            { id: 'ki-1', name: 'Сёю Рамен с уткой тясю', weight: '520 г', price: 880, desc: 'Насыщенный бульон, маринованное яйцо адзитама, нори, зелёный лук.' },
-            { id: 'ki-2', name: 'Острый Тантанмен', weight: '510 г', price: 920, desc: 'Кунжутная паста, острый чили-масло, рубленая говядина, бок-чой.' },
+            { id: 'ki-1', name: 'Сёю Рамен с уткой тясю', weight: '520 г', price: 880, desc: 'Бульон, маринованное яйцо адзитама, нори.' },
+            { id: 'ki-2', name: 'Острый Тантанмен', weight: '510 г', price: 920, desc: 'Кунжутная паста, чили-масло, говядина, бок-чой.' },
           ],
         },
         {
           category: 'Закуски',
           items: [
-            { id: 'ki-3', name: 'Гёдза с креветкой и имбирём', weight: '190 г', price: 590, desc: '6 штук, обжаренных до хрустящего донышка, соус понзу.' },
-            { id: 'ki-4', name: 'Эдамаме с морской солью', weight: '150 г', price: 390, desc: 'Тёплые стручки соевых бобов с хлопьями мальдонской соли.' },
+            { id: 'ki-3', name: 'Гёдза с креветкой', weight: '190 г', price: 590, desc: 'Шесть штук с соусом понзу.' },
+            { id: 'ki-4', name: 'Эдамаме с морской солью', weight: '150 г', price: 390, desc: 'Тёплые стручки соевых бобов.' },
           ],
         },
       ],
@@ -112,28 +100,25 @@
       id: 'mornings-patriks',
       name: 'Утро на Патриках',
       cuisine: 'breakfast',
-      cuisineLabel: 'Завтраки и спешелти',
-      rating: 4.7,
-      reviews: 276,
+      cuisineLabel: 'Завтраки и кофе',
       etaMin: 19,
       minOrder: 700,
       image: './img/breakfast.jpg',
       featured: false,
-      description:
-        'Завтраки весь день: яйца Бенедикт на бриоши, сырники из топлёного творога и фильтр-кофе свежей обжарки.',
+      description: 'Завтраки весь день: бриошь с лососем, сырники и фильтр-кофе.',
       menu: [
         {
           category: 'Завтраки',
           items: [
-            { id: 'mp-1', name: 'Бенедикт с лососем гравлакс', weight: '280 г', price: 780, desc: 'Тёплая бриошь, два яйца пашот, голландский соус, шпинат.' },
+            { id: 'mp-1', name: 'Бенедикт с лососем гравлакс', weight: '280 г', price: 780, desc: 'Тёплая бриошь, яйца пашот, голландский соус.' },
             { id: 'mp-2', name: 'Сырники из топлёного творога', weight: '240 г', price: 560, desc: 'С вишнёвым компоте и домашней сметаной.' },
-            { id: 'mp-3', name: 'Зелёный боул с авокадо и киноа', weight: '310 г', price: 690, desc: 'Авокадо, яйцо всмятку, эдамаме, лимонная заправка.' },
+            { id: 'mp-3', name: 'Зелёный боул с авокадо', weight: '310 г', price: 690, desc: 'Авокадо, киноа, эдамаме и лимонная заправка.' },
           ],
         },
         {
           category: 'Кофе',
           items: [
-            { id: 'mp-4', name: 'Флэт Уайт Эфиопия', weight: '220 мл', price: 320, desc: 'Двойной эспрессо на зерне мытой обработки, бархатная микропена.' },
+            { id: 'mp-4', name: 'Флэт Уайт Эфиопия', weight: '220 мл', price: 320, desc: 'Двойной эспрессо на зерне мытой обработки.' },
           ],
         },
       ],
@@ -142,27 +127,19 @@
       id: 'osteria-rosso',
       name: 'Osteria Rosso',
       cuisine: 'pizza',
-      cuisineLabel: 'Пицца и римская кухня',
-      rating: 4.8,
-      reviews: 195,
+      cuisineLabel: 'Римская кухня и гриль',
       etaMin: 31,
       minOrder: 1100,
       image: './img/burger.jpg',
       featured: false,
-      description:
-        'Хрустящая римская пинса, запечённые артишоки и винная гастрономия северной Италии.',
+      description: 'Хрустящая римская пинса, бриошь-бургеры с мраморной говядиной и лазанья.',
       menu: [
         {
-          category: 'Римская пинса',
+          category: 'Пинса и горячее',
           items: [
-            { id: 'or-1', name: 'Пинса с прошутто и руколой', weight: '390 г', price: 980, desc: 'Пармская ветчина 18 месяцев, свежая рукола, моцарелла.' },
-            { id: 'or-2', name: 'Четыре сыра с грушей', weight: '380 г', price: 910, desc: 'Горгонзола, таледжо, моцарелла, пармезан и карамелизованная груша.' },
-          ],
-        },
-        {
-          category: 'Горячее',
-          items: [
-            { id: 'or-3', name: 'Лазанья Болоньезе', weight: '350 г', price: 890, desc: 'Классическое рагу из говядины, соус бешамель, хрустящая корочка.' },
+            { id: 'or-1', name: 'Пинса с прошутто и руколой', weight: '390 г', price: 980, desc: 'Пармская ветчина, свежая рукола, моцарелла.' },
+            { id: 'or-2', name: 'Бургер на бриоши с трюфелем', weight: '340 г', price: 960, desc: 'Котлета прайм-биф, чеддер, трюфельный айоли.' },
+            { id: 'or-3', name: 'Лазанья Болоньезе', weight: '350 г', price: 890, desc: 'Рагу из говядины и соус бешамель.' },
           ],
         },
       ],
@@ -172,27 +149,23 @@
       name: 'Shiso & Bowl',
       cuisine: 'asian',
       cuisineLabel: 'Азия и поке',
-      rating: 4.7,
-      reviews: 214,
       etaMin: 28,
       minOrder: 850,
       image: './img/poke.jpg',
       featured: false,
-      description:
-        'Сбалансированные поке с тунцом блюфин, хрустящие баклажаны в сладком чили и матча-десерты.',
+      description: 'Свежие боулы с лососем и манго, хрустящие баклажаны и лёгкие соусы.',
       menu: [
         {
           category: 'Поке и горячее',
           items: [
-            { id: 'sb-1', name: 'Поке с лососем и манго', weight: '340 г', price: 820, desc: 'Рис для суши, охлаждённый лосось, спелое манго, чука, соус спайси.' },
-            { id: 'sb-2', name: 'Хрустящие баклажаны с томатами', weight: '260 г', price: 640, desc: 'Кинза, сладкий чили-соус, кунжут.' },
+            { id: 'sb-1', name: 'Поке с лососем и манго', weight: '340 г', price: 820, desc: 'Рис для суши, лосось, спелое манго, чука.' },
+            { id: 'sb-2', name: 'Хрустящие баклажаны с томатами', weight: '260 г', price: 640, desc: 'Кинза, сладкий чили-соус и кунжут.' },
           ],
         },
       ],
     },
   ];
 
-  // APPLICATION STATE
   const state = {
     address: 'ул. Малая Бронная, 24',
     district: 'Патрики',
@@ -205,40 +178,41 @@
     activeMenuCategory: 'all',
     cart: {
       restaurantId: null,
-      items: [], // { id, name, price, qty }
+      items: [],
       cutlery: true,
       promoCode: null,
     },
     pendingAdd: null,
-    drawerStep: 'cart', // 'cart' | 'checkout' | 'success'
+    drawerStep: 'cart',
   };
 
-  // DOM REFERENCES
   const el = {
+    siteHeader: document.getElementById('siteHeader'),
     headerAddressBtn: document.getElementById('headerAddressBtn'),
     headerAddressLabel: document.getElementById('headerAddressLabel'),
     headerEtaBadge: document.getElementById('headerEtaBadge'),
     headerCartCount: document.getElementById('headerCartCount'),
     headerCartTotal: document.getElementById('headerCartTotal'),
     openCartBtn: document.getElementById('openCartBtn'),
+    heroFeaturedBtn: document.getElementById('heroFeaturedBtn'),
     addressForm: document.getElementById('addressForm'),
     addressInput: document.getElementById('addressInput'),
     geoDetectBtn: document.getElementById('geoDetectBtn'),
     addressSuggestions: document.getElementById('addressSuggestions'),
     districtChips: document.querySelectorAll('.district-chip'),
-    cuisineTabs: document.querySelectorAll('.cuisine-tab'),
+    filterBtns: document.querySelectorAll('.filter-btn'),
     timeBtns: document.querySelectorAll('.time-btn'),
     searchInput: document.getElementById('searchInput'),
     sortSelect: document.getElementById('sortSelect'),
-    catalogKicker: document.getElementById('catalogKicker'),
-    catalogCount: document.getElementById('catalogCount'),
+    catalogSub: document.getElementById('catalogSub'),
     restaurantList: document.getElementById('restaurantList'),
     emptyState: document.getElementById('emptyState'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+    footerCartBtn: document.getElementById('footerCartBtn'),
     mobileCartBar: document.getElementById('mobileCartBar'),
+    mobileCartBtn: document.getElementById('mobileCartBtn'),
     mobileCartCount: document.getElementById('mobileCartCount'),
     mobileCartTotal: document.getElementById('mobileCartTotal'),
-    // Menu modal
     menuModalBackdrop: document.getElementById('menuModalBackdrop'),
     closeMenuBtn: document.getElementById('closeMenuBtn'),
     menuCartShortcut: document.getElementById('menuCartShortcut'),
@@ -246,7 +220,6 @@
     menuHero: document.getElementById('menuHero'),
     menuCategoriesBar: document.getElementById('menuCategoriesBar'),
     menuItemsWrap: document.getElementById('menuItemsWrap'),
-    // Cart drawer
     cartBackdrop: document.getElementById('cartBackdrop'),
     closeCartBtn: document.getElementById('closeCartBtn'),
     cartRestaurantKicker: document.getElementById('cartRestaurantKicker'),
@@ -263,45 +236,38 @@
     cutleryCheckbox: document.getElementById('cutleryCheckbox'),
     promoForm: document.getElementById('promoForm'),
     promoInput: document.getElementById('promoInput'),
-    promoFeedback: document.getElementById('promoFeedback'),
-    cartSummary: document.getElementById('cartSummary'),
-    cartDrawerFooter: document.getElementById('cartDrawerFooter'),
-    proceedCheckoutBtn: document.getElementById('proceedCheckoutBtn'),
-    proceedCheckoutSum: document.getElementById('proceedCheckoutSum'),
-    // Checkout
+    promoStatus: document.getElementById('promoStatus'),
+    subtotalVal: document.getElementById('subtotalVal'),
+    discountRow: document.getElementById('discountRow'),
+    discountVal: document.getElementById('discountVal'),
+    deliveryVal: document.getElementById('deliveryVal'),
+    totalVal: document.getElementById('totalVal'),
+    minOrderWarn: document.getElementById('minOrderWarn'),
+    goToCheckoutBtn: document.getElementById('goToCheckoutBtn'),
     backToCartBtn: document.getElementById('backToCartBtn'),
-    checkoutForm: document.getElementById('checkoutForm'),
     checkoutAddress: document.getElementById('checkoutAddress'),
-    checkoutName: document.getElementById('checkoutName'),
-    checkoutPhone: document.getElementById('checkoutPhone'),
     checkoutApt: document.getElementById('checkoutApt'),
-    checkoutEntrance: document.getElementById('checkoutEntrance'),
-    checkoutFloor: document.getElementById('checkoutFloor'),
-    checkoutComment: document.getElementById('checkoutComment'),
-    checkoutError: document.getElementById('checkoutError'),
-    checkoutTotalValue: document.getElementById('checkoutTotalValue'),
-    // Order Success
-    orderNumberHeading: document.getElementById('orderNumberHeading'),
-    orderSuccessSub: document.getElementById('orderSuccessSub'),
-    orderReceipt: document.getElementById('orderReceipt'),
+    checkoutPhone: document.getElementById('checkoutPhone'),
+    checkoutPayTotal: document.getElementById('checkoutPayTotal'),
+    successOrderCode: document.getElementById('successOrderCode'),
+    successMeta: document.getElementById('successMeta'),
     newOrderBtn: document.getElementById('newOrderBtn'),
-    // Confirm switch
-    switchConfirmBackdrop: document.getElementById('switchConfirmBackdrop'),
-    switchConfirmText: document.getElementById('switchConfirmText'),
-    cancelSwitchBtn: document.getElementById('cancelSwitchBtn'),
-    confirmSwitchBtn: document.getElementById('confirmSwitchBtn'),
-    // Toast
+    confirmReplaceBackdrop: document.getElementById('confirmReplaceBackdrop'),
+    confirmReplaceText: document.getElementById('confirmReplaceText'),
+    cancelReplaceBtn: document.getElementById('cancelReplaceBtn'),
+    confirmReplaceBtn: document.getElementById('confirmReplaceBtn'),
     toast: document.getElementById('toast'),
   };
 
   let toastTimer = null;
+  let lastScrollY = window.scrollY;
 
-  function formatRub(amount) {
-    return `${Math.round(amount).toLocaleString('ru-RU')} ₽`;
+  function formatPrice(val) {
+    return `${val.toLocaleString('ru-RU')} ₽`;
   }
 
-  function showToast(message) {
-    el.toast.textContent = message;
+  function showToast(msg) {
+    el.toast.textContent = msg;
     el.toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -309,140 +275,235 @@
     }, 2600);
   }
 
-  function getRestaurantById(id) {
-    return RESTAURANTS.find((r) => r.id === id) || null;
+  function getRestaurantEta(rest) {
+    return rest.etaMin + state.etaOffset;
   }
 
-  function getFilteredRestaurants() {
-    const query = state.search.trim().toLowerCase();
+  function getCartMetrics() {
+    const subtotal = state.cart.items.reduce((sum, it) => sum + it.price * it.qty, 0);
+    const count = state.cart.items.reduce((sum, it) => sum + it.qty, 0);
+    const rate = state.cart.promoCode ? (PROMO_CODES[state.cart.promoCode] || 0) : 0;
+    const discount = Math.round(subtotal * rate);
+    const afterDiscount = Math.max(0, subtotal - discount);
+    const delivery = subtotal === 0 ? 0 : (afterDiscount >= FREE_DELIVERY_THRESHOLD ? 0 : BASE_DELIVERY_FEE);
+    const total = afterDiscount + delivery;
+    const restaurant = RESTAURANTS.find((r) => r.id === state.cart.restaurantId) || null;
+    return { subtotal, count, discount, afterDiscount, delivery, total, restaurant };
+  }
 
-    const list = RESTAURANTS.filter((r) => {
-      if (state.cuisine !== 'all' && r.cuisine !== state.cuisine) return false;
-      const effectiveEta = r.etaMin + state.etaOffset;
-      if (state.maxTime !== 'all' && effectiveEta > Number(state.maxTime)) return false;
+  function setAddress(address, district, etaOffset) {
+    state.address = address;
+    state.district = district;
+    state.etaOffset = etaOffset;
+    el.addressInput.value = address;
+    el.headerAddressLabel.textContent = address;
+    el.headerEtaBadge.textContent = `${22 + etaOffset} мин`;
+    el.checkoutAddress.value = address;
+    el.districtChips.forEach((chip) => {
+      chip.classList.toggle('is-active', chip.dataset.district === district);
+    });
+    renderRestaurants();
+    renderCart();
+  }
+
+  function renderRestaurants() {
+    const query = state.search.trim().toLowerCase();
+    let list = RESTAURANTS.filter((rest) => {
+      if (state.cuisine !== 'all' && rest.cuisine !== state.cuisine) return false;
+      const eta = getRestaurantEta(rest);
+      if (state.maxTime !== 'all' && eta > Number(state.maxTime)) return false;
       if (query) {
-        const inName = r.name.toLowerCase().includes(query);
-        const inDesc = r.description.toLowerCase().includes(query);
-        const inMenu = r.menu.some((cat) =>
-          cat.items.some((item) => item.name.toLowerCase().includes(query))
-        );
-        if (!inName && !inDesc && !inMenu) return false;
+        const inRest = rest.name.toLowerCase().includes(query) || rest.cuisineLabel.toLowerCase().includes(query);
+        const inMenu = rest.menu.some((cat) => cat.items.some((it) => it.name.toLowerCase().includes(query)));
+        if (!inRest && !inMenu) return false;
       }
       return true;
     });
 
-    const sorted = [...list];
-    if (state.sort === 'fastest') {
-      sorted.sort((a, b) => a.etaMin - b.etaMin);
-    } else if (state.sort === 'rating') {
-      sorted.sort((a, b) => b.rating - a.rating);
-    } else {
-      sorted.sort((a, b) => Number(b.featured) - Number(a.featured) || b.rating - a.rating);
-    }
-    return sorted;
-  }
-
-  function renderRestaurants() {
-    const items = getFilteredRestaurants();
-    el.catalogKicker.textContent = `${state.district} — доставка к двери`;
-    el.catalogCount.textContent = `Показано ${items.length} из ${RESTAURANTS.length} ресторанов`;
-
-    if (items.length === 0) {
-      el.restaurantList.innerHTML = '';
-      el.emptyState.hidden = false;
-      return;
+    if (state.sort === 'eta') {
+      list = [...list].sort((a, b) => getRestaurantEta(a) - getRestaurantEta(b));
+    } else if (state.sort === 'minOrder') {
+      list = [...list].sort((a, b) => a.minOrder - b.minOrder);
     }
 
-    el.emptyState.hidden = true;
-    el.restaurantList.innerHTML = items
-      .map((r) => {
-        const eta = r.etaMin + state.etaOffset;
-        return `
-          <article class="restaurant-entry" data-restaurant-id="${r.id}">
-            <div class="entry-media">
-              <img src="${r.image}" alt="${r.name}" loading="lazy" />
-              <span class="entry-eta-tag">${eta}–${eta + 8} мин</span>
-            </div>
-            <div class="entry-body">
-              <div>
-                <div class="entry-top-row">
-                  <span class="entry-cuisine">${r.cuisineLabel}</span>
-                  <span class="entry-rating">★ ${r.rating.toFixed(1)} (${r.reviews})</span>
-                </div>
-                <h3 class="entry-title">${r.name}</h3>
-                <p class="entry-desc">${r.description}</p>
-              </div>
-              <div class="entry-meta-footer">
-                <span class="entry-delivery-info">От ${formatRub(r.minOrder)}, доставка ${BASE_DELIVERY_FEE} ₽</span>
-                <button type="button" class="entry-open-btn" data-open-menu="${r.id}">Открыть меню</button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-  }
+    el.catalogSub.textContent = `Район ${state.district}, найдено ресторанов: ${list.length}`;
+    el.emptyState.hidden = list.length > 0;
+    el.restaurantList.innerHTML = '';
 
-  function setAddress(address, district, etaOffset = 0) {
-    state.address = address.trim() || 'ул. Малая Бронная, 24';
-    state.district = district || 'Центр';
-    state.etaOffset = etaOffset;
+    list.forEach((rest) => {
+      const card = document.createElement('article');
+      card.className = 'restaurant-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Открыть меню ${rest.name}`);
 
-    el.addressInput.value = state.address;
-    el.headerAddressLabel.textContent = state.address;
-    const minEta = 20 + etaOffset;
-    el.headerEtaBadge.textContent = `${minEta}–${minEta + 10} мин`;
+      const eta = getRestaurantEta(rest);
+      card.innerHTML = `
+        <div class="restaurant-media grained" data-slot="rest-${rest.id}" data-alt="${rest.name}">
+          <img src="${rest.image}" alt="${rest.name}" loading="lazy" />
+        </div>
+        <div class="restaurant-meta">
+          <span>${rest.cuisineLabel}</span>
+          <span class="num">${eta} мин</span>
+        </div>
+        <h3 class="restaurant-name">${rest.name}</h3>
+        <p class="restaurant-desc">${rest.description}</p>
+        <div class="restaurant-foot">
+          <span class="restaurant-min num">от ${formatPrice(rest.minOrder)}</span>
+          <span class="btn btn--secondary">Меню</span>
+        </div>
+      `;
 
-    el.districtChips.forEach((chip) => {
-      chip.classList.toggle('is-active', chip.dataset.district === state.district);
+      const openHandler = () => openMenu(rest.id);
+      card.addEventListener('click', openHandler);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openHandler();
+        }
+      });
+      el.restaurantList.appendChild(card);
     });
-
-    el.addressSuggestions.hidden = true;
-    renderRestaurants();
   }
 
-  // CART CALCULATIONS
-  function getCartTotals() {
-    const subtotal = state.cart.items.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const totalCount = state.cart.items.reduce((sum, item) => sum + item.qty, 0);
-    const discountRate = state.cart.promoCode ? PROMO_CODES[state.cart.promoCode] || 0 : 0;
-    const discount = Math.round(subtotal * discountRate);
-    const afterDiscount = Math.max(0, subtotal - discount);
-    const deliveryFee =
-      subtotal === 0 || afterDiscount >= FREE_DELIVERY_THRESHOLD ? 0 : BASE_DELIVERY_FEE;
-    const total = afterDiscount + deliveryFee;
+  function openMenu(restaurantId) {
+    const rest = RESTAURANTS.find((r) => r.id === restaurantId);
+    if (!rest) return;
+    state.activeRestaurantId = restaurantId;
+    state.activeMenuCategory = 'all';
 
-    return { subtotal, totalCount, discount, deliveryFee, total, afterDiscount };
+    el.menuHero.innerHTML = `
+      <div class="menu-hero-grid">
+        <div class="menu-hero-img grained" data-slot="modal-${rest.id}" data-alt="${rest.name}">
+          <img src="${rest.image}" alt="${rest.name}" />
+        </div>
+        <div>
+          <p class="drawer-kicker">${rest.cuisineLabel}</p>
+          <h2 id="menuModalTitle">${rest.name}</h2>
+          <p>${rest.description}</p>
+          <p class="dish-meta num">Доставка ${getRestaurantEta(rest)} мин, заказ от ${formatPrice(rest.minOrder)}</p>
+        </div>
+      </div>
+    `;
+
+    renderMenuCategories(rest);
+    renderMenuItems(rest);
+    el.menuModalBackdrop.hidden = false;
   }
 
-  function getItemQty(dishId) {
-    const found = state.cart.items.find((i) => i.id === dishId);
+  function renderMenuCategories(rest) {
+    const cats = ['all', ...rest.menu.map((m) => m.category)];
+    el.menuCategoriesBar.innerHTML = '';
+    cats.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `menu-cat-btn${state.activeMenuCategory === cat ? ' is-active' : ''}`;
+      btn.textContent = cat === 'all' ? 'Всё меню' : cat;
+      btn.addEventListener('click', () => {
+        state.activeMenuCategory = cat;
+        renderMenuCategories(rest);
+        renderMenuItems(rest);
+      });
+      el.menuCategoriesBar.appendChild(btn);
+    });
+  }
+
+  function getItemQtyInCart(itemId) {
+    const found = state.cart.items.find((it) => it.id === itemId);
     return found ? found.qty : 0;
   }
 
-  function addItemToCart(restaurantId, dish) {
+  function renderMenuItems(rest) {
+    el.menuItemsWrap.innerHTML = '';
+    const groups = state.activeMenuCategory === 'all'
+      ? rest.menu
+      : rest.menu.filter((g) => g.category === state.activeMenuCategory);
+
+    groups.forEach((group) => {
+      const heading = document.createElement('h3');
+      heading.className = 'menu-group-title';
+      heading.textContent = group.category;
+      el.menuItemsWrap.appendChild(heading);
+
+      group.items.forEach((item) => {
+        const qty = getItemQtyInCart(item.id);
+        const row = document.createElement('div');
+        row.className = 'menu-dish-row';
+        row.innerHTML = `
+          <div>
+            <strong>${item.name}</strong>
+            <p>${item.desc}</p>
+            <div class="dish-meta num">
+              <span>${item.weight}</span>
+              <span>${formatPrice(item.price)}</span>
+            </div>
+          </div>
+          <div class="dish-qty-box"></div>
+        `;
+
+        const box = row.querySelector('.dish-qty-box');
+        if (qty === 0) {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn btn--primary';
+          addBtn.textContent = 'Добавить';
+          addBtn.addEventListener('click', () => requestAddItem(rest.id, item));
+          box.appendChild(addBtn);
+        } else {
+          const decBtn = document.createElement('button');
+          decBtn.type = 'button';
+          decBtn.className = 'qty-btn';
+          decBtn.textContent = '−';
+          decBtn.setAttribute('aria-label', `Уменьшить ${item.name}`);
+          decBtn.addEventListener('click', () => updateItemQty(item.id, -1));
+
+          const countEl = document.createElement('span');
+          countEl.className = 'num';
+          countEl.textContent = String(qty);
+
+          const incBtn = document.createElement('button');
+          incBtn.type = 'button';
+          incBtn.className = 'qty-btn';
+          incBtn.textContent = '+';
+          incBtn.setAttribute('aria-label', `Увеличить ${item.name}`);
+          incBtn.addEventListener('click', () => requestAddItem(rest.id, item));
+
+          box.append(decBtn, countEl, incBtn);
+        }
+        el.menuItemsWrap.appendChild(row);
+      });
+    });
+  }
+
+  function requestAddItem(restaurantId, item) {
     if (state.cart.restaurantId && state.cart.restaurantId !== restaurantId && state.cart.items.length > 0) {
-      const currentRest = getRestaurantById(state.cart.restaurantId);
-      state.pendingAdd = { restaurantId, dish };
-      el.switchConfirmText.textContent = `В корзине уже есть блюда из «${currentRest ? currentRest.name : 'другого ресторана'}». Очистить её и добавить «${dish.name}»?`;
-      el.switchConfirmBackdrop.hidden = false;
+      const currentRest = RESTAURANTS.find((r) => r.id === state.cart.restaurantId);
+      state.pendingAdd = { restaurantId, item };
+      el.confirmReplaceText.textContent = `В корзине уже есть блюда из «${currentRest ? currentRest.name : 'другого ресторана'}». Очистить её?`;
+      el.confirmReplaceBackdrop.hidden = false;
       return;
     }
+    addItemToCart(restaurantId, item);
+  }
 
+  function addItemToCart(restaurantId, item) {
     state.cart.restaurantId = restaurantId;
-    const existing = state.cart.items.find((i) => i.id === dish.id);
+    const existing = state.cart.items.find((it) => it.id === item.id);
     if (existing) {
       existing.qty += 1;
     } else {
-      state.cart.items.push({ id: dish.id, name: dish.name, price: dish.price, qty: 1 });
+      state.cart.items.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
     }
-    updateCartUI();
-    if (state.activeRestaurantId) renderMenuItems();
-    showToast(`Добавлено: ${dish.name}`);
+    showToast(`Добавлено: ${item.name}`);
+    renderCart();
+    if (state.activeRestaurantId === restaurantId) {
+      const rest = RESTAURANTS.find((r) => r.id === restaurantId);
+      if (rest) renderMenuItems(rest);
+    }
   }
 
-  function changeItemQty(dishId, delta) {
-    const idx = state.cart.items.findIndex((i) => i.id === dishId);
+  function updateItemQty(itemId, delta) {
+    const idx = state.cart.items.findIndex((it) => it.id === itemId);
     if (idx === -1) return;
     state.cart.items[idx].qty += delta;
     if (state.cart.items[idx].qty <= 0) {
@@ -451,280 +512,188 @@
     if (state.cart.items.length === 0) {
       state.cart.restaurantId = null;
       state.cart.promoCode = null;
+      el.promoStatus.hidden = true;
     }
-    updateCartUI();
-    if (state.activeRestaurantId) renderMenuItems();
+    renderCart();
+    if (state.activeRestaurantId) {
+      const rest = RESTAURANTS.find((r) => r.id === state.activeRestaurantId);
+      if (rest) renderMenuItems(rest);
+    }
   }
 
-  function updateCartUI() {
-    const { subtotal, totalCount, discount, deliveryFee, total, afterDiscount } = getCartTotals();
+  function renderCart() {
+    const { subtotal, count, discount, afterDiscount, delivery, total, restaurant } = getCartMetrics();
 
-    el.headerCartCount.textContent = String(totalCount);
-    el.headerCartTotal.textContent = formatRub(total);
-    el.menuShortcutTotal.textContent = formatRub(total);
-    el.mobileCartCount.textContent = String(totalCount);
-    el.mobileCartTotal.textContent = formatRub(total);
-    el.mobileCartBar.hidden = totalCount === 0;
+    el.headerCartCount.textContent = String(count);
+    el.headerCartTotal.textContent = formatPrice(total);
+    el.mobileCartCount.textContent = String(count);
+    el.mobileCartTotal.textContent = formatPrice(total);
+    el.mobileCartBar.hidden = count === 0;
+    el.menuCartShortcut.hidden = count === 0;
+    el.menuShortcutTotal.textContent = formatPrice(total);
 
-    const rest = state.cart.restaurantId ? getRestaurantById(state.cart.restaurantId) : null;
-    el.cartRestaurantKicker.textContent = rest ? rest.name : 'Корзина пуста';
-
-    if (totalCount === 0) {
+    if (count === 0) {
+      el.cartRestaurantKicker.textContent = 'Корзина пуста';
       el.cartEmptyState.hidden = false;
       el.cartFilledState.hidden = true;
-      el.cartDrawerFooter.hidden = true;
       return;
     }
 
+    el.cartRestaurantKicker.textContent = restaurant ? `${restaurant.name}, ${getRestaurantEta(restaurant)} мин` : 'Ваш заказ';
     el.cartEmptyState.hidden = true;
     el.cartFilledState.hidden = false;
-    el.cartDrawerFooter.hidden = state.drawerStep !== 'cart';
 
-    // Free delivery meter
-    const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - afterDiscount);
-    const pct = Math.min(100, Math.round((afterDiscount / FREE_DELIVERY_THRESHOLD) * 100));
-    el.meterFill.style.width = `${pct}%`;
-    el.meterText.textContent =
-      remaining === 0
-        ? 'Доставка бесплатная!'
-        : `До бесплатной доставки ещё ${formatRub(remaining)}`;
+    const progress = Math.min(1, afterDiscount / FREE_DELIVERY_THRESHOLD);
+    el.meterFill.style.transform = `scaleX(${progress.toFixed(3)})`;
+    el.meterText.textContent = afterDiscount >= FREE_DELIVERY_THRESHOLD
+      ? 'Доставка бесплатная'
+      : `До бесплатной доставки осталось ${formatPrice(FREE_DELIVERY_THRESHOLD - afterDiscount)}`;
 
-    // Items list
-    el.cartItemsList.innerHTML = state.cart.items
-      .map(
-        (item) => `
-      <li class="cart-item">
-        <div class="cart-item-info">
-          <div class="cart-item-name">${item.name}</div>
-          <div class="cart-item-price">${formatRub(item.price)} × ${item.qty} = <strong>${formatRub(item.price * item.qty)}</strong></div>
+    el.cartItemsList.innerHTML = '';
+    state.cart.items.forEach((it) => {
+      const li = document.createElement('li');
+      li.className = 'cart-item-row';
+      li.innerHTML = `
+        <div>
+          <strong>${it.name}</strong>
+          <div class="dish-meta num">${formatPrice(it.price * it.qty)}</div>
         </div>
-        <div class="qty-stepper">
-          <button type="button" data-cart-dec="${item.id}" aria-label="Уменьшить количество">−</button>
-          <span>${item.qty}</span>
-          <button type="button" data-cart-inc="${item.id}" aria-label="Увеличить количество">+</button>
+        <div class="dish-qty-box">
+          <button type="button" class="qty-btn" aria-label="Уменьшить">−</button>
+          <span class="num">${it.qty}</span>
+          <button type="button" class="qty-btn" aria-label="Увеличить">+</button>
         </div>
-      </li>
-    `
-      )
-      .join('');
+      `;
+      const [decBtn, incBtn] = li.querySelectorAll('.qty-btn');
+      decBtn.addEventListener('click', () => updateItemQty(it.id, -1));
+      incBtn.addEventListener('click', () => updateItemQty(it.id, 1));
+      el.cartItemsList.appendChild(li);
+    });
 
-    // Summary
-    el.cartSummary.innerHTML = `
-      <div class="summary-row"><span>Блюда</span><span>${formatRub(subtotal)}</span></div>
-      ${discount > 0 ? `<div class="summary-row"><span>Скидка (${state.cart.promoCode})</span><span>−${formatRub(discount)}</span></div>` : ''}
-      <div class="summary-row"><span>Доставка</span><span>${deliveryFee === 0 ? 'Бесплатно' : formatRub(deliveryFee)}</span></div>
-      <div class="summary-row is-total"><span>Итого</span><span>${formatRub(total)}</span></div>
-    `;
+    el.subtotalVal.textContent = formatPrice(subtotal);
+    el.discountRow.hidden = discount === 0;
+    el.discountVal.textContent = `−${formatPrice(discount)}`;
+    el.deliveryVal.textContent = delivery === 0 ? 'Бесплатно' : formatPrice(delivery);
+    el.totalVal.textContent = formatPrice(total);
+    el.checkoutPayTotal.textContent = formatPrice(total);
 
-    el.proceedCheckoutSum.textContent = formatRub(total);
-    el.checkoutTotalValue.textContent = formatRub(total);
-  }
-
-  // MENU MODAL
-  function openRestaurantMenu(restaurantId) {
-    const rest = getRestaurantById(restaurantId);
-    if (!rest) return;
-    state.activeRestaurantId = restaurantId;
-    state.activeMenuCategory = 'all';
-
-    const eta = rest.etaMin + state.etaOffset;
-    el.menuHero.innerHTML = `
-      <img src="${rest.image}" alt="${rest.name}" class="menu-hero-img" />
-      <div class="menu-hero-info">
-        <span class="entry-cuisine">${rest.cuisineLabel}</span>
-        <h2 id="menuRestaurantTitle">${rest.name}</h2>
-        <p class="entry-desc">${rest.description}</p>
-        <div class="menu-hero-meta">
-          <span>★ ${rest.rating.toFixed(1)} (${rest.reviews} отзывов)</span>
-          <span>Доставка ${eta}–${eta + 8} мин</span>
-          <span>Мин. заказ ${formatRub(rest.minOrder)}</span>
-        </div>
-      </div>
-    `;
-
-    const categories = ['all', ...rest.menu.map((m) => m.category)];
-    el.menuCategoriesBar.innerHTML = categories
-      .map(
-        (cat) => `
-      <button type="button" class="menu-cat-btn${cat === 'all' ? ' is-active' : ''}" data-menu-cat="${cat}">
-        ${cat === 'all' ? 'Всё меню' : cat}
-      </button>
-    `
-      )
-      .join('');
-
-    renderMenuItems();
-    el.menuModalBackdrop.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function renderMenuItems() {
-    const rest = getRestaurantById(state.activeRestaurantId);
-    if (!rest) return;
-
-    const sections =
-      state.activeMenuCategory === 'all'
-        ? rest.menu
-        : rest.menu.filter((s) => s.category === state.activeMenuCategory);
-
-    el.menuItemsWrap.innerHTML = sections
-      .map(
-        (section) => `
-      <section>
-        <h3 class="menu-section-title">${section.category}</h3>
-        <div class="menu-dish-grid">
-          ${section.items
-            .map((dish) => {
-              const qty = getItemQty(dish.id);
-              const actionHtml =
-                qty === 0
-                  ? `<button type="button" class="dish-add-btn" data-add-dish="${dish.id}">+ Добавить</button>`
-                  : `<div class="qty-stepper">
-                      <button type="button" data-menu-dec="${dish.id}" aria-label="Уменьшить">−</button>
-                      <span>${qty}</span>
-                      <button type="button" data-menu-inc="${dish.id}" aria-label="Увеличить">+</button>
-                    </div>`;
-              return `
-                <article class="dish-card">
-                  <div>
-                    <div class="dish-top">
-                      <h4 class="dish-name">${dish.name}</h4>
-                      <span class="dish-weight">${dish.weight}</span>
-                    </div>
-                    <p class="dish-desc">${dish.desc}</p>
-                  </div>
-                  <div class="dish-bottom">
-                    <span class="dish-price">${formatRub(dish.price)}</span>
-                    ${actionHtml}
-                  </div>
-                </article>
-              `;
-            })
-            .join('')}
-        </div>
-      </section>
-    `
-      )
-      .join('');
-  }
-
-  function closeRestaurantMenu() {
-    el.menuModalBackdrop.hidden = true;
-    state.activeRestaurantId = null;
-    if (el.cartBackdrop.hidden) {
-      document.body.style.overflow = '';
+    const belowMin = restaurant && subtotal < restaurant.minOrder;
+    el.minOrderWarn.hidden = !belowMin;
+    if (belowMin) {
+      el.minOrderWarn.textContent = `Минимальный заказ в ${restaurant.name}: ${formatPrice(restaurant.minOrder)}.`;
     }
+    el.goToCheckoutBtn.disabled = Boolean(belowMin);
   }
 
-  // CART DRAWER NAVIGATION
-  function setDrawerStep(step) {
+  function openDrawer(step = 'cart') {
     state.drawerStep = step;
     el.cartView.hidden = step !== 'cart';
     el.checkoutView.hidden = step !== 'checkout';
     el.orderSuccessView.hidden = step !== 'success';
-
-    if (step === 'cart') {
-      el.cartDrawerTitle.textContent = 'Ваш заказ';
-    } else if (step === 'checkout') {
-      el.cartDrawerTitle.textContent = 'Оформление заказа';
-      el.checkoutAddress.value = state.address;
-      el.checkoutError.hidden = true;
-    } else {
-      el.cartDrawerTitle.textContent = 'Статус заказа';
-    }
-
-    const { totalCount } = getCartTotals();
-    el.cartDrawerFooter.hidden = step !== 'cart' || totalCount === 0;
-  }
-
-  function openCartDrawer(step = 'cart') {
-    setDrawerStep(step);
-    updateCartUI();
+    el.cartDrawerTitle.textContent = step === 'checkout' ? 'Оформление' : step === 'success' ? 'Заказ принят' : 'Ваш заказ';
     el.cartBackdrop.hidden = false;
-    document.body.style.overflow = 'hidden';
   }
 
-  function closeCartDrawer() {
+  function closeAllOverlays() {
+    el.menuModalBackdrop.hidden = true;
     el.cartBackdrop.hidden = true;
-    if (el.menuModalBackdrop.hidden) {
-      document.body.style.overflow = '';
-    }
+    el.confirmReplaceBackdrop.hidden = true;
   }
 
-  // EVENT LISTENERS
-  el.addressForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = el.addressInput.value.trim();
-    if (!val) {
-      showToast('Введите улицу и дом');
-      return;
+  // Event bindings
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 140 && y > lastScrollY + 6) {
+      el.siteHeader.classList.add('is-retracted');
+    } else if (y < lastScrollY - 6 || y <= 80) {
+      el.siteHeader.classList.remove('is-retracted');
     }
-    const matched = ADDRESS_SUGGESTIONS.find((s) =>
-      s.address.toLowerCase().includes(val.toLowerCase())
-    );
-    setAddress(val, matched ? matched.district : 'Центр', matched ? matched.etaOffset : 2);
-    showToast(`Адрес обновлён: ${state.address}`);
+    lastScrollY = y;
+  }, { passive: true });
+
+  el.headerAddressBtn.addEventListener('click', () => {
+    el.addressInput.focus();
+    el.addressInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  el.heroFeaturedBtn.addEventListener('click', () => openMenu('forno-brera'));
+  el.openCartBtn.addEventListener('click', () => openDrawer('cart'));
+  el.footerCartBtn.addEventListener('click', () => openDrawer('cart'));
+  el.mobileCartBtn.addEventListener('click', () => openDrawer('cart'));
+  el.menuCartShortcut.addEventListener('click', () => {
+    el.menuModalBackdrop.hidden = true;
+    openDrawer('cart');
+  });
+
+  el.closeMenuBtn.addEventListener('click', () => { el.menuModalBackdrop.hidden = true; });
+  el.menuModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === el.menuModalBackdrop) el.menuModalBackdrop.hidden = true;
+  });
+
+  el.closeCartBtn.addEventListener('click', () => { el.cartBackdrop.hidden = true; });
+  el.cartBackdrop.addEventListener('click', (e) => {
+    if (e.target === el.cartBackdrop) el.cartBackdrop.hidden = true;
+  });
+
+  el.browseRestaurantsBtn.addEventListener('click', () => {
+    el.cartBackdrop.hidden = true;
     document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
   });
 
   el.addressInput.addEventListener('input', () => {
     const q = el.addressInput.value.trim().toLowerCase();
-    if (q.length < 2) {
+    const matches = q
+      ? ADDRESS_SUGGESTIONS.filter((s) => s.address.toLowerCase().includes(q) || s.district.toLowerCase().includes(q))
+      : ADDRESS_SUGGESTIONS;
+    if (!matches.length) {
       el.addressSuggestions.hidden = true;
       return;
     }
-    const matches = ADDRESS_SUGGESTIONS.filter(
-      (s) => s.address.toLowerCase().includes(q) || s.district.toLowerCase().includes(q)
-    );
-    if (matches.length === 0) {
-      el.addressSuggestions.hidden = true;
-      return;
-    }
-    el.addressSuggestions.innerHTML = matches
-      .map(
-        (m) => `
-      <button type="button" class="suggestion-item" data-suggest-addr="${m.address}" data-suggest-dist="${m.district}" data-suggest-eta="${m.etaOffset}">
-        <span>${m.address}</span>
-        <span class="suggestion-district">${m.district}</span>
-      </button>
-    `
-      )
-      .join('');
+    el.addressSuggestions.innerHTML = '';
+    matches.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'suggestion-item';
+      btn.innerHTML = `<span>${s.address}</span><span class="num">${s.district}</span>`;
+      btn.addEventListener('click', () => {
+        setAddress(s.address, s.district, s.etaOffset);
+        el.addressSuggestions.hidden = true;
+      });
+      el.addressSuggestions.appendChild(btn);
+    });
     el.addressSuggestions.hidden = false;
   });
 
-  el.addressSuggestions.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-suggest-addr]');
-    if (!btn) return;
-    setAddress(btn.dataset.suggestAddr, btn.dataset.suggestDist, Number(btn.dataset.suggestEta));
+  el.addressForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = el.addressInput.value.trim();
+    if (!val) return;
+    const match = ADDRESS_SUGGESTIONS.find((s) => s.address.toLowerCase() === val.toLowerCase());
+    setAddress(val, match ? match.district : 'Центр', match ? match.etaOffset : 2);
+    el.addressSuggestions.hidden = true;
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
   });
 
   el.geoDetectBtn.addEventListener('click', () => {
-    const sample = ADDRESS_SUGGESTIONS[Math.floor(Math.random() * ADDRESS_SUGGESTIONS.length)];
-    setAddress(sample.address, sample.district, sample.etaOffset);
-    showToast(`Геолокация: ${sample.address} (${sample.district})`);
+    setAddress('ул. Большая Никитская, 22', 'Тверской', 2);
+    el.addressSuggestions.hidden = true;
+    showToast('Адрес обновлён по геолокации');
   });
 
   el.districtChips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      setAddress(chip.dataset.address, chip.dataset.district, 1);
-      showToast(`Район: ${chip.dataset.district}`);
+      const match = ADDRESS_SUGGESTIONS.find((s) => s.district === chip.dataset.district);
+      setAddress(chip.dataset.address, chip.dataset.district, match ? match.etaOffset : 1);
     });
   });
 
-  el.headerAddressBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => el.addressInput.focus(), 300);
-  });
-
-  // Filters
-  el.cuisineTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      state.cuisine = tab.dataset.cuisine;
-      el.cuisineTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
+  el.filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.cuisine = btn.dataset.cuisine;
+      el.filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
       renderRestaurants();
     });
@@ -732,19 +701,19 @@
 
   el.timeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.maxTime = btn.dataset.maxTime;
+      state.maxTime = btn.dataset.time;
       el.timeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
       renderRestaurants();
     });
   });
 
-  el.searchInput.addEventListener('input', (e) => {
-    state.search = e.target.value;
+  el.searchInput.addEventListener('input', () => {
+    state.search = el.searchInput.value;
     renderRestaurants();
   });
 
-  el.sortSelect.addEventListener('change', (e) => {
-    state.sort = e.target.value;
+  el.sortSelect.addEventListener('change', () => {
+    state.sort = el.sortSelect.value;
     renderRestaurants();
   });
 
@@ -752,80 +721,10 @@
     state.cuisine = 'all';
     state.maxTime = 'all';
     state.search = '';
-    state.sort = 'recommended';
     el.searchInput.value = '';
-    el.sortSelect.value = 'recommended';
-    el.cuisineTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.cuisine === 'all'));
-    el.timeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.maxTime === 'all'));
+    el.filterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.cuisine === 'all'));
+    el.timeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.time === 'all'));
     renderRestaurants();
-  });
-
-  // Open restaurant menu
-  el.restaurantList.addEventListener('click', (e) => {
-    const card = e.target.closest('[data-restaurant-id]');
-    if (!card) return;
-    openRestaurantMenu(card.dataset.restaurantId);
-  });
-
-  // Menu interactions
-  el.closeMenuBtn.addEventListener('click', closeRestaurantMenu);
-  el.menuModalBackdrop.addEventListener('click', (e) => {
-    if (e.target === el.menuModalBackdrop) closeRestaurantMenu();
-  });
-
-  el.menuCategoriesBar.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-menu-cat]');
-    if (!btn) return;
-    state.activeMenuCategory = btn.dataset.menuCat;
-    el.menuCategoriesBar.querySelectorAll('.menu-cat-btn').forEach((b) => {
-      b.classList.toggle('is-active', b === btn);
-    });
-    renderMenuItems();
-  });
-
-  el.menuItemsWrap.addEventListener('click', (e) => {
-    const addBtn = e.target.closest('[data-add-dish]');
-    const incBtn = e.target.closest('[data-menu-inc]');
-    const decBtn = e.target.closest('[data-menu-dec]');
-    if (addBtn) {
-      const rest = getRestaurantById(state.activeRestaurantId);
-      if (!rest) return;
-      const dish = rest.menu.flatMap((c) => c.items).find((i) => i.id === addBtn.dataset.addDish);
-      if (dish) addItemToCart(rest.id, dish);
-    } else if (incBtn) {
-      changeItemQty(incBtn.dataset.menuInc, 1);
-    } else if (decBtn) {
-      changeItemQty(decBtn.dataset.menuDec, -1);
-    }
-  });
-
-  el.menuCartShortcut.addEventListener('click', () => {
-    closeRestaurantMenu();
-    openCartDrawer('cart');
-  });
-
-  // Cart drawer interactions
-  el.openCartBtn.addEventListener('click', () => openCartDrawer('cart'));
-  el.mobileCartBar.addEventListener('click', () => openCartDrawer('cart'));
-  el.closeCartBtn.addEventListener('click', closeCartDrawer);
-  el.cartBackdrop.addEventListener('click', (e) => {
-    if (e.target === el.cartBackdrop) closeCartDrawer();
-  });
-
-  el.browseRestaurantsBtn.addEventListener('click', () => {
-    closeCartDrawer();
-    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-  });
-
-  el.cartItemsList.addEventListener('click', (e) => {
-    const inc = e.target.closest('[data-cart-inc]');
-    const dec = e.target.closest('[data-cart-dec]');
-    if (inc) changeItemQty(inc.dataset.cartInc, 1);
-    if (dec) changeItemQty(dec.dataset.cartDec, -1);
-  });
-
-  el.cutleryCheckbox.addEventListener('change', (e) => {
-    state.cart.cutlery = e.target.checked;
   });
 
   el.promoForm.addEventListener('submit', (e) => {
@@ -833,96 +732,57 @@
     const code = el.promoInput.value.trim().toUpperCase();
     if (PROMO_CODES[code]) {
       state.cart.promoCode = code;
-      el.promoFeedback.textContent = `Промокод ${code} применён: скидка ${PROMO_CODES[code] * 100}%`;
-      el.promoFeedback.hidden = false;
-      updateCartUI();
+      el.promoStatus.textContent = `Промокод ${code.toLowerCase()} применён (скидка 15%)`;
+      el.promoStatus.hidden = false;
+      renderCart();
     } else {
-      el.promoFeedback.textContent = 'Промокод не найден. Попробуйте FIRST15';
-      el.promoFeedback.hidden = false;
+      el.promoStatus.textContent = 'Промокод не найден';
+      el.promoStatus.hidden = false;
     }
   });
 
-  el.proceedCheckoutBtn.addEventListener('click', () => setDrawerStep('checkout'));
-  el.backToCartBtn.addEventListener('click', () => setDrawerStep('cart'));
+  el.goToCheckoutBtn.addEventListener('click', () => openDrawer('checkout'));
+  el.backToCartBtn.addEventListener('click', () => openDrawer('cart'));
 
-  // Checkout submit
-  el.checkoutForm.addEventListener('submit', (e) => {
+  el.checkoutView.addEventListener('submit', (e) => {
     e.preventDefault();
-    const addr = el.checkoutAddress.value.trim();
-    const name = el.checkoutName.value.trim();
-    const phone = el.checkoutPhone.value.trim();
-
-    if (!addr || !name || phone.length < 7) {
-      el.checkoutError.textContent = 'Пожалуйста, укажите адрес, имя и корректный телефон.';
-      el.checkoutError.hidden = false;
-      return;
-    }
-
-    el.checkoutError.hidden = true;
-    const rest = getRestaurantById(state.cart.restaurantId);
-    const { total } = getCartTotals();
-    const orderNum = Math.floor(1000 + Math.random() * 8999);
-    const eta = (rest ? rest.etaMin : 25) + state.etaOffset;
-
-    el.orderNumberHeading.textContent = `Заказ #R-${orderNum}`;
-    el.orderSuccessSub.textContent = `Доставим на ${addr} примерно за ${eta} минут.`;
-    el.orderReceipt.innerHTML = `
-      <div><strong>Ресторан:</strong> ${rest ? rest.name : 'Restorandia'}</div>
-      <div><strong>Позиций:</strong> ${state.cart.items.reduce((s, i) => s + i.qty, 0)}, <strong>оплачено:</strong> ${formatRub(total)}</div>
-    `;
-
-    // Clear cart after order placed
-    state.cart.restaurantId = null;
+    const { restaurant } = getCartMetrics();
+    const code = `Заказ #R-${Math.floor(1000 + Math.random() * 9000)}`;
+    el.successOrderCode.textContent = code;
+    const eta = restaurant ? getRestaurantEta(restaurant) : 25;
+    el.successMeta.textContent = `Доставим на ${el.checkoutAddress.value} примерно через ${eta} мин.`;
     state.cart.items = [];
+    state.cart.restaurantId = null;
     state.cart.promoCode = null;
-    el.promoInput.value = '';
-    el.promoFeedback.hidden = true;
-
-    setDrawerStep('success');
-    updateCartUI();
-    showToast(`Заказ #R-${orderNum} отправлен на кухню`);
+    renderCart();
+    openDrawer('success');
   });
 
   el.newOrderBtn.addEventListener('click', () => {
-    closeCartDrawer();
-    setDrawerStep('cart');
+    el.cartBackdrop.hidden = true;
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
   });
 
-  // Switch restaurant confirm
-  el.cancelSwitchBtn.addEventListener('click', () => {
+  el.cancelReplaceBtn.addEventListener('click', () => {
     state.pendingAdd = null;
-    el.switchConfirmBackdrop.hidden = true;
+    el.confirmReplaceBackdrop.hidden = true;
   });
 
-  el.confirmSwitchBtn.addEventListener('click', () => {
+  el.confirmReplaceBtn.addEventListener('click', () => {
     if (state.pendingAdd) {
-      const { restaurantId, dish } = state.pendingAdd;
-      state.cart.restaurantId = restaurantId;
-      state.cart.items = [{ id: dish.id, name: dish.name, price: dish.price, qty: 1 }];
+      const { restaurantId, item } = state.pendingAdd;
+      state.cart.items = [];
+      state.cart.restaurantId = null;
       state.cart.promoCode = null;
+      addItemToCart(restaurantId, item);
       state.pendingAdd = null;
-      updateCartUI();
-      if (state.activeRestaurantId) renderMenuItems();
-      showToast(`Новая корзина: ${dish.name}`);
     }
-    el.switchConfirmBackdrop.hidden = true;
+    el.confirmReplaceBackdrop.hidden = true;
   });
 
-  // Close overlays on Escape
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (!el.switchConfirmBackdrop.hidden) {
-        el.switchConfirmBackdrop.hidden = true;
-      } else if (!el.cartBackdrop.hidden) {
-        closeCartDrawer();
-      } else if (!el.menuModalBackdrop.hidden) {
-        closeRestaurantMenu();
-      }
-      el.addressSuggestions.hidden = true;
-    }
+    if (e.key === 'Escape') closeAllOverlays();
   });
 
-  // Initial render
-  renderRestaurants();
-  updateCartUI();
+  setAddress(state.address, state.district, state.etaOffset);
 })();
