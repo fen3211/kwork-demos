@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новый Ремонт — ремонт новостроек в Москве и МО | remont-novostroiki.ru</title>
+  <meta name="description" content="Архитектурный ремонт новостроек под ключ с фиксированной сметой, конструктором интерьеров и инженерным контролем. Гарантия 36 месяцев." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <!-- Top Architectural Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Новый Ремонт — на главную">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" stroke="currentColor" stroke-width="1.25" />
+          <path d="M1 12H20V31" stroke="currentColor" stroke-width="1.25" />
+          <path d="M20 12L31 1" stroke="#8C4A27" stroke-width="1.25" />
+          <circle cx="20" cy="12" r="2.2" fill="#8C4A27" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">НОВЫЙ РЕМОНТ</span>
+          <span class="brand-sub">remont-novostroiki.ru · с 2016 года</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#portfolio">Объекты до/после</a>
+        <a href="#constructor">Конструктор</a>
+        <a href="#calculator">Калькулятор сметы</a>
+        <a href="#standards">Узлы и этапы</a>
+        <a href="#contact-form">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+74951284490" class="header-phone">+7 (495) 128-44-90</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="header">Обсудить проект</button>
+        <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-head">
+        <span class="mono-meta">НАВИГАЦИЯ · REMONT-NOVOSTROIKI.RU</span>
+        <button type="button" class="icon-close" id="drawer-close" aria-label="Закрыть меню">✕</button>
+      </div>
+      <nav class="mobile-nav" aria-label="Мобильное меню">
+        <a href="#portfolio" class="mobile-nav-link">Объекты до / после</a>
+        <a href="#constructor" class="mobile-nav-link">Конструктор интерьеров</a>
+        <a href="#calculator" class="mobile-nav-link">Калькулятор сметы</a>
+        <a href="#standards" class="mobile-nav-link">Инженерные узлы и этапы</a>
+        <a href="#contact-form" class="mobile-nav-link">Единая форма заявки</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <a href="tel:+74951284490" class="mobile-phone">+7 (495) 128-44-90</a>
+        <p class="muted-note">Ежедневно 09:00–21:00 · Москва и МО</p>
+        <button type="button" class="btn btn-primary btn-full" data-open-modal="mobile-menu">Обсудить проект</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO BROADSHEET -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-editorial">
+          <div class="broadsheet-meta">
+            <span>ЛИСТ 01 / СПЕЦИФИКАЦИЯ</span>
+            <span>МОСКВА И МОСКОВСКАЯ ОБЛАСТЬ</span>
+            <span>ФИКСИРОВАННАЯ СМЕТА</span>
+          </div>
+
+          <h1 class="hero-title">
+            Ремонт новостроек без типового глянца и скрытых доплат
+          </h1>
+
+          <p class="hero-lead">
+            Принимаем квартиры в «голом бетоне» и whitebox, проектируем инженерные узлы и сдаём объекты с точностью до миллиметра. Прозрачная смета фиксируется в договоре до выхода бригады.
+          </p>
+
+          <div class="hero-metrics" aria-label="Ключевые показатели работы">
+            <div class="metric-cell">
+              <strong class="metric-value">148</strong>
+              <span class="metric-label">квартир сдано в 2024–2025 гг.</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="metric-value">±0%</strong>
+              <span class="metric-label">отклонение от итоговой сметы</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="metric-value">36 мес.</strong>
+              <span class="metric-label">гарантия на отделку и инженерию</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#calculator" class="btn btn-primary">Рассчитать смету</a>
+            <button type="button" class="btn btn-secondary" data-open-modal="hero">Обсудить проект</button>
+          </div>
+
+          <div class="hero-footnote">
+            <span>Оплата работ по факту приёмки 4 этапов · Бесплатная приёмка квартиры от застройщика с тепловизором при заключении договора</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Before/After Curtain -->
+        <div class="hero-visual">
+          <div class="curtain-frame">
+            <div class="curtain-header">
+              <span class="mono-meta">ОБЪЕКТ: ЖК «СИМВОЛ», КОРП. 4</span>
+              <span class="mono-meta">ПЕРЕТАЩИТЕ ШТОРКУ</span>
+            </div>
+
+            <div class="ba-stage" id="hero-ba-stage" style="--split: 56%;">
+              <!-- Layer 1 (After): Real Finished Interior Photo -->
+              <div class="ba-after">
+                <img
+                  src="./img/hero.png"
+                  alt="Готовый интерьер квартиры в новостройке после ремонта — Новый Ремонт"
+                  class="ba-photo"
+                  onerror="this.classList.add('is-missing')"
+                />
+                <div class="ba-photo-fallback" aria-hidden="true">
+                  <div class="fallback-room">
+                    <div class="fallback-wall"></div>
+                    <div class="fallback-floor"></div>
+                    <div class="fallback-window"></div>
+                    <span class="fallback-caption">Готовый интерьер · ЖК «Символ»</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 2 (Before): Raw Concrete & Architectural Markup -->
+              <div class="ba-before" aria-hidden="true">
+                <svg class="concrete-svg" viewBox="0 0 600 760" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <pattern id="concreteGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(28,27,25,0.08)" stroke-width="0.7" />
+                    </pattern>
+                    <pattern id="slabJoint" width="120" height="190" patternUnits="userSpaceOnUse">
+                      <rect width="120" height="190" fill="none" stroke="rgba(28,27,25,0.14)" stroke-width="1" />
+                      <circle cx="14" cy="14" r="1.5" fill="rgba(28,27,25,0.22)" />
+                      <circle cx="106" cy="14" r="1.5" fill="rgba(28,27,25,0.22)" />
+                    </pattern>
+                  </defs>
+                  <!-- Raw concrete base -->
+                  <rect width="600" height="760" fill="#CFCBC2" />
+                  <rect width="600" height="760" fill="url(#slabJoint)" />
+                  <rect width="600" height="760" fill="url(#concreteGrid)" />
+                  <!-- Floor screed zone -->
+                  <polygon points="0,565 600,565 600,760 0,760" fill="#BDB8AE" />
+                  <line x1="0" y1="565" x2="600" y2="565" stroke="#1C1B19" stroke-width="1.2" stroke-dasharray="6 4" />
+                  <!-- Concrete column -->
+                  <rect x="40" y="0" width="76" height="565" fill="#C4BFB5" stroke="rgba(28,27,25,0.25)" stroke-width="1" />
+                  <!-- Window opening bare -->
+                  <rect x="295" y="105" width="235" height="310" fill="#E3E0D8" stroke="#5A564F" stroke-width="2" />
+                  <line x1="412" y1="105" x2="412" y2="415" stroke="#5A564F" stroke-width="1.5" />
+                  <line x1="295" y1="365" x2="530" y2="365" stroke="#5A564F" stroke-width="1.2" />
+                  <!-- Radiator pipes -->
+                  <path d="M 320 565 L 320 470 L 490 470 L 490 565" fill="none" stroke="#8C4A27" stroke-width="2.5" />
+                  <rect x="345" y="445" width="120" height="44" fill="none" stroke="#5A564F" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <!-- Laser level line -->
+                  <line x1="0" y1="310" x2="600" y2="310" stroke="#8C4A27" stroke-width="1.5" />
+                  <text x="18" y="302" fill="#8C4A27" font-family="Onest, sans-serif" font-size="11" font-weight="600">ОТМ. +1.200 · ЛАЗЕРНЫЙ УРОВЕНЬ</text>
+                  <!-- Electrical chase markings -->
+                  <path d="M 190 0 L 190 220 L 235 220 L 235 450" fill="none" stroke="#1C1B19" stroke-width="1.4" stroke-dasharray="5 4" />
+                  <circle cx="235" cy="450" r="8" fill="none" stroke="#1C1B19" stroke-width="1.5" />
+                  <text x="200" y="210" fill="#1C1B19" font-family="Onest, sans-serif" font-size="10">ШТРОБА 220В · 3×2.5</text>
+                  <text x="135" y="545" fill="#1C1B19" font-family="Onest, sans-serif" font-size="11">СТЯЖКА 65 ММ · БЕЗ ОТДЕЛКИ</text>
+                </svg>
+              </div>
+
+              <!-- Vertical Divider Handle -->
+              <div class="ba-divider" aria-hidden="true">
+                <div class="ba-handle">
+                  <span>⇄</span>
+                </div>
+              </div>
+
+              <span class="ba-badge ba-badge-before">Бетон от застройщика</span>
+              <span class="ba-badge ba-badge-after">Готовый ремонт</span>
+
+              <input
+                type="range"
+                min="8"
+                max="92"
+                value="56"
+                class="ba-range"
+                id="hero-ba-range"
+                aria-label="Сравнение состояния квартиры до и после ремонта"
+              />
+            </div>
+
+            <div class="curtain-caption">
+              <div class="caption-cell">
+                <span class="caption-key">Площадь</span>
+                <span class="caption-val">74,2 м²</span>
+              </div>
+              <div class="caption-cell">
+                <span class="caption-key">Срок работ</span>
+                <span class="caption-val">112 дней</span>
+              </div>
+              <div class="caption-cell">
+                <span class="caption-key">Смета работ</span>
+                <span class="caption-val">1 940 000 ₽</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PORTFOLIO & REAL ESTIMATES -->
+    <section class="section section-surface" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">АРХИВ СДАННЫХ ОБЪЕКТОВ</span>
+            <h2 class="section-title">Реальные новостройки, сроки и сметы</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Фильтр объектов по типу квартиры">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Все объекты</button>
+            <button type="button" class="filter-btn" data-filter="studio" role="tab" aria-selected="false">1-комн. / Студии</button>
+            <button type="button" class="filter-btn" data-filter="two" role="tab" aria-selected="false">2-комн.</button>
+            <button type="button" class="filter-btn" data-filter="three" role="tab" aria-selected="false">3-комн. и евро</button>
+            <button type="button" class="filter-btn" data-filter="whitebox" role="tab" aria-selected="false">После Whitebox</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Rendered by app.js for clean filtering & modal inspection -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERIOR CONSTRUCTOR -->
+    <section class="section" id="constructor">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ИНТЕРАКТИВНЫЙ КОНСТРУКТОР ИНТЕРЬЕРОВ</span>
+            <h2 class="section-title">Соберите материальную карту и узлы квартиры</h2>
+          </div>
+          <p class="section-desc">
+            Подберите базовую палитру, покрытие пола, отделку стен и тип дверей. Система сразу покажет сочетание фактур и передаст выбранный класс отделки в калькулятор сметы.
+          </p>
+        </div>
+
+        <div class="constructor-grid">
+          <!-- Left: Material & Node Selectors -->
+          <div class="constructor-controls">
+            <div class="control-group">
+              <span class="control-label">1. Архитектурное направление</span>
+              <div class="choice-grid" data-ctor-group="style">
+                <button type="button" class="choice-card is-active" data-value="scandi">
+                  <strong>Скандинавский минимализм</strong>
+                  <span>Известковая матовая краска + светлый дуб</span>
+                </button>
+                <button type="button" class="choice-card" data-value="rustic">
+                  <strong>Тёплый травертин</strong>
+                  <span>Минеральная штукатурка + брашированный орех</span>
+                </button>
+                <button type="button" class="choice-card" data-value="loft">
+                  <strong>Архитектурный бетон</strong>
+                  <span>Микроцемент + чёрный анодированный профиль</span>
+                </button>
+                <button type="button" class="choice-card" data-value="classic">
+                  <strong>Тихая классика</strong>
+                  <span>Гипсовые молдинги + тёплая латунь</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. Напольное покрытие</span>
+              <div class="pill-row" data-ctor-group="floor">
+                <button type="button" class="pill-btn is-active" data-value="engineered">Инженерная доска</button>
+                <button type="button" class="pill-btn" data-value="porcelain">Керамогранит 120×60</button>
+                <button type="button" class="pill-btn" data-value="quartz">Кварцвинил SPC</button>
+                <button type="button" class="pill-btn" data-value="microcement">Микроцемент</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">3. Стены и примыкание потолка</span>
+              <div class="pill-row" data-ctor-group="walls">
+                <button type="button" class="pill-btn is-active" data-value="paint-shadow">Покраска + теневой профиль</button>
+                <button type="button" class="pill-btn" data-value="plaster">Минеральная штукатурка</button>
+                <button type="button" class="pill-btn" data-value="panels">Шпон дуба + покраска</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">4. Двери и фурнитура</span>
+              <div class="pill-row" data-ctor-group="doors">
+                <button type="button" class="pill-btn is-active" data-value="invisible">Скрытый короб (Invisible)</button>
+                <button type="button" class="pill-btn" data-value="enamel">Эмаль 2300 мм + наличник</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Architectural Elevation & Swatch Spec -->
+          <div class="constructor-preview">
+            <div class="preview-bar">
+              <span class="mono-meta" id="ctor-spec-code">СПЕЦИФИКАЦИЯ: SCANDI / ДУБ / ТЕНИ</span>
+              <span class="mono-meta" id="ctor-tier-badge">КЛАСС: АРХИТЕКТУРНЫЙ</span>
+            </div>
+
+            <div class="elevation-canvas" id="elevation-canvas">
+              <!-- Live architectural elevation updated by JS -->
+              <svg id="elevation-svg" viewBox="0 0 640 360" class="elevation-svg" role="img" aria-label="Предпросмотр узлов интерьера">
+                <!-- Ceiling shadow gap -->
+                <rect id="el-ceiling" x="0" y="0" width="640" height="28" fill="#FAF8F4" />
+                <rect id="el-shadow-gap" x="0" y="28" width="640" height="5" fill="#1C1B19" />
+                <!-- Main Wall -->
+                <rect id="el-wall" x="0" y="33" width="640" height="247" fill="#EDE9DF" />
+                <!-- Accent Panel / Moldings -->
+                <g id="el-wall-detail"></g>
+                <!-- Window -->
+                <rect x="44" y="64" width="164" height="176" fill="#F9F7F2" stroke="#1C1B19" stroke-width="2" />
+                <line x1="126" y1="64" x2="126" y2="240" stroke="#1C1B19" stroke-width="1.5" />
+                <rect x="38" y="240" width="176" height="8" fill="#D8D1C5" stroke="#1C1B19" stroke-width="1" />
+                <!-- Door -->
+                <g id="el-door-group">
+                  <rect id="el-door-frame" x="454" y="62" width="106" height="218" fill="none" stroke="#1C1B19" stroke-width="1.2" />
+                  <rect id="el-door-leaf" x="458" y="66" width="98" height="214" fill="#E6E1D6" stroke="#1C1B19" stroke-width="1" />
+                  <rect id="el-door-handle" x="468" y="172" width="14" height="3.5" fill="#8C4A27" />
+                </g>
+                <!-- Skirting / Shadow gap bottom -->
+                <rect id="el-skirting" x="0" y="274" width="640" height="6" fill="#1C1B19" />
+                <!-- Floor -->
+                <rect id="el-floor" x="0" y="280" width="640" height="80" fill="#C9A87C" />
+                <g id="el-floor-lines" stroke="rgba(28,27,25,0.16)" stroke-width="1"></g>
+                <!-- Dimension lines -->
+                <line x1="22" y1="33" x2="22" y2="280" stroke="#8C4A27" stroke-width="1" />
+                <text x="28" y="160" fill="#8C4A27" font-family="Onest, sans-serif" font-size="10" transform="rotate(-90 28 160)">H = 2950 ММ</text>
+              </svg>
+            </div>
+
+            <!-- Swatch Strip -->
+            <div class="swatch-strip" id="ctor-swatches">
+              <div class="swatch-item">
+                <span class="swatch-color" id="sw-wall" style="background:#EDE9DF;"></span>
+                <div>
+                  <span class="swatch-title">Стены</span>
+                  <span class="swatch-desc" id="sw-wall-name">Краска матовая, тёплый мел</span>
+                </div>
+              </div>
+              <div class="swatch-item">
+                <span class="swatch-color" id="sw-floor" style="background:#C9A87C;"></span>
+                <div>
+                  <span class="swatch-title">Пол</span>
+                  <span class="swatch-desc" id="sw-floor-name">Инженерная доска Дуб Натур</span>
+                </div>
+              </div>
+              <div class="swatch-item">
+                <span class="swatch-color" id="sw-metal" style="background:#8C4A27;"></span>
+                <div>
+                  <span class="swatch-title">Узлы и металл</span>
+                  <span class="swatch-desc" id="sw-metal-name">Теневой профиль + латунь</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctor-summary-bar">
+              <div>
+                <span class="caption-key">Ориентир по стоимости отделки</span>
+                <strong class="ctor-price" id="ctor-rate">от 26 500 ₽ / м²</strong>
+              </div>
+              <div class="ctor-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="ctor-to-calc">Передать в калькулятор</button>
+                <button type="button" class="btn btn-primary btn-sm" id="ctor-to-form">Обсудить подборку</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RENOVATION CALCULATOR -->
+    <section class="section section-surface" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ПРОЗРАЧНАЯ СМЕТА ОНЛАЙН</span>
+            <h2 class="section-title">Калькулятор ремонта новостройки</h2>
+          </div>
+          <p class="section-desc">
+            Расчёт учитывает реальную трудоёмкость работ в монолитных и панельных новостройках Москвы и МО: от возведения перегородок и штукатурки по маякам до чистовой укладки покрытий.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <!-- Left: Parameters -->
+          <div class="calc-panel">
+            <div class="calc-block">
+              <div class="calc-label-row">
+                <label for="calc-area-range" class="control-label">Площадь квартиры по выписке ЕГРН</label>
+                <div class="area-input-wrap">
+                  <input type="number" id="calc-area-num" min="22" max="180" value="64" aria-label="Площадь квартиры в квадратных метрах" />
+                  <span>м²</span>
+                </div>
+              </div>
+              <input type="range" id="calc-area-range" class="calc-slider" min="22" max="180" value="64" />
+              <div class="slider-scale">
+                <span>22 м²</span>
+                <span>60 м²</span>
+                <span>100 м²</span>
+                <span>140 м²</span>
+                <span>180 м²</span>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <span class="control-label">Исходное состояние от застройщика</span>
+              <div class="pill-row" id="calc-condition-group">
+                <button type="button" class="pill-btn is-active" data-cond="bare">Голый бетон (без стен)</button>
+                <button type="button" class="pill-btn" data-cond="partitions">С перегородками</button>
+                <button type="button" class="pill-btn" data-cond="whitebox">Whitebox</button>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <span class="control-label">Класс отделки и сложность узлов</span>
+              <div class="tier-row" id="calc-tier-group">
+                <button type="button" class="tier-btn" data-tier="base">
+                  <strong>Базовый</strong>
+                  <span>21 000 ₽/м² · ровные стены, ламинат/кварцвинил, натяжной потолок</span>
+                </button>
+                <button type="button" class="tier-btn is-active" data-tier="arch">
+                  <strong>Архитектурный</strong>
+                  <span>26 500 ₽/м² · покраска стен, инженерная доска, теневой профиль</span>
+                </button>
+                <button type="button" class="tier-btn" data-tier="premium">
+                  <strong>Премиум</strong>
+                  <span>34 000 ₽/м² · сложные узлы, крупный формат, скрытые двери</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <span class="control-label">Инженерные системы и дополнительные работы</span>
+              <div class="checkbox-grid" id="calc-options">
+                <label class="check-card">
+                  <input type="checkbox" value="manifold" checked />
+                  <div>
+                    <strong>Коллекторная разводка Rehau + Neptun</strong>
+                    <span>Узел ввода, фильтры тонкой очистки, защита от протечек (+145 000 ₽)</span>
+                  </div>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" value="soundproof" />
+                  <div>
+                    <strong>Шумоизоляция потолка и смежных стен</strong>
+                    <span>Каркасная система с виброподвесами (+3 200 ₽/м²)</span>
+                  </div>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" value="warmfloor" checked />
+                  <div>
+                    <strong>Тёплый пол в санузлах и прихожей</strong>
+                    <span>Маты + программируемые терморегуляторы (+48 000 ₽)</span>
+                  </div>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" value="ventilation" />
+                  <div>
+                    <strong>Трассы кондиционирования и приточка</strong>
+                    <span>Штробление, дренаж в канализацию, бризеры (+85 000 ₽)</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Estimate Sheet -->
+          <aside class="estimate-sheet" aria-label="Предварительная смета">
+            <div class="sheet-head">
+              <span class="mono-meta">ПРЕДВАРИТЕЛЬНАЯ СМЕТА № НР-2025</span>
+              <span class="mono-meta" id="est-summary-tag">64 М² · БЕТОН · АРХИТЕКТУРНЫЙ</span>
+            </div>
+
+            <div class="sheet-total-block">
+              <span class="caption-key">Итого стоимость работ по договору</span>
+              <div class="sheet-total-price" id="est-total-works">1 889 000 ₽</div>
+              <div class="sheet-submetrics">
+                <span id="est-per-sqm">29 516 ₽ / м²</span>
+                <span>·</span>
+                <span id="est-duration">Срок: ~102 дня</span>
+              </div>
+            </div>
+
+            <table class="estimate-table">
+              <thead>
+                <tr>
+                  <th>Раздел сметы</th>
+                  <th>Сумма</th>
+                </tr>
+              </thead>
+              <tbody id="est-breakdown-body">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+
+            <div class="sheet-materials-note">
+              <span>Черновые материалы (ориентир): <strong id="est-rough-materials">610 000 ₽</strong></span>
+              <small>Закупаем по оптовым картам поставщиков без наценки, предоставляем все чеки и накладные.</small>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="calc-submit-btn">
+              Зафиксировать расчёт и обсудить проект
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ENGINEERING STANDARDS & STAGES -->
+    <section class="section" id="standards">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ИНЖЕНЕРНЫЙ РЕГЛАМЕНТ</span>
+            <h2 class="section-title">Четыре этапа работы без авансов за работы</h2>
+          </div>
+          <p class="section-desc">
+            Каждый этап закрывается актом скрытых работ и проверкой по чек-листу из 84 пунктов. Вы оплачиваете только принятый результат.
+          </p>
+        </div>
+
+        <div class="stages-table">
+          <article class="stage-col">
+            <div class="stage-meta">ЭТАП I · ДНИ 1–5</div>
+            <h3>Приёмка у застройщика и лазерные обмеры</h3>
+            <p>Фиксируем отклонения плит перекрытия, завалы стен, продувание окон тепловизором. Составляем ведомость дефектов и точный обмерный план.</p>
+            <ul class="stage-list">
+              <li>Тепловизионный контроль окон и фасада</li>
+              <li>Обмерный чертёж с привязкой стояков</li>
+              <li>Детализированная смета до 1 самореза</li>
+            </ul>
+          </article>
+
+          <article class="stage-col">
+            <div class="stage-meta">ЭТАП II · ДНИ 6–42</div>
+            <h3>Перегородки, штукатурка и черновая инженерия</h3>
+            <p>Возводим стены с перевязкой и армированием, выводим геометрию 90° в санузлах и кухне, собираем коллекторный узел и электрощит ABB/Schneider.</p>
+            <ul class="stage-list">
+              <li>Механизированная штукатурка по маякам</li>
+              <li>Опрессовка труб давлением 6 бар</li>
+              <li>Фотофиксация всех скрытых трасс</li>
+            </ul>
+          </article>
+
+          <article class="stage-col">
+            <div class="stage-meta">ЭТАП III · ДНИ 43–90</div>
+            <h3>Чистовая отделка и сложные узлы</h3>
+            <p>Монтируем теневой профиль, запиливаем керамогранит под 45° с эпоксидной затиркой, выполняем безвоздушную покраску стен и укладку доски.</p>
+            <ul class="stage-list">
+              <li>Проверка плоскости под проявочный свет</li>
+              <li>Бесшовная стыковка пола без порогов</li>
+              <li>Монтаж скрытых дверей и фурнитуры</li>
+            </ul>
+          </article>
+
+          <article class="stage-col">
+            <div class="stage-meta">ЭТАП IV · СДАЧА</div>
+            <h3>Финальная приёмка и паспорт объекта</h3>
+            <p>Проводим генеральную строительную уборку, передаём исполнительную схему электрики и сантехники и подписываем гарантийный талон на 36 месяцев.</p>
+            <ul class="stage-list">
+              <li>Чек-лист приёмки из 84 пунктов</li>
+              <li>Исполнительная документация в PDF</li>
+              <li>Гарантийный выезд мастера за 24 часа</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: UNIFIED CONTACT FORM -->
+    <section class="section section-surface" id="contact-form">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-kicker">ЕДИНАЯ ФОРМА ОБРАЩЕНИЯ</span>
+          <h2 class="section-title">Обсудим ваш объект и подготовим смету за 24 часа</h2>
+          <p class="section-desc">
+            Пришлите планировку, название ЖК или краткое описание задачи. Текст обращения уже подготовлен — вы можете отправить его через форму или скопировать в мессенджер в один клик.
+          </p>
+
+          <div class="contact-specs">
+            <div class="spec-row">
+              <span>Телефон для связи</span>
+              <a href="tel:+74951284490">+7 (495) 128-44-90</a>
+            </div>
+            <div class="spec-row">
+              <span>Электронная почта</span>
+              <a href="mailto:hello@remont-novostroiki.ru">hello@remont-novostroiki.ru</a>
+            </div>
+            <div class="spec-row">
+              <span>География работ</span>
+              <span>Москва и МО (до 30 км от МКАД)</span>
+            </div>
+            <div class="spec-row">
+              <span>Выезд инженера-сметчика</span>
+              <span>Ежедневно, бесплатно с лазерным нивелиром</span>
+            </div>
+          </div>
+
+          <div class="copy-banner">
+            <div class="copy-banner-head">
+              <span class="mono-meta">СТАНДАРТНЫЙ ТЕКСТ ДЛЯ МЕССЕНДЖЕРОВ И ФОРМ</span>
+              <button type="button" class="btn-copy" data-copy-target="inline-message">Скопировать текст</button>
+            </div>
+            <p class="copy-quote">«Здравствуйте! Пишу с сайта Новый Ремонт – хочу обсудить проект.»</p>
+          </div>
+        </div>
+
+        <form class="unified-form" id="inline-unified-form" novalidate>
+          <div class="form-head">
+            <span class="mono-meta">ЗАЯВКА НА РАСЧЁТ И ВЫЕЗД ИНЖЕНЕРА</span>
+            <span class="mono-meta">ОТВЕТ В ТЕЧЕНИЕ 15 МИНУТ</span>
+          </div>
+
+          <div class="form-row">
+            <label for="inline-name">Ваше имя *</label>
+            <input type="text" id="inline-name" name="name" placeholder="Например, Алексей" required />
+          </div>
+
+          <div class="form-row">
+            <label for="inline-phone">Телефон или мессенджер *</label>
+            <input type="tel" id="inline-phone" name="phone" placeholder="+7 (999) 000-00-00" required />
+          </div>
+
+          <div class="form-row">
+            <span class="field-label">Предпочтительный канал ответа</span>
+            <div class="channel-row">
+              <label class="channel-chip">
+                <input type="radio" name="channel" value="Telegram" checked />
+                <span>Telegram</span>
+              </label>
+              <label class="channel-chip">
+                <input type="radio" name="channel" value="WhatsApp" />
+                <span>WhatsApp</span>
+              </label>
+              <label class="channel-chip">
+                <input type="radio" name="channel" value="Звонок" />
+                <span>Телефонный звонок</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="label-with-action">
+              <label for="inline-message">Сообщение *</label>
+              <button type="button" class="link-action" data-copy-target="inline-message">Копировать шаблон</button>
+            </div>
+            <textarea id="inline-message" name="message" rows="4" required>Здравствуйте! Пишу с сайта Новый Ремонт – хочу обсудить проект.</textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+            <p class="form-consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Без спама и передачи третьим лицам.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>НОВЫЙ РЕМОНТ</strong>
+        <span>remont-novostroiki.ru · Архитектурный ремонт новостроек в Москве и МО</span>
+      </div>
+      <div class="footer-links">
+        <a href="#portfolio">Объекты до/после</a>
+        <a href="#constructor">Конструктор</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#standards">Этапы</a>
+        <a href="#contact-form">Контакты</a>
+      </div>
+      <div class="footer-legal">
+        <span>© 2016–2025 «Новый Ремонт»</span>
+        <span>Работаем по официальному договору</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- UNIFIED PROJECT MODAL -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="mono-meta" id="modal-context-tag">ЕДИНАЯ ФОРМА ЗАЯВКИ</span>
+          <h3 id="modal-title" class="modal-title">Обсудить проект с инженером</h3>
+        </div>
+        <button type="button" class="icon-close" id="modal-close" aria-label="Закрыть окно">✕</button>
+      </div>
+
+      <form class="unified-form modal-form" id="modal-unified-form" novalidate>
+        <div class="form-row">
+          <label for="modal-name">Ваше имя *</label>
+          <input type="text" id="modal-name" name="name" placeholder="Например, Мария" required />
+        </div>
+
+        <div class="form-row">
+          <label for="modal-phone">Телефон *</label>
+          <input type="tel" id="modal-phone" name="phone" placeholder="+7 (999) 000-00-00" required />
+        </div>
+
+        <div class="form-row">
+          <div class="label-with-action">
+            <label for="modal-message">Текст обращения *</label>
+            <button type="button" class="link-action" data-copy-target="modal-message">Скопировать текст</button>
+          </div>
+          <textarea id="modal-message" name="message" rows="4" required>Здравствуйте! Пишу с сайта Новый Ремонт – хочу обсудить проект.</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ESTIMATE DETAIL MODAL -->
+  <div class="modal-backdrop" id="estimate-modal" hidden role="dialog" aria-modal="true" aria-labelledby="est-modal-title">
+    <div class="modal-sheet modal-sheet-wide">
+      <div class="modal-head">
+        <div>
+          <span class="mono-meta" id="est-modal-meta">СМЕТА ОБЪЕКТА</span>
+          <h3 id="est-modal-title" class="modal-title">Детализация работ</h3>
+        </div>
+        <button type="button" class="icon-close" id="est-modal-close" aria-label="Закрыть смету">✕</button>
+      </div>
+      <div id="est-modal-body" class="est-modal-body"></div>
+      <div class="est-modal-footer">
+        <button type="button" class="btn btn-primary" id="est-modal-discuss">Обсудить похожий проект</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
