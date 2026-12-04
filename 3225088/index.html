@@ -3,210 +3,356 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Скатерть: доставка еды из городских ресторанов</title>
-  <meta name="description" content="Доставка горячих блюд из шести ресторанов вашего района.">
+  <title>Скатерть — доставка горячих блюд из городских ресторанов</title>
+  <meta name="description" content="Доставка горячих блюд из шести лучших городских ресторанов вашего района за 20–40 минут.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Vollkorn:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261204-5">
-  <link rel="stylesheet" href="./base.css?v=20261204-5">
-  <link rel="stylesheet" href="./styles.css?v=20261204-5">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Onest:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261204-6">
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#restaurants">Перейти к ресторанам</a>
+
+  <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#top">Скатерть</a>
-      <nav class="site-nav" aria-label="Основная навигация">
+      <div class="header-left">
+        <a class="brand" href="#top" aria-label="Скатерть — на главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/>
+              <path d="M7.5 14.5C7.5 11.4624 9.51472 9 12 9C14.4853 9 16.5 11.4624 16.5 14.5H7.5Z" fill="#FAF8F4"/>
+              <circle cx="12" cy="7.2" r="1.2" fill="#FAF8F4"/>
+              <path d="M6.5 16.5H17.5" stroke="#FAF8F4" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">Скатерть</span>
+        </a>
+
+        <button type="button" class="location-pill" id="headerAddressBtn" aria-haspopup="dialog" aria-controls="addressModal">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span class="location-pill__text" id="headerAddressText">Центр · Покровка, 18</span>
+          <svg class="icon location-pill__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="site-nav" aria-label="Разделы сайта">
         <a href="#restaurants">Рестораны</a>
-        <a href="#delivery">Доставка</a>
+        <a href="#zones">Зоны доставки</a>
+        <button type="button" class="nav-promo-btn" id="headerPromoBtn">Скидка −15%</button>
       </nav>
-      <button type="button" class="btn btn--primary cart-trigger" id="cartTrigger" aria-haspopup="dialog" aria-controls="cartDrawer">
-        <span>Корзина</span>
-        <span class="cart-count num" id="cartCount">0</span>
-      </button>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="cartTrigger" aria-haspopup="dialog" aria-controls="cartDrawer">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-trigger__label">Корзина</span>
+          <span class="cart-trigger__sum num" id="headerCartSum" hidden>0 ₽</span>
+          <span class="cart-trigger__badge num" id="cartCount">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" aria-labelledby="heroTitle">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Горячий ужин из соседних кухонь</h1>
-          <p class="lead">Привезём блюда из шести городских ресторанов к вашему столу.</p>
-          <form class="address-bar" id="addressForm">
-            <div class="field-group">
-              <label for="districtSelect">Район доставки</label>
-              <select id="districtSelect" name="district">
-                <option value="center" data-extra="0">Центр, Покровка</option>
-                <option value="zamoskvorechye" data-extra="5">Замоскворечье</option>
-                <option value="patriki" data-extra="5">Патриаршие пруды</option>
-                <option value="khamovniki" data-extra="10">Хамовники</option>
-                <option value="basmanny" data-extra="5">Басманный</option>
-              </select>
+        <div class="hero-content">
+          <div class="hero-live-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="heroEtaSummary">6 кухонь открыты · доставим за 20–35 мин</span>
+          </div>
+
+          <h1 id="heroTitle">Горячий ужин из любимых городских кухонь</h1>
+          <p class="hero-lead">
+            Неаполитанская пицца из печи, свежая паста, наваристый рамен, завтраки весь день и авторские бургеры. Везут штатные курьеры в термосумках.
+          </p>
+
+          <form class="hero-address-card" id="heroAddressForm" novalidate>
+            <div class="hero-address-row">
+              <div class="address-field address-field--district">
+                <label for="heroDistrictSelect">Район</label>
+                <div class="select-wrap">
+                  <select id="heroDistrictSelect" name="district">
+                    <option value="center" data-extra="0" data-sample="Покровка, 18">Центр, Покровка</option>
+                    <option value="patriki" data-extra="5" data-sample="Малая Бронная, 24">Патриаршие пруды</option>
+                    <option value="zamoskvorechye" data-extra="5" data-sample="Пятницкая, 31">Замоскворечье</option>
+                    <option value="basmanny" data-extra="5" data-sample="Старая Басманная, 15">Басманный</option>
+                    <option value="khamovniki" data-extra="10" data-sample="Усачёва, 29">Хамовники</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="address-field address-field--street">
+                <div class="field-head-row">
+                  <label for="heroStreetInput">Улица и дом</label>
+                  <button type="button" class="geo-inline-btn" id="heroGeoBtn" title="Определить мою геолокацию">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                    </svg>
+                    <span>Определить</span>
+                  </button>
+                </div>
+                <input id="heroStreetInput" name="street" type="text" value="Покровка, 18" placeholder="Улица, дом" autocomplete="street-address">
+              </div>
+
+              <button type="submit" class="btn btn--primary hero-submit-btn">Показать меню</button>
             </div>
-            <div class="field-group field-group--grow">
-              <label for="streetInput">Улица и дом</label>
-              <input id="streetInput" name="street" type="text" placeholder="Покровка, 18" autocomplete="street-address">
+
+            <div class="hero-perks">
+              <span class="perk-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Бесплатная доставка от 1 800 ₽
+              </span>
+              <span class="perk-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Промокод <button type="button" class="inline-promo-chip" data-apply-promo="FIRST15">FIRST15</button> на −15%
+              </span>
             </div>
-            <button type="submit" class="btn btn--primary address-submit">Показать меню</button>
           </form>
         </div>
-        <figure class="hero-media">
-          <img src="./img/hero.png" alt="Накрытый стол с горячими блюдами из ресторанов" width="960" height="720" fetchpriority="high">
-        </figure>
+
+        <div class="hero-visual">
+          <figure class="hero-photo-frame">
+            <img
+              src="./img/hero.png"
+              alt="Стол с горячими ресторанными блюдами: стейк со свежей зеленью, глазированные рёбра с арахисом и хрустящие закуски с соусом"
+              width="1400"
+              height="933"
+              fetchpriority="high"
+            >
+          </figure>
+
+          <div class="hero-dish-strip" aria-label="Быстрый выбор ресторана">
+            <div class="hero-dish-strip__copy">
+              <strong>Сет вечера из шести кухонь</strong>
+              <span>Можно объединить блюда из разных ресторанов в одном заказе</span>
+            </div>
+            <button type="button" class="btn btn--soft" id="heroQuickOrderBtn">Смотреть хиты</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="restaurants-section" id="restaurants" aria-labelledby="restaurantsHeading">
+    <section class="catalog-section" id="restaurants" aria-labelledby="catalogHeading">
       <div class="container">
-        <div class="section-head">
-          <h2 id="restaurantsHeading">Кухни и рестораны</h2>
-          <p class="section-meta" id="activeDistrictLabel">Район: Центр, Покровка</p>
+        <div class="catalog-head">
+          <div>
+            <h2 id="catalogHeading">Рестораны рядом с вами</h2>
+            <p class="catalog-subtitle" id="activeZoneSubtitle">Доставка по адресу: Центр · Покровка, 18</p>
+          </div>
+
+          <div class="catalog-search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              type="search"
+              id="catalogSearch"
+              class="catalog-search-input"
+              placeholder="Найти ресторан, пиццу, рамен, бургер..."
+              aria-label="Поиск по ресторанам и блюдам"
+            >
+            <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Очистить поиск" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="filter-bar" aria-label="Фильтры ресторанов">
-          <div class="filter-group" role="group" aria-label="Кухня">
-            <button type="button" class="pill-filter" data-cuisine="all" aria-pressed="true">Все кухни</button>
-            <button type="button" class="pill-filter" data-cuisine="pizza" aria-pressed="false">Пицца</button>
-            <button type="button" class="pill-filter" data-cuisine="pasta" aria-pressed="false">Паста</button>
-            <button type="button" class="pill-filter" data-cuisine="asian" aria-pressed="false">Азия</button>
-            <button type="button" class="pill-filter" data-cuisine="breakfast" aria-pressed="false">Завтраки</button>
-            <button type="button" class="pill-filter" data-cuisine="poke" aria-pressed="false">Боулы</button>
-            <button type="button" class="pill-filter" data-cuisine="burger" aria-pressed="false">Бургеры</button>
+        <div class="category-rail" role="group" aria-label="Категории кухонь" id="categoryRail">
+          <button type="button" class="cat-pill is-active" data-cuisine="all" aria-pressed="true">
+            <span class="cat-pill__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <span>Все кухни</span>
+            <span class="cat-pill__count num">6</span>
+          </button>
+          <button type="button" class="cat-pill" data-cuisine="pizza" aria-pressed="false">
+            <span class="cat-pill__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11h.01"/><path d="M11 15h.01"/><path d="M16 16h.01"/><path d="m2 16 20 6-6-20A20 20 0 0 0 2 16"/></svg>
+            </span>
+            <span>Пицца</span>
+          </button>
+          <button type="button" class="cat-pill" data-cuisine="pasta" aria-pressed="false">
+            <span class="cat-pill__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 0 1 1 1v.5c0 4.5-3.8 8.5-9 8.5s-9-4-9-8.5V12a1 1 0 0 1 1-1Z"/><path d="M7 11c0-3 2-5 5-5s5 2 5 5"/></svg>
+            </span>
+            <span>Паста</span>
+          </button>
+          <button type="button" class="cat-pill" data-cuisine="asian" aria-pressed="false">
+            <span class="cat-pill__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="m8 4 8 8"/><path d="m14 3 4 9"/></svg>
+            </span>
+            <span>Азия и рамен</span>
+          </button>
+          <button type="button" class="cat-pill" data-cuisine="breakfast" aria-pressed="false">
+            <span class="cat-pill__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            </span>
+            <span>Завтраки</span>
+          </button>
+          <button type="button" class="cat-pill" data-cuisine="poke" aria-pressed="false">
+            <span class="cat-pill__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <span>Боулы</span>
+          </button>
+          <button type="button" class="cat-pill" data-cuisine="burger" aria-pressed="false">
+            <span class="cat-pill__icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a7 7 0 0 1 14 0H5Z"/><path d="M4 15h16"/><path d="M5 19h14a1 1 0 0 0 1-1v-1H4v1a1 1 0 0 0 1 1Z"/></svg>
+            </span>
+            <span>Бургеры</span>
+          </button>
+        </div>
+
+        <div class="filter-toolbar" aria-label="Фильтры по времени и сортировке">
+          <div class="time-filters" role="group" aria-label="Время доставки">
+            <button type="button" class="chip-filter is-active" data-time="all" aria-pressed="true">Любое время</button>
+            <button type="button" class="chip-filter" data-time="30" aria-pressed="false">До 30 мин</button>
+            <button type="button" class="chip-filter" data-time="35" aria-pressed="false">До 35 мин</button>
+            <button type="button" class="chip-filter" id="favoritesFilterBtn" aria-pressed="false">Избранное</button>
           </div>
-          <div class="filter-group" role="group" aria-label="Время доставки">
-            <button type="button" class="pill-filter" data-time="all" aria-pressed="true">Любое время</button>
-            <button type="button" class="pill-filter" data-time="35" aria-pressed="false">До 35 мин</button>
-            <button type="button" class="pill-filter" data-time="45" aria-pressed="false">До 45 мин</button>
+
+          <div class="toolbar-right">
+            <span class="results-counter" id="resultsCounter">Показано 6 ресторанов</span>
+            <label class="sort-control">
+              <span class="sr-only">Сортировка</span>
+              <select id="sortSelect" aria-label="Сортировка ресторанов">
+                <option value="featured">Рекомендуем</option>
+                <option value="fastest">Быстрее привезут</option>
+                <option value="minOrder">Меньше мин. заказ</option>
+              </select>
+            </label>
           </div>
         </div>
 
         <div class="restaurant-grid" id="restaurantGrid">
-          <article class="restaurant-card" data-id="pech" data-cuisine="pizza" data-base-time="30">
-            <figure class="card-photo">
-              <img src="./img/pizza.jpg" alt="Неаполитанская пицца из дровяной печи" width="640" height="480" loading="lazy">
-            </figure>
+          <!-- Rendered dynamically from app.js with semantic initial fallback -->
+          <article class="restaurant-card" data-id="pech">
+            <div class="card-media">
+              <img src="./img/pizza.jpg" alt="Неаполитанская пицца Маргарита с базиликом из дровяной печи" width="900" height="600" loading="lazy">
+              <span class="eta-badge num">25–30 мин</span>
+            </div>
             <div class="card-body">
-              <div class="card-top">
-                <h3>Печь и Тесто</h3>
-                <span class="card-cuisine">Пицца</span>
-              </div>
-              <div class="card-specs">
-                <span class="num" data-time-label>30 мин</span>
-                <span class="num">от 900 ₽</span>
-              </div>
-              <button type="button" class="btn card-action" data-open-menu="pech">Открыть меню</button>
+              <h3>Печь и Тесто</h3>
+              <p class="card-desc">Неаполитанская пицца из дровяной печи</p>
             </div>
           </article>
-
-          <article class="restaurant-card" data-id="oliva" data-cuisine="pasta" data-base-time="35">
-            <figure class="card-photo">
-              <img src="./img/pasta.jpg" alt="Домашняя паста с томатным соусом и базиликом" width="640" height="480" loading="lazy">
-            </figure>
+          <article class="restaurant-card" data-id="oliva">
+            <div class="card-media">
+              <img class="img-pos-pasta" src="./img/pasta.jpg" alt="Паста фарфалле с домашним базиликовым песто и томатами черри" width="900" height="600" loading="lazy">
+              <span class="eta-badge num">30–35 мин</span>
+            </div>
             <div class="card-body">
-              <div class="card-top">
-                <h3>Траттория Олива</h3>
-                <span class="card-cuisine">Паста</span>
-              </div>
-              <div class="card-specs">
-                <span class="num" data-time-label>35 мин</span>
-                <span class="num">от 1 100 ₽</span>
-              </div>
-              <button type="button" class="btn card-action" data-open-menu="oliva">Открыть меню</button>
+              <h3>Траттория Олива</h3>
+              <p class="card-desc">Свежая итальянская паста и брускетты</p>
             </div>
           </article>
-
-          <article class="restaurant-card" data-id="lotos" data-cuisine="asian" data-base-time="40">
-            <figure class="card-photo">
-              <img src="./img/asian.jpg" alt="Азиатская лапша вок с овощами и кунжутом" width="640" height="480" loading="lazy">
-            </figure>
+          <article class="restaurant-card" data-id="kuro">
+            <div class="card-media">
+              <img src="./img/asian.jpg" alt="Рамен с тигровыми креветками, стручковым горохом и яйцом" width="900" height="900" loading="lazy">
+              <span class="eta-badge num">30–35 мин</span>
+            </div>
             <div class="card-body">
-              <div class="card-top">
-                <h3>Лотос и Вок</h3>
-                <span class="card-cuisine">Азия</span>
-              </div>
-              <div class="card-specs">
-                <span class="num" data-time-label>40 мин</span>
-                <span class="num">от 850 ₽</span>
-              </div>
-              <button type="button" class="btn card-action" data-open-menu="lotos">Открыть меню</button>
+              <h3>Куро Рамен</h3>
+              <p class="card-desc">Наваристые бульоны, лапша и гёдза</p>
             </div>
           </article>
-
-          <article class="restaurant-card" data-id="sad" data-cuisine="breakfast" data-base-time="25">
-            <figure class="card-photo">
-              <img src="./img/breakfast.jpg" alt="Свежий завтрак с яйцами пашот и зеленью" width="640" height="480" loading="lazy">
-            </figure>
+          <article class="restaurant-card" data-id="utro">
+            <div class="card-media">
+              <img src="./img/breakfast.jpg" alt="Бриошь-тост с запечённым яйцом, печёными томатами и свежим салатом" width="900" height="600" loading="lazy">
+              <span class="eta-badge num">20–25 мин</span>
+            </div>
             <div class="card-body">
-              <div class="card-top">
-                <h3>Утренний Сад</h3>
-                <span class="card-cuisine">Завтраки</span>
-              </div>
-              <div class="card-specs">
-                <span class="num" data-time-label>25 мин</span>
-                <span class="num">от 700 ₽</span>
-              </div>
-              <button type="button" class="btn card-action" data-open-menu="sad">Открыть меню</button>
+              <h3>Утро на Покровке</h3>
+              <p class="card-desc">Завтраки весь день, ремесленная выпечка и кофе</p>
             </div>
           </article>
-
-          <article class="restaurant-card" data-id="okean" data-cuisine="poke" data-base-time="30">
-            <figure class="card-photo">
-              <img src="./img/poke.jpg" alt="Поке боул со свежим лососем, рисом и авокадо" width="640" height="480" loading="lazy">
-            </figure>
+          <article class="restaurant-card" data-id="poke">
+            <div class="card-media">
+              <img src="./img/poke.jpg" alt="Свежий поке-боул с румяным тофу, бобами эдамаме, овощами и кукурузой" width="900" height="900" loading="lazy">
+              <span class="eta-badge num">25–30 мин</span>
+            </div>
             <div class="card-body">
-              <div class="card-top">
-                <h3>Океан Боул</h3>
-                <span class="card-cuisine">Боулы</span>
-              </div>
-              <div class="card-specs">
-                <span class="num" data-time-label>30 мин</span>
-                <span class="num">от 950 ₽</span>
-              </div>
-              <button type="button" class="btn card-action" data-open-menu="okean">Открыть меню</button>
+              <h3>Зелёный Боул</h3>
+              <p class="card-desc">Поке, тёплые боулы и крем-супы</p>
             </div>
           </article>
-
-          <article class="restaurant-card" data-id="gril" data-cuisine="burger" data-base-time="45">
-            <figure class="card-photo">
-              <img src="./img/burger.jpg" alt="Сочный бургер на бриоши с говядиной на углях" width="640" height="480" loading="lazy">
-            </figure>
+          <article class="restaurant-card" data-id="grill">
+            <div class="card-media">
+              <img src="./img/burger.jpg" alt="Двойной смэш-чизбургер на булочке бриошь с расплавленным чеддером" width="900" height="750" loading="lazy">
+              <span class="eta-badge num">25–30 мин</span>
+            </div>
             <div class="card-body">
-              <div class="card-top">
-                <h3>Гриль на Углях</h3>
-                <span class="card-cuisine">Бургеры</span>
-              </div>
-              <div class="card-specs">
-                <span class="num" data-time-label>45 мин</span>
-                <span class="num">от 1 000 ₽</span>
-              </div>
-              <button type="button" class="btn card-action" data-open-menu="gril">Открыть меню</button>
+              <h3>Смэш и Булка</h3>
+              <p class="card-desc">Мраморные смэш-бургеры и картофель фри</p>
             </div>
           </article>
         </div>
 
         <div class="empty-state" id="emptyState" hidden>
-          <p>По выбранным фильтрам ресторанов не найдено.</p>
-          <button type="button" class="btn" id="resetFiltersBtn">Сбросить фильтры</button>
+          <h3>По этим параметрам рестораны не нашлись</h3>
+          <p>Попробуйте расширить время доставки или сбросить поисковый запрос.</p>
+          <button type="button" class="btn btn--secondary" id="resetFiltersBtn">Сбросить фильтры</button>
         </div>
       </div>
     </section>
 
-    <section class="band-moss" id="delivery" aria-labelledby="deliveryHeading">
+    <section class="zones-section" id="zones" aria-labelledby="zonesHeading">
       <div class="container">
-        <h2 id="deliveryHeading">Как работает доставка</h2>
-        <div class="steps-strip">
-          <div class="step-item">
-            <h3>Район и время</h3>
-            <p>Выбираете адрес, а мы показываем точное время до двери.</p>
+        <div class="zones-layout">
+          <div class="zones-intro">
+            <h2 id="zonesHeading">Зоны доставки и условия</h2>
+            <p>
+              Каждое блюдо готовят сразу после подтверждения заказа. Курьер забирает пакет напрямую с раздачи ресторана и везёт в тёплом термобоксе без лишних остановок.
+            </p>
+            <div class="service-facts">
+              <div class="service-fact">
+                <strong>Бесплатная доставка от 1 800 ₽</strong>
+                <span>При заказе до 1 800 ₽ стоимость доставки — 190 ₽</span>
+              </div>
+              <div class="service-fact">
+                <strong>Промокод FIRST15</strong>
+                <span>Скидка 15% на первый заказ — введите в корзине или нажмите ниже</span>
+                <button type="button" class="btn btn--soft btn--sm" data-apply-promo="FIRST15">Активировать FIRST15</button>
+              </div>
+            </div>
           </div>
-          <div class="step-item">
-            <h3>Сборка на кухне</h3>
-            <p>Блюда готовят сразу после подтверждения заказа.</p>
-          </div>
-          <div class="step-item">
-            <h3>Оплата заказа</h3>
-            <p>Бесплатная доставка от 1 500 ₽, оплата картой онлайн или курьеру.</p>
+
+          <div class="zones-cards" id="zoneCards" aria-label="Выбор района доставки">
+            <button type="button" class="zone-card is-selected" data-zone="center">
+              <span class="zone-card__name">Центр, Покровка</span>
+              <span class="zone-card__meta num">20–35 мин</span>
+              <span class="zone-card__note">Базовая зона · старт выдачи сразу</span>
+            </button>
+            <button type="button" class="zone-card" data-zone="patriki">
+              <span class="zone-card__name">Патриаршие пруды</span>
+              <span class="zone-card__meta num">25–40 мин</span>
+              <span class="zone-card__note">Велокурьеры по Бульварному кольцу</span>
+            </button>
+            <button type="button" class="zone-card" data-zone="zamoskvorechye">
+              <span class="zone-card__name">Замоскворечье</span>
+              <span class="zone-card__meta num">25–40 мин</span>
+              <span class="zone-card__note">Пятницкая, Ордынка, Озерковская</span>
+            </button>
+            <button type="button" class="zone-card" data-zone="basmanny">
+              <span class="zone-card__name">Басманный</span>
+              <span class="zone-card__meta num">25–40 мин</span>
+              <span class="zone-card__note">Курская, Бауманская, Хлебозавод</span>
+            </button>
+            <button type="button" class="zone-card" data-zone="khamovniki">
+              <span class="zone-card__name">Хамовники</span>
+              <span class="zone-card__meta num">30–45 мин</span>
+              <span class="zone-card__note">Усачёва, Фрунзенская, Остоженка</span>
+            </button>
           </div>
         </div>
       </div>
@@ -214,105 +360,418 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div class="footer-brand">
-        <span class="brand">Скатерть</span>
-        <p class="footer-note">Доставка из городских кухонь каждый день с 09:00 до 23:00.</p>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/>
+              <path d="M7.5 14.5C7.5 11.4624 9.51472 9 12 9C14.4853 9 16.5 11.4624 16.5 14.5H7.5Z" fill="#FAF8F4"/>
+              <circle cx="12" cy="7.2" r="1.2" fill="#FAF8F4"/>
+              <path d="M6.5 16.5H17.5" stroke="#FAF8F4" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">Скатерть</span>
+        </a>
+        <p class="footer-note">Доставка горячих блюд из шести городских ресторанов. Ежедневно с 09:00 до 23:30.</p>
       </div>
+
       <div class="footer-links">
         <a href="#restaurants">Рестораны</a>
-        <a href="#delivery">Доставка</a>
+        <a href="#zones">Зоны доставки</a>
+        <button type="button" class="footer-link-btn" id="footerAddressBtn">Изменить адрес</button>
+        <button type="button" class="footer-link-btn" id="footerCartBtn">Открыть корзину</button>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="tel:+74951204488" class="num">+7 (495) 120-44-88</a>
+        <a href="mailto:care@skatert.delivery">care@skatert.delivery</a>
+        <span class="footer-copy">© 2026 Скатерть</span>
       </div>
     </div>
   </footer>
 
-  <!-- Restaurant Menu Modal -->
-  <div class="modal-backdrop" id="menuModalBackdrop" hidden>
-    <div class="menu-modal" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
+  <!-- Mobile floating cart bar -->
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <button type="button" class="mobile-cart-bar__btn" id="mobileCartBtn">
+      <span class="mobile-cart-bar__count num" id="mobileCartCount">0</span>
+      <span class="mobile-cart-bar__title">Открыть корзину</span>
+      <span class="mobile-cart-bar__total num" id="mobileCartTotal">0 ₽</span>
+    </button>
+  </div>
+
+  <!-- Address & Geolocation Modal -->
+  <div class="modal-backdrop" id="addressModal" role="dialog" aria-modal="true" aria-labelledby="addressModalTitle" hidden>
+    <div class="modal-dialog modal-dialog--compact">
       <div class="modal-header">
-        <div>
-          <h2 id="menuModalTitle">Меню ресторана</h2>
-          <p class="modal-subtitle" id="menuModalMeta"></p>
-        </div>
-        <button type="button" class="btn btn-close" id="closeMenuModal" aria-label="Закрыть меню">Закрыть</button>
+        <h2 id="addressModalTitle">Куда привезти заказ?</h2>
+        <button type="button" class="icon-close" data-close-modal="addressModal" aria-label="Закрыть окно адреса">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
-      <div class="menu-list" id="menuList"></div>
+
+      <form class="address-modal-body" id="modalAddressForm">
+        <div class="geo-banner">
+          <div>
+            <strong>Определить геолокацию автоматически</strong>
+            <span id="geoStatusText">Уточним район и обновим время доставки</span>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="modalGeoBtn">Определить</button>
+        </div>
+
+        <div class="form-field">
+          <span class="field-label">Район доставки</span>
+          <div class="district-chip-grid" id="modalDistrictChips">
+            <button type="button" class="district-chip is-selected" data-district="center">Центр, Покровка <span class="num">+0 мин</span></button>
+            <button type="button" class="district-chip" data-district="patriki">Патриаршие пруды <span class="num">+5 мин</span></button>
+            <button type="button" class="district-chip" data-district="zamoskvorechye">Замоскворечье <span class="num">+5 мин</span></button>
+            <button type="button" class="district-chip" data-district="basmanny">Басманный <span class="num">+5 мин</span></button>
+            <button type="button" class="district-chip" data-district="khamovniki">Хамовники <span class="num">+10 мин</span></button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="modalStreetInput">Улица и дом</label>
+          <input id="modalStreetInput" type="text" value="Покровка, 18" placeholder="Например, Покровка, 18" required>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-field">
+            <label for="modalAptInput">Кв. / офис</label>
+            <input id="modalAptInput" type="text" placeholder="42">
+          </div>
+          <div class="form-field">
+            <label for="modalEntranceInput">Подъезд</label>
+            <input id="modalEntranceInput" type="text" placeholder="2">
+          </div>
+          <div class="form-field">
+            <label for="modalFloorInput">Этаж</label>
+            <input id="modalFloorInput" type="text" placeholder="5">
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button type="submit" class="btn btn--primary btn--full">Сохранить адрес</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Slide-out Cart Drawer -->
-  <div class="drawer-backdrop" id="cartBackdrop" hidden>
-    <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
-      <div class="drawer-header">
-        <h2 id="cartDrawerTitle">Корзина</h2>
-        <button type="button" class="btn btn-close" id="closeCartDrawer" aria-label="Закрыть корзину">Закрыть</button>
+  <!-- Restaurant Menu Modal -->
+  <div class="modal-backdrop" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle" hidden>
+    <div class="modal-dialog modal-dialog--menu">
+      <div class="menu-modal-top">
+        <div class="menu-modal-hero">
+          <figure class="menu-modal-photo">
+            <img id="menuHeroImg" src="./img/pizza.jpg" alt="" width="900" height="600">
+          </figure>
+          <div class="menu-modal-info">
+            <div class="menu-modal-title-row">
+              <h2 id="menuModalTitle">Ресторан</h2>
+              <button type="button" class="icon-close" data-close-modal="menuModal" aria-label="Закрыть меню ресторана">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+            <p class="menu-modal-desc" id="menuHeroDesc"></p>
+            <div class="menu-modal-meta" id="menuHeroMeta"></div>
+          </div>
+        </div>
+
+        <div class="menu-tabs" id="menuCategoryTabs" role="tablist" aria-label="Разделы меню"></div>
       </div>
 
-      <div class="drawer-body" id="cartView">
-        <div class="cart-items" id="cartItems"></div>
-        <div class="cart-empty" id="cartEmpty">
-          <p>Корзина пока пуста. Выберите блюда в меню любого ресторана.</p>
+      <div class="menu-modal-body" id="menuModalBody">
+        <div class="dish-list" id="menuDishList"></div>
+      </div>
+
+      <div class="menu-modal-footer" id="menuModalFooter" hidden>
+        <div class="menu-modal-footer__summary">
+          <span id="menuFooterItems">0 блюд в корзине</span>
+          <strong class="num" id="menuFooterTotal">0 ₽</strong>
+        </div>
+        <button type="button" class="btn btn--primary" id="menuGoToCartBtn">Перейти в корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dish Customization Sub-Modal -->
+  <div class="modal-backdrop modal-backdrop--nested" id="dishModal" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle" hidden>
+    <div class="modal-dialog modal-dialog--dish">
+      <div class="modal-header">
+        <div>
+          <span class="dish-modal-restaurant" id="dishModalRestaurant"></span>
+          <h2 id="dishModalTitle">Настройка блюда</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="dishModal" aria-label="Закрыть настройку блюда">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="dish-modal-body" id="dishModalBody">
+        <p class="dish-modal-desc" id="dishModalDesc"></p>
+
+        <div class="dish-option-section" id="dishSizeSection" hidden>
+          <h3>Порция</h3>
+          <div class="option-pills" id="dishSizeOptions" role="radiogroup" aria-label="Выбор порции"></div>
+        </div>
+
+        <div class="dish-option-section" id="dishAddonSection" hidden>
+          <h3>Добавки по желанию</h3>
+          <div class="addon-checklist" id="dishAddonOptions"></div>
+        </div>
+
+        <div class="dish-option-section">
+          <label class="field-label" for="dishNoteInput">Комментарий для кухни</label>
+          <input id="dishNoteInput" type="text" placeholder="Например: без лука или соус отдельно" maxlength="120">
         </div>
       </div>
 
-      <div class="drawer-body" id="checkoutView" hidden>
-        <form class="checkout-form" id="checkoutForm">
-          <div class="field-group">
-            <label for="customerName">Имя</label>
-            <input id="customerName" name="name" type="text" required placeholder="Анна">
+      <div class="dish-modal-footer">
+        <div class="qty-stepper" aria-label="Количество порций">
+          <button type="button" class="stepper-btn" id="dishQtyMinus" aria-label="Уменьшить количество">−</button>
+          <span class="stepper-val num" id="dishQtyValue">1</span>
+          <button type="button" class="stepper-btn" id="dishQtyPlus" aria-label="Увеличить количество">+</button>
+        </div>
+
+        <button type="button" class="btn btn--primary dish-add-confirm" id="dishConfirmAddBtn">
+          <span>Добавить</span>
+          <span class="num" id="dishConfirmPrice">0 ₽</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-out Cart & Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <button type="button" class="drawer-back-btn" id="drawerBackBtn" aria-label="Назад к корзине" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h2 id="cartDrawerTitle">Корзина</h2>
+        </div>
+        <div class="drawer-header-actions">
+          <button type="button" class="text-danger-btn" id="clearCartBtn" hidden>Очистить</button>
+          <button type="button" class="icon-close" data-close-drawer="cartDrawer" aria-label="Закрыть корзину">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- View 1: Cart Items -->
+      <div class="drawer-view" id="cartStepView">
+        <div class="free-delivery-box" id="freeDeliveryBox">
+          <div class="free-delivery-box__head">
+            <span id="freeDeliveryText">Бесплатная доставка от 1 800 ₽</span>
+            <strong class="num" id="freeDeliveryRemaining">1 800 ₽</strong>
           </div>
-          <div class="field-group">
-            <label for="customerPhone">Телефон</label>
-            <input id="customerPhone" name="phone" type="tel" required placeholder="+7 999 000 00 00">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="1800" aria-valuenow="0" id="freeDeliveryProgress">
+            <div class="progress-fill" id="freeDeliveryFill"></div>
           </div>
-          <div class="field-group">
-            <label for="checkoutAddress">Адрес доставки</label>
-            <input id="checkoutAddress" name="address" type="text" required placeholder="Центр, Покровка, 18">
+        </div>
+
+        <div class="drawer-scroll">
+          <div class="cart-empty" id="cartEmptyState">
+            <div class="cart-empty__icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                <path d="M3 6h18"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </div>
+            <h3>Пока пусто</h3>
+            <p>Выберите ресторан и добавьте любимые блюда — довезём горячими.</p>
+            <button type="button" class="btn btn--secondary" id="emptyGoCatalogBtn">Выбрать блюда</button>
           </div>
-          <div class="field-group">
-            <label for="paymentMethod">Способ оплаты</label>
-            <select id="paymentMethod" name="payment">
-              <option value="card-online">Картой онлайн</option>
-              <option value="card-courier">Картой курьеру</option>
-            </select>
+
+          <div class="cart-items-list" id="cartItemsList" hidden></div>
+
+          <div class="cart-upsell" id="cartUpsell" hidden>
+            <div class="cart-upsell__head">
+              <h3>Добавить к заказу</h3>
+            </div>
+            <div class="upsell-grid" id="upsellGrid"></div>
           </div>
-          <div class="field-group">
-            <label for="orderComment">Комментарий курьеру</label>
-            <textarea id="orderComment" name="comment" rows="2" placeholder="Подъезд, этаж или код домофона"></textarea>
+
+          <div class="promo-box" id="promoBox" hidden>
+            <label for="promoInput" class="field-label">Промокод</label>
+            <form class="promo-form" id="promoForm">
+              <input id="promoInput" type="text" placeholder="Введите промокод" autocomplete="off">
+              <button type="submit" class="btn btn--secondary btn--sm">Применить</button>
+            </form>
+            <div class="promo-hint" id="promoHint">
+              <span>Попробуйте</span>
+              <button type="button" class="inline-promo-chip" data-apply-promo="FIRST15">FIRST15</button>
+              <span>— скидка 15%</span>
+            </div>
+            <div class="promo-feedback" id="promoFeedback" role="status" aria-live="polite"></div>
           </div>
-          <div class="checkout-actions">
-            <button type="button" class="btn" id="backToCartBtn">Назад в корзину</button>
-            <button type="submit" class="btn btn--primary">Подтвердить заказ</button>
+        </div>
+
+        <div class="drawer-footer" id="cartStepFooter" hidden>
+          <div class="totals-list">
+            <div class="totals-row">
+              <span>Блюда</span>
+              <span class="num" id="subtotalAmount">0 ₽</span>
+            </div>
+            <div class="totals-row totals-row--discount" id="discountRow" hidden>
+              <span>Скидка FIRST15 (−15%)</span>
+              <span class="num" id="discountAmount">−0 ₽</span>
+            </div>
+            <div class="totals-row">
+              <span>Доставка</span>
+              <span class="num" id="deliveryFeeAmount">190 ₽</span>
+            </div>
+            <div class="totals-row totals-row--grand">
+              <strong>Итого</strong>
+              <strong class="num" id="grandTotalAmount">0 ₽</strong>
+            </div>
+          </div>
+          <button type="button" class="btn btn--primary btn--full" id="goToCheckoutBtn">Оформить заказ</button>
+        </div>
+      </div>
+
+      <!-- View 2: Checkout -->
+      <div class="drawer-view" id="checkoutStepView" hidden>
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="drawer-scroll">
+            <div class="checkout-section">
+              <div class="checkout-section__head">
+                <h3>Адрес доставки</h3>
+                <button type="button" class="text-link-btn" id="checkoutEditAddressBtn">Изменить</button>
+              </div>
+              <div class="checkout-address-summary" id="checkoutAddressSummary">Центр · Покровка, 18</div>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="checkoutApt">Кв. / офис</label>
+                  <input id="checkoutApt" name="apt" type="text" placeholder="42">
+                </div>
+                <div class="form-field">
+                  <label for="checkoutIntercom">Домофон / подъезд</label>
+                  <input id="checkoutIntercom" name="intercom" type="text" placeholder="Подъезд 2, 42К">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="checkoutCourierNote">Комментарий курьеру</label>
+                <input id="checkoutCourierNote" name="courierNote" type="text" placeholder="Позвонить за 5 минут или оставить у двери">
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <h3>Время доставки</h3>
+              <div class="segmented-control" role="radiogroup" aria-label="Когда привезти">
+                <button type="button" class="segment-btn is-active" data-delivery-mode="asap" aria-checked="true" role="radio">
+                  Как можно быстрее
+                  <span class="num" id="checkoutEtaFast">25–35 мин</span>
+                </button>
+                <button type="button" class="segment-btn" data-delivery-mode="slot" aria-checked="false" role="radio">
+                  Ко времени
+                  <span>Выбрать интервал</span>
+                </button>
+              </div>
+              <div class="time-slot-picker" id="timeSlotPicker" hidden>
+                <label for="deliverySlotSelect" class="sr-only">Интервал доставки</label>
+                <select id="deliverySlotSelect" name="slot">
+                  <option value="Через 1 час">Через 1 час</option>
+                  <option value="Сегодня, 19:00–19:30">Сегодня, 19:00–19:30</option>
+                  <option value="Сегодня, 20:00–20:30">Сегодня, 20:00–20:30</option>
+                  <option value="Сегодня, 21:00–21:30">Сегодня, 21:00–21:30</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <h3>Получатель</h3>
+              <div class="form-field">
+                <label for="customerName">Имя</label>
+                <input id="customerName" name="name" type="text" placeholder="Анна" required autocomplete="given-name">
+              </div>
+              <div class="form-field">
+                <label for="customerPhone">Телефон</label>
+                <input id="customerPhone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" required autocomplete="tel">
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" id="needCutlery" checked>
+                <span>Положить приборы и салфетки</span>
+              </label>
+            </div>
+
+            <div class="checkout-section">
+              <h3>Оплата</h3>
+              <div class="payment-options" role="radiogroup" aria-label="Способ оплаты">
+                <button type="button" class="payment-opt is-active" data-payment="card" aria-checked="true" role="radio">Картой онлайн</button>
+                <button type="button" class="payment-opt" data-payment="sbp" aria-checked="false" role="radio">СБП</button>
+                <button type="button" class="payment-opt" data-payment="courier" aria-checked="false" role="radio">Картой курьеру</button>
+              </div>
+            </div>
+
+            <p class="checkout-error" id="checkoutError" role="alert" hidden></p>
+          </div>
+
+          <div class="drawer-footer">
+            <div class="totals-row totals-row--grand">
+              <strong>К оплате</strong>
+              <strong class="num" id="checkoutGrandTotal">0 ₽</strong>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full" id="placeOrderBtn">Подтвердить и заказать</button>
           </div>
         </form>
       </div>
 
-      <div class="drawer-body" id="orderSuccessView" hidden>
-        <div class="order-success">
-          <h3>Заказ принят</h3>
-          <p id="orderSuccessText"></p>
-          <button type="button" class="btn btn--primary" id="newOrderBtn">Вернуться к ресторанам</button>
-        </div>
-      </div>
+      <!-- View 3: Live Order Confirmation & Tracker -->
+      <div class="drawer-view" id="orderSuccessView" hidden>
+        <div class="drawer-scroll order-success-body">
+          <div class="success-badge-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3 id="successOrderNumber">Заказ №СК-4821 принят</h3>
+          <p class="success-eta-note" id="successEtaNote">Привезём по адресу Центр · Покровка, 18 примерно за 25–35 мин.</p>
 
-      <div class="drawer-footer" id="cartFooter" hidden>
-        <div class="summary-row">
-          <span>Блюда</span>
-          <span class="num" id="cartSubtotal">0 ₽</span>
+          <ol class="order-tracker" id="orderTracker" aria-label="Статус выполнения заказа">
+            <li class="tracker-step is-done">
+              <span class="tracker-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Заказ подтверждён</strong>
+                <span>Ресторан получил чек и чек-лист добавок</span>
+              </div>
+            </li>
+            <li class="tracker-step is-current">
+              <span class="tracker-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Готовится на кухне</strong>
+                <span>Собираем свежие горячие блюда</span>
+              </div>
+            </li>
+            <li class="tracker-step">
+              <span class="tracker-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Передан курьеру</strong>
+                <span>Упакуем в термобокс и выедем к вам</span>
+              </div>
+            </li>
+            <li class="tracker-step">
+              <span class="tracker-dot" aria-hidden="true"></span>
+              <div>
+                <strong>У вашей двери</strong>
+                <span>Курьер позвонит или оставит заказ</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="order-receipt-card" id="orderReceiptCard"></div>
         </div>
-        <div class="summary-row">
-          <span>Доставка</span>
-          <span class="num" id="cartDeliveryFee">0 ₽</span>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn btn--primary btn--full" id="newOrderBtn">Вернуться к ресторанам</button>
         </div>
-        <div class="summary-row summary-row--total">
-          <span>Итого</span>
-          <span class="num" id="cartTotal">0 ₽</span>
-        </div>
-        <button type="button" class="btn btn--primary drawer-checkout-btn" id="goToCheckoutBtn">Оформить заказ</button>
       </div>
-    </aside>
+    </div>
   </div>
 
-  <script src="./app.js?v=20261204-5"></script>
+  <!-- Toast feedback region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js?v=20261204-6" defer></script>
 </body>
 </html>
