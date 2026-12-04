@@ -3,276 +3,835 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Новый Ремонт: ремонт новостроек, конструктор и калькулятор</title>
-  <meta name="description" content="Ремонт новостроек с конструктором интерьеров, калькулятором сметы и сравнением до и после.">
+  <title>Новый Ремонт — ремонт квартир в новостройках под ключ</title>
+  <meta name="description" content="Ремонт квартир в новостройках по рабочему проекту: сравнение этапов, интерактивный конструктор интерьеров и прозрачный калькулятор сметы по этапам.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=PT+Sans+Narrow:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261204-4">
-  <link rel="stylesheet" href="./base.css?v=20261204-4">
-  <link rel="stylesheet" href="./styles.css?v=20261204-4">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Onest:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261204-7">
 </head>
 <body>
-  <header class="masthead">
-    <div class="container masthead__inner">
-      <a class="masthead__brand" href="#top">Новый Ремонт</a>
-      <nav class="masthead__nav" aria-label="Разделы сайта">
-        <a href="#top">До и после</a>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Новый Ремонт — на главную">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">
+          <span class="brand__name">Новый Ремонт</span>
+          <span class="brand__domain">remont-novostroiki.ru</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a href="#before-after">Проект и результат</a>
         <a href="#constructor">Конструктор</a>
-        <a href="#stages">Этапы</a>
+        <a href="#projects">Интерьеры</a>
         <a href="#calculator">Калькулятор</a>
-        <a href="#contact">Заявка</a>
+        <a href="#stages">Этапы</a>
+        <a href="#contact">Контакты</a>
       </nav>
+
+      <div class="site-header__actions">
+        <a class="button button--primary button--compact" href="#contact">Обсудить проект</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Открыть меню разделов"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav__inner">
+        <a href="#before-after">Проект и результат</a>
+        <a href="#constructor">Конструктор интерьеров</a>
+        <a href="#projects">Реализованные интерьеры</a>
+        <a href="#calculator">Калькулятор ремонта</a>
+        <a href="#stages">Этапы работ</a>
+        <a href="#contact">Обсудить проект</a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__wrap">
-        <div class="hero__head">
-          <div class="hero__copy">
-            <h1 id="hero-title">Ремонт новостроек без переделок</h1>
-            <p class="lead">Показываем интерьер до начала работ и считаем смету по этапам.</p>
-          </div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__scope">Инженерный и чистовой ремонт квартир в новостройках</p>
+          <h1 id="hero-title">Ремонт новостройки по точному проекту и прозрачной смете</h1>
+          <p class="hero__lead">
+            Берём на себя полный цикл: от обмерного плана и инженерных схем до чистовой отделки, установки дверей и света. Сначала согласуем материалы и бюджет по каждому этапу, затем выходим на объект.
+          </p>
+
           <div class="hero__actions">
-            <a class="btn" href="#calculator">Рассчитать смету</a>
-            <a class="btn--secondary" href="#constructor">Открыть конструктор</a>
+            <a class="button button--primary" href="#calculator">Рассчитать смету</a>
+            <a class="button button--secondary" href="#constructor">Собрать интерьер в конструкторе</a>
+          </div>
+
+          <ul class="hero__principles">
+            <li>
+              <strong>Фиксированная ведомость работ</strong>
+              <span>Разделяем черновой, инженерный и чистовой этапы в одном договоре.</span>
+            </li>
+            <li>
+              <strong>Оплата по актам приёмки</strong>
+              <span>Каждый завершённый узел проверяется на объекте перед переходом к следующему.</span>
+            </li>
+            <li>
+              <strong>Комплектация без простоев</strong>
+              <span>Заранее сверяем покрытия, двери и фурнитуру, чтобы материалы приходили в срок.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="hero__frame">
+            <img
+              src="./img/hero.png"
+              alt="Готовая гостиная в новостройке после ремонта: светлые окрашенные стены, натуральная дубовая доска и панорамное окно"
+              width="1408"
+              height="1056"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="hero__caption">
+            <span>Гостиная после чистовой отделки</span>
+            <span>Натуральный дуб, матовая покраска стен, скрытые карнизы</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="before-after" aria-labelledby="before-after-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <h2 id="before-after-title">От рабочих чертежей до готовой квартиры</h2>
+            <p class="section-lead">
+              Потяните разделитель, чтобы сравнить этап архитектурного проектирования и реализованное жилое пространство.
+            </p>
+          </div>
+          <div class="curtain-presets" role="group" aria-label="Быстрое положение шторки сравнения">
+            <button type="button" class="preset-btn" data-curtain-pos="88">Показать чертежи</button>
+            <button type="button" class="preset-btn is-active" data-curtain-pos="50">Сравнить пополам</button>
+            <button type="button" class="preset-btn" data-curtain-pos="12">Показать готовый интерьер</button>
           </div>
         </div>
 
-        <div class="hero__stage">
-          <div class="curtain" id="before-after" style="--pos: 52%;">
-            <div class="curtain__layer curtain__layer--after" data-slot="hero-after" data-alt="Готовый интерьер гостиной после ремонта">
-              <img src="./img/hero.png" alt="Готовый интерьер гостиной после ремонта" fetchpriority="high">
+        <div class="comparison-layout">
+          <div class="curtain-stage">
+            <div class="curtain" id="curtain" style="--split: 50%;">
+              <div class="curtain__pane curtain__pane--after">
+                <img
+                  src="./img/hero.png"
+                  alt="Готовый интерьер гостиной в новостройке после завершения всех отделочных работ"
+                  width="1408"
+                  height="1056"
+                >
+                <span class="curtain__label curtain__label--after">Готовый интерьер</span>
+              </div>
+
+              <div class="curtain__pane curtain__pane--before" aria-hidden="true">
+                <img
+                  src="./img/before.jpg"
+                  alt="Инженер-архитектор работает над планировочным чертежом и развертками квартиры"
+                  width="1200"
+                  height="675"
+                >
+                <span class="curtain__label curtain__label--before">Этап проектирования и чертежей</span>
+              </div>
+
+              <div class="curtain__line" aria-hidden="true">
+                <span class="curtain__handle">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+
+              <label class="sr-only" for="curtain-slider">Положение шторки сравнения этапа чертежей и готового интерьера</label>
+              <input
+                class="curtain__input"
+                id="curtain-slider"
+                type="range"
+                min="4"
+                max="96"
+                value="50"
+                aria-valuemin="4"
+                aria-valuemax="96"
+                aria-valuenow="50"
+              >
             </div>
-            <div class="curtain__layer curtain__layer--before" data-slot="hero-before" data-alt="Квартира в новостройке до начала ремонта">
-              <img src="./img/before.jpg" alt="Квартира в новостройке до начала ремонта">
-            </div>
-            <div class="curtain__divider" aria-hidden="true">
-              <span class="curtain__knob"></span>
-            </div>
-            <span class="curtain__tag curtain__tag--before">До ремонта</span>
-            <span class="curtain__tag curtain__tag--after">После ремонта</span>
-            <label class="visually-hidden" for="curtain-range">Сравнение до и после ремонта</label>
-            <input class="curtain__range" id="curtain-range" type="range" min="8" max="92" value="52" aria-label="Положение шторки до и после">
           </div>
 
-          <aside class="hero-index" aria-label="Разделы интерьеров">
-            <div class="hero-index__head">
-              <span class="small">Индекс помещений</span>
+          <div class="comparison-notes">
+            <article class="note-card">
+              <h3>Этап проектирования и чертежей</h3>
+              <p>
+                До выхода бригады фиксируем геометрию несущих стен, трассы электрики и водоснабжения, привязки розеток, узлы примыкания пола и ведомость отделки.
+              </p>
+              <ul>
+                <li>Лазерный обмер квартиры и проверка отклонений от застройщика</li>
+                <li>Планы перегородок, освещения, сантехники и вентиляции</li>
+                <li>Точный расчёт объёма черновых и чистовых материалов</li>
+              </ul>
+            </article>
+
+            <article class="note-card">
+              <h3>Реализованный интерьер</h3>
+              <p>
+                Чистовые покрытия уложены в единый уровень без порогов, проверены электрический щит и коллекторный узел, установлен свет и выполнен строительный клининг.
+              </p>
+              <ul>
+                <li>Совпадение раскладки плитки, паркета и дверных проёмов с чертежами</li>
+                <li>Аккуратные примыкания стен, теневого профиля и скрытых карнизов</li>
+                <li>Передача исполнительных схем скрытых коммуникаций владельцу</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="constructor" aria-labelledby="constructor-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <h2 id="constructor-title">Конструктор интерьеров</h2>
+            <p class="section-lead">
+              Подберите направление стиля, отделку стен, напольное покрытие и двери — система сразу покажет сочетание материалов и ориентировочную ставку за квадратный метр.
+            </p>
+          </div>
+        </div>
+
+        <div class="constructor">
+          <div class="constructor__controls">
+            <fieldset class="choice-group">
+              <legend class="choice-group__title">Стиль и характер пространства</legend>
+              <div class="choice-grid choice-grid--two" role="radiogroup" aria-label="Стиль интерьера">
+                <button type="button" class="choice-card is-active" role="radio" aria-checked="true" data-style="classic">
+                  <span class="choice-card__title">Современная классика</span>
+                  <span class="choice-card__desc">Тёплый песок, дуб и чёткая графика мебели</span>
+                </button>
+                <button type="button" class="choice-card" role="radio" aria-checked="false" data-style="scandi">
+                  <span class="choice-card__title">Светлый сканди</span>
+                  <span class="choice-card__desc">Спокойный шалфей, лён и светлое дерево</span>
+                </button>
+                <button type="button" class="choice-card" role="radio" aria-checked="false" data-style="minimal">
+                  <span class="choice-card__title">Архитектурный минимализм</span>
+                  <span class="choice-card__desc">Белые плоскости, камень и шпон дерева</span>
+                </button>
+                <button type="button" class="choice-card" role="radio" aria-checked="false" data-style="warm">
+                  <span class="choice-card__title">Тёплый контемпорари</span>
+                  <span class="choice-card__desc">Глубокий тауп, латунь и выразительная фактура</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend class="choice-group__title">Отделка стен</legend>
+              <div class="choice-stack" role="radiogroup" aria-label="Отделка стен">
+                <button type="button" class="choice-row is-active" role="radio" aria-checked="true" data-wall="paint">
+                  <span class="choice-row__swatch swatch-wall-paint" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Матовая покраска по стеклохолсту</span>
+                    <span class="choice-row__meta">Моющаяся краска, армирование от микротрещин усадки</span>
+                  </span>
+                  <span class="choice-row__price">База</span>
+                </button>
+                <button type="button" class="choice-row" role="radio" aria-checked="false" data-wall="plaster">
+                  <span class="choice-row__swatch swatch-wall-plaster" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Декоративная минеральная штукатурка</span>
+                    <span class="choice-row__meta">Тонкослойная фактура известняка и микроцемента</span>
+                  </span>
+                  <span class="choice-row__price">+2 400 ₽/м²</span>
+                </button>
+                <button type="button" class="choice-row" role="radio" aria-checked="false" data-wall="veneer">
+                  <span class="choice-row__swatch swatch-wall-veneer" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Покраска и шпонированные панели</span>
+                    <span class="choice-row__meta">Акцентная стена из натурального шпона с теневым швом</span>
+                  </span>
+                  <span class="choice-row__price">+3 800 ₽/м²</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend class="choice-group__title">Напольное покрытие</legend>
+              <div class="choice-stack" role="radiogroup" aria-label="Напольное покрытие">
+                <button type="button" class="choice-row" role="radio" aria-checked="false" data-floor="spc">
+                  <span class="choice-row__swatch swatch-floor-spc" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Клеевой кварцвинил SPC</span>
+                    <span class="choice-row__meta">Влагостойкая укладка единым контуром без порогов</span>
+                  </span>
+                  <span class="choice-row__price">База</span>
+                </button>
+                <button type="button" class="choice-row is-active" role="radio" aria-checked="true" data-floor="oak">
+                  <span class="choice-row__swatch swatch-floor-oak" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Инженерная доска, натуральный дуб</span>
+                    <span class="choice-row__meta">Приклеивание на основание, тихий шаг и тёплая фактура</span>
+                  </span>
+                  <span class="choice-row__price">+3 200 ₽/м²</span>
+                </button>
+                <button type="button" class="choice-row" role="radio" aria-checked="false" data-floor="stone">
+                  <span class="choice-row__swatch swatch-floor-stone" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Крупноформатный керамогранит и доска</span>
+                    <span class="choice-row__meta">Формат 1200×600 мм в мокрых зонах и прихожей, стык в пробку</span>
+                  </span>
+                  <span class="choice-row__price">+4 100 ₽/м²</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend class="choice-group__title">Двери и фурнитура</legend>
+              <div class="choice-stack" role="radiogroup" aria-label="Двери и фурнитура">
+                <button type="button" class="choice-row is-active" role="radio" aria-checked="true" data-door="enamel">
+                  <span class="choice-row__swatch swatch-door-enamel" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Гладкая эмаль и сатиновая фурнитура</span>
+                    <span class="choice-row__meta">Скрытые петли, магнитные замки, наличники в плоскости</span>
+                  </span>
+                  <span class="choice-row__price">База</span>
+                </button>
+                <button type="button" class="choice-row" role="radio" aria-checked="false" data-door="hidden">
+                  <span class="choice-row__swatch swatch-door-hidden" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Скрытый короб под покраску, чёрный мат</span>
+                    <span class="choice-row__meta">Полотно в одной плоскости со стеной, графитовые ручки</span>
+                  </span>
+                  <span class="choice-row__price">+1 900 ₽/м²</span>
+                </button>
+                <button type="button" class="choice-row" role="radio" aria-checked="false" data-door="brass">
+                  <span class="choice-row__swatch swatch-door-brass" aria-hidden="true"></span>
+                  <span class="choice-row__body">
+                    <span class="choice-row__name">Высокие двери в шпоне и матовая латунь</span>
+                    <span class="choice-row__meta">Полотна до 2400 мм, скрытые доводчики и фурнитура из латуни</span>
+                  </span>
+                  <span class="choice-row__price">+3 500 ₽/м²</span>
+                </button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="constructor__preview">
+            <figure class="preview-card">
+              <div class="preview-card__image">
+                <img
+                  id="constructor-image"
+                  src="./img/hero.png"
+                  alt="Интерьер в стиле Современная классика"
+                  width="1408"
+                  height="1056"
+                >
+              </div>
+              <figcaption class="preview-card__bar">
+                <strong id="constructor-style-name">Современная классика</strong>
+                <span id="constructor-style-note">Сбалансированная светлая база с выразительным деревом и контрастными рамами.</span>
+              </figcaption>
+            </figure>
+
+            <div class="palette-board" aria-live="polite">
+              <div class="palette-board__head">
+                <h3>Палитра выбранных материалов</h3>
+                <span class="palette-board__tag" id="constructor-combo-code">Комплектация Комфорт</span>
+              </div>
+
+              <div class="palette-swatches">
+                <div class="material-chip">
+                  <span class="material-chip__sample" id="chip-style-swatch" aria-hidden="true"></span>
+                  <div class="material-chip__text">
+                    <span class="material-chip__role">Колористика</span>
+                    <strong id="chip-style-label">Тёплый песок</strong>
+                  </div>
+                </div>
+
+                <div class="material-chip">
+                  <span class="material-chip__sample" id="chip-wall-swatch" aria-hidden="true"></span>
+                  <div class="material-chip__text">
+                    <span class="material-chip__role">Стены</span>
+                    <strong id="chip-wall-label">Матовая покраска</strong>
+                  </div>
+                </div>
+
+                <div class="material-chip">
+                  <span class="material-chip__sample" id="chip-floor-swatch" aria-hidden="true"></span>
+                  <div class="material-chip__text">
+                    <span class="material-chip__role">Пол</span>
+                    <strong id="chip-floor-label">Инженерная доска, дуб</strong>
+                  </div>
+                </div>
+
+                <div class="material-chip">
+                  <span class="material-chip__sample" id="chip-door-swatch" aria-hidden="true"></span>
+                  <div class="material-chip__text">
+                    <span class="material-chip__role">Двери и металл</span>
+                    <strong id="chip-door-label">Эмаль, сатиновый хром</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="palette-summary">
+                <div class="palette-summary__rate">
+                  <span class="palette-summary__label">Ориентировочная ставка за м² (работы и базовые материалы)</span>
+                  <p class="palette-summary__value num" id="constructor-rate">24 700 ₽ / м²</p>
+                </div>
+
+                <div class="palette-summary__actions">
+                  <button type="button" class="button button--primary" id="constructor-to-calc">Перенести ставку в калькулятор</button>
+                  <button type="button" class="button button--secondary" id="constructor-to-form">Отправить подборку в заявку</button>
+                </div>
+              </div>
             </div>
-            <ul class="hero-index__list" role="list">
-              <li>
-                <button type="button" class="hero-index__item is-active" data-room-jump="living">
-                  <span class="hero-index__name">Гостиная</span>
-                  <span class="small">Дуб и шпон</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <h2 id="projects-title">Реализованные интерьеры новостроек</h2>
+            <p class="section-lead">
+              Живые примеры сочетания планировок, света и отделочных материалов. Любой стиль можно сразу загрузить в конструктор и пересчитать под свою площадь.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card project-card--featured">
+            <div class="project-card__media">
+              <img
+                src="./img/room-3.jpg"
+                alt="Открытая кухня-гостиная в новостройке с панорамным остеклением, стеной из дерева и белым кухонным островом"
+                width="1200"
+                height="800"
+              >
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>Кухня-гостиная</span>
+                <span>Архитектурный минимализм</span>
+              </div>
+              <h3>Объединённая кухня-гостиная с панорамными проёмами</h3>
+              <p>
+                Скрытая разводка кондиционирования в потолочных щелевых решётках, стеновая отделка натуральным деревом, каменный портал и выровненный переход напольной доски к кухонному острову.
+              </p>
+              <button type="button" class="text-action" data-load-style="minimal">Открыть этот стиль в конструкторе</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media">
+              <img
+                src="./img/room-2.jpg"
+                alt="Светлая гостиная в спокойных серо-зелёных оттенках с матовыми стенами, светлой доской и текстильной мебелью"
+                width="1200"
+                height="675"
+              >
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>Гостиная</span>
+                <span>Светлый сканди</span>
+              </div>
+              <h3>Светлая гостиная с мягкой шалфейной палитрой</h3>
+              <p>
+                Матовая покраска стен в два оттенка, аккуратные оконные откосы, высокий белый плинтус и спокойная дубовая доска без видимых стыков.
+              </p>
+              <button type="button" class="text-action" data-load-style="scandi">Открыть этот стиль в конструкторе</button>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media">
+              <img
+                src="./img/room-4.jpg"
+                alt="Гостиная в тёплых оттенках тауп с высоким потолком, горизонтальным окном в деревянной раме и паркетной доской"
+                width="1200"
+                height="630"
+              >
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span>Гостиная</span>
+                <span>Тёплый контемпорари</span>
+              </div>
+              <h3>Пространство в оттенках тауп с тёплым деревом и латунью</h3>
+              <p>
+                Выравнивание высоких стен под сложный боковой свет, отделка откосов шпоном, скрытые двери в графитовой раме и тёплое освещение зон отдыха.
+              </p>
+              <button type="button" class="text-action" data-load-style="warm">Открыть этот стиль в конструкторе</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator" aria-labelledby="calculator-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__main">
+            <h2 id="calculator-title">Калькулятор ремонта с разбивкой по этапам</h2>
+            <p class="section-lead">
+              Укажите параметры квартиры, чтобы увидеть прозрачную структуру бюджета: черновые работы, инженерные сети, чистовую отделку и ориентировочный срок реализации.
+            </p>
+          </div>
+        </div>
+
+        <div class="calculator">
+          <div class="calculator__form">
+            <div class="calc-sync-banner" id="calc-sync-banner" hidden>
+              <div>
+                <strong>Применена ставка из конструктора:</strong>
+                <span id="calc-sync-label"></span>
+              </div>
+              <button type="button" class="link-reset" id="calc-sync-clear">Вернуться к пакетам</button>
+            </div>
+
+            <div class="calc-block">
+              <div class="calc-block__head">
+                <label class="calc-label" for="calc-area-range">Площадь квартиры</label>
+                <div class="area-input-wrap">
+                  <input
+                    id="calc-area-number"
+                    class="area-number num"
+                    type="number"
+                    min="25"
+                    max="180"
+                    step="1"
+                    value="64"
+                    aria-label="Площадь квартиры в квадратных метрах"
+                  >
+                  <span class="area-unit">м²</span>
+                </div>
+              </div>
+              <input
+                id="calc-area-range"
+                class="range-slider"
+                type="range"
+                min="25"
+                max="180"
+                step="1"
+                value="64"
+              >
+              <div class="range-scale num" aria-hidden="true">
+                <span>25 м²</span>
+                <span>60 м²</span>
+                <span>100 м²</span>
+                <span>140 м²</span>
+                <span>180 м²</span>
+              </div>
+            </div>
+
+            <div class="calc-row-split">
+              <div class="calc-block">
+                <span class="calc-label">Исходное состояние новостройки</span>
+                <div class="segment-group" role="radiogroup" aria-label="Исходное состояние новостройки">
+                  <button type="button" class="segment-btn is-active" role="radio" aria-checked="true" data-condition="shell">Бетон без отделки</button>
+                  <button type="button" class="segment-btn" role="radio" aria-checked="false" data-condition="whitebox">White Box</button>
+                </div>
+              </div>
+
+              <div class="calc-block">
+                <span class="calc-label">Количество санузлов</span>
+                <div class="segment-group segment-group--compact" role="radiogroup" aria-label="Количество санузлов">
+                  <button type="button" class="segment-btn is-active" role="radio" aria-checked="true" data-baths="1">1</button>
+                  <button type="button" class="segment-btn" role="radio" aria-checked="false" data-baths="2">2</button>
+                  <button type="button" class="segment-btn" role="radio" aria-checked="false" data-baths="3">3</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <span class="calc-label">Уровень отделки</span>
+              <div class="tier-grid" role="radiogroup" aria-label="Уровень отделки">
+                <button type="button" class="tier-btn" role="radio" aria-checked="false" data-tier="base">
+                  <strong>Базовый</strong>
+                  <span class="num">от 18 500 ₽/м²</span>
                 </button>
-              </li>
-              <li>
-                <button type="button" class="hero-index__item" data-room-jump="kitchen">
-                  <span class="hero-index__name">Кухня</span>
-                  <span class="small">Кварц и фасады</span>
+                <button type="button" class="tier-btn is-active" role="radio" aria-checked="true" data-tier="comfort">
+                  <strong>Комфорт</strong>
+                  <span class="num">от 23 500 ₽/м²</span>
                 </button>
-              </li>
-              <li>
-                <button type="button" class="hero-index__item" data-room-jump="bedroom">
-                  <span class="hero-index__name">Спальня</span>
-                  <span class="small">Штукатурка и свет</span>
+                <button type="button" class="tier-btn" role="radio" aria-checked="false" data-tier="architect">
+                  <strong>Архитектурный</strong>
+                  <span class="num">от 31 000 ₽/м²</span>
                 </button>
-              </li>
-              <li>
-                <button type="button" class="hero-index__item" data-room-jump="bath">
-                  <span class="hero-index__name">Санузел</span>
-                  <span class="small">Керамогранит</span>
-                </button>
-              </li>
-            </ul>
+              </div>
+            </div>
+
+            <div class="calc-block">
+              <span class="calc-label">Инженерные и проектные опции</span>
+              <div class="addons-list">
+                <label class="addon-item">
+                  <input type="checkbox" data-addon="project" checked>
+                  <span class="addon-item__text">
+                    <strong>Рабочий проект и чертежи инженерных сетей</strong>
+                    <span>Планы электрики, сантехники, развертки стен и ведомость материалов</span>
+                  </span>
+                  <span class="addon-item__price num" id="addon-price-project">89 600 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" data-addon="warmfloor">
+                  <span class="addon-item__text">
+                    <strong>Тёплый пол в санузлах, кухне и прихожей</strong>
+                    <span>Нагревательные маты с программируемыми терморегуляторами</span>
+                  </span>
+                  <span class="addon-item__price num" id="addon-price-warmfloor">52 000 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" data-addon="sound">
+                  <span class="addon-item__text">
+                    <strong>Звукоизоляция спальни и смежных стен</strong>
+                    <span>Каркасная система с виброподвесами и акустической плитой</span>
+                  </span>
+                  <span class="addon-item__price num" id="addon-price-sound">74 000 ₽</span>
+                </label>
+
+                <label class="addon-item">
+                  <input type="checkbox" data-addon="climate">
+                  <span class="addon-item__text">
+                    <strong>Трассы кондиционирования и приточный клапан</strong>
+                    <span>Скрытая прокладка фреоновых трасс и дренажа в канализацию</span>
+                  </span>
+                  <span class="addon-item__price num" id="addon-price-climate">68 000 ₽</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="calculator__result" aria-live="polite">
+            <div class="result-top">
+              <div>
+                <span class="result-label">Ориентировочная смета</span>
+                <p class="result-total num" id="calc-total">1 593 600 ₽</p>
+              </div>
+              <div class="result-timeline">
+                <span class="result-label">Срок выполнения</span>
+                <strong class="num" id="calc-duration">14–16 недель</strong>
+                <span class="result-sub" id="calc-months">примерно 3,5–4 месяца</span>
+              </div>
+            </div>
+
+            <div class="result-per-sqm">
+              <span>Расчётная ставка за м²</span>
+              <strong class="num" id="calc-per-sqm">24 900 ₽ / м²</strong>
+            </div>
+
+            <div class="stage-meter" aria-hidden="true">
+              <span class="stage-meter__seg stage-meter__seg--rough" id="bar-rough" style="width: 34%;"></span>
+              <span class="stage-meter__seg stage-meter__seg--eng" id="bar-eng" style="width: 26%;"></span>
+              <span class="stage-meter__seg stage-meter__seg--finish" id="bar-finish" style="width: 40%;"></span>
+            </div>
+
+            <dl class="breakdown-list">
+              <div class="breakdown-row">
+                <dt>
+                  <span class="dot dot--rough" aria-hidden="true"></span>
+                  <span>
+                    <strong>Черновые работы</strong>
+                    <small>Перегородки, штукатурка по маякам, стяжка, гидроизоляция</small>
+                  </span>
+                </dt>
+                <dd>
+                  <strong class="num" id="calc-rough-sum">511 000 ₽</strong>
+                  <span class="num" id="calc-rough-time">4–5 нед.</span>
+                </dd>
+              </div>
+
+              <div class="breakdown-row">
+                <dt>
+                  <span class="dot dot--eng" aria-hidden="true"></span>
+                  <span>
+                    <strong>Инженерные сети</strong>
+                    <small>Электрика и щит, коллекторная сантехника, выводы воды</small>
+                  </span>
+                </dt>
+                <dd>
+                  <strong class="num" id="calc-eng-sum">391 000 ₽</strong>
+                  <span class="num" id="calc-eng-time">3–4 нед.</span>
+                </dd>
+              </div>
+
+              <div class="breakdown-row">
+                <dt>
+                  <span class="dot dot--finish" aria-hidden="true"></span>
+                  <span>
+                    <strong>Чистовая отделка</strong>
+                    <small>Плитка, полы, малярные работы, монтаж дверей и освещения</small>
+                  </span>
+                </dt>
+                <dd>
+                  <strong class="num" id="calc-finish-sum">602 000 ₽</strong>
+                  <span class="num" id="calc-finish-time">6–7 нед.</span>
+                </dd>
+              </div>
+
+              <div class="breakdown-row breakdown-row--addons" id="calc-addons-row">
+                <dt>
+                  <span class="dot dot--addons" aria-hidden="true"></span>
+                  <span>
+                    <strong>Проект и дополнительные опции</strong>
+                    <small id="calc-addons-names">Рабочий проект и чертежи</small>
+                  </span>
+                </dt>
+                <dd>
+                  <strong class="num" id="calc-addons-sum">89 600 ₽</strong>
+                  <span class="num" id="calc-addons-time">1–2 нед.</span>
+                </dd>
+              </div>
+            </dl>
+
+            <p class="result-disclaimer">
+              Точная смета фиксируется после лазерного обмера квартиры и утверждения ведомости чистовых материалов.
+            </p>
+
+            <button type="button" class="button button--primary button--full" id="calc-to-form">Перенести расчёт в заявку</button>
           </aside>
         </div>
       </div>
     </section>
 
-    <section class="section section--band" id="constructor" aria-labelledby="constructor-title">
+    <section class="section section--tinted" id="stages" aria-labelledby="stages-title">
       <div class="container">
-        <div class="section__head">
-          <h2 id="constructor-title">Конструктор интерьеров</h2>
-          <p class="lead">Выберите комнату и вариант отделки, чтобы увидеть сочетание фактур.</p>
-        </div>
-
-        <div class="constructor">
-          <div class="constructor__controls well">
-            <div class="control-group">
-              <span class="control-label">Комната</span>
-              <div class="segmented" role="tablist" aria-label="Выбор комнаты">
-                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-room="living">Гостиная</button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-room="kitchen">Кухня</button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-room="bedroom">Спальня</button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-room="bath">Санузел</button>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <span class="control-label">Отделка</span>
-              <div class="segmented" role="tablist" aria-label="Вариант отделки">
-                <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-finish="warm">Тёплый шпон</button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-finish="stone">Светлый камень</button>
-                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-finish="graphite">Матовый графит</button>
-              </div>
-            </div>
-
-            <dl class="spec-list">
-              <div class="spec-list__row">
-                <dt>Стены</dt>
-                <dd id="spec-walls">Матовая краска, тёплый кремовый</dd>
-              </div>
-              <div class="spec-list__row">
-                <dt>Пол</dt>
-                <dd id="spec-floor">Инженерная доска, натуральный дуб</dd>
-              </div>
-              <div class="spec-list__row">
-                <dt>Свет</dt>
-                <dd id="spec-light">Скрытая подсветка карнизов и треки</dd>
-              </div>
-            </dl>
+        <div class="section-head">
+          <div class="section-head__main">
+            <h2 id="stages-title">Как выстроена работа на объекте</h2>
+            <p class="section-lead">
+              Каждый этап заканчивается понятным документом и совместной проверкой — вы видите ход работ и бюджет без скрытых доплат.
+            </p>
           </div>
+        </div>
 
-          <figure class="photo constructor__preview">
-            <div class="constructor__frame" data-slot="room-preview" data-alt="Визуализация выбранной комнаты">
-              <img id="constructor-img" src="./img/hero.png" alt="Гостиная в отделке Тёплый шпон">
+        <ol class="process-grid">
+          <li class="process-step">
+            <div class="process-step__head">
+              <h3>Выезд инженера и обмер</h3>
+              <span class="process-step__doc">Обмерный план</span>
             </div>
-            <figcaption id="constructor-caption">Гостиная, вариант «Тёплый шпон»</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+            <p>
+              Проверяем геометрию перекрытий, вентшахты, стояки и вводной кабель от застройщика. Формируем подробную смету по видам работ.
+            </p>
+          </li>
 
-    <section class="section" id="stages" aria-labelledby="stages-title">
-      <div class="container">
-        <div class="section__head section__head--split">
-          <h2 id="stages-title">Этапы работ по договору</h2>
-          <p class="lead">Каждый этап принимается по акту до перехода к следующему.</p>
-        </div>
+          <li class="process-step">
+            <div class="process-step__head">
+              <h3>Рабочий проект и график</h3>
+              <span class="process-step__doc">Договор и чертежи</span>
+            </div>
+            <p>
+              Утверждаем планировку, расстановку мебели, схемы розеток, освещения и сантехнических узлов. Закрепляем календарный план поставок.
+            </p>
+          </li>
 
-        <ol class="stages-list">
-          <li class="stages-list__row">
-            <h3 class="stages-list__title">Замер и техпроект</h3>
-            <p>Фиксируем геометрию стен, привязки розеток, выводы воды и ведомость материалов.</p>
+          <li class="process-step">
+            <div class="process-step__head">
+              <h3>Черновой и инженерный контур</h3>
+              <span class="process-step__doc">Акт скрытых работ</span>
+            </div>
+            <p>
+              Возводим перегородки, выполняем штукатурку и стяжку, собираем электрощит и коллекторный узел, проводим опрессовку труб и фотофиксацию трасс.
+            </p>
           </li>
-          <li class="stages-list__row">
-            <h3 class="stages-list__title">Черновой контур</h3>
-            <p>Возведение перегородок, штукатурка по маякам, стяжка пола и шумоизоляция.</p>
-          </li>
-          <li class="stages-list__row">
-            <h3 class="stages-list__title">Инженерные сети</h3>
-            <p>Разводка электрики, коллекторный узел водоснабжения и трассы кондиционирования.</p>
-          </li>
-          <li class="stages-list__row">
-            <h3 class="stages-list__title">Чистовая отделка</h3>
-            <p>Укладка плитки и доски, покраска стен, монтаж дверей, сантехники и света.</p>
+
+          <li class="process-step">
+            <div class="process-step__head">
+              <h3>Чистовая отделка и сдача</h3>
+              <span class="process-step__doc">Акт приёмки и гарантия</span>
+            </div>
+            <p>
+              Укладываем керамогранит и напольные покрытия, красим стены, монтируем двери, сантехнику и свет, проводим уборку и передаём ключи.
+            </p>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="section section--band" id="calculator" aria-labelledby="calculator-title">
-      <div class="container">
-        <div class="section__head">
-          <h2 id="calculator-title">Калькулятор ремонта</h2>
-          <p class="lead">Ориентировочная стоимость работ по площади вашей квартиры.</p>
-        </div>
-
-        <div class="calc">
-          <div class="calc__inputs">
-            <div class="control-group">
-              <div class="calc__area-head">
-                <label class="control-label" for="calc-area">Площадь квартиры</label>
-                <span class="calc__area-val num"><span id="calc-area-out">62</span> м²</span>
-              </div>
-              <input id="calc-area" class="calc__range" type="range" min="25" max="150" step="1" value="62">
-            </div>
-
-            <div class="control-group">
-              <span class="control-label">Уровень отделки</span>
-              <div class="segmented" role="radiogroup" aria-label="Уровень отделки">
-                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-tier="base">Базовый</button>
-                <button type="button" class="seg-btn is-active" role="radio" aria-checked="true" data-tier="standard">Стандарт</button>
-                <button type="button" class="seg-btn" role="radio" aria-checked="false" data-tier="author">Авторский</button>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <span class="control-label">Дополнительные работы</span>
-              <div class="calc__checks">
-                <label class="check-row">
-                  <input type="checkbox" data-addon="warmfloor" value="45000">
-                  <span>Тёплый пол в мокрых зонах</span>
-                </label>
-                <label class="check-row">
-                  <input type="checkbox" data-addon="sound" value="65000">
-                  <span>Шумоизоляция спальни</span>
-                </label>
-                <label class="check-row">
-                  <input type="checkbox" data-addon="project" value="80000" checked>
-                  <span>Рабочий проект и чертежи</span>
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc__summary well">
-            <div class="calc__total-block">
-              <span class="small">Ориентир по смете</span>
-              <p class="calc__total num" id="calc-total">1 258 000 ₽</p>
-            </div>
-            <dl class="spec-list">
-              <div class="spec-list__row">
-                <dt>Черновые и инженерия</dt>
-                <dd class="num" id="calc-rough">589 000 ₽</dd>
-              </div>
-              <div class="spec-list__row">
-                <dt>Чистовая отделка</dt>
-                <dd class="num" id="calc-finish">589 000 ₽</dd>
-              </div>
-              <div class="spec-list__row">
-                <dt>Опции</dt>
-                <dd class="num" id="calc-addons">80 000 ₽</dd>
-              </div>
-            </dl>
-            <button type="button" class="btn calc__apply" id="calc-apply">Перенести в заявку</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact">
-          <div class="contact__info">
-            <h2 id="contact-title">Обсудить проект</h2>
-            <p class="lead">Отправьте параметры квартиры для подготовки детальной сметы.</p>
-            <p class="small">remont-novostroiki.ru</p>
+        <div class="contact-layout">
+          <div class="contact-info">
+            <h2 id="contact-title">Обсудить проект и пригласить инженера на замер</h2>
+            <p class="section-lead">
+              Оставьте контакты и при желании прикрепите параметры из конструктора или калькулятора. Инженер свяжется с вами, уточнит планировку ЖК и подготовит предварительную смету.
+            </p>
+
+            <dl class="contact-details">
+              <div>
+                <dt>Сайт и почта</dt>
+                <dd>remont-novostroiki.ru</dd>
+              </div>
+              <div>
+                <dt>Консультация и выезд на объект</dt>
+                <dd>Ежедневно с 09:00 до 20:00</dd>
+              </div>
+              <div>
+                <dt>Что вы получите после обращения</dt>
+                <dd>Предварительный разбор планировки, список инженерных узлов и ориентир по этапам и срокам.</dd>
+              </div>
+            </dl>
           </div>
 
-          <form class="contact__form well" id="project-form" data-endpoint="" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="lead-name">Имя</label>
-                <input id="lead-name" name="name" type="text" placeholder="Алексей" autocomplete="name" required>
+          <form class="contact-form" id="project-form" novalidate>
+            <div class="attached-summary" id="attached-summary" hidden>
+              <div class="attached-summary__text">
+                <strong>К заявке прикреплены параметры расчёта</strong>
+                <span id="attached-summary-preview"></span>
               </div>
+              <button type="button" class="link-reset" id="clear-attached">Очистить расчёт</button>
+            </div>
+
+            <div class="form-grid">
               <div class="field">
-                <label for="lead-phone">Телефон</label>
+                <label for="lead-name">Ваше имя</label>
+                <input id="lead-name" name="name" type="text" placeholder="Например, Дмитрий" autocomplete="name" required>
+                <span class="field__error" id="error-name" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="lead-phone">Телефон для связи</label>
                 <input id="lead-phone" name="phone" type="tel" placeholder="+7 (999) 000-00-00" autocomplete="tel" required>
+                <span class="field__error" id="error-phone" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label-static">Где удобнее ответить</span>
+              <div class="channel-group" role="radiogroup" aria-label="Удобный канал связи">
+                <button type="button" class="channel-btn is-active" role="radio" aria-checked="true" data-channel="Телефон">Телефон</button>
+                <button type="button" class="channel-btn" role="radio" aria-checked="false" data-channel="Telegram">Telegram</button>
+                <button type="button" class="channel-btn" role="radio" aria-checked="false" data-channel="WhatsApp">WhatsApp</button>
               </div>
             </div>
 
             <div class="field">
               <label for="lead-message">Сообщение</label>
-              <textarea id="lead-message" name="message" rows="3" required>Здравствуйте! Пишу с сайта Новый Ремонт – хочу обсудить проект.</textarea>
+              <textarea id="lead-message" name="message" rows="5" required>Здравствуйте! Пишу с сайта Новый Ремонт – хочу обсудить проект.</textarea>
+              <span class="field__error" id="error-message" aria-live="polite"></span>
             </div>
 
-            <div class="contact__submit">
-              <button type="submit" class="btn">Отправить заявку</button>
-              <p class="form-status small" id="form-status" role="status" aria-live="polite"></p>
+            <div class="form-footer">
+              <div class="form-actions">
+                <button type="submit" class="button button--primary">Отправить заявку</button>
+                <button type="button" class="button button--ghost" id="copy-message">Скопировать текст</button>
+              </div>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </div>
           </form>
         </div>
@@ -280,39 +839,32 @@
     </section>
   </main>
 
-  <footer class="statement-footer">
-    <div class="container">
-      <p class="statement-footer__quote">Спокойный ремонт новостройки начинается с точной сметы.</p>
-      <div class="statement-footer__meta">
-        <nav class="statement-footer__links" aria-label="Навигация в подвале">
-          <a href="#top">До и после</a>
-          <a href="#constructor">Конструктор</a>
-          <a href="#stages">Этапы</a>
-          <a href="#calculator">Калькулятор</a>
-          <a href="#contact">Заявка</a>
-        </nav>
-        <p class="small">Новый Ремонт, remont-novostroiki.ru</p>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__text">
+            <span class="brand__name">Новый Ремонт</span>
+            <span class="brand__domain">remont-novostroiki.ru</span>
+          </span>
+        </a>
+        <p class="site-footer__note">
+          Ремонт квартир в новостройках под ключ: рабочие чертежи, инженерные системы, чистовая отделка и поэтапная приёмка.
+        </p>
       </div>
+
+      <nav class="site-footer__nav" aria-label="Навигация в подвале">
+        <a href="#before-after">Проект и результат</a>
+        <a href="#constructor">Конструктор интерьеров</a>
+        <a href="#projects">Интерьеры</a>
+        <a href="#calculator">Калькулятор ремонта</a>
+        <a href="#stages">Этапы работ</a>
+        <a href="#contact">Обсудить проект</a>
+      </nav>
     </div>
   </footer>
 
-  <script>
-    window.hallmarkSlots = (m) => {
-      for (const [k, v] of Object.entries(m)) {
-        const s = document.querySelector(`[data-slot="${k}"]`);
-        if (!s) continue;
-        const im = new Image();
-        im.src = typeof v === 'string' ? v : v.src;
-        im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || '';
-        s.querySelectorAll(':scope > img').forEach((o) => o.remove());
-        s.prepend(im);
-      }
-    };
-    document.querySelectorAll('[data-slot] img').forEach((i) => {
-      if (i.complete && !i.naturalWidth) i.remove();
-      else i.addEventListener('error', () => i.remove(), { once: true });
-    });
-  </script>
-  <script src="./app.js?v=20261204-4"></script>
+  <script src="./app.js?v=20261204-7"></script>
 </body>
 </html>

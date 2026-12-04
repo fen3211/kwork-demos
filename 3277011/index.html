@@ -3,186 +3,525 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Драма на Литейном: афиша, спектакли, труппа, билеты</title>
-  <meta name="description" content="Афиша, репертуар, труппа и проверка мест через bileter.ru в театре Драма на Литейном.">
+  <title>Драма на Литейном — Афиша, спектакли, труппа, билеты bileter.ru</title>
+  <meta name="description" content="Официальный портал театра «Драма на Литейном» в Санкт-Петербурге: афиша трёх сцен, репертуар, артисты и роли, новости и интерактивная покупка билетов через bileter.ru.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261204-4">
-  <link rel="stylesheet" href="./base.css?v=20261204-4">
-  <link rel="stylesheet" href="./styles.css?v=20261204-4">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261204-7">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
 
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand-link">Драма на Литейном</a>
+    <div class="container header-bar">
+      <a href="#top" class="brand" aria-label="Драма на Литейном — на главную">
+        <span class="brand-mark" aria-hidden="true">ДЛ</span>
+        <span class="brand-text">
+          <span class="brand-name">Драма на Литейном</span>
+          <span class="brand-sub">Санкт-Петербург · 116-й сезон</span>
+        </span>
+      </a>
 
-      <form class="nav-search" role="search" id="nav-search-form">
-        <label class="visually-hidden" for="nav-search-input">Поиск спектакля или артиста</label>
-        <input
-          id="nav-search-input"
-          class="nav-search-input"
-          type="search"
-          placeholder="Найти спектакль, артиста или сцену"
-          autocomplete="off"
-        >
-        <button type="submit" class="nav-search-btn">Найти</button>
-      </form>
-
-      <nav class="header-nav" aria-label="Разделы сайта">
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <a href="#playbill" class="nav-link">Афиша</a>
         <a href="#repertoire" class="nav-link">Спектакли</a>
         <a href="#troupe" class="nav-link">Труппа</a>
-        <button type="button" class="btn btn--primary btn--sm" data-open-tickets="s1">Касса bileter.ru</button>
+        <a href="#journal" class="nav-link">Хроника</a>
+        <a href="#contacts" class="nav-link">Визит</a>
       </nav>
+
+      <div class="header-actions">
+        <form class="header-search" id="header-search-form" role="search">
+          <label class="sr-only" for="header-search-input">Поиск по спектаклям и артистам</label>
+          <input
+            id="header-search-input"
+            class="header-search-input"
+            type="search"
+            placeholder="Спектакль, артист, роль…"
+            autocomplete="off"
+          >
+          <button type="submit" class="header-search-submit" aria-label="Найти">Найти</button>
+        </form>
+        <button type="button" class="btn btn-crimson btn-compact" data-open-tickets="s1">
+          Касса bileter.ru
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Открыть меню"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <nav class="mobile-nav" aria-label="Мобильное меню">
+          <a href="#playbill" class="mobile-nav-link">Афиша</a>
+          <a href="#repertoire" class="mobile-nav-link">Спектакли</a>
+          <a href="#troupe" class="mobile-nav-link">Труппа и роли</a>
+          <a href="#journal" class="mobile-nav-link">Хроника театра</a>
+          <a href="#contacts" class="mobile-nav-link">Контакты и касса</a>
+        </nav>
+        <button type="button" class="btn btn-crimson" data-open-tickets="s1">Выбрать билеты на bileter.ru</button>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- MARQUEE HERO: POSTER POSTURE -->
-    <section class="hero" id="top" aria-label="Главный экран">
-      <div class="hero-media" data-slot="hero-stage" data-alt="Сцена театра Драма на Литейном">
-        <img src="./img/hero.png" alt="Сцена театра Драма на Литейном, луч софита на кресло и бархатный занавес">
-        <div class="hero-scrim" aria-hidden="true"></div>
+    <!-- HERO -->
+    <section class="hero" id="top" aria-label="Главный экран театра">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          src="./img/hero.png"
+          alt="Сцена театра Драма на Литейном: луч софита на старинное кресло и тяжёлый бордовый занавес"
+          class="hero-image"
+          width="1920"
+          height="1080"
+        >
+        <div class="hero-vignette"></div>
       </div>
 
-      <div class="container hero-content">
-        <div class="hero-statement">
-          <h1 class="hero-title">Драма на Литейном</h1>
-          <p class="lead hero-lede">Репертуарный театр на трёх сценах с прямой проверкой мест на bileter.ru.</p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn--primary" data-open-tickets="s1">Выбрать места</button>
-            <a href="#playbill" class="btn btn--ghost">Смотреть афишу</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-meta-line">
+            <span class="meta-chip">Сезон 2026 / 2027</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span class="meta-text">Литейный проспект, 51</span>
           </div>
-        </div>
 
-        <!-- SIGNATURE: LIVE PLAYBILL STRIP IN HERO -->
-        <div class="hero-playbill well" aria-label="Ближайшие показы">
-          <div class="hero-playbill-head">
-            <div class="segmented" role="tablist" aria-label="Дни показов">
-              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-hero-day="today">Сегодня</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hero-day="tomorrow">Завтра</button>
-              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-hero-day="weekend">Выходные</button>
+          <h1 class="hero-title">
+            Драма<br>
+            <em>на Литейном</em>
+          </h1>
+
+          <p class="hero-lead">
+            Живой репертуарный театр на трёх сценах: классика без музейной пыли,
+            современная драматургия и прямая проверка наличия мест в системе <strong>bileter.ru</strong>.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-crimson" data-open-tickets="s1">
+              Выбрать места на сегодня
+            </button>
+            <a href="#playbill" class="btn btn-outline">
+              Вся афиша декабря
+            </a>
+          </div>
+
+          <dl class="hero-ledger" aria-label="Показатели сезона">
+            <div class="ledger-item">
+              <dt>Репертуар</dt>
+              <dd>52 спектакля</dd>
             </div>
-            <span class="hero-playbill-note">Литейный пр., 51</span>
+            <div class="ledger-item">
+              <dt>Труппа</dt>
+              <dd>94 артиста</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Площадки</dt>
+              <dd>3 сцены</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Билеты</dt>
+              <dd>bileter.ru live</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-boxoffice" aria-label="Ближайшие показы и быстрый выбор билетов">
+          <div class="boxoffice-head">
+            <div>
+              <p class="boxoffice-kicker">Прямой эфир кассы</p>
+              <p class="boxoffice-sub" id="hero-schedule-caption">Ближайшие показы с актуальными местами</p>
+            </div>
+            <span class="live-status" aria-label="Синхронизация с bileter.ru активна">
+              <span class="live-dot" aria-hidden="true"></span>
+              bileter.ru
+            </span>
           </div>
-          <div class="hero-shows" id="hero-shows" role="tabpanel"></div>
+
+          <div class="day-tabs" role="tablist" aria-label="Переключатель дней афиши">
+            <button type="button" class="day-tab is-active" role="tab" aria-selected="true" data-hero-day="today">
+              Сегодня
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-hero-day="tomorrow">
+              Завтра
+            </button>
+            <button type="button" class="day-tab" role="tab" aria-selected="false" data-hero-day="weekend">
+              Выходные
+            </button>
+          </div>
+
+          <div class="hero-shows-list" id="hero-shows-list" role="tabpanel" aria-live="polite"></div>
+
+          <div class="boxoffice-foot">
+            <span class="boxoffice-note">Пушкинская карта действует на все постановки 12+ и 16+</span>
+            <a href="#playbill" class="text-link">Полное расписание</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PLAYBILL -->
+    <section class="section playbill-section" id="playbill" aria-labelledby="playbill-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <p class="section-kicker">Декабрь 2026 · Три сцены</p>
+            <h2 id="playbill-heading" class="section-title">Афиша и проверка мест</h2>
+          </div>
+          <div class="section-summary">
+            <p class="section-counter" id="playbill-counter" aria-live="polite">Показано 12 показов</p>
+            <p class="section-hint">Наличие мест обновляется по сеансам bileter.ru</p>
+          </div>
+        </div>
+
+        <div class="playbill-controls" role="region" aria-label="Фильтры и поиск по афише">
+          <div class="controls-top">
+            <div class="search-field">
+              <label class="sr-only" for="playbill-search">Поиск по афише</label>
+              <input
+                id="playbill-search"
+                class="control-input"
+                type="search"
+                placeholder="Искать по названию, автору, режиссёру, артисту…"
+                autocomplete="off"
+              >
+              <button type="button" class="clear-search-btn" id="playbill-search-clear" hidden aria-label="Очистить поиск">
+                Очистить
+              </button>
+            </div>
+
+            <div class="select-group">
+              <label class="control-label" for="genre-select">Жанр</label>
+              <select id="genre-select" class="control-select">
+                <option value="all">Все жанры</option>
+                <option value="Трагедия">Трагедия</option>
+                <option value="Драма">Драма</option>
+                <option value="Комедия">Комедия</option>
+                <option value="Документальный театр">Документальный театр</option>
+                <option value="Камерная пьеса">Камерная пьеса</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              class="premiere-toggle"
+              id="premiere-toggle"
+              aria-pressed="false"
+            >
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+              <span class="toggle-label">Только премьеры</span>
+            </button>
+          </div>
+
+          <div class="controls-bottom">
+            <div class="chip-group" role="group" aria-label="Фильтр по датам">
+              <button type="button" class="filter-chip is-active" data-filter-day="all">Весь месяц</button>
+              <button type="button" class="filter-chip" data-filter-day="today">Сегодня</button>
+              <button type="button" class="filter-chip" data-filter-day="tomorrow">Завтра</button>
+              <button type="button" class="filter-chip" data-filter-day="weekend">Выходные</button>
+            </div>
+
+            <div class="chip-group" role="group" aria-label="Фильтр по сцене">
+              <button type="button" class="filter-chip is-active" data-filter-stage="all">Все сцены</button>
+              <button type="button" class="filter-chip" data-filter-stage="Основная сцена">Основная сцена</button>
+              <button type="button" class="filter-chip" data-filter-stage="Малая сцена">Малая сцена</button>
+              <button type="button" class="filter-chip" data-filter-stage="Новая сцена">Новая сцена</button>
+            </div>
+
+            <button type="button" class="reset-link" id="playbill-reset" hidden>Сбросить фильтры</button>
+          </div>
+        </div>
+
+        <div class="playbill-table-head" aria-hidden="true">
+          <span>Дата и время</span>
+          <span>Спектакль и постановщики</span>
+          <span>Сцена и жанр</span>
+          <span>Наличие bileter.ru</span>
+          <span>Билеты</span>
+        </div>
+
+        <div class="playbill-list" id="playbill-list"></div>
+      </div>
+    </section>
+
+    <!-- REPERTOIRE (PLAYS <-> ACTORS LINKED) -->
+    <section class="section repertoire-section" id="repertoire" aria-labelledby="repertoire-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <p class="section-kicker">Репертуар 116-го сезона</p>
+            <h2 id="repertoire-heading" class="section-title">Спектакли и составы</h2>
+          </div>
+          <div class="section-summary">
+            <p class="section-counter" id="repertoire-counter">8 избранных постановок из 52 в архиве</p>
+            <p class="section-hint">Клик по спектаклю открывает состав и даты, клик по артисту — его досье и роли</p>
+          </div>
+        </div>
+
+        <div class="repertoire-stage-tabs" role="group" aria-label="Отбор репертуара по сцене">
+          <button type="button" class="filter-chip is-active" data-rep-stage="all">Весь репертуар</button>
+          <button type="button" class="filter-chip" data-rep-stage="Основная сцена">Основная сцена</button>
+          <button type="button" class="filter-chip" data-rep-stage="Малая сцена">Малая сцена</button>
+          <button type="button" class="filter-chip" data-rep-stage="Новая сцена">Новая сцена</button>
+        </div>
+
+        <div class="repertoire-layout" id="repertoire-layout"></div>
+      </div>
+    </section>
+
+    <!-- TROUPE & ROLES EXPLORER -->
+    <section class="section troupe-section" id="troupe" aria-labelledby="troupe-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <p class="section-kicker">Труппа · 94 артиста в базе театра</p>
+            <h2 id="troupe-heading" class="section-title">Артисты и роли</h2>
+          </div>
+          <div class="section-summary">
+            <p class="section-counter" id="troupe-counter">10 артистов текущего репертуара</p>
+            <p class="section-hint">Выберите артиста, чтобы увидеть биографию, список ролей и ближайшие выходы на сцену</p>
+          </div>
+        </div>
+
+        <div class="troupe-toolbar">
+          <div class="chip-group" role="group" aria-label="Фильтр труппы">
+            <button type="button" class="filter-chip is-active" data-troupe-filter="all">Вся труппа</button>
+            <button type="button" class="filter-chip" data-troupe-filter="honored">Народные и заслуженные</button>
+            <button type="button" class="filter-chip" data-troupe-filter="Основная сцена">Основная сцена</button>
+            <button type="button" class="filter-chip" data-troupe-filter="Новая сцена">Новая сцена</button>
+          </div>
+
+          <div class="troupe-search-wrap">
+            <label class="sr-only" for="troupe-search">Поиск артиста или роли</label>
+            <input
+              id="troupe-search"
+              class="control-input control-input-sm"
+              type="search"
+              placeholder="Имя артиста или название роли…"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="troupe-explorer">
+          <div class="troupe-index" id="troupe-index" role="list"></div>
+          <aside class="troupe-spotlight" id="troupe-spotlight" aria-live="polite" aria-label="Карточка выбранного артиста"></aside>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: PLAYBILL SCHEDULE FILTER -->
-    <section class="section" id="playbill" aria-labelledby="playbill-heading">
+    <!-- EDITORIAL CHRONICLE / NEWS (NO 3-COLUMN COOKIE-CUTTER GRID) -->
+    <section class="section journal-section" id="journal" aria-labelledby="journal-heading">
       <div class="container">
-        <div class="section-head">
-          <h2 id="playbill-heading">Афиша декабря</h2>
-          <p class="section-note" id="playbill-count">Все сцены, проверка мест через bileter.ru</p>
-        </div>
-
-        <div class="filter-bar" role="region" aria-label="Фильтры афиши">
-          <div class="filter-group" role="group" aria-label="Фильтр по дате">
-            <button type="button" class="pill is-active" data-day="all">Все дни</button>
-            <button type="button" class="pill" data-day="today">Сегодня</button>
-            <button type="button" class="pill" data-day="tomorrow">Завтра</button>
-            <button type="button" class="pill" data-day="weekend">Выходные</button>
-            <button type="button" class="pill" data-day="premiere">Премьеры</button>
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <p class="section-kicker">Пресс-служба и закулисье</p>
+            <h2 id="journal-heading" class="section-title">Хроника театра</h2>
           </div>
-          <div class="filter-group" role="group" aria-label="Фильтр по сцене">
-            <button type="button" class="pill is-active" data-stage="all">Все сцены</button>
-            <button type="button" class="pill" data-stage="Основная сцена">Основная</button>
-            <button type="button" class="pill" data-stage="Малая сцена">Малая</button>
-            <button type="button" class="pill" data-stage="Новая сцена">Новая</button>
+          <div class="section-summary">
+            <p class="section-counter">Премьеры, гастроли и открытые репетиции</p>
+            <p class="section-hint">Редакционная лента сезона 2026 / 2027</p>
           </div>
         </div>
 
-        <div class="playbill-rows" id="playbill-rows"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: REPERTOIRE (LINKED PLAYS <-> ACTORS) -->
-    <section class="section section--band" id="repertoire" aria-labelledby="repertoire-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="repertoire-heading">Спектакли сезона</h2>
-          <p class="section-note">Нажмите на спектакль или имя артиста, чтобы открыть состав и расписание</p>
-        </div>
-
-        <div class="repertoire-grid" id="repertoire-grid"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: TROUPE INDEX -->
-    <section class="section" id="troupe" aria-labelledby="troupe-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="troupe-heading">Труппа театра</h2>
-          <p class="section-note">Артисты связаны со спектаклями репертуара</p>
-        </div>
-
-        <div class="troupe-rows" id="troupe-rows"></div>
+        <div class="journal-spread" id="journal-spread"></div>
       </div>
     </section>
   </main>
 
-  <!-- COLOPHON FOOTER -->
+  <!-- FOOTER -->
   <footer class="site-footer" id="contacts">
-    <div class="container footer-colophon">
-      <div class="colophon-main">
-        <p class="colophon-title">Драма на Литейном</p>
-        <p class="colophon-address">Санкт-Петербург, Литейный проспект, 51</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <p class="footer-title">Драма на Литейном</p>
+          <p class="footer-address">
+            191014, Санкт-Петербург, Литейный проспект, д. 51.<br>
+            Станции метро «Маяковская», «Гостиный двор», «Чернышевская».
+          </p>
+          <div class="footer-badges">
+            <span class="footer-tag">Официальный партнёр bileter.ru</span>
+            <span class="footer-tag">Пушкинская карта</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Касса и зрителям</h3>
+          <ul class="footer-list">
+            <li>Ежедневно: 11:00 – 20:00 (перерыв 15:00 – 15:30)</li>
+            <li><a href="tel:+78122735335">+7 (812) 273-53-35</a> — касса театра</li>
+            <li><a href="mailto:tickets@dramaliteiny.ru">tickets@dramaliteiny.ru</a> — возврат и бронирование</li>
+            <li><button type="button" class="footer-action-link" data-open-tickets="s1">Открыть схему зала bileter.ru</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Разделы</h3>
+          <ul class="footer-list">
+            <li><a href="#playbill">Афиша декабря</a></li>
+            <li><a href="#repertoire">Спектакли сезона</a></li>
+            <li><a href="#troupe">Труппа и роли</a></li>
+            <li><a href="#journal">Хроника и пресс-релизы</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Сцены</h3>
+          <ul class="footer-list">
+            <li>Основная сцена — 480 мест (партер, бельэтаж, ложи)</li>
+            <li>Малая сцена — 140 мест (свободная рассадка и амфитеатр)</li>
+            <li>Новая сцена — 95 мест (трансформируемый зал)</li>
+          </ul>
+        </div>
       </div>
-      <div class="colophon-meta">
-        <a href="#playbill">Афиша</a>
-        <a href="#repertoire">Спектакли</a>
-        <a href="#troupe">Труппа</a>
-        <button type="button" class="link-btn" data-open-tickets="s1">Касса bileter.ru</button>
+
+      <div class="footer-bottom">
+        <p>© 2026 Государственный драматический театр «Драма на Литейном». Все права защищены.</p>
+        <p class="footer-legal">Билетный шлюз и проверка наличия мест: ДТЗК / bileter.ru · Без сервисного сбора в кассе театра.</p>
       </div>
     </div>
   </footer>
 
-  <!-- PLAY MODAL -->
+  <!-- PLAY DOSSIER MODAL -->
   <div class="modal" id="play-modal" role="dialog" aria-modal="true" aria-labelledby="play-modal-title" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel well">
-      <div class="modal-head">
-        <h3 id="play-modal-title">Спектакль</h3>
-        <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="Закрыть окно">Закрыть</button>
+    <div class="modal-backdrop" data-close-modal="play-modal"></div>
+    <div class="modal-sheet modal-sheet-wide">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="play-modal-kicker">Спектакль</p>
+          <h2 class="modal-title" id="play-modal-title">Название спектакля</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="play-modal" aria-label="Закрыть окно спектакля">Закрыть</button>
       </div>
       <div class="modal-body" id="play-modal-body"></div>
     </div>
   </div>
 
-  <!-- ACTOR MODAL -->
+  <!-- ACTOR DOSSIER MODAL -->
   <div class="modal" id="actor-modal" role="dialog" aria-modal="true" aria-labelledby="actor-modal-title" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel well">
-      <div class="modal-head">
-        <h3 id="actor-modal-title">Артист</h3>
-        <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="Закрыть окно">Закрыть</button>
+    <div class="modal-backdrop" data-close-modal="actor-modal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="actor-modal-kicker">Досье артиста</p>
+          <h2 class="modal-title" id="actor-modal-title">Имя артиста</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="actor-modal" aria-label="Закрыть досье артиста">Закрыть</button>
       </div>
       <div class="modal-body" id="actor-modal-body"></div>
     </div>
   </div>
 
-  <!-- BILETER.RU SEAT-CHECK MODAL -->
-  <div class="modal" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel modal-panel--wide well">
-      <div class="modal-head">
+  <!-- JOURNAL ARTICLE MODAL -->
+  <div class="modal" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="article-modal"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
         <div>
-          <h3 id="ticket-modal-title">Проверка мест на bileter.ru</h3>
-          <p class="modal-sub" id="ticket-modal-sub"></p>
+          <p class="modal-kicker" id="article-modal-kicker">Хроника театра</p>
+          <h2 class="modal-title" id="article-modal-title">Новость</h2>
         </div>
-        <button type="button" class="btn btn--ghost btn--sm" data-close-modal aria-label="Закрыть кассу">Закрыть</button>
+        <button type="button" class="modal-close" data-close-modal="article-modal" aria-label="Закрыть материал">Закрыть</button>
       </div>
-      <div class="modal-body" id="ticket-modal-body"></div>
+      <div class="modal-body" id="article-modal-body"></div>
     </div>
   </div>
 
-  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-  document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-  <script src="./app.js?v=20261204-4"></script>
+  <!-- BILETER.RU SEAT-CHECK & TICKET MODAL -->
+  <div class="modal" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="ticket-modal"></div>
+    <div class="modal-sheet modal-sheet-tickets">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="ticket-modal-kicker">bileter.ru · Проверка наличия и выбор мест</p>
+          <h2 class="modal-title" id="ticket-modal-title">Выбор билетов</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="ticket-modal" aria-label="Закрыть выбор билетов">Закрыть</button>
+      </div>
+
+      <div class="ticket-modal-content">
+        <div class="ticket-stage-pane">
+          <div class="ticket-session-bar" id="ticket-session-bar"></div>
+
+          <div class="zone-legend" id="zone-legend" role="group" aria-label="Зоны зала и тарифы"></div>
+
+          <div class="hall-viewport" aria-label="Интерактивная схема зрительного зала">
+            <div class="hall-stage-arc">
+              <span>СЦЕНА · РАМПА</span>
+            </div>
+            <div class="hall-map-layout" id="hall-map"></div>
+            <div class="seat-states-bar" aria-label="Обозначение состояний мест">
+              <span><i class="swatch swatch-free" aria-hidden="true"></i> Свободно</span>
+              <span><i class="swatch swatch-selected" aria-hidden="true"></i> Выбрано вами</span>
+              <span><i class="swatch swatch-taken" aria-hidden="true"></i> Занято в bileter.ru</span>
+            </div>
+            <div class="seat-hover-readout" id="seat-hover-readout" aria-live="polite">
+              Наведите или нажмите на свободное место на схеме, чтобы добавить его в заказ
+            </div>
+          </div>
+        </div>
+
+        <aside class="ticket-summary-pane" aria-label="Сводка заказа bileter.ru">
+          <div class="summary-header">
+            <span class="summary-gateway">Шлюз ДТЗК / bileter.ru</span>
+            <span class="summary-availability" id="summary-availability">Синхронизировано</span>
+          </div>
+
+          <div class="summary-show-info" id="summary-show-info"></div>
+
+          <div class="summary-seats-wrap">
+            <div class="summary-seats-head">
+              <span>Выбранные места</span>
+              <button type="button" class="clear-seats-btn" id="clear-seats-btn" hidden>Снять выбор</button>
+            </div>
+            <ul class="selected-seats-list" id="selected-seats-list"></ul>
+          </div>
+
+          <div class="summary-totals">
+            <div class="total-row">
+              <span>Билетов</span>
+              <strong id="summary-count">0</strong>
+            </div>
+            <div class="total-row">
+              <span>Комиссия bileter.ru</span>
+              <strong>0 ₽</strong>
+            </div>
+            <div class="total-row total-row-grand">
+              <span>К оплате</span>
+              <strong id="summary-total">0 ₽</strong>
+            </div>
+          </div>
+
+          <form class="checkout-form" id="checkout-form" novalidate>
+            <div class="checkout-field">
+              <label for="buyer-email">E-mail для электронных билетов</label>
+              <input id="buyer-email" type="email" placeholder="viewer@example.ru" autocomplete="email" required>
+            </div>
+            <label class="pushkin-check">
+              <input type="checkbox" id="pushkin-card-toggle">
+              <span>Оплатить Пушкинской картой (применимо для 1 билета)</span>
+            </label>
+            <p class="checkout-error" id="checkout-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-crimson btn-full" id="checkout-submit" disabled>
+              Забронировать на bileter.ru
+            </button>
+          </form>
+
+          <div class="checkout-confirmation" id="checkout-confirmation" hidden aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20261204-7" defer></script>
 </body>
 </html>
