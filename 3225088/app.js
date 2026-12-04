@@ -4,8 +4,7 @@
   const FREE_DELIVERY_THRESHOLD = 2500;
   const BASE_DELIVERY_FEE = 190;
   const PROMO_CODES = {
-    SOHO15: 0.15,
-    LA15: 0.15,
+    FIRST15: 0.15,
   };
 
   const ADDRESS_SUGGESTIONS = [
@@ -50,8 +49,8 @@
       ],
     },
     {
-      id: 'blanchette-bistro',
-      name: 'Blanchette Bistro',
+      id: 'osteria-brera',
+      name: 'Osteria Brera',
       cuisine: 'pasta',
       cuisineLabel: 'Паста и бистро',
       rating: 4.8,
@@ -61,7 +60,7 @@
       image: './img/pasta.jpg',
       featured: false,
       description:
-        'Камерное бистро в духе Сохо: свежая яичная паста ручной раскатки, томлёные щёчки и тёплый бриошь.',
+        'Камерное бистро в духе Бреры: свежая яичная паста ручной раскатки, томлёные щёчки и тёплый бриошь.',
       menu: [
         {
           category: 'Свежая паста',
@@ -148,7 +147,7 @@
       reviews: 195,
       etaMin: 31,
       minOrder: 1100,
-      image: './img/hero.png',
+      image: './img/burger.jpg',
       featured: false,
       description:
         'Хрустящая римская пинса, запечённые артишоки и винная гастрономия северной Италии.',
@@ -177,7 +176,7 @@
       reviews: 214,
       etaMin: 28,
       minOrder: 850,
-      image: './img/asian.jpg',
+      image: './img/poke.jpg',
       featured: false,
       description:
         'Сбалансированные поке с тунцом блюфин, хрустящие баклажаны в сладком чили и матча-десерты.',
@@ -345,7 +344,7 @@
 
   function renderRestaurants() {
     const items = getFilteredRestaurants();
-    el.catalogKicker.textContent = `${state.district.toUpperCase()} · ДОСТАВКА К ДВЕРИ`;
+    el.catalogKicker.textContent = `${state.district} — доставка к двери`;
     el.catalogCount.textContent = `Показано ${items.length} из ${RESTAURANTS.length} ресторанов`;
 
     if (items.length === 0) {
@@ -356,15 +355,12 @@
 
     el.emptyState.hidden = true;
     el.restaurantList.innerHTML = items
-      .map((r, index) => {
+      .map((r) => {
         const eta = r.etaMin + state.etaOffset;
-        const idxStr = String(index + 1).padStart(2, '0');
-        const featuredClass = r.featured && index === 0 ? ' is-featured' : '';
         return `
-          <article class="restaurant-entry${featuredClass}" data-restaurant-id="${r.id}">
+          <article class="restaurant-entry" data-restaurant-id="${r.id}">
             <div class="entry-media">
               <img src="${r.image}" alt="${r.name}" loading="lazy" />
-              <span class="entry-index">${idxStr}</span>
               <span class="entry-eta-tag">${eta}–${eta + 8} мин</span>
             </div>
             <div class="entry-body">
@@ -377,8 +373,8 @@
                 <p class="entry-desc">${r.description}</p>
               </div>
               <div class="entry-meta-footer">
-                <span class="entry-delivery-info">От ${formatRub(r.minOrder)} · Доставка ${BASE_DELIVERY_FEE} ₽</span>
-                <button type="button" class="entry-open-btn" data-open-menu="${r.id}">Открыть меню →</button>
+                <span class="entry-delivery-info">От ${formatRub(r.minOrder)}, доставка ${BASE_DELIVERY_FEE} ₽</span>
+                <button type="button" class="entry-open-btn" data-open-menu="${r.id}">Открыть меню</button>
               </div>
             </div>
           </article>
@@ -841,7 +837,7 @@
       el.promoFeedback.hidden = false;
       updateCartUI();
     } else {
-      el.promoFeedback.textContent = 'Промокод не найден. Попробуйте SOHO15';
+      el.promoFeedback.textContent = 'Промокод не найден. Попробуйте FIRST15';
       el.promoFeedback.hidden = false;
     }
   });
@@ -872,7 +868,7 @@
     el.orderSuccessSub.textContent = `Доставим на ${addr} примерно за ${eta} минут.`;
     el.orderReceipt.innerHTML = `
       <div><strong>Ресторан:</strong> ${rest ? rest.name : 'Restorandia'}</div>
-      <div><strong>Позиций:</strong> ${state.cart.items.reduce((s, i) => s + i.qty, 0)} · <strong>Оплачено:</strong> ${formatRub(total)}</div>
+      <div><strong>Позиций:</strong> ${state.cart.items.reduce((s, i) => s + i.qty, 0)}, <strong>оплачено:</strong> ${formatRub(total)}</div>
     `;
 
     // Clear cart after order placed

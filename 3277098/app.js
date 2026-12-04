@@ -58,37 +58,47 @@
     5: { name: 'Мудрый филин', quote: '«30 дней ритма. Твои дела идут ровно, а каждый день прожит не зря!»', scale: 1.16, mood: 'В потоке' },
   };
 
+  const SVG_ICONS = {
+    lamp: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/></svg>',
+    clock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    compass: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    map: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>',
+    lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+    circle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>',
+  };
+
   const DISCOVERIES = [
-    { icon: '🏮', title: 'Тёплый фонарик', desc: 'Открывается после первого 25-минутного фокуса', minStage: 1 },
-    { icon: '⏳', title: 'Песочные часы ритма', desc: 'Появляются на 2-й стадии за серию 3+ дня', minStage: 2 },
-    { icon: '🧭', title: 'Компас без тревоги', desc: 'Награда за 5 выгруженных и завершённых задач', minStage: 3 },
-    { icon: '🗺️', title: 'Карта лесных троп', desc: 'Открывается на 14-й день регулярного возвращения', minStage: 4 },
+    { icon: SVG_ICONS.lamp, title: 'Тёплый фонарик', desc: 'Открывается после первого 25-минутного фокуса', minStage: 1 },
+    { icon: SVG_ICONS.clock, title: 'Песочные часы ритма', desc: 'Появляются на 2-й стадии за серию 3+ дня', minStage: 2 },
+    { icon: SVG_ICONS.compass, title: 'Компас без тревоги', desc: 'Награда за 5 выгруженных и завершённых задач', minStage: 3 },
+    { icon: SVG_ICONS.map, title: 'Карта лесных троп', desc: 'Открывается на 14-й день регулярного возвращения', minStage: 4 },
   ];
 
   const RETENTION_DAYS = {
     1: {
-      tag: 'ДЕНЬ 1 · АНТИ-БАРЬЕР',
+      tag: 'День 1: Анти-барьер',
       title: 'Вход за 15 секунд и первая микро-победа',
       text: 'Пользователь не заполняет анкету на 10 экранов. Он сразу выгружает тревожную мысль, AI дробит её на 3 шага, и через 2 минуты совёнок уже реагирует на действие.',
       hook: 'Триггер возврата: лёгкое вечернее напоминание «Совёнок ждёт 1 короткий шаг перед сном».',
     },
     7: {
-      tag: 'ДЕНЬ 7 · ЭМОЦИОНАЛЬНАЯ ПРИВЯЗАННОСТЬ',
+      tag: 'День 7: Эмоциональная привязанность',
       title: 'Первая эволюция компаньона и артефакт',
       text: 'На 7-й день заканчивается эффект новизны. В этот момент совёнок переходит на новую стадию и приносит уникальное открытие с историей — не сухой бейдж.',
       hook: 'Триггер возврата: Live Activity на экране блокировки показывает прогресс роста в реальном времени.',
     },
     14: {
-      tag: 'ДЕНЬ 14 · ЗАЩИТА ОТ СРЫВА',
+      tag: 'День 14: Защита от срыва',
       title: 'Заморозка серии без чувства вины',
       text: 'Пропуск одного дня — главная причина отвала. Вместо обнуления и красного креста совёнок укрывается пледом и предлагает мягкий 5-минутный «восстановительный шаг».',
       hook: 'Триггер возврата: «Ничего страшного, серия под щитом. Разберём одну мелочь за 5 минут?»',
     },
     30: {
-      tag: 'ДЕНЬ 30 · ДОЛГОСРОЧНЫЙ РИТУАЛ',
+      tag: 'День 30: Долгосрочный ритуал',
       title: 'Сезонные экспедиции и личная история',
       text: 'Через месяц у пользователя накапливается карта открытий и своя летопись сделанных дел — видно, что месяц прошёл «НЕ ЗРЯ».',
-      hook: 'Триггер возврата: ежемесячный визуальный отчёт в стиле Flighty Passport.',
+      hook: 'Триггер возврата: ежемесячный визуальный отчёт со всеми открытиями.',
     },
   };
 
@@ -114,9 +124,8 @@
     document.querySelectorAll('.phone-step').forEach((el) => {
       el.classList.toggle('is-active', el.id === `pstep-${step}`);
     });
-    document.querySelectorAll('.sdot').forEach((dot) => {
-      dot.classList.toggle('is-active', Number(dot.dataset.pstep) === step);
-    });
+    const stepCounter = document.getElementById('phone-step-counter');
+    if (stepCounter) stepCounter.textContent = `Шаг ${step} из 4`;
     document.querySelectorAll('.route-node').forEach((node) => {
       node.classList.toggle('is-active', Number(node.dataset.jumpStep) === step);
     });
@@ -125,7 +134,7 @@
     if (step === 1) island.textContent = 'AI готов';
     if (step === 2) island.textContent = '3 шага готовы';
     if (step === 3) island.textContent = 'Фокус идёт';
-    if (step === 4) island.textContent = 'Рост +25 ✨';
+    if (step === 4) island.textContent = 'Рост +25';
   }
 
   function renderMicroSteps() {
@@ -143,7 +152,7 @@
       .map(
         (item, idx) => `
       <button type="button" class="micro-step-item ${idx === state.selectedMicroStep ? 'is-selected' : ''}" data-midx="${idx}">
-        <span>${idx === state.selectedMicroStep ? '✅' : '⭕'}</span>
+        <span class="micro-check" aria-hidden="true">${idx === state.selectedMicroStep ? SVG_ICONS.check : SVG_ICONS.circle}</span>
         <span>${item.text}</span>
         <span class="micro-time">${item.mins}</span>
       </button>
@@ -171,7 +180,7 @@
     document.getElementById('lw-pulse').classList.toggle('is-running', state.timerRunning);
     document.getElementById('lw-focus-label').textContent = state.timerRunning ? `Фокус ${formatted}` : 'Фокус 25:00';
     document.getElementById('lw-focus-sub').textContent = state.timerRunning
-      ? `Идёт шаг · ×${state.speedMultiplier}`
+      ? `Идёт шаг (×${state.speedMultiplier})`
       : 'Готов к запуску';
   }
 
@@ -211,7 +220,7 @@
 
     const steps = AI_BREAKDOWNS[state.task];
     const stepText = steps ? steps[state.selectedMicroStep]?.text : state.task;
-    document.getElementById('focus-step-name').textContent = `Шаг ${state.selectedMicroStep + 1} · ${stepText}`;
+    document.getElementById('focus-step-name').textContent = `Шаг ${state.selectedMicroStep + 1}: ${stepText}`;
 
     setPhoneStep(3);
     updateTimerUI();
@@ -237,14 +246,14 @@
 
   function renderEvolution() {
     const info = EVOLUTION_STAGES[state.stage];
-    document.getElementById('evo-stage-badge').textContent = `СТАДИЯ ${state.stage} ИЗ 5`;
+    document.getElementById('evo-stage-badge').textContent = `Стадия ${state.stage} из 5`;
     document.getElementById('evo-name').textContent = info.name;
     document.getElementById('evo-quote').textContent = info.quote;
     document.getElementById('evo-mascot-img').style.transform = `scale(${info.scale})`;
 
     const xpCap = state.stage * 100;
     const xpPct = Math.min(100, Math.round((state.energy / xpCap) * 100));
-    document.getElementById('evo-xp-label').textContent = `${state.energy} / ${xpCap} ✨`;
+    document.getElementById('evo-xp-label').textContent = `${state.energy} / ${xpCap} ед.`;
     document.getElementById('evo-meter-fill').style.width = `${xpPct}%`;
 
     document.querySelectorAll('.stage-pill').forEach((pill) => {
@@ -256,7 +265,7 @@
       const unlocked = state.stage >= d.minStage;
       return `
         <div class="discovery-row ${unlocked ? '' : 'is-locked'}">
-          <div class="discovery-ico">${unlocked ? d.icon : '🔒'}</div>
+          <div class="discovery-ico" aria-hidden="true">${unlocked ? d.icon : SVG_ICONS.lock}</div>
           <div>
             <div class="discovery-title">${d.title}</div>
             <div class="discovery-desc">${unlocked ? d.desc : `Откроется на стадии ${d.minStage}`}</div>

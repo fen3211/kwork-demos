@@ -90,7 +90,7 @@
       stage: 'Основная сцена',
       genre: 'Классика',
       age: '16+',
-      duration: '2 ч 50 мин · 1 антракт',
+      duration: '2 ч 50 мин, 1 антракт',
       isPremiere: true,
       image: './img/hero.png',
       synopsis: 'Новая сценическая редакция петербургской трагедии о гордыне, ревности и цене ложного слова. Живой камерный оркестр и строгая световая партитура.',
@@ -110,7 +110,7 @@
       stage: 'Основная сцена',
       genre: 'Драма',
       age: '12+',
-      duration: '2 ч 30 мин · 1 антракт',
+      duration: '2 ч 30 мин, 1 антракт',
       isPremiere: false,
       image: './img/stage-3.jpg',
       synopsis: 'История прощания с уходящей эпохой без пафоса и ностальгической дымки — точный психологический разбор людей, не слышащих друг друга.',
@@ -129,7 +129,7 @@
       stage: 'Малая сцена',
       genre: 'Драма',
       age: '12+',
-      duration: '2 ч 15 мин · 1 антракт',
+      duration: '2 ч 15 мин, 1 антракт',
       isPremiere: false,
       image: './img/hero.png',
       synopsis: 'Камерная история о случайном обмане, который становится единственным способом обрести дом и родство душ.',
@@ -148,7 +148,7 @@
       stage: 'Основная сцена',
       genre: 'Комедия',
       age: '16+',
-      duration: '2 ч 40 мин · 1 антракт',
+      duration: '2 ч 40 мин, 1 антракт',
       isPremiere: true,
       image: './img/stage-3.jpg',
       synopsis: 'Острая сатира в эстетике чёрного кабинета и судебного заседания. Страх перед проверкой превращает уездный город в театр абсурда.',
@@ -167,7 +167,7 @@
       stage: 'Новая сцена',
       genre: 'Эксперимент',
       age: '18+',
-      duration: '1 ч 35 мин · без антракта',
+      duration: '1 ч 35 мин, без антракта',
       isPremiere: true,
       image: './img/stage-2.jpg',
       synopsis: 'Вербатим и живой саунд-дизайн по дневникам, письмам и уличным монологам жителей Литейной части.',
@@ -185,7 +185,7 @@
       stage: 'Малая сцена',
       genre: 'Комедия',
       age: '16+',
-      duration: '2 ч 20 мин · 1 антракт',
+      duration: '2 ч 20 мин, 1 антракт',
       isPremiere: false,
       image: './img/hero.png',
       synopsis: 'Ироничная хроника светских иллюзий, кредитов и расчётливых браков в декорациях современного делового Петербурга.',
@@ -263,9 +263,9 @@
   const formatPrice = (n) => `${n.toLocaleString('ru-RU')} ₽`;
 
   const seatStatusBadge = (seatsLeft) => {
-    if (seatsLeft === 0) return '<span class="seats-badge seats-soldout">Аншлаг · 0 мест</span>';
+    if (seatsLeft === 0) return '<span class="seats-badge seats-soldout">Аншлаг, 0 мест</span>';
     if (seatsLeft <= 10) return `<span class="seats-badge seats-low">Осталось ${seatsLeft} мест</span>`;
-    return `<span class="seats-badge seats-ok">В наличии · ${seatsLeft} мест</span>`;
+    return `<span class="seats-badge seats-ok">В наличии: ${seatsLeft} мест</span>`;
   };
 
   /* =========================================================
@@ -289,7 +289,7 @@
           <div class="sched-time">${show.time}</div>
           <div class="sched-info">
             <h3 class="sched-title">${play.title}</h3>
-            <div class="sched-meta">${show.dateLabel} · ${play.stage} · ${play.age}</div>
+            <div class="sched-meta">${show.dateLabel}, ${play.stage}, ${play.age}</div>
           </div>
           <div class="sched-actions">
             <button type="button" class="btn-outline-light btn-sm" data-open-play="${play.id}">О спектакле</button>
@@ -345,7 +345,7 @@
         <article class="playbill-row">
           <div class="pb-cell pb-date-cell">
             <span class="pb-date">${show.dateLabel}</span>
-            <span class="pb-time">${show.dayName} · ${show.time}</span>
+            <span class="pb-time">${show.dayName}, ${show.time}</span>
           </div>
           <div class="pb-cell pb-main-cell">
             <div class="pb-tags">
@@ -355,7 +355,7 @@
               <span>${play.age}</span>
             </div>
             <button type="button" class="pb-title-btn" data-open-play="${play.id}">${play.title}</button>
-            <p class="pb-sub">${play.author} · Реж. ${play.director} · ${play.duration}</p>
+            <p class="pb-sub">${play.author}, реж. ${play.director}, ${play.duration}</p>
           </div>
           <div class="pb-cell pb-seats-cell">
             ${seatStatusBadge(show.seatsLeft)}
@@ -365,7 +365,7 @@
           </div>
           <div class="pb-cell pb-cta-cell">
             <button type="button" class="btn-carmine" data-open-tickets="${show.id}" ${soldOut ? 'disabled' : ''}>
-              ${soldOut ? 'Билетов нет' : `Билет · ${formatPrice(show.minPrice)}`}
+              ${soldOut ? 'Билетов нет' : `Билет от ${formatPrice(show.minPrice)}`}
             </button>
           </div>
         </article>
@@ -393,18 +393,18 @@
       return `
         <article class="rep-row" id="play-card-${play.id}">
           <div class="rep-row-top">
-            <span>${play.stage} · ${play.genre}</span>
-            <span>${play.age} · ${play.duration}</span>
+            <span>${play.stage}, ${play.genre}</span>
+            <span>${play.age}, ${play.duration}</span>
           </div>
           <h3 class="rep-title">${play.title}</h3>
-          <p class="showcase-desc">${play.author} · Реж. ${play.director}</p>
+          <p class="showcase-desc">${play.author}, реж. ${play.director}</p>
           <div class="rep-cast-preview">
             <span>В ролях:</span>
             ${castLinks}
           </div>
           <div class="rep-row-foot">
             <button type="button" class="btn-outline-dark btn-sm" data-open-play="${play.id}">
-              Паспорт и все роли (${play.cast.length}) →
+              Паспорт и все роли (${play.cast.length})
             </button>
             ${nextShow ? `<button type="button" class="btn-carmine btn-sm" data-open-tickets="${nextShow.id}">Ближайший показ: ${nextShow.dateLabel}</button>` : ''}
           </div>
@@ -436,15 +436,24 @@
     });
 
     if (countEl) {
-      countEl.textContent = `94 артиста в труппе · Показано: ${filtered.length}`;
+      countEl.textContent = `94 артиста в труппе, показано: ${filtered.length}`;
     }
 
     if (filtered.length === 0) {
-      container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Артисты по запросу не найдены.</div>';
+      container.innerHTML = '<div class="empty-state">Артисты по запросу не найдены.</div>';
       return;
     }
 
-    container.innerHTML = filtered.map((actor, idx) => {
+    const headerRow = `
+      <div class="roster-head" aria-hidden="true">
+        <span>Артист</span>
+        <span>Статус и стаж</span>
+        <span>Роли в репертуаре</span>
+        <span class="roster-head-action">Досье</span>
+      </div>
+    `;
+
+    const rowsHtml = filtered.map((actor) => {
       const roles = PLAYS.flatMap((p) =>
         p.cast
           .filter((c) => c.actorId === actor.id)
@@ -458,55 +467,84 @@
       `).join('');
 
       return `
-        <article class="actor-cell" id="actor-card-${actor.id}">
-          <div class="actor-top">
-            <span class="actor-monogram">${actor.initials}</span>
-            <span>№ ${String(idx + 1).padStart(2, '0')} · С ${actor.sinceYear}</span>
+        <article class="roster-row" id="actor-card-${actor.id}">
+          <div class="roster-ident">
+            <span class="actor-monogram" aria-hidden="true">${actor.initials}</span>
+            <div>
+              <h3 class="actor-name">${actor.name}</h3>
+            </div>
           </div>
-          <h3 class="actor-name">${actor.name}</h3>
-          <span class="actor-rank">${actor.rank}</span>
-          <div class="actor-roles">
+          <div class="roster-rank-col">
+            <span class="actor-rank">${actor.rank}</span>
+            <span class="actor-since">В труппе с ${actor.sinceYear} года</span>
+          </div>
+          <div class="roster-roles-col">
             ${rolesHtml}
           </div>
-          <button type="button" class="btn-outline-light btn-sm actor-dossier-btn" data-open-actor="${actor.id}">
-            Досье артиста →
-          </button>
+          <div class="roster-action-col">
+            <button type="button" class="btn-outline-light btn-sm actor-dossier-btn" data-open-actor="${actor.id}">
+              Досье артиста
+            </button>
+          </div>
         </article>
       `;
     }).join('');
+
+    container.innerHTML = headerRow + rowsHtml;
   }
 
   /* =========================================================
-     RENDER: NEWS
+     RENDER: NEWS (ASYMMETRIC EDITORIAL FEATURE)
      ========================================================= */
   function renderNews() {
     const container = document.getElementById('news-broadsheet');
-    if (!container) return;
+    if (!container || NEWS.length === 0) return;
 
-    container.innerHTML = NEWS.map((item) => `
-      <article class="news-col">
-        <div class="news-meta">
-          <span class="tag-carmine">${item.category}</span>
-          <span>${item.date}</span>
+    const [leadStory, ...restStories] = NEWS;
+
+    const leadHtml = `
+      <article class="news-lead-feature">
+        <div class="news-lead-meta">
+          <span class="news-kicker">${leadStory.category}</span>
+          <span class="news-date">${leadStory.date}</span>
         </div>
-        <h3 class="news-title">${item.title}</h3>
-        <p class="news-lead">${item.lead}</p>
-        <button type="button" class="btn-outline-light btn-sm news-read-btn" data-open-news="${item.id}">
-          Читать полностью →
+        <h3 class="news-lead-title">${leadStory.title}</h3>
+        <p class="news-lead-dek">${leadStory.lead}</p>
+        <p class="news-lead-excerpt">${leadStory.body}</p>
+        <button type="button" class="btn-dark news-read-btn" data-open-news="${leadStory.id}">
+          Открыть материал
         </button>
       </article>
+    `;
+
+    const listHtml = restStories.map((item) => `
+      <article class="news-compact-item">
+        <div class="news-compact-meta">
+          <span class="news-kicker">${item.category}</span>
+          <span class="news-date">${item.date}</span>
+        </div>
+        <h3 class="news-compact-title">
+          <button type="button" class="news-title-link" data-open-news="${item.id}">${item.title}</button>
+        </h3>
+        <p class="news-compact-lead">${item.lead}</p>
+      </article>
     `).join('');
+
+    container.innerHTML = `
+      ${leadHtml}
+      <div class="news-compact-list">${listHtml}</div>
+    `;
   }
 
   /* =========================================================
      BILETER.RU SEAT-CHECK & TICKET MODAL
      ========================================================= */
   const HALL_ROWS = [
-    { row: 1, label: 'Партер · Ряд 1', tier: 'vip', price: 4500, seats: 10 },
-    { row: 2, label: 'Партер · Ряд 2', tier: 'vip', price: 4500, seats: 10 },
-    { row: 3, label: 'Партер · Ряд 3', tier: 'std', price: 3200, seats: 10 },
-    { row: 4, label: 'Амфитеатр · Ряд 4', tier: 'amp', price: 2400, seats: 10 },
-    { row: 5, label: 'Бельэтаж · Ряд 5', tier: 'bal', price: 1800, seats: 10 }
+    { row: 1, label: 'Партер, ряд 1', tier: 'vip', price: 4500, seats: 10 },
+    { row: 2, label: 'Партер, ряд 2', tier: 'vip', price: 4500, seats: 10 },
+    { row: 3, label: 'Партер, ряд 3', tier: 'std', price: 3200, seats: 10 },
+    { row: 4, label: 'Амфитеатр, ряд 4', tier: 'amp', price: 2400, seats: 10 },
+    { row: 5, label: 'Бельэтаж, ряд 5', tier: 'bal', price: 1800, seats: 10 }
   ];
 
   function getOccupiedSet(showId) {
@@ -572,7 +610,7 @@
     }).join('');
 
     if (syncTextEl) {
-      syncTextEl.textContent = `Синхронизировано с bileter.ru · Свободно в схеме: ${freeCount} мест`;
+      syncTextEl.textContent = `Синхронизировано с bileter.ru, свободно в схеме: ${freeCount} мест`;
     }
     updateCheckoutSummary();
   }
@@ -610,7 +648,7 @@
     state.selectedSeats = [];
 
     document.getElementById('ticket-modal-title').textContent = play.title;
-    document.getElementById('ticket-modal-sub').textContent = `${show.dateLabel} · ${show.dayName} · ${show.time} · ${play.stage}`;
+    document.getElementById('ticket-modal-sub').textContent = `${show.dateLabel} (${show.dayName}), ${show.time}, ${play.stage}`;
     document.getElementById('checkout-form').hidden = false;
     document.getElementById('checkout-success').hidden = true;
 
@@ -628,23 +666,23 @@
     const play = getPlay(playId);
     if (!play) return;
 
-    document.getElementById('detail-modal-kicker').textContent = `СПЕКТАКЛЬ · ${play.stage.toUpperCase()}`;
+    document.getElementById('detail-modal-kicker').textContent = `Спектакль, ${play.stage}`;
     document.getElementById('detail-modal-title').textContent = play.title;
-    document.getElementById('detail-modal-sub').textContent = `${play.author} · Реж. ${play.director} · ${play.duration} · ${play.age}`;
+    document.getElementById('detail-modal-sub').textContent = `${play.author}, реж. ${play.director}, ${play.duration}, ${play.age}`;
 
     const castRows = play.cast.map((c) => {
       const actor = getActor(c.actorId);
       return `
         <div class="detail-list-row">
           <span>${c.role}</span>
-          <button type="button" class="detail-link-btn" data-open-actor="${actor.id}">${actor.name} →</button>
+          <button type="button" class="detail-link-btn" data-open-actor="${actor.id}">${actor.name}</button>
         </div>
       `;
     }).join('');
 
     const upcomingRows = SHOWS.filter((s) => s.playId === play.id).map((s) => `
       <div class="detail-list-row">
-        <span><strong>${s.dateLabel}</strong> (${s.dayName}) · ${s.time} · ${s.seatsLeft > 0 ? `от ${formatPrice(s.minPrice)}` : 'Аншлаг'}</span>
+        <span><strong>${s.dateLabel}</strong> (${s.dayName}), ${s.time}, ${s.seatsLeft > 0 ? `от ${formatPrice(s.minPrice)}` : 'Аншлаг'}</span>
         <button type="button" class="btn-carmine btn-sm" data-open-tickets="${s.id}" ${s.seatsLeft === 0 ? 'disabled' : ''}>
           ${s.seatsLeft === 0 ? 'Билетов нет' : 'Выбрать места'}
         </button>
@@ -673,7 +711,7 @@
     const actor = getActor(actorId);
     if (!actor) return;
 
-    document.getElementById('detail-modal-kicker').textContent = `ТРУППА ТЕАТРА · В ШТАТЕ С ${actor.sinceYear} ГОДА`;
+    document.getElementById('detail-modal-kicker').textContent = `Труппа театра, в штате с ${actor.sinceYear} года`;
     document.getElementById('detail-modal-title').textContent = actor.name;
     document.getElementById('detail-modal-sub').textContent = actor.rank;
 
@@ -685,8 +723,8 @@
 
     const rolesRows = roles.map((r) => `
       <div class="detail-list-row">
-        <span><strong>${r.role}</strong> · ${r.play.stage}</span>
-        <button type="button" class="detail-link-btn" data-open-play="${r.play.id}">«${r.play.title}» →</button>
+        <span><strong>${r.role}</strong>, ${r.play.stage}</span>
+        <button type="button" class="detail-link-btn" data-open-play="${r.play.id}">«${r.play.title}»</button>
       </div>
     `).join('');
 
@@ -708,7 +746,7 @@
     const item = NEWS.find((n) => n.id === newsId);
     if (!item) return;
 
-    document.getElementById('detail-modal-kicker').textContent = `${item.category} · ${item.date}`;
+    document.getElementById('detail-modal-kicker').textContent = `${item.category}, ${item.date}`;
     document.getElementById('detail-modal-title').textContent = item.title;
     document.getElementById('detail-modal-sub').textContent = item.lead;
     document.getElementById('detail-modal-body').innerHTML = `
@@ -844,12 +882,12 @@
       const successEl = document.getElementById('checkout-success');
       successEl.hidden = false;
       successEl.innerHTML = `
-        <h3 style="margin:0 0 8px; color:#27C93F; font-size:16px;">Заказ оформлен через bileter.ru</h3>
+        <h3 style="margin:0 0 8px; color:#52B788; font-size:16px;">Заказ оформлен через bileter.ru</h3>
         <p style="margin:0 0 6px; font-size:14px;">Код брони: <strong>${code}</strong></p>
-        <p style="margin:0 0 6px; font-size:13px; color:rgba(245,242,235,0.72);">
-          Спектакль «${play.title}» · ${show.dateLabel}, ${show.time} · Мест: ${state.selectedSeats.length} · Сумма: ${formatPrice(total)}
+        <p style="margin:0 0 6px; font-size:13px; color:rgba(246,245,242,0.72);">
+          Спектакль «${play.title}», ${show.dateLabel}, ${show.time}, мест: ${state.selectedSeats.length}, сумма: ${formatPrice(total)}
         </p>
-        <p style="margin:0; font-size:13px; color:rgba(245,242,235,0.72);">
+        <p style="margin:0; font-size:13px; color:rgba(246,245,242,0.72);">
           Электронные билеты отправлены на <strong>${email}</strong> (${name}).
         </p>
       `;

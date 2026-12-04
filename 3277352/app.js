@@ -65,7 +65,7 @@
     if (baClip) baClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
     if (baDivider) baDivider.style.left = `${pct}%`;
     if (baRange) baRange.value = String(pct);
-    if (baPercentLabel) baPercentLabel.textContent = `ПОЗИЦИЯ ШТОРКИ: ${pct}%`;
+    if (baPercentLabel) baPercentLabel.textContent = `Шторка: ${pct}%`;
 
     baPresetBtns.forEach((btn) => {
       btn.classList.toggle('is-active', Number(btn.dataset.baPreset) === pct);
@@ -90,12 +90,12 @@
       id: 'zilart-84',
       title: 'ЖК «ЗИЛАРТ» — 3-комнатная квартира',
       category: 'concrete',
-      categoryLabel: 'БЕТОН → ПОД КЛЮЧ',
+      categoryLabel: 'От бетона до сдачи',
       area: '84 м²',
       days: '112 дней',
       budget: '2 310 000 ₽',
       img: './img/room-3.jpg',
-      layoutClass: 'editorial-item--wide',
+      layoutClass: 'editorial-item--featured',
       summary:
         'Полный цикл от голого монолита: перегородки из газобетона, коллекторный узел Rehau, приточная вентиляция и скрытые двери под покраску.',
       breakdown: [
@@ -110,12 +110,12 @@
       id: 'simvol-62',
       title: 'ЖК «Символ» — Евро-двушка',
       category: 'whitebox',
-      categoryLabel: 'WHITEBOX',
+      categoryLabel: 'Whitebox',
       area: '62 м²',
       days: '64 дня',
       budget: '1 420 000 ₽',
       img: './img/room-2.jpg',
-      layoutClass: 'editorial-item--narrow',
+      layoutClass: 'editorial-item--third',
       summary:
         'Доработка предчистовой отделки застройщика: переборка электрощита, выравнивание углов 90°, инженерная доска Дуб и покраска по стеклохолсту.',
       breakdown: [
@@ -129,12 +129,12 @@
       id: 'serdtse-96',
       title: 'ЖК «Сердце Столицы» — Апартаменты',
       category: 'design',
-      categoryLabel: 'ПО ДИЗАЙН-ПРОЕКТУ',
+      categoryLabel: 'По дизайн-проекту',
       area: '96 м²',
       days: '128 дней',
       budget: '2 890 000 ₽',
-      img: './img/hero.png',
-      layoutClass: 'editorial-item--half',
+      img: './img/room-4.jpg',
+      layoutClass: 'editorial-item--third',
       summary:
         'Реализация авторского проекта с панорамным остеклением: теневой профиль потолка, шпонированные панели, тёплый пол и сценарное освещение.',
       breakdown: [
@@ -146,16 +146,16 @@
     },
     {
       id: 'ostrov-54',
-      title: 'ЖК «Остров» — Черновой этап и инжиниринг',
+      title: 'ЖК «Остров» — Проектирование и приёмка',
       category: 'concrete',
-      categoryLabel: 'БЕТОН → ПОД КЛЮЧ',
+      categoryLabel: 'От бетона до сдачи',
       area: '54 м²',
       days: '86 дней',
       budget: '1 380 000 ₽',
       img: './img/before.jpg',
-      layoutClass: 'editorial-item--half',
+      layoutClass: 'editorial-item--third',
       summary:
-        'Приёмка квартиры с тепловизором, устранение продувания оконных откосов, полная разводка коммуникаций и чистовая отделка в стиле минимализм.',
+        'Приёмка квартиры с тепловизором, разработка рабочих чертежей, разметка инженерных трасс и чистовая отделка в стиле минимализм.',
       breakdown: [
         ['Перегородки и стяжка пола', '310 000 ₽'],
         ['Электрика и водоснабжение', '360 000 ₽'],
@@ -181,7 +181,7 @@
     const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
     galleryEl.innerHTML = '';
 
-    filtered.forEach((proj, idx) => {
+    filtered.forEach((proj) => {
       const card = document.createElement('article');
       const layoutClass = filter === 'all' ? proj.layoutClass : 'editorial-item--half';
       card.className = `editorial-item ${layoutClass}`;
@@ -190,30 +190,22 @@
         <div class="editorial-photo-wrap">
           <img src="${proj.img}" alt="${proj.title}" class="editorial-photo" loading="lazy" />
         </div>
-        <div class="editorial-meta-bar">
-          <span>ОБЪЕКТ 0${idx + 1}</span>
-          <span>${proj.categoryLabel}</span>
-        </div>
-        <div class="editorial-body">
-          <h3 class="editorial-title">${proj.title}</h3>
-          <p class="editorial-summary">${proj.summary}</p>
-          <div class="editorial-specs">
-            <div class="editorial-spec-cell">
-              <span>Площадь</span>
-              <strong>${proj.area}</strong>
-            </div>
-            <div class="editorial-spec-cell">
-              <span>Срок</span>
-              <strong>${proj.days}</strong>
-            </div>
-            <div class="editorial-spec-cell">
-              <span>Работы</span>
+        <div class="editorial-content">
+          <div class="editorial-meta-bar">
+            <span>${proj.categoryLabel}</span>
+            <span>${proj.area}, ${proj.days}</span>
+          </div>
+          <div class="editorial-body">
+            <h3 class="editorial-title">${proj.title}</h3>
+            <p class="editorial-summary">${proj.summary}</p>
+            <div class="editorial-spec-inline">
+              <span>Работы по договору:</span>
               <strong>${proj.budget}</strong>
             </div>
-          </div>
-          <div class="editorial-footer">
-            <button type="button" class="btn btn-outline btn-sm" data-project-id="${proj.id}">Смета объекта</button>
-            <button type="button" class="btn btn-dark btn-sm" data-open-modal="gallery-${proj.id}">Обсудить</button>
+            <div class="editorial-footer">
+              <button type="button" class="btn btn-outline btn-sm" data-project-id="${proj.id}">Смета объекта</button>
+              <button type="button" class="btn btn-dark btn-sm" data-open-modal="gallery-${proj.id}">Обсудить</button>
+            </div>
           </div>
         </div>
       `;
@@ -236,7 +228,7 @@
   function openEstimateModal(proj) {
     if (!estModal) return;
     activeProjectForModal = proj;
-    if (estMeta) estMeta.textContent = `${proj.categoryLabel} · ${proj.area} · ${proj.days}`;
+    if (estMeta) estMeta.textContent = `${proj.categoryLabel}, ${proj.area}, ${proj.days}`;
     if (estTitle) estTitle.textContent = proj.title;
     if (estBody) {
       const rows = proj.breakdown
@@ -296,16 +288,16 @@
   };
 
   const STYLE_META = {
-    minimal: { code: 'SF-01 / МИНИМАЛИЗМ', tier: 'business', tierLabel: 'БИЗНЕС-АРХИТЕКТУРА', add: 0 },
-    scandi: { code: 'SF-02 / СКАНДИ', tier: 'base', tierLabel: 'БАЗОВЫЙ ИНЖЕНЕРНЫЙ', add: -2500 },
-    neoclassic: { code: 'SF-03 / НЕОКЛАССИКА', tier: 'premium', tierLabel: 'ПРЕМИУМ АВТОРСКИЙ', add: 5500 },
-    loft: { code: 'SF-04 / АРХИТЕКТУРНЫЙ ЛОФТ', tier: 'business', tierLabel: 'БИЗНЕС-АРХИТЕКТУРА', add: 2000 },
+    minimal: { code: 'SF-01, Минимализм', tier: 'business', tierLabel: 'Бизнес-архитектура', add: 0 },
+    scandi: { code: 'SF-02, Сканди', tier: 'base', tierLabel: 'Базовый инженерный', add: -2500 },
+    neoclassic: { code: 'SF-03, Неоклассика', tier: 'premium', tierLabel: 'Премиум авторский', add: 5500 },
+    loft: { code: 'SF-04, Архитектурный лофт', tier: 'business', tierLabel: 'Бизнес-архитектура', add: 2000 },
   };
 
   const WALL_META = {
     paint: { color: '#F2EFE9', detail: '#D5CFC5', name: 'Краска тёплая матовая', add: 0 },
     microcement: { color: '#D8D3CA', detail: '#B9B2A7', name: 'Микроцемент архитектурный', add: 3200 },
-    veneer: { color: '#E6DDD0', detail: '#7C543A', name: 'Шпон ореха + краска', add: 4800 },
+    veneer: { color: '#E6DDD0', detail: '#7C543A', name: 'Шпон ореха и краска', add: 4800 },
   };
 
   const FLOOR_META = {
@@ -315,9 +307,9 @@
   };
 
   const DOOR_META = {
-    'hidden-black': { leaf: '#E8E3DA', frame: '#1B1A18', metal: '#1B1A18', name: 'Скрытый короб / чёрный', add: 0 },
-    'enamel-brass': { leaf: '#FAF8F5', frame: '#D8D2C8', metal: '#B89146', name: 'Эмаль / матовая латунь', add: 1600 },
-    'walnut-graphite': { leaf: '#6E4C36', frame: '#2D2B28', metal: '#43413D', name: 'Шпон ореха / графит', add: 2900 },
+    'hidden-black': { leaf: '#E8E3DA', frame: '#181817', metal: '#181817', name: 'Скрытый короб, чёрный', add: 0 },
+    'enamel-brass': { leaf: '#F7F7F5', frame: '#D6D6D2', metal: '#B89146', name: 'Эмаль, матовая латунь', add: 1600 },
+    'walnut-graphite': { leaf: '#6E4C36', frame: '#2D2B28', metal: '#43413D', name: 'Шпон ореха, графит', add: 2900 },
   };
 
   function updateConstructor() {
@@ -337,8 +329,8 @@
     const elDoorHandle = document.getElementById('el-door-handle');
     const elSkirting = document.getElementById('el-skirting');
 
-    if (specCode) specCode.textContent = `СПЕЦИФИКАЦИЯ: ${s.code}`;
-    if (tierLabel) tierLabel.textContent = `ПАКЕТ: ${s.tierLabel}`;
+    if (specCode) specCode.textContent = `Спецификация: ${s.code}`;
+    if (tierLabel) tierLabel.textContent = `Пакет: ${s.tierLabel}`;
     if (elWall) elWall.setAttribute('fill', w.color);
     if (elWallDetail) elWallDetail.setAttribute('stroke', w.detail);
     if (elFloor) elFloor.setAttribute('fill', f.color);
@@ -402,15 +394,15 @@
   };
 
   const COND_COEF = {
-    concrete: { label: 'БЕТОН', mult: 1.0, daysAdd: 12 },
-    whitebox: { label: 'WHITEBOX', mult: 0.72, daysAdd: -15 },
-    secondary: { label: 'ВТОРИЧКА', mult: 1.18, daysAdd: 20 },
+    concrete: { label: 'голый бетон', mult: 1.0, daysAdd: 12 },
+    whitebox: { label: 'whitebox', mult: 0.72, daysAdd: -15 },
+    secondary: { label: 'вторичка', mult: 1.18, daysAdd: 20 },
   };
 
   const TIER_RATE = {
-    base: { label: 'БАЗОВЫЙ', sqm: 18500 },
-    business: { label: 'БИЗНЕС', sqm: 24500 },
-    premium: { label: 'ПРЕМИУМ', sqm: 33500 },
+    base: { label: 'базовый', sqm: 18500 },
+    business: { label: 'бизнес', sqm: 24500 },
+    premium: { label: 'премиум', sqm: 33500 },
   };
 
   const areaRange = document.getElementById('calc-area-range');
@@ -462,7 +454,7 @@
         .join('');
     }
 
-    if (estSummaryTag) estSummaryTag.textContent = `${area} М² · ${cond.label} · ${tier.label}`;
+    if (estSummaryTag) estSummaryTag.textContent = `${area} м², ${cond.label}, ${tier.label}`;
     if (estTotalWorks) estTotalWorks.textContent = formatRub(totalWorks);
     if (estPerSqm) estPerSqm.textContent = formatRub(perSqm);
     if (estDuration) estDuration.textContent = `${days} дней`;
@@ -533,7 +525,7 @@
   function openProjectModal(source, extraText = '') {
     if (!projectModal) return;
     if (pmSourceLabel) {
-      pmSourceLabel.textContent = `ЕДИНАЯ ФОРМА ЗАЯВКИ · ${String(source).toUpperCase()}`;
+      pmSourceLabel.textContent = 'Единая форма заявки';
     }
     if (mfMessage) {
       mfMessage.value = `${DEFAULT_GREETING}${extraText}`;

@@ -7,7 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261204-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261204-3" />
+  <style>
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    :focus-visible {
+      outline: 2px solid #C83219;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
   <!-- TOP NAVIGATION -->
@@ -50,14 +61,14 @@
       <div class="container hero-layout">
         <div class="hero-content">
           <div class="hero-meta-line">
-            <span>Москва · Выпуск №14</span>
+            <span>Москва</span>
             <span class="meta-dot" aria-hidden="true"></span>
-            <span id="heroOpenCount">8 авторских кухонь открыты сейчас</span>
+            <span id="heroOpenCount">6 авторских кухонь открыты сейчас</span>
           </div>
 
           <h1 class="hero-title">
             Высокая кухня,<br />
-            <em>доставленная</em> тёплой.
+            доставленная тёплой.
           </h1>
 
           <p class="hero-lead">
@@ -108,8 +119,7 @@
           <figure class="hero-frame">
             <img src="./img/hero.png" alt="Авторские блюда из ресторанов Restorandia" class="hero-img" />
             <figcaption class="hero-caption">
-              <span class="hero-caption-index">01</span>
-              <span>Свежая подача из печи · Среднее время по центру <strong>28 мин</strong></span>
+              <span>Свежая подача из печи, среднее время по центру — <strong>28 мин</strong></span>
             </figcaption>
           </figure>
         </div>
@@ -161,10 +171,10 @@
       <div class="container catalog-container">
         <div class="catalog-header">
           <div>
-            <p class="editorial-kicker" id="catalogKicker">ПАТРИКИ · ДОСТАВКА К ДВЕРИ</p>
+            <p class="editorial-kicker" id="catalogKicker">Патрики — доставка к двери</p>
             <h2 class="catalog-title">Рестораны на карте района</h2>
           </div>
-          <p class="catalog-count" id="catalogCount">Показано 8 ресторанов</p>
+          <p class="catalog-count" id="catalogCount">Показано 6 ресторанов</p>
         </div>
 
         <!-- FEATURED LEAD + ASYMMETRIC EDITORIAL GRID (rendered by app.js) -->
@@ -201,7 +211,7 @@
       <div class="footer-col">
         <h4>Сервис</h4>
         <ul>
-          <li>Промокод дня: <strong>SOHO15</strong> (−15%)</li>
+          <li>Промокод дня: <strong>FIRST15</strong> (−15%)</li>
           <li>Бесплатная доставка от 2 500 ₽</li>
           <li>Поддержка: +7 (495) 000-24-18</li>
           <li>Ежедневно с 08:00 до 23:45</li>
@@ -209,8 +219,8 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 Restorandia Editorial Delivery</span>
-      <span>Прототип сервиса доставки еды</span>
+      <span>© 2026 Restorandia</span>
+      <span>Москва, доставка с 08:00 до 23:45</span>
     </div>
   </footer>
 
@@ -282,7 +292,7 @@
 
             <form class="promo-form" id="promoForm">
               <label for="promoInput" class="sr-only">Промокод</label>
-              <input type="text" id="promoInput" placeholder="Промокод (попробуйте SOHO15)" />
+              <input type="text" id="promoInput" placeholder="Промокод (попробуйте FIRST15)" />
               <button type="submit">Применить</button>
             </form>
             <p class="promo-feedback" id="promoFeedback" hidden></p>
@@ -294,7 +304,7 @@
 
       <!-- STEP 2: CHECKOUT VIEW -->
       <div class="drawer-body" id="checkoutView" hidden>
-        <button type="button" class="checkout-back-link" id="backToCartBtn">← Вернуться в корзину</button>
+        <button type="button" class="checkout-back-link" id="backToCartBtn">Вернуться в корзину</button>
 
         <form id="checkoutForm" class="checkout-form" novalidate>
           <div class="form-section">
@@ -448,6 +458,6 @@
   <!-- TOAST NOTIFICATION -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js?v=20261204-2"></script>
+  <script src="./app.js?v=20261204-3"></script>
 </body>
 </html>

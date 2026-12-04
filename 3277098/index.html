@@ -3,27 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>НЕ ЗРЯ — Концепт геймификации и Core Loop</title>
+  <title>НЕ ЗРЯ — Фокус-таймер и живой компаньон</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261204-2" />
+  <link rel="stylesheet" href="./styles.css?v=20261204-3" />
+  <style>
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #22A06B;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-sprout" aria-hidden="true">🌱</span>
+        <span class="brand-sprout" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21V11" />
+            <path d="M12 11C12 6.5 15.5 3.5 20 3.5C20 8 17 11 12 11Z" />
+            <path d="M12 13.5C12 9.5 8.5 6.5 4 6.5C4 10.5 7.5 13.5 12 13.5Z" />
+          </svg>
+        </span>
         <span class="brand-name">НЕ ЗРЯ</span>
-        <span class="brand-tag">RuStore · Концепт DAU</span>
+        <span class="brand-tag">Спокойный фокус каждый день</span>
       </div>
       <div class="topbar-telemetry" aria-live="polite">
         <div class="telemetry-chip">
           <span class="telemetry-dot"></span>
           <span>Серия: <strong id="top-streak">12</strong> дн.</span>
         </div>
-        <div class="telemetry-chip telemetry-chip--gold">
-          <span>Энергия: <strong id="top-energy">140</strong> ✨</span>
+        <div class="telemetry-chip telemetry-chip--amber">
+          <svg class="chip-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span>Энергия: <strong id="top-energy">140</strong></span>
         </div>
       </div>
     </div>
@@ -31,84 +47,26 @@
 
   <main class="stage-wrap">
     <!-- ==================== VIEW 1: CORE LOOP SIMULATOR ==================== -->
-    <section id="view-core" class="view-panel is-active" aria-label="Симулятор Core Loop">
+    <section id="view-core" class="view-panel is-active" aria-label="Симулятор цикла фокуса">
       <div class="hero-stage">
         <div class="hero-copy">
-          <div class="sticker-stack">
-            <div class="sticker sticker--green">FINCH × FLIGHTY × DUOLINGO</div>
-            <h1 class="hero-title">
-              <span class="title-line">ДЕЛАЙ ДЕЛО.</span>
-              <span class="title-line title-line--accent">РАСТИ СОВУ.</span>
-              <span class="title-line">НЕ ЗРЯ.</span>
-            </h1>
-          </div>
+          <h1 class="hero-title">Делай дело.<br />Расти сову.<br />Не зря.</h1>
           <p class="hero-lead">
-            Интерактивный концепт перезапуска вовлечения для AI-приложения <strong>«НЕ ЗРЯ»</strong>: убираем сухие баллы и пустые чеклисты. Каждая выгруженная задача превращается в спокойный 25-минутный фокус, который кормит и растит живого компаньона.
+            В приложении <strong>«НЕ ЗРЯ»</strong> нет сухих баллов и пустых чеклистов. Выгрузи тревожную задачу за 15 секунд, разбей её на понятные шаги и проведи спокойный 25-минутный фокус, который растит твоего компаньона.
           </p>
 
           <div class="hero-actions">
             <button type="button" class="duo-btn duo-btn--green" id="btn-jump-sim">
               Запустить цикл в телефоне
             </button>
-            <button type="button" class="duo-btn duo-btn--cream" id="btn-fast-demo">
+            <button type="button" class="duo-btn duo-btn--light" id="btn-fast-demo">
               Быстрый демо-прогон
             </button>
-          </div>
-
-          <div class="daulift-strip">
-            <div class="daulift-item">
-              <span class="daulift-before">Было: сухие баллы</span>
-              <span class="daulift-arrow">→</span>
-              <span class="daulift-after">Стало: живой ритуал и открытия</span>
-            </div>
           </div>
         </div>
 
         <div class="phone-theater">
-          <!-- Floating Flighty-style Live Activity Widget 1 -->
-          <div class="live-widget live-widget--focus" id="widget-focus">
-            <div class="lw-header">
-              <span class="lw-app">НЕ ЗРЯ · LIVE ACTIVITY</span>
-              <span class="lw-pulse" id="lw-pulse"></span>
-            </div>
-            <div class="lw-main">
-              <div class="lw-icon">⏳</div>
-              <div class="lw-info">
-                <div class="lw-title" id="lw-focus-label">Фокус 25:00</div>
-                <div class="lw-sub" id="lw-focus-sub">Готов к запуску</div>
-              </div>
-              <div class="lw-timer" id="lw-timer-val">25:00</div>
-            </div>
-            <div class="lw-bar">
-              <div class="lw-bar-fill" id="lw-bar-fill" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <!-- Floating Flighty-style Live Activity Widget 2 -->
-          <div class="live-widget live-widget--streak" id="widget-streak">
-            <div class="lw-header">
-              <span class="lw-app">FLIGHTY STREAK</span>
-              <span class="lw-badge-gold">ЗАМОРОЗКА ON</span>
-            </div>
-            <div class="lw-main">
-              <div class="lw-icon">🔥</div>
-              <div class="lw-info">
-                <div class="lw-title">Серия <span id="lw-streak-days">12</span> дней</div>
-                <div class="lw-sub" id="lw-streak-sub">+1 день после 1 сессии</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Floating Widget 3 -->
-          <div class="live-widget live-widget--growth" id="widget-growth">
-            <div class="lw-mini-row">
-              <span>🌱 Стадия <strong id="lw-stage-num">2</strong>/5</span>
-              <span class="lw-sep">·</span>
-              <span id="lw-mood">Любопытный</span>
-            </div>
-          </div>
-
-          <!-- Tilted Interactive Phone -->
+          <!-- Interactive Phone (100% unobstructed) -->
           <div class="phone-frame" id="phone-frame">
             <div class="phone-island">
               <span class="island-cam"></span>
@@ -118,12 +76,7 @@
             <div class="phone-screen">
               <div class="phone-status-bar">
                 <span>19:48</span>
-                <div class="step-dots" aria-label="Шаги цикла">
-                  <span class="sdot is-active" data-pstep="1"></span>
-                  <span class="sdot" data-pstep="2"></span>
-                  <span class="sdot" data-pstep="3"></span>
-                  <span class="sdot" data-pstep="4"></span>
-                </div>
+                <span class="step-counter" id="phone-step-counter">Шаг 1 из 4</span>
               </div>
 
               <!-- Phone Step 1: Task Unload -->
@@ -147,28 +100,28 @@
                   aria-label="Задача для AI-разбора"
                 />
                 <button type="button" class="duo-btn duo-btn--green duo-btn--full" id="btn-ai-split">
-                  Разобрать с AI →
+                  Разобрать задачу
                 </button>
               </div>
 
               <!-- Phone Step 2: AI Split -->
               <div class="phone-step" id="pstep-2">
                 <div class="ai-header">
-                  <span class="ai-spark">✨ AI-декомпозиция</span>
-                  <button type="button" class="link-back" id="btn-back-1">← Изменить</button>
+                  <span class="ai-spark">AI-декомпозиция</span>
+                  <button type="button" class="link-back" id="btn-back-1">Назад</button>
                 </div>
                 <div class="ai-task-title" id="ai-task-title">Разобрать завал по работе</div>
                 <div class="micro-steps" id="micro-steps">
                   <!-- Populated by JS -->
                 </div>
-                <button type="button" class="duo-btn duo-btn--gold duo-btn--full" id="btn-start-focus">
+                <button type="button" class="duo-btn duo-btn--amber duo-btn--full" id="btn-start-focus">
                   Запустить фокус 25:00
                 </button>
               </div>
 
               <!-- Phone Step 3: 25:00 Focus Timer -->
               <div class="phone-step" id="pstep-3">
-                <div class="focus-badge" id="focus-step-name">Шаг 1 · Выписать 3 главных дела</div>
+                <div class="focus-badge" id="focus-step-name">Шаг 1: Выписать 3 главных дела</div>
                 <div class="mascot-stage mascot-stage--focus">
                   <div class="mascot-aura is-pulsing"></div>
                   <img src="./img/hero.png" alt="Совёнок держит песочные часы во время фокуса" class="mascot-img is-breathing" />
@@ -178,15 +131,21 @@
                   <div class="focus-progress-fill" id="focus-progress-fill" style="width: 0%"></div>
                 </div>
                 <div class="focus-controls">
-                  <button type="button" class="duo-btn duo-btn--cream duo-btn--sm" id="btn-toggle-timer">Пауза</button>
-                  <button type="button" class="duo-btn duo-btn--blue duo-btn--sm" id="btn-speed-timer">Ускорить ×60</button>
+                  <button type="button" class="duo-btn duo-btn--light duo-btn--sm" id="btn-toggle-timer">Пауза</button>
+                  <button type="button" class="duo-btn duo-btn--amber duo-btn--sm" id="btn-speed-timer">Ускорить ×60</button>
                   <button type="button" class="duo-btn duo-btn--green duo-btn--sm" id="btn-finish-now">Завершить</button>
                 </div>
               </div>
 
               <!-- Phone Step 4: Mascot Growth & Emotional Reward -->
               <div class="phone-step" id="pstep-4">
-                <div class="reward-burst" aria-hidden="true">✨ 🌱 ✨</div>
+                <div class="reward-burst" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21V11" />
+                    <path d="M12 11C12 6.5 15.5 3.5 20 3.5C20 8 17 11 12 11Z" />
+                    <path d="M12 13.5C12 9.5 8.5 6.5 4 6.5C4 10.5 7.5 13.5 12 13.5Z" />
+                  </svg>
+                </div>
                 <div class="mascot-stage mascot-stage--reward">
                   <div class="mascot-aura is-glowing"></div>
                   <img src="./img/hero.png" alt="Выросший совёнок НЕ ЗРЯ" class="mascot-img is-happy" />
@@ -196,8 +155,19 @@
                   <div class="reward-title" id="reward-title">Совёнок нашёл тёплый фонарик</div>
                   <div class="reward-desc" id="reward-desc">«Ты не отложил важное на завтра. Росток на голове стал ярче!»</div>
                   <div class="reward-stats">
-                    <span>🔥 Серия: <strong id="reward-streak">13 дн.</strong></span>
-                    <span>🌱 +25 энергии</span>
+                    <span class="reward-stat-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                      </svg>
+                      Серия: <strong id="reward-streak">13 дн.</strong>
+                    </span>
+                    <span class="reward-stat-item">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21V11" />
+                        <path d="M12 11C12 6.5 15.5 3.5 20 3.5C20 8 17 11 12 11Z" />
+                      </svg>
+                      +25 энергии
+                    </span>
                   </div>
                 </div>
                 <button type="button" class="duo-btn duo-btn--green duo-btn--full" id="btn-new-cycle">
@@ -206,31 +176,83 @@
               </div>
             </div>
           </div>
+
+          <!-- Side-by-side Live Activity Widgets (never overlapping phone) -->
+          <div class="widgets-column">
+            <div class="live-widget live-widget--focus" id="widget-focus">
+              <div class="lw-header">
+                <span class="lw-app">Живая активность</span>
+                <span class="lw-pulse" id="lw-pulse"></span>
+              </div>
+              <div class="lw-main">
+                <div class="lw-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </div>
+                <div class="lw-info">
+                  <div class="lw-title" id="lw-focus-label">Фокус 25:00</div>
+                  <div class="lw-sub" id="lw-focus-sub">Готов к запуску</div>
+                </div>
+                <div class="lw-timer" id="lw-timer-val">25:00</div>
+              </div>
+              <div class="lw-bar">
+                <div class="lw-bar-fill" id="lw-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="live-widget live-widget--streak" id="widget-streak">
+              <div class="lw-header">
+                <span class="lw-app">Серия фокуса</span>
+                <span class="lw-badge-amber">Защита ON</span>
+              </div>
+              <div class="lw-main">
+                <div class="lw-icon lw-icon--amber" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                  </svg>
+                </div>
+                <div class="lw-info">
+                  <div class="lw-title">Серия <span id="lw-streak-days">12</span> дней</div>
+                  <div class="lw-sub" id="lw-streak-sub">+1 день после 1 сессии</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="live-widget live-widget--growth" id="widget-growth">
+              <div class="lw-mini-row">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21V11" />
+                  <path d="M12 11C12 6.5 15.5 3.5 20 3.5C20 8 17 11 12 11Z" />
+                  <path d="M12 13.5C12 9.5 8.5 6.5 4 6.5C4 10.5 7.5 13.5 12 13.5Z" />
+                </svg>
+                <span>Стадия <strong id="lw-stage-num">2</strong>/5</span>
+                <span class="lw-mood-pill" id="lw-mood">Любопытный</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive Core Loop Path (Flighty-style horizontal route, NOT a 3-col gray grid) -->
-      <div class="loop-route" aria-label="Схема Core Loop">
+      <!-- Interactive Core Loop Path -->
+      <div class="loop-route" aria-label="Схема цикла фокуса">
         <button type="button" class="route-node is-active" data-jump-step="1">
-          <span class="route-num">01</span>
           <span class="route-name">Выгрузка хаоса</span>
-          <span class="route-note">15 сек · ноль трения</span>
+          <span class="route-note">15 сек, без анкет</span>
         </button>
         <span class="route-line" aria-hidden="true"></span>
         <button type="button" class="route-node" data-jump-step="2">
-          <span class="route-num">02</span>
           <span class="route-name">AI-микрошаги</span>
           <span class="route-note">Снимает страх старта</span>
         </button>
         <span class="route-line" aria-hidden="true"></span>
         <button type="button" class="route-node" data-jump-step="3">
-          <span class="route-num">03</span>
           <span class="route-name">Живой фокус 25:00</span>
-          <span class="route-note">Live Activity на экране</span>
+          <span class="route-note">Таймер на экране блокировки</span>
         </button>
         <span class="route-line" aria-hidden="true"></span>
         <button type="button" class="route-node" data-jump-step="4">
-          <span class="route-num">04</span>
           <span class="route-name">Рост и открытие</span>
           <span class="route-note">Тепло вместо сухих цифр</span>
         </button>
@@ -241,7 +263,7 @@
     <section id="view-evolution" class="view-panel" aria-label="Эволюция компаньона">
       <div class="evo-layout">
         <div class="evo-showcase">
-          <div class="evo-stage-badge" id="evo-stage-badge">СТАДИЯ 2 ИЗ 5</div>
+          <div class="evo-stage-badge" id="evo-stage-badge">Стадия 2 из 5</div>
           <div class="evo-orb">
             <div class="evo-ring"></div>
             <img src="./img/hero.png" alt="Компаньон НЕ ЗРЯ" class="evo-mascot" id="evo-mascot-img" />
@@ -252,7 +274,7 @@
           <div class="evo-meter-wrap">
             <div class="evo-meter-head">
               <span>Энергия роста</span>
-              <strong id="evo-xp-label">140 / 200 ✨</strong>
+              <strong id="evo-xp-label">140 / 200 ед.</strong>
             </div>
             <div class="evo-meter-bar">
               <div class="evo-meter-fill" id="evo-meter-fill" style="width: 70%"></div>
@@ -260,7 +282,7 @@
           </div>
 
           <button type="button" class="duo-btn duo-btn--green" id="btn-feed-companion">
-            Поделиться энергией (+30 ✨)
+            Поделиться энергией (+30)
           </button>
         </div>
 
@@ -289,14 +311,14 @@
     <section id="view-retention" class="view-panel" aria-label="Карта удержания 7-14-30">
       <div class="ret-header">
         <div>
-          <h2 class="section-heading">Карта удержания: 7 → 14 → 30 дней</h2>
+          <h2 class="section-heading">Карта удержания: 7, 14 и 30 дней</h2>
           <p class="section-sub">
             Как перевести «НЕ ЗРЯ» из разового AI-чата в ежедневный ритуал без навязчивого спама пушами.
           </p>
         </div>
         <div class="ret-kpi-box">
           <span class="ret-kpi-label">Прогноз D30 Retention</span>
-          <strong class="ret-kpi-value" id="ret-d30-val">28%</strong>
+          <strong class="ret-kpi-value" id="ret-d30-val">—</strong>
           <span class="ret-kpi-delta" id="ret-delta-val">+19 п.п. к базе</span>
         </div>
       </div>
@@ -354,17 +376,17 @@
             <div class="ret-bar-row">
               <span>D7</span>
               <div class="ret-bar-track"><div class="ret-bar-fill" id="bar-d7" style="width: 48%"></div></div>
-              <strong id="val-d7">48%</strong>
+              <strong id="val-d7">—</strong>
             </div>
             <div class="ret-bar-row">
               <span>D14</span>
-              <div class="ret-bar-track"><div class="ret-bar-fill ret-bar-fill--gold" id="bar-d14" style="width: 36%"></div></div>
-              <strong id="val-d14">36%</strong>
+              <div class="ret-bar-track"><div class="ret-bar-fill ret-bar-fill--amber" id="bar-d14" style="width: 36%"></div></div>
+              <strong id="val-d14">—</strong>
             </div>
             <div class="ret-bar-row">
               <span>D30</span>
-              <div class="ret-bar-track"><div class="ret-bar-fill ret-bar-fill--blue" id="bar-d30" style="width: 28%"></div></div>
-              <strong id="val-d30">28%</strong>
+              <div class="ret-bar-track"><div class="ret-bar-fill ret-bar-fill--slate" id="bar-d30" style="width: 28%"></div></div>
+              <strong id="val-d30">—</strong>
             </div>
           </div>
         </div>
@@ -372,22 +394,38 @@
     </section>
   </main>
 
-  <!-- Floating Bottom Dock Bar (Flighty Style: Dark / Yellow Pill) -->
-  <nav class="floating-dock" aria-label="Навигация по прототипу">
+  <!-- Floating Bottom Dock Bar -->
+  <nav class="floating-dock" aria-label="Навигация по разделам">
     <button type="button" class="dock-btn is-active" data-view="core">
-      <span class="dock-ico">⚡</span>
-      <span class="dock-txt">Core Loop</span>
+      <span class="dock-ico" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      </span>
+      <span class="dock-txt">Цикл фокуса</span>
     </button>
     <button type="button" class="dock-btn" data-view="evolution">
-      <span class="dock-ico">🌱</span>
+      <span class="dock-ico" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21V11" />
+          <path d="M12 11C12 6.5 15.5 3.5 20 3.5C20 8 17 11 12 11Z" />
+          <path d="M12 13.5C12 9.5 8.5 6.5 4 6.5C4 10.5 7.5 13.5 12 13.5Z" />
+        </svg>
+      </span>
       <span class="dock-txt">Эволюция</span>
     </button>
     <button type="button" class="dock-btn" data-view="retention">
-      <span class="dock-ico">🛫</span>
-      <span class="dock-txt">Удержание 7-14-30</span>
+      <span class="dock-ico" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18" />
+          <path d="M7 15l4-4 4 3 5-6" />
+        </svg>
+      </span>
+      <span class="dock-txt">Удержание 7–30</span>
     </button>
   </nav>
 
-  <script src="./app.js?v=20261204-2"></script>
+  <script src="./app.js?v=20261204-3"></script>
 </body>
 </html>

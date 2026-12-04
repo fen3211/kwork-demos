@@ -157,18 +157,18 @@
 
     catalogDropdownContent.innerHTML = `
       <div class="dropdown-col">
-        <div class="mono-label">${data.code} · РАЗДЕЛ КАТАЛОГА</div>
+        <div class="mono-label">Раздел каталога</div>
         <h3 class="dropdown-col__title">${data.title}</h3>
         <p class="dropdown-col__desc">${data.desc}</p>
       </div>
       <div class="dropdown-col">
-        <div class="mono-label">ОСНОВНЫЕ ПОЗИЦИИ</div>
+        <div class="mono-label">Основные позиции</div>
         <ul class="dropdown-links">
-          ${data.links.map((l) => `<li><a href="#quiz" data-dropdown-pick="${catKey}"><span>${l}</span><span>→</span></a></li>`).join('')}
+          ${data.links.map((l) => `<li><a href="#quiz" data-dropdown-pick="${catKey}"><span>${l}</span></a></li>`).join('')}
         </ul>
       </div>
       <div class="dropdown-col">
-        <div class="mono-label">ОРИЕНТИР СТОИМОСТИ</div>
+        <div class="mono-label">Ориентир стоимости</div>
         <div class="dropdown-price">${data.price}</div>
         <button type="button" class="btn btn--primary btn--full" data-dropdown-pick="${catKey}">Рассчитать в квизе</button>
       </div>
@@ -255,7 +255,7 @@
 
     catalogInspector.innerHTML = `
       <div>
-        <div class="mono-label">${data.code} · ТЕХНИЧЕСКИЙ ПАСПОРТ</div>
+        <div class="mono-label">Комплектация</div>
         <h3 class="inspector__title">${data.title}</h3>
         <p class="inspector__desc">${data.desc}</p>
         <ul class="inspector__list">
@@ -264,10 +264,10 @@
       </div>
       <div class="inspector__foot">
         <div>
-          <div class="mono-label">СТОИМОСТЬ</div>
+          <div class="mono-label">Стоимость</div>
           <div class="inspector__price">${data.price}</div>
         </div>
-        <button type="button" class="btn btn--primary" data-inspector-quiz="${catKey}">Выбрать в спецификацию →</button>
+        <button type="button" class="btn btn--primary" data-inspector-quiz="${catKey}">Выбрать в спецификацию</button>
       </div>
     `;
   }
@@ -384,7 +384,7 @@
       const title = btn.getAttribute('data-video-title');
       if (videoModalTitle) videoModalTitle.textContent = title || 'Видео с объекта';
       if (videoStubDesc) {
-        videoStubDesc.textContent = `Технический обзор «${title}». На рабочем сайте DLE здесь воспроизводится поток VK Видео / Rutube.`;
+        videoStubDesc.textContent = `Видеоотчёт «${title}» с объекта в Йошкар-Оле.`;
       }
       openModal(videoModal);
     });
