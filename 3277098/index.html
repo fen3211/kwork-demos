@@ -1,534 +1,392 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>НЕ ЗРЯ — Концепция геймификации и Core Loop симулятор</title>
-  <meta name="description" content="Интерактивная продуктовая презентация и симулятор Core Loop для AI-приложения «НЕ ЗРЯ» (RuStore): выгрузка головы, 1 главное дело, 25-мин фокус и эволюция спутника.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>НЕ ЗРЯ — Концепт геймификации и Core Loop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="НЕ ЗРЯ — концепт геймификации">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-            <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="#FF6B35" stroke="#1E1B18" stroke-width="2"/>
-            <path d="M14 6.5C14 10.6 17.4 14 21.5 14C17.4 14 14 17.4 14 21.5C14 17.4 10.6 14 6.5 14C10.6 14 14 10.6 14 6.5Z" fill="#FAF6EE" stroke="#1E1B18" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-title">НЕ ЗРЯ</span>
-          <span class="brand-sub">Core Loop и Retention (Этап 1)</span>
-        </span>
-      </a>
-
-      <nav class="main-nav" aria-label="Навигация по концепции">
-        <a href="#simulator">Симулятор</a>
-        <a href="#retention-map">Карта удержания</a>
-        <a href="#anti-formal">Анти-бейджи</a>
-        <a href="#impact">Прогноз DAU</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-open-modal="brief-modal">Обсудить концепт</button>
-        <button type="button" class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню">
-          <span></span><span></span><span></span>
-        </button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-sprout" aria-hidden="true">🌱</span>
+        <span class="brand-name">НЕ ЗРЯ</span>
+        <span class="brand-tag">RuStore · Концепт DAU</span>
+      </div>
+      <div class="topbar-telemetry" aria-live="polite">
+        <div class="telemetry-chip">
+          <span class="telemetry-dot"></span>
+          <span>Серия: <strong id="top-streak">12</strong> дн.</span>
+        </div>
+        <div class="telemetry-chip telemetry-chip--gold">
+          <span>Энергия: <strong id="top-energy">140</strong> ✨</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer" hidden>
-    <div class="mobile-drawer-inner">
-      <a href="#simulator" class="drawer-link">Симулятор Core Loop</a>
-      <a href="#retention-map" class="drawer-link">Карта удержания</a>
-      <a href="#anti-formal" class="drawer-link">Анти-бейджи</a>
-      <a href="#impact" class="drawer-link">Прогноз DAU</a>
-      <button type="button" class="btn btn-primary" data-open-modal="brief-modal">Обсудить этап 2</button>
-    </div>
-  </div>
-
-  <main id="main-content">
-    <!-- HERO + LIVE SIMULATOR -->
-    <section class="hero-section" id="top">
-      <div class="container hero-grid">
-        <div class="hero-pitch">
-          <div class="eyebrow-row">
-            <span class="tag-pill">RuStore: ru.creomatica.nezrya</span>
-            <span class="tag-pill tag-pill-warm">Заказ #3277098</span>
+  <main class="stage-wrap">
+    <!-- ==================== VIEW 1: CORE LOOP SIMULATOR ==================== -->
+    <section id="view-core" class="view-panel is-active" aria-label="Симулятор Core Loop">
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <div class="sticker-stack">
+            <div class="sticker sticker--green">FINCH × FLIGHTY × DUOLINGO</div>
+            <h1 class="hero-title">
+              <span class="title-line">ДЕЛАЙ ДЕЛО.</span>
+              <span class="title-line title-line--accent">РАСТИ СОВУ.</span>
+              <span class="title-line">НЕ ЗРЯ.</span>
+            </h1>
           </div>
-
-          <h1 class="hero-title">
-            Превращаем AI-трекер дел в привычку, куда хочется возвращаться
-          </h1>
-
           <p class="hero-lead">
-            Формальные баллы и сухие бейджи не спасают DAU. Новая петля «НЕ ЗРЯ» соединяет снятие тревоги перед списком дел, фокусный 25-минутный акт созидания и живого спутника, который растёт от реальных шагов без чувства вины за пропуски.
+            Интерактивный концепт перезапуска вовлечения для AI-приложения <strong>«НЕ ЗРЯ»</strong>: убираем сухие баллы и пустые чеклисты. Каждая выгруженная задача превращается в спокойный 25-минутный фокус, который кормит и растит живого компаньона.
           </p>
 
-          <div class="loop-strip" aria-label="Четыре шага Core Loop">
-            <div class="loop-chip">
-              <span class="loop-num">1</span>
-              <span>Выгрузка головы</span>
-            </div>
-            <span class="loop-arrow" aria-hidden="true">→</span>
-            <div class="loop-chip">
-              <span class="loop-num">2</span>
-              <span>1 главное дело</span>
-            </div>
-            <span class="loop-arrow" aria-hidden="true">→</span>
-            <div class="loop-chip">
-              <span class="loop-num">3</span>
-              <span>25 мин фокус</span>
-            </div>
-            <span class="loop-arrow" aria-hidden="true">→</span>
-            <div class="loop-chip loop-chip-accent">
-              <span class="loop-num">4</span>
-              <span>Эволюция спутника</span>
-            </div>
+          <div class="hero-actions">
+            <button type="button" class="duo-btn duo-btn--green" id="btn-jump-sim">
+              Запустить цикл в телефоне
+            </button>
+            <button type="button" class="duo-btn duo-btn--cream" id="btn-fast-demo">
+              Быстрый демо-прогон
+            </button>
           </div>
 
-          <div class="hero-cta-row">
-            <a href="#phone-sim" class="btn btn-primary" id="focus-sim-btn">Пройти цикл в телефоне</a>
-            <a href="#retention-map" class="btn btn-secondary">Разобрать Retention Map</a>
-          </div>
-
-          <div class="hero-art-card">
-            <div class="hero-art-media">
-              <img
-                src="./img/hero.png"
-                alt="Тёплая иллюстрация спутника приложения «НЕ ЗРЯ» и элементов фокус-сессии"
-                class="hero-img"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              >
-              <div class="hero-img-fallback" aria-hidden="true">
-                <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
-                  <circle cx="44" cy="46" r="28" fill="#FF6B35" stroke="#1E1B18" stroke-width="2.5"/>
-                  <ellipse cx="35" cy="43" rx="3.2" ry="4.5" fill="#1E1B18"/>
-                  <ellipse cx="53" cy="43" rx="3.2" ry="4.5" fill="#1E1B18"/>
-                  <path d="M37 53C39.5 56 48.5 56 51 53" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
-                  <path d="M44 18C44 11 51 8 54 13C57 18 49 23 44 18Z" fill="#2D7D5E" stroke="#1E1B18" stroke-width="2"/>
-                </svg>
-              </div>
-            </div>
-            <div class="hero-art-copy">
-              <div class="hero-art-label">Опора на 3 референса</div>
-              <p class="hero-art-text">
-                <strong>Duolingo</strong> (ударный режим и карта), <strong>Finch</strong> (эмпатичный спутник без токсичной вины) и <strong>Forest</strong> (25-минутный фокус как рост мира).
-              </p>
+          <div class="daulift-strip">
+            <div class="daulift-item">
+              <span class="daulift-before">Было: сухие баллы</span>
+              <span class="daulift-arrow">→</span>
+              <span class="daulift-after">Стало: живой ритуал и открытия</span>
             </div>
           </div>
         </div>
 
-        <!-- PHONE SIMULATOR -->
-        <div class="simulator-column" id="simulator">
-          <div class="sim-controls-bar">
-            <span class="sim-badge">Интерактивный симулятор (кликай шаги)</span>
-            <button type="button" class="btn-ghost-sm" id="reset-sim-btn">Сбросить цикл</button>
+        <div class="phone-theater">
+          <!-- Floating Flighty-style Live Activity Widget 1 -->
+          <div class="live-widget live-widget--focus" id="widget-focus">
+            <div class="lw-header">
+              <span class="lw-app">НЕ ЗРЯ · LIVE ACTIVITY</span>
+              <span class="lw-pulse" id="lw-pulse"></span>
+            </div>
+            <div class="lw-main">
+              <div class="lw-icon">⏳</div>
+              <div class="lw-info">
+                <div class="lw-title" id="lw-focus-label">Фокус 25:00</div>
+                <div class="lw-sub" id="lw-focus-sub">Готов к запуску</div>
+              </div>
+              <div class="lw-timer" id="lw-timer-val">25:00</div>
+            </div>
+            <div class="lw-bar">
+              <div class="lw-bar-fill" id="lw-bar-fill" style="width: 0%"></div>
+            </div>
           </div>
 
-          <div class="phone-chassis" id="phone-sim" role="region" aria-label="Симулятор мобильного приложения НЕ ЗРЯ">
-            <div class="phone-speaker" aria-hidden="true"></div>
-
-            <!-- Phone Status Bar -->
-            <div class="phone-status-bar">
-              <span class="status-time">09:41</span>
-              <div class="status-pills">
-                <span class="streak-pill" id="sim-streak-pill" title="Ударный режим">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M8.5 1.5C9 4 11.5 5.2 11.5 8.2C11.5 10.6 9.8 12.5 7.5 12.5C5.2 12.5 3.5 10.8 3.5 8.5C3.5 6.8 4.4 5.5 5.3 4.6C5.5 6 6.5 6.6 7.1 6.6C7.6 6.6 7.8 5.8 7.5 4.8C7.2 3.7 7.6 2.4 8.5 1.5Z" fill="#FF6B35" stroke="#1E1B18" stroke-width="1.2"/>
-                  </svg>
-                  <span id="sim-streak-count">4</span> дн.
-                </span>
-                <span class="shield-pill" id="sim-shield-pill" title="Щит отдыха активен">Щит: 1</span>
+          <!-- Floating Flighty-style Live Activity Widget 2 -->
+          <div class="live-widget live-widget--streak" id="widget-streak">
+            <div class="lw-header">
+              <span class="lw-app">FLIGHTY STREAK</span>
+              <span class="lw-badge-gold">ЗАМОРОЗКА ON</span>
+            </div>
+            <div class="lw-main">
+              <div class="lw-icon">🔥</div>
+              <div class="lw-info">
+                <div class="lw-title">Серия <span id="lw-streak-days">12</span> дней</div>
+                <div class="lw-sub" id="lw-streak-sub">+1 день после 1 сессии</div>
               </div>
             </div>
+          </div>
 
-            <!-- Phone Screen Content -->
-            <div class="phone-screen" id="phone-screen">
-              <!-- TAB 1: TODAY / CORE LOOP -->
-              <div class="phone-tab-panel is-active" data-tab-panel="today">
-                <!-- Companion mini header -->
-                <div class="sim-companion-strip">
-                  <div class="mini-avatar" id="mini-avatar" aria-hidden="true"></div>
-                  <div class="mini-companion-info">
-                    <div class="mini-companion-top">
-                      <strong id="sim-companion-name">Искра, ур. 2</strong>
-                      <span class="xp-label" id="sim-stage-label">Росток внимания</span>
-                    </div>
-                    <div class="progress-track" aria-label="Прогресс эволюции спутника">
-                      <div class="progress-fill" id="sim-xp-bar" style="width: 45%;"></div>
-                    </div>
-                  </div>
-                </div>
+          <!-- Floating Widget 3 -->
+          <div class="live-widget live-widget--growth" id="widget-growth">
+            <div class="lw-mini-row">
+              <span>🌱 Стадия <strong id="lw-stage-num">2</strong>/5</span>
+              <span class="lw-sep">·</span>
+              <span id="lw-mood">Любопытный</span>
+            </div>
+          </div>
 
-                <!-- Step indicator inside phone -->
-                <div class="sim-stepper" role="tablist" aria-label="Шаги Core Loop">
-                  <button type="button" class="step-dot is-active" data-step-jump="1">1. Выгрузка</button>
-                  <button type="button" class="step-dot" data-step-jump="2">2. Главное</button>
-                  <button type="button" class="step-dot" data-step-jump="3">3. Фокус</button>
-                  <button type="button" class="step-dot" data-step-jump="4">4. Открытие</button>
-                </div>
-
-                <!-- STEP 1: BRAIN DUMP -->
-                <div class="sim-step is-active" data-sim-step="1">
-                  <h2 class="sim-h2">Что крутится в голове?</h2>
-                  <p class="sim-sub">Выгрузи всё в один поток — AI разложит по сферам и снимет перегруз.</p>
-
-                  <label class="sr-only" for="brain-dump-input">Ввод мыслей и задач</label>
-                  <textarea
-                    id="brain-dump-input"
-                    class="sim-textarea"
-                    rows="3"
-                    placeholder="Например: ответить клиенту по смете, купить фильтр для воды, подготовить тезисы к созвону в 16:00"
-                  ></textarea>
-
-                  <div class="preset-chips">
-                    <button type="button" class="preset-chip" data-preset="Ответить клиенту по смете, подготовить тезисы к созвону в 16:00, забрать посылку">Рабочий завал</button>
-                    <button type="button" class="preset-chip" data-preset="Дочитать главу книги, пройтись 20 минут без телефона, записаться к врачу">Забота о себе</button>
-                    <button type="button" class="preset-chip" data-preset="Собрать прототип экрана, проверить тексты в RuStore, разобрать входящие">Запуск фичи</button>
-                  </div>
-
-                  <button type="button" class="btn btn-primary btn-block" id="analyze-dump-btn">
-                    Разобрать с AI
-                  </button>
-                </div>
-
-                <!-- STEP 2: AI TRIAGE & 1 MAIN TASK -->
-                <div class="sim-step" data-sim-step="2">
-                  <h2 class="sim-h2">AI разложил поток</h2>
-                  <p class="sim-sub">Выбери <strong>1 главное дело</strong> на ближайшие 25 минут. Остальное подождёт.</p>
-
-                  <div class="triage-list" id="triage-list">
-                    <!-- Populated dynamically by app.js -->
-                  </div>
-
-                  <button type="button" class="btn btn-primary btn-block" id="start-focus-step-btn" disabled>
-                    Перейти к фокусу 25:00
-                  </button>
-                </div>
-
-                <!-- STEP 3: 25-MIN FOCUS TIMER -->
-                <div class="sim-step" data-sim-step="3">
-                  <div class="focus-task-badge" id="focus-task-badge">Главное дело</div>
-                  <div class="timer-ring-wrap">
-                    <svg class="timer-ring" width="168" height="168" viewBox="0 0 168 168" aria-hidden="true">
-                      <circle cx="84" cy="84" r="72" stroke="#E4DAC8" stroke-width="10" fill="#FAF6EE"/>
-                      <circle
-                        id="timer-progress-circle"
-                        cx="84"
-                        cy="84"
-                        r="72"
-                        stroke="#FF6B35"
-                        stroke-width="10"
-                        stroke-linecap="round"
-                        fill="none"
-                        stroke-dasharray="452.39"
-                        stroke-dashoffset="0"
-                        transform="rotate(-90 84 84)"
-                      />
-                    </svg>
-                    <div class="timer-center-content">
-                      <div class="timer-sprout" id="timer-sprout" aria-hidden="true"></div>
-                      <div class="timer-readout" id="timer-readout">25:00</div>
-                      <div class="timer-hint" id="timer-hint">Искра ждёт старта</div>
-                    </div>
-                  </div>
-
-                  <div class="timer-controls">
-                    <button type="button" class="btn btn-primary" id="timer-toggle-btn">Запустить 25 мин</button>
-                    <button type="button" class="btn btn-secondary btn-sm" id="timer-fastforward-btn" title="Ускорить таймер для демо">
-                      Ускорить (демо 3 сек)
-                    </button>
-                  </div>
-                </div>
-
-                <!-- STEP 4: EMOTIONAL REWARD & EVOLUTION -->
-                <div class="sim-step" data-sim-step="4">
-                  <div class="reward-card">
-                    <div class="reward-eyebrow">Сессия завершена: +1 к ритму</div>
-                    <div class="reward-mascot-stage" id="reward-mascot-stage" aria-hidden="true"></div>
-                    <h2 class="sim-h2 reward-title" id="reward-title">Искра нашла «Тёплый фонарь»</h2>
-                    <p class="sim-sub reward-desc" id="reward-desc">
-                      Дело закрыто без надрыва. Спутник вырос на +35% и сохранил воспоминание о сегодняшнем дне.
-                    </p>
-
-                    <div class="mood-check">
-                      <span class="mood-label">Как ты после этого шага?</span>
-                      <div class="mood-buttons" id="mood-buttons">
-                        <button type="button" class="mood-btn" data-mood="Спокойно">Спокойно</button>
-                        <button type="button" class="mood-btn" data-mood="Облегчение">Облегчение</button>
-                        <button type="button" class="mood-btn" data-mood="Заряжен">Заряжен</button>
-                      </div>
-                    </div>
-
-                    <button type="button" class="btn btn-primary btn-block" id="finish-cycle-btn">
-                      Закрепить день и открыть ещё шаг
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- TAB 2: COMPANION -->
-              <div class="phone-tab-panel" data-tab-panel="companion">
-                <div class="companion-room">
-                  <div class="companion-stage-pill" id="companion-stage-pill">Стадия 2 из 4 — Росток внимания</div>
-                  <button type="button" class="companion-pet-btn" id="companion-pet-btn" aria-label="Погладить спутника Искру">
-                    <div class="companion-big-svg" id="companion-big-svg"></div>
-                    <span class="pet-hint">Нажми на Искру, чтобы поддержать</span>
-                  </button>
-                  <div class="companion-speech" id="companion-speech">
-                    «Даже одно закрытое дело за 25 минут уже меняет день. Я рядом.»
-                  </div>
-
-                  <div class="artifacts-box">
-                    <div class="artifacts-title">Открытые артефакты дня</div>
-                    <ul class="artifacts-list" id="artifacts-list">
-                      <li>Компас ясности — за первую выгрузку головы</li>
-                      <li>Лист тишины — за фокус без уведомлений</li>
-                    </ul>
-                  </div>
-
-                  <div class="anti-guilt-note">
-                    <strong>Щит отдыха:</strong> если день сорвался, стрик замораживается на 24 ч без штрафов и потери уровня.
-                  </div>
-                </div>
-              </div>
-
-              <!-- TAB 3: BRANCHING MAP -->
-              <div class="phone-tab-panel" data-tab-panel="map">
-                <h2 class="sim-h2">Маршрут недели</h2>
-                <p class="sim-sub">Ветвящаяся карта ритма в духе Duolingo, но привязанная к сферам жизни.</p>
-                <div class="journey-map" id="journey-map">
-                  <div class="journey-node is-done">
-                    <span class="node-dot">✓</span>
-                    <div>
-                      <strong>День 1: Ясный старт</strong>
-                      <span>Выгрузка головы (25 мин)</span>
-                    </div>
-                  </div>
-                  <div class="journey-node is-done">
-                    <span class="node-dot">✓</span>
-                    <div>
-                      <strong>День 2: Своё время</strong>
-                      <span>Личный проект (25 мин)</span>
-                    </div>
-                  </div>
-                  <div class="journey-node is-done">
-                    <span class="node-dot">✓</span>
-                    <div>
-                      <strong>День 3: Забота о теле</strong>
-                      <span>Прогулка без экрана</span>
-                    </div>
-                  </div>
-                  <div class="journey-node is-active" id="map-today-node">
-                    <span class="node-dot">4</span>
-                    <div>
-                      <strong>День 4: Сегодняшний фокус</strong>
-                      <span id="map-today-status">Ожидает 1 главного дела</span>
-                    </div>
-                  </div>
-                  <div class="journey-node is-locked">
-                    <span class="node-dot">5</span>
-                    <div>
-                      <strong>День 5: Сундук недели</strong>
-                      <span>Открытие новой формы спутника</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <!-- Tilted Interactive Phone -->
+          <div class="phone-frame" id="phone-frame">
+            <div class="phone-island">
+              <span class="island-cam"></span>
+              <span class="island-status" id="island-status">AI готов</span>
             </div>
 
-            <!-- Phone Bottom Navigation -->
-            <nav class="phone-bottom-nav" aria-label="Навигация внутри симулятора">
-              <button type="button" class="phone-nav-btn is-active" data-phone-tab="today">Сегодня</button>
-              <button type="button" class="phone-nav-btn" data-phone-tab="companion">Спутник</button>
-              <button type="button" class="phone-nav-btn" data-phone-tab="map">Карта</button>
-            </nav>
+            <div class="phone-screen">
+              <div class="phone-status-bar">
+                <span>19:48</span>
+                <div class="step-dots" aria-label="Шаги цикла">
+                  <span class="sdot is-active" data-pstep="1"></span>
+                  <span class="sdot" data-pstep="2"></span>
+                  <span class="sdot" data-pstep="3"></span>
+                  <span class="sdot" data-pstep="4"></span>
+                </div>
+              </div>
+
+              <!-- Phone Step 1: Task Unload -->
+              <div class="phone-step is-active" id="pstep-1">
+                <div class="mascot-stage mascot-stage--compact">
+                  <div class="mascot-aura"></div>
+                  <img src="./img/hero.png" alt="Совёнок НЕ ЗРЯ с песочными часами" class="mascot-img" />
+                </div>
+                <div class="phone-prompt">Что давит в голове прямо сейчас?</div>
+                <div class="preset-chips" id="preset-chips">
+                  <button type="button" class="preset-chip is-selected" data-task="Разобрать завал по работе">Завал по работе</button>
+                  <button type="button" class="preset-chip" data-task="Подготовить отчёт за квартал">Квартальный отчёт</button>
+                  <button type="button" class="preset-chip" data-task="Навести порядок на столе и в почте">Порядок и почта</button>
+                </div>
+                <input
+                  type="text"
+                  id="task-input"
+                  class="phone-input"
+                  value="Разобрать завал по работе"
+                  placeholder="Напиши любую задачу..."
+                  aria-label="Задача для AI-разбора"
+                />
+                <button type="button" class="duo-btn duo-btn--green duo-btn--full" id="btn-ai-split">
+                  Разобрать с AI →
+                </button>
+              </div>
+
+              <!-- Phone Step 2: AI Split -->
+              <div class="phone-step" id="pstep-2">
+                <div class="ai-header">
+                  <span class="ai-spark">✨ AI-декомпозиция</span>
+                  <button type="button" class="link-back" id="btn-back-1">← Изменить</button>
+                </div>
+                <div class="ai-task-title" id="ai-task-title">Разобрать завал по работе</div>
+                <div class="micro-steps" id="micro-steps">
+                  <!-- Populated by JS -->
+                </div>
+                <button type="button" class="duo-btn duo-btn--gold duo-btn--full" id="btn-start-focus">
+                  Запустить фокус 25:00
+                </button>
+              </div>
+
+              <!-- Phone Step 3: 25:00 Focus Timer -->
+              <div class="phone-step" id="pstep-3">
+                <div class="focus-badge" id="focus-step-name">Шаг 1 · Выписать 3 главных дела</div>
+                <div class="mascot-stage mascot-stage--focus">
+                  <div class="mascot-aura is-pulsing"></div>
+                  <img src="./img/hero.png" alt="Совёнок держит песочные часы во время фокуса" class="mascot-img is-breathing" />
+                </div>
+                <div class="focus-clock" id="focus-clock">25:00</div>
+                <div class="focus-progress-track">
+                  <div class="focus-progress-fill" id="focus-progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="focus-controls">
+                  <button type="button" class="duo-btn duo-btn--cream duo-btn--sm" id="btn-toggle-timer">Пауза</button>
+                  <button type="button" class="duo-btn duo-btn--blue duo-btn--sm" id="btn-speed-timer">Ускорить ×60</button>
+                  <button type="button" class="duo-btn duo-btn--green duo-btn--sm" id="btn-finish-now">Завершить</button>
+                </div>
+              </div>
+
+              <!-- Phone Step 4: Mascot Growth & Emotional Reward -->
+              <div class="phone-step" id="pstep-4">
+                <div class="reward-burst" aria-hidden="true">✨ 🌱 ✨</div>
+                <div class="mascot-stage mascot-stage--reward">
+                  <div class="mascot-aura is-glowing"></div>
+                  <img src="./img/hero.png" alt="Выросший совёнок НЕ ЗРЯ" class="mascot-img is-happy" />
+                </div>
+                <div class="reward-card">
+                  <div class="reward-kicker">ЭМОЦИОНАЛЬНОЕ ОТКРЫТИЕ</div>
+                  <div class="reward-title" id="reward-title">Совёнок нашёл тёплый фонарик</div>
+                  <div class="reward-desc" id="reward-desc">«Ты не отложил важное на завтра. Росток на голове стал ярче!»</div>
+                  <div class="reward-stats">
+                    <span>🔥 Серия: <strong id="reward-streak">13 дн.</strong></span>
+                    <span>🌱 +25 энергии</span>
+                  </div>
+                </div>
+                <button type="button" class="duo-btn duo-btn--green duo-btn--full" id="btn-new-cycle">
+                  Новый цикл фокуса
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Core Loop Path (Flighty-style horizontal route, NOT a 3-col gray grid) -->
+      <div class="loop-route" aria-label="Схема Core Loop">
+        <button type="button" class="route-node is-active" data-jump-step="1">
+          <span class="route-num">01</span>
+          <span class="route-name">Выгрузка хаоса</span>
+          <span class="route-note">15 сек · ноль трения</span>
+        </button>
+        <span class="route-line" aria-hidden="true"></span>
+        <button type="button" class="route-node" data-jump-step="2">
+          <span class="route-num">02</span>
+          <span class="route-name">AI-микрошаги</span>
+          <span class="route-note">Снимает страх старта</span>
+        </button>
+        <span class="route-line" aria-hidden="true"></span>
+        <button type="button" class="route-node" data-jump-step="3">
+          <span class="route-num">03</span>
+          <span class="route-name">Живой фокус 25:00</span>
+          <span class="route-note">Live Activity на экране</span>
+        </button>
+        <span class="route-line" aria-hidden="true"></span>
+        <button type="button" class="route-node" data-jump-step="4">
+          <span class="route-num">04</span>
+          <span class="route-name">Рост и открытие</span>
+          <span class="route-note">Тепло вместо сухих цифр</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COMPANION EVOLUTION ==================== -->
+    <section id="view-evolution" class="view-panel" aria-label="Эволюция компаньона">
+      <div class="evo-layout">
+        <div class="evo-showcase">
+          <div class="evo-stage-badge" id="evo-stage-badge">СТАДИЯ 2 ИЗ 5</div>
+          <div class="evo-orb">
+            <div class="evo-ring"></div>
+            <img src="./img/hero.png" alt="Компаньон НЕ ЗРЯ" class="evo-mascot" id="evo-mascot-img" />
+          </div>
+          <h2 class="evo-name" id="evo-name">Любопытный совёнок</h2>
+          <p class="evo-quote" id="evo-quote">«Когда ты фокусируешься хотя бы на 15 минут, мой росток тянется к свету.»</p>
+
+          <div class="evo-meter-wrap">
+            <div class="evo-meter-head">
+              <span>Энергия роста</span>
+              <strong id="evo-xp-label">140 / 200 ✨</strong>
+            </div>
+            <div class="evo-meter-bar">
+              <div class="evo-meter-fill" id="evo-meter-fill" style="width: 70%"></div>
+            </div>
+          </div>
+
+          <button type="button" class="duo-btn duo-btn--green" id="btn-feed-companion">
+            Поделиться энергией (+30 ✨)
+          </button>
+        </div>
+
+        <div class="evo-details">
+          <h2 class="section-heading">Эволюция без токсичных баллов</h2>
+          <p class="section-sub">
+            Вместо абстрактных «+100 XP» пользователь видит живую трансформацию персонажа и коллекционирует тёплые артефакты-открытия.
+          </p>
+
+          <div class="stage-track" id="stage-track">
+            <button type="button" class="stage-pill" data-stage="1">1. Яйцо-росток</button>
+            <button type="button" class="stage-pill is-active" data-stage="2">2. Любопытный</button>
+            <button type="button" class="stage-pill" data-stage="3">3. Хранитель часов</button>
+            <button type="button" class="stage-pill" data-stage="4">4. Навигатор</button>
+            <button type="button" class="stage-pill" data-stage="5">5. Мудрый филин</button>
+          </div>
+
+          <div class="discoveries-list" id="discoveries-list">
+            <!-- Populated by JS -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RETENTION LOOP MAP -->
-    <section class="section section-surface" id="retention-map">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Механика ежедневного возвращения</span>
-          <h2 class="section-title">Retention Loop Map: почему пользователь вернётся завтра</h2>
-          <p class="section-lead">Нажми на любой узел петли, чтобы увидеть психологический триггер, правило против выгорания и ожидаемый вклад в DAU.</p>
+    <!-- ==================== VIEW 3: RETENTION MAP 7-14-30 ==================== -->
+    <section id="view-retention" class="view-panel" aria-label="Карта удержания 7-14-30">
+      <div class="ret-header">
+        <div>
+          <h2 class="section-heading">Карта удержания: 7 → 14 → 30 дней</h2>
+          <p class="section-sub">
+            Как перевести «НЕ ЗРЯ» из разового AI-чата в ежедневный ритуал без навязчивого спама пушами.
+          </p>
         </div>
-
-        <div class="retention-layout">
-          <div class="retention-nodes" role="tablist" aria-label="Узлы карты удержания">
-            <button type="button" class="ret-node is-active" data-ret-id="trigger" role="tab" aria-selected="true">
-              <span class="ret-step">Этап 01</span>
-              <strong>Утренний ритуал без давления</strong>
-              <span class="ret-mini">Снять тревогу за 40 секунд</span>
-            </button>
-            <button type="button" class="ret-node" data-ret-id="triage" role="tab" aria-selected="false">
-              <span class="ret-step">Этап 02</span>
-              <strong>AI-отсев до 1 главного дела</strong>
-              <span class="ret-mini">Анти-паралич выбора</span>
-            </button>
-            <button type="button" class="ret-node" data-ret-id="focus" role="tab" aria-selected="false">
-              <span class="ret-step">Этап 03</span>
-              <strong>25-мин акт созидания</strong>
-              <span class="ret-mini">Таймер + рост среды (Forest)</span>
-            </button>
-            <button type="button" class="ret-node" data-ret-id="reward" role="tab" aria-selected="false">
-              <span class="ret-step">Этап 04</span>
-              <strong>Эмоциональное открытие и возврат</strong>
-              <span class="ret-mini">Эволюция + Щит отдыха</span>
-            </button>
-          </div>
-
-          <article class="ret-inspector" id="ret-inspector" aria-live="polite">
-            <!-- Populated by app.js -->
-          </article>
+        <div class="ret-kpi-box">
+          <span class="ret-kpi-label">Прогноз D30 Retention</span>
+          <strong class="ret-kpi-value" id="ret-d30-val">28%</strong>
+          <span class="ret-kpi-delta" id="ret-delta-val">+19 п.п. к базе</span>
         </div>
       </div>
-    </section>
 
-    <!-- ANTI-FORMAL GAMIFICATION COMPARISON -->
-    <section class="section" id="anti-formal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Диагностика текущего DAU</span>
-          <h2 class="section-title">Почему формальные баллы и бейджи не работают</h2>
-        </div>
-
-        <div class="compare-grid">
-          <div class="compare-card compare-old">
-            <div class="compare-badge">Как обычно делают (и почему падает DAU)</div>
-            <ul class="compare-list">
-              <li><strong>Пустые очки (+10 XP):</strong> цифра в углу не связана с реальным облегчением после дела.</li>
-              <li><strong>Длинный список из 14 задач:</strong> вызывает чувство вины и откладывание входа в приложение.</li>
-              <li><strong>Жёсткий сброс стрика:</strong> один пропущенный день обнуляет всё — пользователь уходит навсегда.</li>
-              <li><strong>Сухие ачивки «5 задач подряд»:</strong> не дают эмоциональной привязанности к продукту.</li>
-            </ul>
-          </div>
-
-          <div class="compare-card compare-new">
-            <div class="compare-badge compare-badge-accent">Новая система «НЕ ЗРЯ»</div>
-            <ul class="compare-list">
-              <li><strong>Осязаемый рост спутника:</strong> каждая 25-мин сессия открывает предмет, эмоцию или новую форму Искры.</li>
-              <li><strong>Правило 1 главного дела:</strong> AI забирает рутину и оставляет один посильный шаг прямо сейчас.</li>
-              <li><strong>Щит отдыха (Streak Freeze):</strong> пропуск не наказывает, а включает бережную паузу с сохранением ритма.</li>
-              <li><strong>Эмоциональная рефлексия:</strong> пользователь фиксирует облегчение — мозг связывает его с «НЕ ЗРЯ».</li>
-            </ul>
-          </div>
-        </div>
+      <div class="ret-timeline" id="ret-timeline">
+        <button type="button" class="ret-day is-active" data-rday="1">
+          <span class="ret-day-num">День 1</span>
+          <span class="ret-day-title">Магия первого шага</span>
+        </button>
+        <button type="button" class="ret-day" data-rday="7">
+          <span class="ret-day-num">День 7</span>
+          <span class="ret-day-title">Первая эволюция</span>
+        </button>
+        <button type="button" class="ret-day" data-rday="14">
+          <span class="ret-day-num">День 14</span>
+          <span class="ret-day-title">Заморозка и ритуал</span>
+        </button>
+        <button type="button" class="ret-day" data-rday="30">
+          <span class="ret-day-num">День 30</span>
+          <span class="ret-day-title">Сезонная экспедиция</span>
+        </button>
       </div>
-    </section>
 
-    <!-- INTERACTIVE DAU IMPACT CALCULATOR -->
-    <section class="section section-surface" id="impact">
-      <div class="container impact-grid">
-        <div class="impact-controls">
-          <span class="section-kicker">Продуктовая математика</span>
-          <h2 class="section-title">Симулятор влияния на DAU и фокус-сессии</h2>
-          <p class="section-lead">Подвигай параметры текущей базы «НЕ ЗРЯ» в RuStore, чтобы оценить эффект от внедрения Core Loop и защиты стрика.</p>
-
-          <div class="slider-group">
-            <div class="slider-head">
-              <label for="calc-mau">Активных установок в месяц (MAU)</label>
-              <output id="calc-mau-val">12 000</output>
-            </div>
-            <input type="range" id="calc-mau" min="2000" max="50000" step="1000" value="12000">
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-head">
-              <label for="calc-d7">Текущий D7 Retention (%)</label>
-              <output id="calc-d7-val">9%</output>
-            </div>
-            <input type="range" id="calc-d7" min="4" max="25" step="1" value="9">
-          </div>
-
-          <div class="slider-group">
-            <div class="slider-head">
-              <label for="calc-uplift">Целевой буст от Core Loop + Щита отдыха</label>
-              <output id="calc-uplift-val">+45%</output>
-            </div>
-            <input type="range" id="calc-uplift" min="15" max="80" step="5" value="45">
-          </div>
+      <div class="ret-split">
+        <div class="ret-detail-panel" id="ret-detail-panel">
+          <!-- Populated by JS -->
         </div>
 
-        <div class="impact-results">
-          <div class="metric-box">
-            <span class="metric-label">Прогноз DAU</span>
-            <strong class="metric-value" id="res-dau">2 160 → 3 132</strong>
-            <span class="metric-sub" id="res-dau-delta">+972 ежедневных пользователя</span>
+        <div class="ret-simulator-panel">
+          <div class="ret-sim-title">Симулятор механик DAU</div>
+          <p class="ret-sim-sub">Включай механики и смотри, как меняется удержание на 7, 14 и 30 день:</p>
+          <div class="ret-toggles" id="ret-toggles">
+            <label class="ret-toggle">
+              <input type="checkbox" data-boost="8" checked />
+              <span><strong>Live Activity</strong> (таймер на экране блокировки)</span>
+              <span class="boost-tag">+8%</span>
+            </label>
+            <label class="ret-toggle">
+              <input type="checkbox" data-boost="6" checked />
+              <span><strong>AI-микрошаги</strong> (вход за 15 секунд)</span>
+              <span class="boost-tag">+6%</span>
+            </label>
+            <label class="ret-toggle">
+              <input type="checkbox" data-boost="5" checked />
+              <span><strong>Заморозка серии</strong> без чувства вины</span>
+              <span class="boost-tag">+5%</span>
+            </label>
+            <label class="ret-toggle">
+              <input type="checkbox" data-boost="4" />
+              <span><strong>Совместные экспедиции</strong> с друзьями</span>
+              <span class="boost-tag">+4%</span>
+            </label>
           </div>
-          <div class="metric-box">
-            <span class="metric-label">Фокус-сессий по 25 мин / нед</span>
-            <strong class="metric-value" id="res-sessions">10 960</strong>
-            <span class="metric-sub">При 50% конверсии в 1 главное дело</span>
-          </div>
-          <div class="metric-box metric-box-accent">
-            <span class="metric-label">Готовность к Этапу 2</span>
-            <p class="metric-copy">После согласования концепции переходим к детальной баланс-таблице прогрессии, копирайтингу пушей и макетам экранов.</p>
-            <button type="button" class="btn btn-primary btn-block" data-open-modal="brief-modal">
-              Согласовать Этап 1 и обсудить детали
-            </button>
+          <div class="ret-bars">
+            <div class="ret-bar-row">
+              <span>D7</span>
+              <div class="ret-bar-track"><div class="ret-bar-fill" id="bar-d7" style="width: 48%"></div></div>
+              <strong id="val-d7">48%</strong>
+            </div>
+            <div class="ret-bar-row">
+              <span>D14</span>
+              <div class="ret-bar-track"><div class="ret-bar-fill ret-bar-fill--gold" id="bar-d14" style="width: 36%"></div></div>
+              <strong id="val-d14">36%</strong>
+            </div>
+            <div class="ret-bar-row">
+              <span>D30</span>
+              <div class="ret-bar-track"><div class="ret-bar-fill ret-bar-fill--blue" id="bar-d30" style="width: 28%"></div></div>
+              <strong id="val-d30">28%</strong>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>НЕ ЗРЯ — Концепция геймификации</strong>
-        <p class="footer-note">Прототип Этапа 1 для заказа #3277098 (RuStore: ru.creomatica.nezrya)</p>
-      </div>
-      <div class="footer-links">
-        <a href="#phone-sim">Симулятор</a>
-        <a href="#retention-map">Карта удержания</a>
-        <button type="button" class="link-btn" data-open-modal="brief-modal">Обратная связь</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- MODAL: BRIEF / FEEDBACK -->
-  <div class="modal-backdrop" id="brief-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="modal-title">Обратная связь по концепции</h2>
-        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">×</button>
-      </div>
-      <form id="feedback-form" novalidate>
-        <div class="form-field">
-          <label for="fb-name">Ваше имя</label>
-          <input type="text" id="fb-name" name="name" required placeholder="Например, Алексей">
-        </div>
-        <div class="form-field">
-          <label for="fb-focus">Что в симуляторе откликнулось сильнее всего?</label>
-          <select id="fb-focus" name="focus">
-            <option value="core-loop">Связка «Выгрузка → 1 дело → 25 мин»</option>
-            <option value="companion">Эволюция спутника без токсичной вины</option>
-            <option value="map">Ветвящаяся карта недели и Щит отдыха</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="fb-comment">Комментарий или правки к Этапу 2</label>
-          <textarea id="fb-comment" name="comment" rows="3" required placeholder="Какие механики уточним для вашей аудитории в RuStore?"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Отправить комментарий</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <!-- Floating Bottom Dock Bar (Flighty Style: Dark / Yellow Pill) -->
+  <nav class="floating-dock" aria-label="Навигация по прототипу">
+    <button type="button" class="dock-btn is-active" data-view="core">
+      <span class="dock-ico">⚡</span>
+      <span class="dock-txt">Core Loop</span>
+    </button>
+    <button type="button" class="dock-btn" data-view="evolution">
+      <span class="dock-ico">🌱</span>
+      <span class="dock-txt">Эволюция</span>
+    </button>
+    <button type="button" class="dock-btn" data-view="retention">
+      <span class="dock-ico">🛫</span>
+      <span class="dock-txt">Удержание 7-14-30</span>
+    </button>
+  </nav>
 
   <script src="./app.js"></script>
 </body>

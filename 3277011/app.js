@@ -1,6 +1,6 @@
 /* =========================================================
-   ТЕАТР «ДРАМА НА ЛИТЕЙНОМ» — Interactive Portal Prototype
-   Playbill filters + bileter.ru Seat-Check + Linked Plays <-> Actors
+   ДРАМА НА ЛИТЕЙНОМ — Interactive Theater Portal
+   Playbill + Linked Plays <-> Actors & Roles + bileter.ru
    ========================================================= */
 
 (() => {
@@ -12,6 +12,7 @@
       name: 'Виктор Разумовский',
       initials: 'ВР',
       rank: 'Заслуженный артист РФ',
+      rankCategory: 'master',
       sinceYear: 2008,
       bio: 'Ведущий мастер сцены. Окончил РГИСИ (курс В. Фильштинского). Лауреат премии «Золотой софит» за главные роли в классическом репертуаре.'
     },
@@ -20,6 +21,7 @@
       name: 'Анна Вересова',
       initials: 'АВ',
       rank: 'Ведущая актриса',
+      rankCategory: 'lead',
       sinceYear: 2014,
       bio: 'Актриса драматического и пластического театра. Исполнительница ключевых ролей в постановках Глеба Орлова и Марины Скворцовой.'
     },
@@ -28,14 +30,16 @@
       name: 'Дмитрий Корнилов',
       initials: 'ДК',
       rank: 'Народный артист РФ',
+      rankCategory: 'master',
       sinceYear: 1996,
-      bio: 'В труппе театра более 30 лет. Создал свыше 40 сценических образов от Чехова и Достоевского до современной европейской драматургии.'
+      bio: 'В труппе театра более 30 лет. Создал свыше 40 сценических образов от Чехова и Лермонтова до современной европейской драматургии.'
     },
     {
       id: 'a4',
       name: 'Елена Соболева',
       initials: 'ЕС',
       rank: 'Заслуженная артистка РФ',
+      rankCategory: 'master',
       sinceYear: 2004,
       bio: 'Ведущая актриса Основной и Малой сцен. Особое внимание уделяет камерным моноспектаклям и чеховскому репертуару.'
     },
@@ -44,6 +48,7 @@
       name: 'Никита Громов',
       initials: 'НГ',
       rank: 'Артист драмы',
+      rankCategory: 'drama',
       sinceYear: 2019,
       bio: 'Выпускник Мастерской С. Черкасского. Участник экспериментальных постановок Новой сцены и международных театральных фестивалей.'
     },
@@ -51,7 +56,8 @@
       id: 'a6',
       name: 'Ольга Чернова',
       initials: 'ОЧ',
-      rank: 'Артистка драмы',
+      rank: 'Ведущая актриса',
+      rankCategory: 'lead',
       sinceYear: 2016,
       bio: 'Актриса широкого диапазона — от острохарактерной комедии до психологической драмы. Куратор читок современной пьесы.'
     },
@@ -60,6 +66,7 @@
       name: 'Сергей Белов',
       initials: 'СБ',
       rank: 'Ведущий мастер сцены',
+      rankCategory: 'lead',
       sinceYear: 2011,
       bio: 'Работает в театре с 2011 года. Известен ролями в постановках по произведениям Булгакова, Островского и Вампилова.'
     },
@@ -68,8 +75,9 @@
       name: 'Мария Кравцова',
       initials: 'МК',
       rank: 'Артистка драмы',
+      rankCategory: 'drama',
       sinceYear: 2021,
-      bio: 'Молодая актриса труппы, выпускница СПбГАТИ. Занята в премьерных спектаклях сезона 2026/27.'
+      bio: 'Молодая актриса труппы, выпускница РГИСИ. Занята в премьерных спектаклях сезона 2026/27.'
     }
   ];
 
@@ -84,6 +92,7 @@
       age: '16+',
       duration: '2 ч 50 мин · 1 антракт',
       isPremiere: true,
+      image: './img/hero.png',
       synopsis: 'Новая сценическая редакция петербургской трагедии о гордыне, ревности и цене ложного слова. Живой камерный оркестр и строгая световая партитура.',
       cast: [
         { actorId: 'a1', role: 'Евгений Арбенин' },
@@ -103,6 +112,7 @@
       age: '12+',
       duration: '2 ч 30 мин · 1 антракт',
       isPremiere: false,
+      image: './img/stage-3.jpg',
       synopsis: 'История прощания с уходящей эпохой без пафоса и ностальгической дымки — точный психологический разбор людей, не слышащих друг друга.',
       cast: [
         { actorId: 'a4', role: 'Любовь Раневская' },
@@ -118,854 +128,807 @@
       director: 'Игорь Тарасов',
       stage: 'Малая сцена',
       genre: 'Драма',
-      age: '16+',
-      duration: '2 ч 10 мин · без антракта',
+      age: '12+',
+      duration: '2 ч 15 мин · 1 антракт',
       isPremiere: false,
-      synopsis: 'Камерная история о случайном обмане, который оборачивается единственным честным разговором о семье и одиночестве.',
+      image: './img/hero.png',
+      synopsis: 'Камерная история о случайном обмане, который становится единственным способом обрести дом и родство душ.',
       cast: [
         { actorId: 'a3', role: 'Андрей Сарафанов' },
         { actorId: 'a5', role: 'Владимир Бусыгин' },
-        { actorId: 'a7', role: 'Сильва' },
-        { actorId: 'a6', role: 'Нина Сарафанова' }
+        { actorId: 'a6', role: 'Нина' },
+        { actorId: 'a7', role: 'Сильва' }
       ]
     },
     {
       id: 'p4',
-      title: 'Двенадцатая ночь',
-      author: 'Уильям Шекспир',
-      director: 'Павел Зубов',
+      title: 'Ревизор. Протокол',
+      author: 'Н. В. Гоголь',
+      director: 'Глеб Орлов',
       stage: 'Основная сцена',
       genre: 'Комедия',
       age: '16+',
       duration: '2 ч 40 мин · 1 антракт',
-      isPremiere: false,
-      synopsis: 'Лёгкая, музыкальная и ироничная комедия положений о двойниках, масках и внезапной любви при дворе Иллирии.',
+      isPremiere: true,
+      image: './img/stage-3.jpg',
+      synopsis: 'Острая сатира в эстетике чёрного кабинета и судебного заседания. Страх перед проверкой превращает уездный город в театр абсурда.',
       cast: [
-        { actorId: 'a2', role: 'Виола / Цезарио' },
-        { actorId: 'a7', role: 'Мальволио' },
-        { actorId: 'a6', role: 'Оливия' },
-        { actorId: 'a5', role: 'Герцог Орсино' }
+        { actorId: 'a7', role: 'Антон Сквозник-Дмухановский' },
+        { actorId: 'a5', role: 'Иван Хлестаков' },
+        { actorId: 'a6', role: 'Анна Андреевна' },
+        { actorId: 'a8', role: 'Марья Антоновна' }
       ]
     },
     {
       id: 'p5',
-      title: 'Холодное сердце Невы',
-      author: 'По мотивам прозы А. Белого',
-      director: 'Глеб Орлов',
+      title: 'Голоса города N',
+      author: 'Документальная пьеса',
+      director: 'Кира Лебедева',
       stage: 'Новая сцена',
       genre: 'Эксперимент',
       age: '18+',
       duration: '1 ч 35 мин · без антракта',
       isPremiere: true,
-      synopsis: 'Пластический и документальный спектакль о петербургском тумане, архитектуре начала XX века и голосах города.',
+      image: './img/stage-2.jpg',
+      synopsis: 'Вербатим и живой саунд-дизайн по дневникам, письмам и уличным монологам жителей Литейной части.',
       cast: [
-        { actorId: 'a5', role: 'Аполлон Аблеухов' },
-        { actorId: 'a8', role: 'Софья Петровна' },
-        { actorId: 'a1', role: 'Голос хроникёра' }
+        { actorId: 'a2', role: 'Голос Первый' },
+        { actorId: 'a8', role: 'Архивариус' },
+        { actorId: 'a5', role: 'Хроникёр' }
       ]
     },
     {
       id: 'p6',
-      title: 'Волки и овцы',
+      title: 'Бешеные деньги',
       author: 'А. Н. Островский',
       director: 'Марина Скворцова',
-      stage: 'Основная сцена',
-      genre: 'Комедия',
-      age: '12+',
-      duration: '2 ч 45 мин · 1 антракт',
-      isPremiere: false,
-      synopsis: 'Остроумная классическая сатира о том, как тонкая интрига и поддельные векселя меняют расстановку сил в уездном обществе.',
-      cast: [
-        { actorId: 'a4', role: 'Меропия Мурзавецкая' },
-        { actorId: 'a7', role: 'Василий Беркутов' },
-        { actorId: 'a2', role: 'Глафира Алексеевна' },
-        { actorId: 'a6', role: 'Евлампия Купавина' }
-      ]
-    },
-    {
-      id: 'p7',
-      title: 'Кроткая',
-      author: 'Ф. М. Достоевский',
-      director: 'Игорь Тарасов',
       stage: 'Малая сцена',
-      genre: 'Драма',
+      genre: 'Комедия',
       age: '16+',
-      duration: '1 ч 40 мин · без антракта',
+      duration: '2 ч 20 мин · 1 антракт',
       isPremiere: false,
-      synopsis: 'Монолог-исповедь на расстоянии вытянутой руки от зрителя. Напряжённый дуэт двух артистов в замкнутом пространстве.',
+      image: './img/hero.png',
+      synopsis: 'Ироничная хроника светских иллюзий, кредитов и расчётливых браков в декорациях современного делового Петербурга.',
       cast: [
-        { actorId: 'a1', role: 'Закладчик' },
-        { actorId: 'a8', role: 'Кроткая' }
-      ]
-    },
-    {
-      id: 'p8',
-      title: 'Чайка. Репетиция',
-      author: 'По пьесе А. П. Чехова',
-      director: 'Павел Зубов',
-      stage: 'Новая сцена',
-      genre: 'Эксперимент',
-      age: '16+',
-      duration: '2 ч 05 мин · без антракта',
-      isPremiere: true,
-      synopsis: 'Взгляд на чеховскую пьесу через призму театрального закулисья: зритель присутствует на открытом разборе четвёртого акта.',
-      cast: [
-        { actorId: 'a4', role: 'Ирина Аркадина' },
-        { actorId: 'a5', role: 'Константин Треплев' },
-        { actorId: 'a2', role: 'Нина Заречная' },
-        { actorId: 'a3', role: 'Евгений Дорн' }
+        { actorId: 'a2', role: 'Лидия Чебоксарова' },
+        { actorId: 'a7', role: 'Савва Васильков' },
+        { actorId: 'a1', role: 'Иван Телятев' },
+        { actorId: 'a4', role: 'Надежда Чебоксарова' }
       ]
     }
   ];
 
-  const SHOWINGS = [
-    { id: 's1', playId: 'p1', date: '12 декабря', weekday: 'СБ', time: '19:00', bucket: 'weekend', priceFrom: 1200, seatsLeft: 18, bileterId: 'BLT-90412' },
-    { id: 's2', playId: 'p3', date: '13 декабря', weekday: 'ВС', time: '18:00', bucket: 'weekend', priceFrom: 900, seatsLeft: 6, bileterId: 'BLT-90415' },
-    { id: 's3', playId: 'p5', date: '15 декабря', weekday: 'ВТ', time: '19:30', bucket: 'week', priceFrom: 1100, seatsLeft: 24, bileterId: 'BLT-90419' },
-    { id: 's4', playId: 'p2', date: '16 декабря', weekday: 'СР', time: '19:00', bucket: 'week', priceFrom: 800, seatsLeft: 41, bileterId: 'BLT-90422' },
-    { id: 's5', playId: 'p4', date: '18 декабря', weekday: 'ПТ', time: '19:00', bucket: 'week', priceFrom: 950, seatsLeft: 14, bileterId: 'BLT-90428' },
-    { id: 's6', playId: 'p1', date: '19 декабря', weekday: 'СБ', time: '19:00', bucket: 'weekend', priceFrom: 1400, seatsLeft: 9, bileterId: 'BLT-90431' },
-    { id: 's7', playId: 'p6', date: '20 декабря', weekday: 'ВС', time: '18:00', bucket: 'weekend', priceFrom: 850, seatsLeft: 32, bileterId: 'BLT-90435' },
-    { id: 's8', playId: 'p7', date: '22 декабря', weekday: 'ВТ', time: '19:30', bucket: 'week', priceFrom: 1000, seatsLeft: 5, bileterId: 'BLT-90440' },
-    { id: 's9', playId: 'p8', date: '25 декабря', weekday: 'ПТ', time: '19:30', bucket: 'week', priceFrom: 1200, seatsLeft: 16, bileterId: 'BLT-90444' },
-    { id: 's10', playId: 'p1', date: '26 декабря', weekday: 'СБ', time: '19:00', bucket: 'weekend', priceFrom: 1500, seatsLeft: 11, bileterId: 'BLT-90449' }
+  const SHOWS = [
+    { id: 's1', playId: 'p1', dateLabel: '04 ДЕК', dayName: 'ПТ', dayGroup: 'today', time: '19:00', seatsLeft: 14, minPrice: 1800 },
+    { id: 's2', playId: 'p5', dateLabel: '04 ДЕК', dayName: 'ПТ', dayGroup: 'today', time: '20:00', seatsLeft: 6, minPrice: 1500 },
+    { id: 's3', playId: 'p4', dateLabel: '05 ДЕК', dayName: 'СБ', dayGroup: 'tomorrow', time: '18:00', seatsLeft: 28, minPrice: 1800 },
+    { id: 's4', playId: 'p3', dateLabel: '05 ДЕК', dayName: 'СБ', dayGroup: 'tomorrow', time: '19:30', seatsLeft: 9, minPrice: 1600 },
+    { id: 's5', playId: 'p2', dateLabel: '06 ДЕК', dayName: 'ВС', dayGroup: 'weekend', time: '18:00', seatsLeft: 32, minPrice: 1800 },
+    { id: 's6', playId: 'p6', dateLabel: '06 ДЕК', dayName: 'ВС', dayGroup: 'weekend', time: '19:00', seatsLeft: 0, minPrice: 1600 },
+    { id: 's7', playId: 'p1', dateLabel: '11 ДЕК', dayName: 'ПТ', dayGroup: 'december', time: '19:00', seatsLeft: 41, minPrice: 1800 },
+    { id: 's8', playId: 'p4', dateLabel: '12 ДЕК', dayName: 'СБ', dayGroup: 'weekend', time: '19:00', seatsLeft: 19, minPrice: 1800 },
+    { id: 's9', playId: 'p5', dateLabel: '15 ДЕК', dayName: 'ВТ', dayGroup: 'december', time: '20:00', seatsLeft: 12, minPrice: 1500 },
+    { id: 's10', playId: 'p2', dateLabel: '18 ДЕК', dayName: 'ПТ', dayGroup: 'december', time: '19:00', seatsLeft: 24, minPrice: 1800 }
   ];
 
   const NEWS = [
     {
       id: 'n1',
-      date: '4 декабря 2026',
-      title: 'Премьера «Маскарада» открывает зимнюю часть 94-го сезона',
-      excerpt: 'Режиссёр Глеб Орлов представил обновлённую сценографию Основной сцены с живым камерным оркестром.',
-      body: '12 декабря на Основной сцене состоится первый показ новой постановки лермонтовского «Маскарада». В спектакле заняты 18 артистов труппы, включая Виктора Разумовского и Анну Вересову. Билеты на декабрьскую серию уже доступны с мгновенной проверкой мест через bileter.ru.'
+      date: '02 ДЕКАБРЯ 2026',
+      category: 'ПРЕМЬЕРА',
+      title: '«Маскарад» Глеба Орлова открывает зимний цикл на Основной сцене',
+      lead: 'Живой камерный оркестр, световая партитура и новый перевод ритма лермонтовского стиха в декабрьских показах.',
+      body: 'Премьера спектакля «Маскарад» собрала полный зал и получила высокую оценку театральной критики. В декабре постановку можно увидеть 4 и 11 числа. В заглавной роли Евгения Арбенина — заслуженный артист РФ Виктор Разумовский, в роли Нины — Анна Вересова.'
     },
     {
       id: 'n2',
-      date: '28 ноября 2026',
-      title: 'Полный архив из 52 спектаклей и 94 артистов перенесён на новый портал',
-      excerpt: 'Запущена обновлённая цифровая база репертуара на Next.js с перекрёстными ссылками между ролями и показами.',
-      body: 'Зрители теперь могут перейти от любой фамилии в программке к полной фильмографии и сценической биографии артиста, а также увидеть все ближайшие даты его выхода на сцену с актуальными ценами билетов.'
+      date: '29 НОЯБРЯ 2026',
+      category: 'BILETER.RU',
+      title: 'Прямая проверка мест и безкомиссионная покупка билетов через bileter.ru',
+      lead: 'Синхронизация схемы зала в реальном времени теперь доступна прямо из карточки каждого показа в афише.',
+      body: 'Театр завершил обновление билетного шлюза с оператором bileter.ru. Зрители могут мгновенно проверить актуальное количество свободных кресел в партере, амфитеатре и бельэтаже, выбрать конкретные места на интерактивной схеме и получить электронный билет на почту без сервисной наценки.'
     },
     {
       id: 'n3',
-      date: '19 ноября 2026',
-      title: 'Гастроли Малой сцены в Москве и Екатеринбурге в феврале 2027 года',
-      excerpt: 'В гастрольную афишу вошли спектакли «Старший сын» и «Кроткая» с участием Дмитрия Корнилова.',
-      body: 'В начале февраля труппа Малой сцены отправится на десятидневные гастроли. В Петербурге показы этих спектаклей возобновятся с 18 февраля — предварительная продажа откроется в январе.'
+      date: '24 НОЯБРЯ 2026',
+      category: 'НОВАЯ СЦЕНА',
+      title: 'Открытая читка и документальный цикл «Голоса города N»',
+      lead: 'Молодая студия театра представляет серию экспериментальных вечеров с участием зрителей и композиторов.',
+      body: 'Каждую первую пятницу месяца на Новой сцене проходят открытые обсуждения после показа «Голосов города N». Режиссёр Кира Лебедева и актёры труппы разбирают архивные материалы, собранные в кварталах вокруг Литейного проспекта.'
     }
   ];
 
-  const SECTORS = [
-    { id: 'parter', name: 'Партер', price: 2400, rows: 5, cols: 8, busyPattern: [2, 3, 11, 12, 19, 20, 27, 28] },
-    { id: 'amphi', name: 'Амфитеатр', price: 1800, rows: 4, cols: 8, busyPattern: [1, 5, 10, 14, 21, 22] },
-    { id: 'bel', name: 'Бельэтаж', price: 1400, rows: 4, cols: 8, busyPattern: [4, 7, 12, 18, 25] },
-    { id: 'loggia', name: 'Ложа Бенуар', price: 3200, rows: 2, cols: 6, busyPattern: [3, 4, 9] }
-  ];
-
-  /* ---------- State ---------- */
+  /* =========================================================
+     STATE
+     ========================================================= */
   const state = {
-    dateFilter: 'all',
-    stageFilter: 'all',
-    genreFilter: 'all',
-    catalogTab: 'plays',
-    searchQuery: '',
-    showAllPlays: false,
-    showAllActors: false,
-    activeShowingId: 's1',
-    activeSectorId: 'parter',
-    selectedSeats: [], // { key, label, price }
-    entityHistory: []  // stack of { type: 'play'|'actor'|'news', id }
+    heroTab: 'today',
+    playbillDay: 'all',
+    playbillStage: 'all',
+    playbillGenre: 'all',
+    playbillSearch: '',
+    repStage: 'all',
+    troupeRank: 'all',
+    troupeSearch: '',
+    activeTicketShowId: null,
+    selectedSeats: []
   };
 
-  /* ---------- Helpers ---------- */
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-
+  /* =========================================================
+     HELPERS
+     ========================================================= */
   const getPlay = (id) => PLAYS.find((p) => p.id === id);
   const getActor = (id) => ACTORS.find((a) => a.id === id);
-  const getShowing = (id) => SHOWINGS.find((s) => s.id === id);
+  const getShow = (id) => SHOWS.find((s) => s.id === id);
+  const formatPrice = (n) => `${n.toLocaleString('ru-RU')} ₽`;
 
-  function getActorPlays(actorId) {
-    const result = [];
-    PLAYS.forEach((play) => {
-      play.cast.forEach((c) => {
-        if (c.actorId === actorId) {
-          result.push({ play, role: c.role });
-        }
-      });
-    });
-    return result;
-  }
+  const seatStatusBadge = (seatsLeft) => {
+    if (seatsLeft === 0) return '<span class="seats-badge seats-soldout">Аншлаг · 0 мест</span>';
+    if (seatsLeft <= 10) return `<span class="seats-badge seats-low">Осталось ${seatsLeft} мест</span>`;
+    return `<span class="seats-badge seats-ok">В наличии · ${seatsLeft} мест</span>`;
+  };
 
-  let toastTimer = null;
-  function showToast(message) {
-    const toast = $('#toast');
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add('is-visible');
-    toast.setAttribute('aria-hidden', 'false');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('is-visible');
-      toast.setAttribute('aria-hidden', 'true');
-    }, 4200);
-  }
-
-  /* ---------- Render Hero Upcoming Strip ---------- */
-  function renderHeroUpcoming() {
-    const container = $('#heroUpcomingList');
+  /* =========================================================
+     RENDER: HERO SCHEDULE
+     ========================================================= */
+  function renderHeroSchedule() {
+    const container = document.getElementById('hero-schedule-list');
     if (!container) return;
-    const premiereShowings = SHOWINGS.filter((s) => s.playId === 'p1');
-    container.innerHTML = premiereShowings
-      .map((s) => `
-        <div class="upcoming-item">
-          <div class="upcoming-item__date">${s.date}, ${s.weekday} · ${s.time}</div>
-          <div class="upcoming-item__seats">${s.seatsLeft} мест · от ${s.priceFrom} ₽</div>
-          <button type="button" class="btn btn--outline btn--sm" data-open-seat="${s.id}">Выбрать места</button>
+
+    const filtered = SHOWS.filter((show) => {
+      if (state.heroTab === 'today') return show.dayGroup === 'today';
+      if (state.heroTab === 'tomorrow') return show.dayGroup === 'tomorrow';
+      return show.dayGroup === 'weekend';
+    }).slice(0, 3);
+
+    container.innerHTML = filtered.map((show) => {
+      const play = getPlay(show.playId);
+      const disabledAttr = show.seatsLeft === 0 ? 'disabled' : '';
+      return `
+        <div class="sched-item">
+          <div class="sched-time">${show.time}</div>
+          <div class="sched-info">
+            <h3 class="sched-title">${play.title}</h3>
+            <div class="sched-meta">${show.dateLabel} · ${play.stage} · ${play.age}</div>
+          </div>
+          <div class="sched-actions">
+            <button type="button" class="btn-outline-light btn-sm" data-open-play="${play.id}">О спектакле</button>
+            <button type="button" class="btn-carmine btn-sm" data-open-tickets="${show.id}" ${disabledAttr}>
+              ${show.seatsLeft === 0 ? 'Аншлаг' : `от ${formatPrice(show.minPrice)}`}
+            </button>
+          </div>
         </div>
-      `)
-      .join('');
+      `;
+    }).join('');
   }
 
-  /* ---------- Render Playbill ---------- */
+  /* =========================================================
+     RENDER: PLAYBILL
+     ========================================================= */
   function renderPlaybill() {
-    const list = $('#playbillList');
-    const counter = $('#playbillCounter');
-    if (!list) return;
+    const container = document.getElementById('playbill-list');
+    const countEl = document.getElementById('playbill-count');
+    if (!container) return;
 
-    const filtered = SHOWINGS.filter((s) => {
-      const play = getPlay(s.playId);
+    const q = state.playbillSearch.trim().toLowerCase();
+
+    const filtered = SHOWS.filter((show) => {
+      const play = getPlay(show.playId);
       if (!play) return false;
-      if (state.dateFilter === 'week' && s.bucket !== 'week') return false;
-      if (state.dateFilter === 'weekend' && s.bucket !== 'weekend') return false;
-      if (state.dateFilter === 'premiere' && !play.isPremiere) return false;
-      if (state.stageFilter !== 'all' && play.stage !== state.stageFilter) return false;
-      if (state.genreFilter !== 'all' && play.genre !== state.genreFilter) return false;
+      if (state.playbillDay === 'today' && show.dayGroup !== 'today') return false;
+      if (state.playbillDay === 'tomorrow' && show.dayGroup !== 'tomorrow') return false;
+      if (state.playbillDay === 'weekend' && show.dayGroup !== 'weekend') return false;
+      if (state.playbillDay === 'premiere' && !play.isPremiere) return false;
+      if (state.playbillStage !== 'all' && play.stage !== state.playbillStage) return false;
+      if (state.playbillGenre !== 'all' && play.genre !== state.playbillGenre) return false;
+      if (q) {
+        const hay = `${play.title} ${play.author} ${play.director} ${play.stage}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
       return true;
     });
 
-    if (counter) {
-      counter.textContent = `Показано ${filtered.length} из ${SHOWINGS.length} ближайших показов · В базе 52 спектакля`;
+    if (countEl) {
+      countEl.textContent = `Показано: ${filtered.length} из ${SHOWS.length} показов`;
     }
 
     if (filtered.length === 0) {
-      list.innerHTML = `
-        <div class="playbill-empty">
-          По выбранным фильтрам показов не найдено. Сбросьте фильтры, чтобы увидеть всю афишу декабря.
-        </div>
-      `;
+      container.innerHTML = '<div class="empty-state">По выбранным фильтрам показы не найдены. Попробуйте сбросить фильтры.</div>';
       return;
     }
 
-    list.innerHTML = filtered
-      .map((s) => {
-        const play = getPlay(s.playId);
-        const lowClass = s.seatsLeft <= 10 ? 'playbill-avail--low' : '';
-        const lowLabel = s.seatsLeft <= 10 ? `Осталось ${s.seatsLeft} мест` : `Свободно ${s.seatsLeft} мест`;
-        return `
-          <article class="playbill-row">
-            <div class="playbill-date">
-              <span class="playbill-date__day">${s.date}</span>
-              <span class="playbill-date__time">${s.weekday} · ${s.time}</span>
+    container.innerHTML = filtered.map((show) => {
+      const play = getPlay(show.playId);
+      const premiereTag = play.isPremiere ? '<span class="tag-carmine">ПРЕМЬЕРА</span>' : '';
+      const soldOut = show.seatsLeft === 0;
+      return `
+        <article class="playbill-row">
+          <div class="pb-cell pb-date-cell">
+            <span class="pb-date">${show.dateLabel}</span>
+            <span class="pb-time">${show.dayName} · ${show.time}</span>
+          </div>
+          <div class="pb-cell pb-main-cell">
+            <div class="pb-tags">
+              ${premiereTag}
+              <span>${play.stage}</span>
+              <span>${play.genre}</span>
+              <span>${play.age}</span>
             </div>
-
-            <div class="playbill-info">
-              <div class="playbill-info__title-row">
-                <button type="button" class="playbill-title-btn" data-open-play="${play.id}">${play.title}</button>
-                ${play.isPremiere ? '<span class="tag tag--accent">Премьера</span>' : ''}
-              </div>
-              <div class="playbill-info__meta">
-                ${play.author} · Реж. ${play.director} · ${play.genre} · ${play.age}
-              </div>
-            </div>
-
-            <div class="playbill-stage">${play.stage}</div>
-
-            <div class="playbill-tickets">
-              <span class="playbill-price">от ${s.priceFrom} ₽</span>
-              <span class="playbill-avail ${lowClass}">${lowLabel}</span>
-            </div>
-
-            <div>
-              <button type="button" class="btn btn--primary btn--sm" data-open-seat="${s.id}">
-                Проверить места
-              </button>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
+            <button type="button" class="pb-title-btn" data-open-play="${play.id}">${play.title}</button>
+            <p class="pb-sub">${play.author} · Реж. ${play.director} · ${play.duration}</p>
+          </div>
+          <div class="pb-cell pb-seats-cell">
+            ${seatStatusBadge(show.seatsLeft)}
+            <button type="button" class="btn-outline-light btn-sm" data-check-seats="${show.id}">
+              Проверить места
+            </button>
+          </div>
+          <div class="pb-cell pb-cta-cell">
+            <button type="button" class="btn-carmine" data-open-tickets="${show.id}" ${soldOut ? 'disabled' : ''}>
+              ${soldOut ? 'Билетов нет' : `Билет · ${formatPrice(show.minPrice)}`}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
   }
 
-  /* ---------- Render Linked Catalog (Plays & Actors) ---------- */
-  function renderCatalog() {
-    const q = state.searchQuery.trim().toLowerCase();
+  /* =========================================================
+     RENDER: REPERTOIRE INDEX (LINKED PLAYS -> ACTORS)
+     ========================================================= */
+  function renderRepertoire() {
+    const container = document.getElementById('repertoire-index');
+    if (!container) return;
 
-    // Plays
-    const playsGrid = $('#playsGrid');
-    if (playsGrid) {
-      const matchedPlays = PLAYS.filter((p) => {
-        if (!q) return true;
-        const castNames = p.cast
-          .map((c) => {
-            const act = getActor(c.actorId);
-            return `${act ? act.name : ''} ${c.role}`;
-          })
-          .join(' ')
-          .toLowerCase();
-        return (
-          p.title.toLowerCase().includes(q) ||
-          p.author.toLowerCase().includes(q) ||
-          p.director.toLowerCase().includes(q) ||
-          castNames.includes(q)
-        );
-      });
+    const filtered = PLAYS.filter((p) => state.repStage === 'all' || p.stage === state.repStage);
 
-      const visiblePlays = state.showAllPlays || q ? matchedPlays : matchedPlays.slice(0, 6);
+    container.innerHTML = filtered.map((play) => {
+      const nextShow = SHOWS.find((s) => s.playId === play.id && s.seatsLeft > 0) || SHOWS.find((s) => s.playId === play.id);
+      const castLinks = play.cast.slice(0, 4).map((c) => {
+        const actor = getActor(c.actorId);
+        if (!actor) return '';
+        return `<button type="button" class="cast-link" data-open-actor="${actor.id}" title="${c.role}">${actor.name}</button>`;
+      }).join('');
 
-      if (visiblePlays.length === 0) {
-        playsGrid.innerHTML = '<div class="playbill-empty">Спектакли по вашему запросу не найдены.</div>';
-      } else {
-        playsGrid.innerHTML = visiblePlays
-          .map((p) => {
-            const topCast = p.cast
-              .slice(0, 3)
-              .map((c) => {
-                const act = getActor(c.actorId);
-                return act
-                  ? `<button type="button" class="inline-entity-link" data-open-actor="${act.id}">${act.name}</button>`
-                  : '';
-              })
-              .filter(Boolean)
-              .join(', ');
-            const nextShowing = SHOWINGS.find((s) => s.playId === p.id);
+      return `
+        <article class="rep-row" id="play-card-${play.id}">
+          <div class="rep-row-top">
+            <span>${play.stage} · ${play.genre}</span>
+            <span>${play.age} · ${play.duration}</span>
+          </div>
+          <h3 class="rep-title">${play.title}</h3>
+          <p class="showcase-desc">${play.author} · Реж. ${play.director}</p>
+          <div class="rep-cast-preview">
+            <span>В ролях:</span>
+            ${castLinks}
+          </div>
+          <div class="rep-row-foot">
+            <button type="button" class="btn-outline-dark btn-sm" data-open-play="${play.id}">
+              Паспорт и все роли (${play.cast.length}) →
+            </button>
+            ${nextShow ? `<button type="button" class="btn-carmine btn-sm" data-open-tickets="${nextShow.id}">Ближайший показ: ${nextShow.dateLabel}</button>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
 
-            return `
-              <article class="play-card">
-                <div>
-                  <div class="play-card__meta">
-                    <span>${p.stage}</span>
-                    <span>${p.genre} · ${p.age}</span>
-                  </div>
-                  <h3 class="play-card__title">${p.title}</h3>
-                  <p class="play-card__author">${p.author} · Реж. ${p.director}</p>
-                  <div class="play-card__cast">В ролях: ${topCast}</div>
-                </div>
-                <div class="play-card__actions">
-                  <button type="button" class="btn btn--outline btn--sm" data-open-play="${p.id}">
-                    Состав и роли
-                  </button>
-                  ${
-                    nextShowing
-                      ? `<button type="button" class="btn btn--primary btn--sm" data-open-seat="${nextShowing.id}">Билеты</button>`
-                      : ''
-                  }
-                </div>
-              </article>
-            `;
-          })
-          .join('');
+  /* =========================================================
+     RENDER: TROUPE (LINKED ACTORS -> PLAYS)
+     ========================================================= */
+  function renderTroupe() {
+    const container = document.getElementById('troupe-grid');
+    const countEl = document.getElementById('troupe-count');
+    if (!container) return;
+
+    const q = state.troupeSearch.trim().toLowerCase();
+
+    const filtered = ACTORS.filter((actor) => {
+      if (state.troupeRank !== 'all' && actor.rankCategory !== state.troupeRank) return false;
+      if (q) {
+        const actorRoles = PLAYS.flatMap((p) =>
+          p.cast.filter((c) => c.actorId === actor.id).map((c) => `${c.role} ${p.title}`)
+        ).join(' ');
+        const hay = `${actor.name} ${actor.rank} ${actorRoles}`.toLowerCase();
+        if (!hay.includes(q)) return false;
       }
+      return true;
+    });
+
+    if (countEl) {
+      countEl.textContent = `94 артиста в труппе · Показано: ${filtered.length}`;
     }
 
-    // Actors
-    const actorsGrid = $('#actorsGrid');
-    if (actorsGrid) {
-      const matchedActors = ACTORS.filter((a) => {
-        if (!q) return true;
-        const rolesText = getActorPlays(a.id)
-          .map((item) => `${item.play.title} ${item.role}`)
-          .join(' ')
-          .toLowerCase();
-        return (
-          a.name.toLowerCase().includes(q) ||
-          a.rank.toLowerCase().includes(q) ||
-          rolesText.includes(q)
-        );
-      });
-
-      const visibleActors = state.showAllActors || q ? matchedActors : matchedActors.slice(0, 8);
-
-      if (visibleActors.length === 0) {
-        actorsGrid.innerHTML = '<div class="playbill-empty">Артисты по вашему запросу не найдены.</div>';
-      } else {
-        actorsGrid.innerHTML = visibleActors
-          .map((a) => {
-            const roles = getActorPlays(a.id);
-            const rolesPreview = roles
-              .slice(0, 2)
-              .map((r) => `«${r.play.title}» (${r.role})`)
-              .join(' · ');
-
-            return `
-              <button type="button" class="actor-card" data-open-actor="${a.id}">
-                <div class="actor-card__top">
-                  <div class="actor-monogram" aria-hidden="true">${a.initials}</div>
-                  <div>
-                    <div class="actor-card__rank">${a.rank}</div>
-                    <h3 class="actor-card__name">${a.name}</h3>
-                  </div>
-                </div>
-                <div class="actor-card__roles">
-                  Спектаклей в репертуаре: ${roles.length}<br>
-                  <span>${rolesPreview || 'Занят в архивных постановках'}</span>
-                </div>
-              </button>
-            `;
-          })
-          .join('');
-      }
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="empty-state" style="grid-column: 1 / -1;">Артисты по запросу не найдены.</div>';
+      return;
     }
+
+    container.innerHTML = filtered.map((actor, idx) => {
+      const roles = PLAYS.flatMap((p) =>
+        p.cast
+          .filter((c) => c.actorId === actor.id)
+          .map((c) => ({ playId: p.id, playTitle: p.title, role: c.role }))
+      );
+
+      const rolesHtml = roles.map((r) => `
+        <button type="button" class="role-link" data-open-play="${r.playId}">
+          <strong>${r.role}</strong> — «${r.playTitle}»
+        </button>
+      `).join('');
+
+      return `
+        <article class="actor-cell" id="actor-card-${actor.id}">
+          <div class="actor-top">
+            <span class="actor-monogram">${actor.initials}</span>
+            <span>№ ${String(idx + 1).padStart(2, '0')} · С ${actor.sinceYear}</span>
+          </div>
+          <h3 class="actor-name">${actor.name}</h3>
+          <span class="actor-rank">${actor.rank}</span>
+          <div class="actor-roles">
+            ${rolesHtml}
+          </div>
+          <button type="button" class="btn-outline-light btn-sm actor-dossier-btn" data-open-actor="${actor.id}">
+            Досье артиста →
+          </button>
+        </article>
+      `;
+    }).join('');
   }
 
-  function switchCatalogTab(tab) {
-    state.catalogTab = tab;
-    const tabPlays = $('#tabPlays');
-    const tabActors = $('#tabActors');
-    const panelPlays = $('#panelPlays');
-    const panelActors = $('#panelActors');
-
-    const isPlays = tab === 'plays';
-    tabPlays.classList.toggle('is-active', isPlays);
-    tabPlays.setAttribute('aria-selected', String(isPlays));
-    tabActors.classList.toggle('is-active', !isPlays);
-    tabActors.setAttribute('aria-selected', String(!isPlays));
-
-    panelPlays.classList.toggle('is-hidden', !isPlays);
-    panelActors.classList.toggle('is-hidden', isPlays);
-  }
-
-  /* ---------- Render News ---------- */
+  /* =========================================================
+     RENDER: NEWS
+     ========================================================= */
   function renderNews() {
-    const grid = $('#newsGrid');
-    if (!grid) return;
-    grid.innerHTML = NEWS.map(
-      (n) => `
-      <article class="news-card">
-        <div>
-          <span class="news-card__date">${n.date}</span>
-          <h3 class="news-card__title">${n.title}</h3>
-          <p class="news-card__excerpt">${n.excerpt}</p>
+    const container = document.getElementById('news-broadsheet');
+    if (!container) return;
+
+    container.innerHTML = NEWS.map((item) => `
+      <article class="news-col">
+        <div class="news-meta">
+          <span class="tag-carmine">${item.category}</span>
+          <span>${item.date}</span>
         </div>
-        <div>
-          <button type="button" class="btn btn--outline btn--sm" data-open-news="${n.id}">Читать полностью</button>
-        </div>
+        <h3 class="news-title">${item.title}</h3>
+        <p class="news-lead">${item.lead}</p>
+        <button type="button" class="btn-outline-light btn-sm news-read-btn" data-open-news="${item.id}">
+          Читать полностью →
+        </button>
       </article>
-    `
-    ).join('');
+    `).join('');
   }
 
-  /* ---------- Modal Helpers ---------- */
-  function openModal(modalId) {
-    const modal = $(`#${modalId}`);
-    if (!modal) return;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+  /* =========================================================
+     BILETER.RU SEAT-CHECK & TICKET MODAL
+     ========================================================= */
+  const HALL_ROWS = [
+    { row: 1, label: 'Партер · Ряд 1', tier: 'vip', price: 4500, seats: 10 },
+    { row: 2, label: 'Партер · Ряд 2', tier: 'vip', price: 4500, seats: 10 },
+    { row: 3, label: 'Партер · Ряд 3', tier: 'std', price: 3200, seats: 10 },
+    { row: 4, label: 'Амфитеатр · Ряд 4', tier: 'amp', price: 2400, seats: 10 },
+    { row: 5, label: 'Бельэтаж · Ряд 5', tier: 'bal', price: 1800, seats: 10 }
+  ];
+
+  function getOccupiedSet(showId) {
+    const seed = showId.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const occupied = new Set();
+    const show = getShow(showId);
+    if (show && show.seatsLeft === 0) {
+      for (let r = 1; r <= 5; r++) {
+        for (let s = 1; s <= 10; s++) occupied.add(`${r}-${s}`);
+      }
+      return occupied;
+    }
+    for (let r = 1; r <= 5; r++) {
+      for (let s = 1; s <= 10; s++) {
+        if ((r * 7 + s * 5 + seed) % 4 === 0) {
+          occupied.add(`${r}-${s}`);
+        }
+      }
+    }
+    return occupied;
+  }
+
+  function renderHallMap() {
+    const mapEl = document.getElementById('hall-map');
+    const syncTextEl = document.getElementById('bileter-sync-text');
+    if (!mapEl || !state.activeTicketShowId) return;
+
+    const occupied = getOccupiedSet(state.activeTicketShowId);
+    let freeCount = 0;
+
+    mapEl.innerHTML = HALL_ROWS.map((rowCfg) => {
+      const seatsHtml = Array.from({ length: rowCfg.seats }, (_, idx) => {
+        const seatNum = idx + 1;
+        const key = `${rowCfg.row}-${seatNum}`;
+        const isBusy = occupied.has(key);
+        if (!isBusy) freeCount++;
+        const isSelected = state.selectedSeats.some((s) => s.key === key);
+        const cls = [
+          'seat-btn',
+          rowCfg.tier === 'vip' ? 'is-vip' : '',
+          isSelected ? 'is-selected' : ''
+        ].filter(Boolean).join(' ');
+
+        return `
+          <button type="button"
+            class="${cls}"
+            data-seat-key="${key}"
+            data-seat-row="${rowCfg.label}"
+            data-seat-num="${seatNum}"
+            data-seat-price="${rowCfg.price}"
+            ${isBusy ? 'disabled aria-label="Место занято"' : `aria-label="${rowCfg.label}, место ${seatNum}, ${formatPrice(rowCfg.price)}"`}>
+            ${seatNum}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="hall-row">
+          <span class="hall-row-label">${rowCfg.label}</span>
+          ${seatsHtml}
+        </div>
+      `;
+    }).join('');
+
+    if (syncTextEl) {
+      syncTextEl.textContent = `Синхронизировано с bileter.ru · Свободно в схеме: ${freeCount} мест`;
+    }
+    updateCheckoutSummary();
+  }
+
+  function updateCheckoutSummary() {
+    const seatsLabel = document.getElementById('selected-seats-label');
+    const totalEl = document.getElementById('selected-total-price');
+    const submitBtn = document.getElementById('confirm-ticket-btn');
+
+    if (!seatsLabel || !totalEl || !submitBtn) return;
+
+    if (state.selectedSeats.length === 0) {
+      seatsLabel.textContent = 'Не выбраны';
+      totalEl.textContent = '0 ₽';
+      submitBtn.disabled = true;
+      return;
+    }
+
+    const total = state.selectedSeats.reduce((sum, s) => sum + s.price, 0);
+    seatsLabel.textContent = state.selectedSeats.map((s) => `${s.row} (м. ${s.num})`).join(', ');
+    totalEl.textContent = formatPrice(total);
+    submitBtn.disabled = false;
+  }
+
+  function openTicketModal(showIdOrNext) {
+    let show = null;
+    if (showIdOrNext === 'next') {
+      show = SHOWS.find((s) => s.seatsLeft > 0) || SHOWS[0];
+    } else {
+      show = getShow(showIdOrNext) || SHOWS[0];
+    }
+
+    const play = getPlay(show.playId);
+    state.activeTicketShowId = show.id;
+    state.selectedSeats = [];
+
+    document.getElementById('ticket-modal-title').textContent = play.title;
+    document.getElementById('ticket-modal-sub').textContent = `${show.dateLabel} · ${show.dayName} · ${show.time} · ${play.stage}`;
+    document.getElementById('checkout-form').hidden = false;
+    document.getElementById('checkout-success').hidden = true;
+
+    renderHallMap();
+
+    const modal = document.getElementById('ticket-modal');
+    modal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
 
-  function closeModal(modalId) {
-    const modal = $(`#${modalId}`);
-    if (!modal) return;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    if (!$$('.modal.is-open').length) {
-      document.body.style.overflow = '';
-    }
-  }
+  /* =========================================================
+     UNIFIED DETAIL MODAL (PLAY / ACTOR / NEWS)
+     ========================================================= */
+  function openPlayModal(playId) {
+    const play = getPlay(playId);
+    if (!play) return;
 
-  /* ---------- bileter.ru Seat-Check Modal ---------- */
-  function openSeatModal(showingId) {
-    const showing = getShowing(showingId) || SHOWINGS[0];
-    const play = getPlay(showing.playId);
-    state.activeShowingId = showing.id;
-    state.activeSectorId = SECTORS[0].id;
-    state.selectedSeats = [];
+    document.getElementById('detail-modal-kicker').textContent = `СПЕКТАКЛЬ · ${play.stage.toUpperCase()}`;
+    document.getElementById('detail-modal-title').textContent = play.title;
+    document.getElementById('detail-modal-sub').textContent = `${play.author} · Реж. ${play.director} · ${play.duration} · ${play.age}`;
 
-    $('#seatModalTitle').textContent = play.title;
-    $('#seatModalMeta').textContent = `${showing.date}, ${showing.weekday}, ${showing.time} · ${play.stage} · ID ${showing.bileterId}`;
+    const castRows = play.cast.map((c) => {
+      const actor = getActor(c.actorId);
+      return `
+        <div class="detail-list-row">
+          <span>${c.role}</span>
+          <button type="button" class="detail-link-btn" data-open-actor="${actor.id}">${actor.name} →</button>
+        </div>
+      `;
+    }).join('');
 
-    renderSectorTabs();
-    renderSeatGrid();
-    renderSeatSummary();
-    openModal('seatModal');
-  }
-
-  function renderSectorTabs() {
-    const container = $('#sectorTabs');
-    container.innerHTML = SECTORS.map(
-      (sec) => `
-      <button
-        type="button"
-        class="sector-tab ${sec.id === state.activeSectorId ? 'is-active' : ''}"
-        data-sector-id="${sec.id}"
-      >
-        ${sec.name} · ${sec.price} ₽
-      </button>
-    `
-    ).join('');
-  }
-
-  function renderSeatGrid() {
-    const sector = SECTORS.find((s) => s.id === state.activeSectorId) || SECTORS[0];
-    const grid = $('#seatGrid');
-    let html = '';
-
-    for (let r = 1; r <= sector.rows; r++) {
-      html += `<div class="seat-row"><span class="seat-row__label">Ряд ${r}</span>`;
-      for (let c = 1; c <= sector.cols; c++) {
-        const index = (r - 1) * sector.cols + c;
-        const isBusy = sector.busyPattern.includes(index);
-        const seatKey = `${sector.id}-${r}-${c}`;
-        const isSelected = state.selectedSeats.some((s) => s.key === seatKey);
-
-        html += `
-          <button
-            type="button"
-            class="seat-btn ${isSelected ? 'is-selected' : ''}"
-            data-seat-key="${seatKey}"
-            data-row="${r}"
-            data-col="${c}"
-            ${isBusy ? 'disabled' : ''}
-            aria-label="${sector.name}, ряд ${r}, место ${c}, ${sector.price} рублей"
-          >${c}</button>
-        `;
-      }
-      html += '</div>';
-    }
-    grid.innerHTML = html;
-  }
-
-  function renderSeatSummary() {
-    const list = $('#selectedSeatsList');
-    const countEl = $('#selectedCount');
-    const totalEl = $('#selectedTotal');
-    const proceedBtn = $('#proceedBileterBtn');
-
-    if (state.selectedSeats.length === 0) {
-      list.innerHTML = '<p class="seat-summary__empty">Нажмите на свободное место на схеме зала, чтобы добавить билет.</p>';
-      countEl.textContent = '0';
-      totalEl.textContent = '0 ₽';
-      proceedBtn.disabled = true;
-      return;
-    }
-
-    list.innerHTML = state.selectedSeats
-      .map(
-        (seat) => `
-      <div class="selected-seat-item">
-        <span>${seat.label}</span>
-        <strong>${seat.price} ₽</strong>
+    const upcomingRows = SHOWS.filter((s) => s.playId === play.id).map((s) => `
+      <div class="detail-list-row">
+        <span><strong>${s.dateLabel}</strong> (${s.dayName}) · ${s.time} · ${s.seatsLeft > 0 ? `от ${formatPrice(s.minPrice)}` : 'Аншлаг'}</span>
+        <button type="button" class="btn-carmine btn-sm" data-open-tickets="${s.id}" ${s.seatsLeft === 0 ? 'disabled' : ''}>
+          ${s.seatsLeft === 0 ? 'Билетов нет' : 'Выбрать места'}
+        </button>
       </div>
-    `
-      )
-      .join('');
+    `).join('');
 
-    const total = state.selectedSeats.reduce((acc, s) => acc + s.price, 0);
-    countEl.textContent = String(state.selectedSeats.length);
-    totalEl.textContent = `${total.toLocaleString('ru-RU')} ₽`;
-    proceedBtn.disabled = false;
+    document.getElementById('detail-modal-body').innerHTML = `
+      <div class="detail-section">
+        <p style="margin-top:0; line-height:1.6;">${play.synopsis}</p>
+      </div>
+      <div class="detail-section">
+        <h3>Действующие лица и исполнители</h3>
+        <div class="detail-list">${castRows}</div>
+      </div>
+      <div class="detail-section">
+        <h3>Ближайшие показы (bileter.ru)</h3>
+        <div class="detail-list">${upcomingRows}</div>
+      </div>
+    `;
+
+    document.getElementById('detail-modal').hidden = false;
+    document.body.style.overflow = 'hidden';
   }
 
-  /* ---------- Linked Entity Modal (Play <-> Actor <-> News) ---------- */
-  function openEntity(type, id, pushHistory = true) {
-    if (pushHistory) {
-      state.entityHistory.push({ type, id });
-    }
-    renderEntityModal(type, id);
-    openModal('entityModal');
+  function openActorModal(actorId) {
+    const actor = getActor(actorId);
+    if (!actor) return;
+
+    document.getElementById('detail-modal-kicker').textContent = `ТРУППА ТЕАТРА · В ШТАТЕ С ${actor.sinceYear} ГОДА`;
+    document.getElementById('detail-modal-title').textContent = actor.name;
+    document.getElementById('detail-modal-sub').textContent = actor.rank;
+
+    const roles = PLAYS.flatMap((p) =>
+      p.cast
+        .filter((c) => c.actorId === actor.id)
+        .map((c) => ({ play: p, role: c.role }))
+    );
+
+    const rolesRows = roles.map((r) => `
+      <div class="detail-list-row">
+        <span><strong>${r.role}</strong> · ${r.play.stage}</span>
+        <button type="button" class="detail-link-btn" data-open-play="${r.play.id}">«${r.play.title}» →</button>
+      </div>
+    `).join('');
+
+    document.getElementById('detail-modal-body').innerHTML = `
+      <div class="detail-section">
+        <p style="margin-top:0; line-height:1.6;">${actor.bio}</p>
+      </div>
+      <div class="detail-section">
+        <h3>Роли в текущем репертуаре</h3>
+        <div class="detail-list">${rolesRows}</div>
+      </div>
+    `;
+
+    document.getElementById('detail-modal').hidden = false;
+    document.body.style.overflow = 'hidden';
   }
 
-  function renderEntityModal(type, id) {
-    const kicker = $('#entityModalKicker');
-    const title = $('#entityModalTitle');
-    const body = $('#entityModalBody');
-    const backBtn = $('#entityBackBtn');
+  function openNewsModal(newsId) {
+    const item = NEWS.find((n) => n.id === newsId);
+    if (!item) return;
 
-    backBtn.classList.toggle('is-hidden', state.entityHistory.length <= 1);
+    document.getElementById('detail-modal-kicker').textContent = `${item.category} · ${item.date}`;
+    document.getElementById('detail-modal-title').textContent = item.title;
+    document.getElementById('detail-modal-sub').textContent = item.lead;
+    document.getElementById('detail-modal-body').innerHTML = `
+      <p style="margin-top:0; font-size:15px; line-height:1.7;">${item.body}</p>
+    `;
 
-    if (type === 'play') {
-      const play = getPlay(id);
-      if (!play) return;
-      kicker.textContent = `${play.stage} · ${play.genre} · ${play.age}`;
-      title.textContent = play.title;
-
-      const showings = SHOWINGS.filter((s) => s.playId === play.id);
-      const castHtml = play.cast
-        .map((c) => {
-          const actor = getActor(c.actorId);
-          if (!actor) return '';
-          return `
-            <div class="entity-row">
-              <span>${c.role}</span>
-              <button type="button" class="inline-entity-link" data-open-actor="${actor.id}">
-                ${actor.name} (профиль)
-              </button>
-            </div>
-          `;
-        })
-        .join('');
-
-      const showingsHtml = showings.length
-        ? showings
-            .map(
-              (s) => `
-            <div class="entity-row">
-              <span>${s.date}, ${s.weekday} · ${s.time} (${s.seatsLeft} мест, от ${s.priceFrom} ₽)</span>
-              <button type="button" class="btn btn--primary btn--sm" data-open-seat="${s.id}">Выбрать места</button>
-            </div>
-          `
-            )
-            .join('')
-        : '<p class="seat-summary__empty">Ближайшие показы в следующем месяце.</p>';
-
-      body.innerHTML = `
-        <div class="entity-section">
-          <p>${play.author} · Режиссёр: <strong>${play.director}</strong> · ${play.duration}</p>
-          <p style="color: var(--text-muted);">${play.synopsis}</p>
-        </div>
-        <div class="entity-section">
-          <h4>Действующие лица и исполнители (нажмите на артиста)</h4>
-          <div class="entity-list">${castHtml}</div>
-        </div>
-        <div class="entity-section">
-          <h4>Ближайшие показы · bileter.ru</h4>
-          <div class="entity-list">${showingsHtml}</div>
-        </div>
-      `;
-    } else if (type === 'actor') {
-      const actor = getActor(id);
-      if (!actor) return;
-      kicker.textContent = `${actor.rank} · В труппе с ${actor.sinceYear} года`;
-      title.textContent = actor.name;
-
-      const roles = getActorPlays(actor.id);
-      const rolesHtml = roles
-        .map((r) => {
-          const nextShowing = SHOWINGS.find((s) => s.playId === r.play.id);
-          return `
-            <div class="entity-row">
-              <div>
-                <button type="button" class="inline-entity-link" data-open-play="${r.play.id}">
-                  <strong>${r.play.title}</strong>
-                </button>
-                <div style="font-size: 12px; color: var(--text-muted);">Роль: ${r.role} · ${r.play.stage}</div>
-              </div>
-              ${
-                nextShowing
-                  ? `<button type="button" class="btn btn--outline btn--sm" data-open-seat="${nextShowing.id}">Билеты (${nextShowing.date})</button>`
-                  : ''
-              }
-            </div>
-          `;
-        })
-        .join('');
-
-      body.innerHTML = `
-        <div class="entity-section">
-          <p style="color: var(--text-muted);">${actor.bio}</p>
-        </div>
-        <div class="entity-section">
-          <h4>Спектакли и роли в текущем репертуаре (${roles.length})</h4>
-          <div class="entity-list">${rolesHtml}</div>
-        </div>
-      `;
-    } else if (type === 'news') {
-      const item = NEWS.find((n) => n.id === id);
-      if (!item) return;
-      kicker.textContent = `Пресс-служба · ${item.date}`;
-      title.textContent = item.title;
-      body.innerHTML = `
-        <div class="entity-section">
-          <p style="font-size: 16px; line-height: 1.7; color: var(--text-muted);">${item.body}</p>
-        </div>
-      `;
-    }
+    document.getElementById('detail-modal').hidden = false;
+    document.body.style.overflow = 'hidden';
   }
 
-  /* ---------- Event Delegation & Init ---------- */
+  function closeAllModals() {
+    document.getElementById('ticket-modal').hidden = true;
+    document.getElementById('detail-modal').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* =========================================================
+     EVENT LISTENERS
+     ========================================================= */
   function bindEvents() {
-    // Date filter pills
-    $('#dateFilterPills')?.addEventListener('click', (e) => {
-      const pill = e.target.closest('[data-date]');
-      if (!pill) return;
-      state.dateFilter = pill.dataset.date;
-      $$('#dateFilterPills .pill').forEach((p) => p.classList.toggle('is-active', p === pill));
-      renderPlaybill();
-    });
-
-    // Stage & Genre selects
-    $('#stageFilter')?.addEventListener('change', (e) => {
-      state.stageFilter = e.target.value;
-      renderPlaybill();
-    });
-
-    $('#genreFilter')?.addEventListener('change', (e) => {
-      state.genreFilter = e.target.value;
-      renderPlaybill();
-    });
-
-    // Catalog tabs
-    $$('[data-catalog-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => switchCatalogTab(btn.dataset.catalogTab));
-    });
-
-    // Nav jump links that also switch catalog tab
-    $$('[data-tab-jump]').forEach((link) => {
-      link.addEventListener('click', () => {
-        switchCatalogTab(link.dataset.tabJump);
+    // Hero schedule tabs
+    document.querySelectorAll('.sched-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.sched-tab').forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        state.heroTab = tab.dataset.sched;
+        renderHeroSchedule();
       });
     });
 
-    // Catalog search
-    $('#catalogSearch')?.addEventListener('input', (e) => {
-      state.searchQuery = e.target.value;
-      renderCatalog();
+    // Playbill day filters
+    document.querySelectorAll('#playbill-day-filters .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#playbill-day-filters .filter-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.playbillDay = btn.dataset.day;
+        renderPlaybill();
+      });
     });
 
-    // Expand buttons
-    $('#toggleAllPlaysBtn')?.addEventListener('click', (e) => {
-      state.showAllPlays = !state.showAllPlays;
-      e.target.textContent = state.showAllPlays ? 'Свернуть список' : 'Показать расширенный список';
-      renderCatalog();
+    document.getElementById('filter-stage').addEventListener('change', (e) => {
+      state.playbillStage = e.target.value;
+      renderPlaybill();
     });
 
-    $('#toggleAllActorsBtn')?.addEventListener('click', (e) => {
-      state.showAllActors = !state.showAllActors;
-      e.target.textContent = state.showAllActors ? 'Свернуть состав' : 'Показать расширенный состав';
-      renderCatalog();
+    document.getElementById('filter-genre').addEventListener('change', (e) => {
+      state.playbillGenre = e.target.value;
+      renderPlaybill();
     });
 
-    // Header / Hero / Mobile Seat-Check buttons
-    $('#heroBuyBtn')?.addEventListener('click', () => openSeatModal('s1'));
-    $('#headerSeatCheckBtn')?.addEventListener('click', () => openSeatModal('s1'));
-    $('#mobileSeatCheckBtn')?.addEventListener('click', () => {
-      toggleMobileDrawer(false);
-      openSeatModal('s1');
+    document.getElementById('filter-search').addEventListener('input', (e) => {
+      state.playbillSearch = e.target.value;
+      renderPlaybill();
     });
 
-    // Global delegated clicks for open-seat, open-play, open-actor, open-news, close-modal
-    document.addEventListener('click', (e) => {
-      const seatTrigger = e.target.closest('[data-open-seat]');
-      if (seatTrigger) {
-        closeModal('entityModal');
-        openSeatModal(seatTrigger.dataset.openSeat);
-        return;
-      }
-
-      const playTrigger = e.target.closest('[data-open-play]');
-      if (playTrigger) {
-        const isInsideEntity = Boolean(playTrigger.closest('#entityModal'));
-        if (!isInsideEntity) state.entityHistory = [];
-        openEntity('play', playTrigger.dataset.openPlay, true);
-        return;
-      }
-
-      const actorTrigger = e.target.closest('[data-open-actor]');
-      if (actorTrigger) {
-        const isInsideEntity = Boolean(actorTrigger.closest('#entityModal'));
-        if (!isInsideEntity) state.entityHistory = [];
-        openEntity('actor', actorTrigger.dataset.openActor, true);
-        return;
-      }
-
-      const newsTrigger = e.target.closest('[data-open-news]');
-      if (newsTrigger) {
-        state.entityHistory = [];
-        openEntity('news', newsTrigger.dataset.openNews, true);
-        return;
-      }
-
-      const closeTrigger = e.target.closest('[data-close-modal]');
-      if (closeTrigger) {
-        closeModal(closeTrigger.dataset.closeModal);
-        return;
-      }
-
-      const sectorTab = e.target.closest('[data-sector-id]');
-      if (sectorTab) {
-        state.activeSectorId = sectorTab.dataset.sectorId;
-        renderSectorTabs();
-        renderSeatGrid();
-        return;
-      }
-
-      const seatBtn = e.target.closest('[data-seat-key]');
-      if (seatBtn && !seatBtn.disabled) {
-        const key = seatBtn.dataset.seatKey;
-        const sector = SECTORS.find((s) => s.id === state.activeSectorId);
-        const existingIdx = state.selectedSeats.findIndex((s) => s.key === key);
-        if (existingIdx >= 0) {
-          state.selectedSeats.splice(existingIdx, 1);
-        } else {
-          if (state.selectedSeats.length >= 6) {
-            showToast('В одном заказе bileter.ru можно выбрать не более 6 билетов.');
-            return;
-          }
-          state.selectedSeats.push({
-            key,
-            label: `${sector.name}, ряд ${seatBtn.dataset.row}, место ${seatBtn.dataset.col}`,
-            price: sector.price
-          });
-        }
-        renderSeatGrid();
-        renderSeatSummary();
-      }
+    // Sync all bileter.ru button
+    document.getElementById('sync-all-bileter').addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      btn.textContent = '↻ Синхронизация...';
+      setTimeout(() => {
+        btn.textContent = '✓ Синхронизировано с bileter.ru';
+        renderPlaybill();
+      }, 350);
     });
 
-    // Entity modal back button
-    $('#entityBackBtn')?.addEventListener('click', () => {
-      if (state.entityHistory.length <= 1) return;
-      state.entityHistory.pop();
-      const prev = state.entityHistory[state.entityHistory.length - 1];
-      renderEntityModal(prev.type, prev.id);
+    // Repertoire stage filter
+    document.querySelectorAll('#repertoire-stage-filters .rep-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#repertoire-stage-filters .rep-filter-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.repStage = btn.dataset.repStage;
+        renderRepertoire();
+      });
     });
 
-    // Proceed to bileter.ru checkout
-    $('#proceedBileterBtn')?.addEventListener('click', () => {
-      const showing = getShowing(state.activeShowingId);
-      const total = state.selectedSeats.reduce((acc, s) => acc + s.price, 0);
-      closeModal('seatModal');
-      showToast(
-        `Бронь ${showing.bileterId}: ${state.selectedSeats.length} бил. на ${total.toLocaleString('ru-RU')} ₽ передана в кассу bileter.ru`
-      );
+    // Troupe filters
+    document.querySelectorAll('#troupe-rank-filters .filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#troupe-rank-filters .filter-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.troupeRank = btn.dataset.rank;
+        renderTroupe();
+      });
+    });
+
+    document.getElementById('troupe-search').addEventListener('input', (e) => {
+      state.troupeSearch = e.target.value;
+      renderTroupe();
     });
 
     // Mobile drawer
-    const burgerBtn = $('#burgerBtn');
-    const drawer = $('#mobileDrawer');
-    const drawerClose = $('#mobileDrawerClose');
-    const drawerBackdrop = $('#mobileDrawerBackdrop');
-
-    function toggleMobileDrawer(open) {
-      if (!drawer) return;
-      drawer.classList.toggle('is-open', open);
-      drawer.setAttribute('aria-hidden', String(!open));
-      burgerBtn?.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileDrawer.hidden;
+        mobileDrawer.hidden = isOpen;
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      mobileDrawer.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('click', () => {
+          mobileDrawer.hidden = true;
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
     }
 
-    burgerBtn?.addEventListener('click', () => toggleMobileDrawer(true));
-    drawerClose?.addEventListener('click', () => toggleMobileDrawer(false));
-    drawerBackdrop?.addEventListener('click', () => toggleMobileDrawer(false));
-    $$('.mobile-nav__link').forEach((link) => {
-      link.addEventListener('click', () => toggleMobileDrawer(false));
+    // Refresh seats in ticket modal
+    document.getElementById('refresh-seats-btn').addEventListener('click', () => {
+      const syncEl = document.getElementById('bileter-sync-text');
+      syncEl.textContent = 'Запрос актуальной схемы к bileter.ru...';
+      setTimeout(() => {
+        renderHallMap();
+      }, 300);
     });
 
-    // Escape key closes modals & drawer
+    // Checkout form submit
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.selectedSeats.length === 0) return;
+      const name = document.getElementById('buyer-name').value.trim();
+      const email = document.getElementById('buyer-email').value.trim();
+      const total = state.selectedSeats.reduce((sum, s) => sum + s.price, 0);
+      const show = getShow(state.activeTicketShowId);
+      const play = getPlay(show.playId);
+      const code = `BLT-${show.id.toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('checkout-form').hidden = true;
+      const successEl = document.getElementById('checkout-success');
+      successEl.hidden = false;
+      successEl.innerHTML = `
+        <h3 style="margin:0 0 8px; color:#27C93F; font-size:16px;">Заказ оформлен через bileter.ru</h3>
+        <p style="margin:0 0 6px; font-size:14px;">Код брони: <strong>${code}</strong></p>
+        <p style="margin:0 0 6px; font-size:13px; color:rgba(245,242,235,0.72);">
+          Спектакль «${play.title}» · ${show.dateLabel}, ${show.time} · Мест: ${state.selectedSeats.length} · Сумма: ${formatPrice(total)}
+        </p>
+        <p style="margin:0; font-size:13px; color:rgba(245,242,235,0.72);">
+          Электронные билеты отправлены на <strong>${email}</strong> (${name}).
+        </p>
+      `;
+    });
+
+    // Global delegated clicks
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+
+      const closeBtn = target.closest('[data-close-modal]');
+      if (closeBtn) {
+        closeAllModals();
+        return;
+      }
+
+      if (target.classList.contains('modal-backdrop')) {
+        closeAllModals();
+        return;
+      }
+
+      const seatBtn = target.closest('[data-seat-key]');
+      if (seatBtn && !seatBtn.disabled) {
+        const key = seatBtn.dataset.seatKey;
+        const idx = state.selectedSeats.findIndex((s) => s.key === key);
+        if (idx >= 0) {
+          state.selectedSeats.splice(idx, 1);
+        } else {
+          state.selectedSeats.push({
+            key,
+            row: seatBtn.dataset.seatRow,
+            num: seatBtn.dataset.seatNum,
+            price: Number(seatBtn.dataset.seatPrice)
+          });
+        }
+        renderHallMap();
+        return;
+      }
+
+      const ticketTrigger = target.closest('[data-open-tickets], [data-check-seats]');
+      if (ticketTrigger) {
+        const id = ticketTrigger.dataset.openTickets || ticketTrigger.dataset.checkSeats;
+        document.getElementById('detail-modal').hidden = true;
+        openTicketModal(id);
+        return;
+      }
+
+      const playTrigger = target.closest('[data-open-play]');
+      if (playTrigger) {
+        openPlayModal(playTrigger.dataset.openPlay);
+        return;
+      }
+
+      const actorTrigger = target.closest('[data-open-actor]');
+      if (actorTrigger) {
+        openActorModal(actorTrigger.dataset.openActor);
+        return;
+      }
+
+      const newsTrigger = target.closest('[data-open-news]');
+      if (newsTrigger) {
+        openNewsModal(newsTrigger.dataset.openNews);
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeModal('seatModal');
-        closeModal('entityModal');
-        toggleMobileDrawer(false);
+        closeAllModals();
       }
     });
   }
 
+  /* =========================================================
+     INIT
+     ========================================================= */
   function init() {
-    renderHeroUpcoming();
+    renderHeroSchedule();
     renderPlaybill();
-    renderCatalog();
+    renderRepertoire();
+    renderTroupe();
     renderNews();
     bindEvents();
   }

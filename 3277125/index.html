@@ -3,34 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OKHA LUMEN — Остекление в Йошкар-Оле | Профиль Rehau Blitz, балконы, двери, жалюзи</title>
-  <meta name="description" content="Оконная компания OKHA LUMEN в Йошкар-Оле. Окна Rehau Blitz 60 мм, остекление балконов и коттеджей, двери, ремонт окон, жалюзи, работа с юрлицами. Бесплатный замер и расчёт за 2 минуты.">
+  <title>OKHA LUMEN — Архитектурное остекление в Йошкар-Оле | Rehau Blitz, Grazio, Delight</title>
+  <meta name="description" content="Оконная компания OKHA LUMEN в Йошкар-Оле. Профили Rehau Blitz 60 мм, Grazio и Delight, остекление балконов и коттеджей, двери, жалюзи, ремонт окон. Инженерный расчёт за 2 минуты.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- avoid-ai-design-ignore: T1 (Reference Lock specifies Manrope + Inter) -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-  <!-- 2-LEVEL HEADER -->
-  <header class="site-header" id="top">
-    <!-- Level 1: Utility & Main Navigation -->
-    <div class="header-top">
-      <div class="container header-top__inner">
+  <!-- 2-LEVEL SWISS ARCHITECTURAL HEADER -->
+  <header class="swiss-header" id="top">
+    <!-- Level 1: Utility, Main Navigation & Messengers -->
+    <div class="header-l1">
+      <div class="container header-l1__inner">
         <a href="#top" class="brand" aria-label="OKHA LUMEN — на главную">
           <span class="brand__mark" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-              <rect x="1.5" y="1.5" width="25" height="25" stroke="currentColor" stroke-width="2"/>
-              <line x1="14" y1="1.5" x2="14" y2="26.5" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="14" y1="14" x2="26.5" y2="14" stroke="#0066CC" stroke-width="1.5"/>
-              <rect x="4" y="4" width="7.5" height="20" stroke="#0066CC" stroke-width="1"/>
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.75"/>
+              <line x1="13" y1="1" x2="13" y2="25" stroke="currentColor" stroke-width="1.25"/>
+              <line x1="13" y1="13" x2="25" y2="13" stroke="#0F3D5E" stroke-width="1.75"/>
+              <rect x="3.5" y="3.5" width="7" height="19" stroke="#0F3D5E" stroke-width="1.25"/>
             </svg>
           </span>
-          <span class="brand__text">
+          <span class="brand__meta">
             <span class="brand__name">OKHA LUMEN</span>
-            <span class="brand__city">Йошкар-Ола · Марий Эл</span>
+            <span class="brand__loc">ЙОШКАР-ОЛА · 56.63°N</span>
           </span>
         </a>
 
@@ -49,22 +48,23 @@
 
         <div class="header-actions">
           <div class="messengers" aria-label="Мессенджеры">
-            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="messenger-pill messenger-pill--max" title="Написать в MAX">MAX</a>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="messenger-pill" title="Написать в Telegram">TG</a>
-            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="messenger-pill" title="Группа ВКонтакте">VK</a>
+            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="msg-btn msg-btn--accent" title="Написать в MAX">MAX</a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="msg-btn" title="Написать в Telegram">TG</a>
+            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="msg-btn" title="Группа ВКонтакте">VK</a>
           </div>
           <a href="tel:+78362451890" class="header-phone">+7 (8362) 45-18-90</a>
           <button type="button" class="burger-btn" id="burgerBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
-            <span></span><span></span><span></span>
+            <span></span>
+            <span></span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Level 2: 7 Catalog Sections -->
-    <div class="header-catalog" aria-label="Разделы каталога">
-      <div class="container header-catalog__inner">
-        <nav class="catalog-nav" aria-label="Каталог остекления">
+    <!-- Level 2: 7 Catalog Sections + Clean Dropdown -->
+    <div class="header-l2" aria-label="Каталог остекления">
+      <div class="container header-l2__inner">
+        <nav class="catalog-nav" aria-label="Разделы каталога">
           <ul class="catalog-nav__list" id="catalogNavList">
             <li class="catalog-nav__item" data-cat="windows">
               <button type="button" class="catalog-nav__btn" aria-expanded="false">Окна</button>
@@ -89,16 +89,14 @@
             </li>
           </ul>
         </nav>
-        <button type="button" class="header-measure-link" data-open-measure>
-          Бесплатный замер сегодня
+        <button type="button" class="header-measure-btn" data-open-measure>
+          Замер сегодня →
         </button>
       </div>
 
-      <!-- Level 2 Dropdown Mega-Panel -->
+      <!-- Level 2 Architectural Dropdown -->
       <div class="catalog-dropdown" id="catalogDropdown" hidden>
-        <div class="container catalog-dropdown__inner" id="catalogDropdownContent">
-          <!-- Populated dynamically by app.js -->
-        </div>
+        <div class="container catalog-dropdown__inner" id="catalogDropdownContent"></div>
       </div>
     </div>
   </header>
@@ -112,37 +110,37 @@
         <button type="button" class="icon-close" id="drawerClose" aria-label="Закрыть меню">×</button>
       </div>
       <div class="mobile-drawer__body">
-        <div class="mobile-drawer__group">
-          <div class="mobile-drawer__label">Каталог (7 разделов)</div>
-          <ul class="mobile-cat-list">
-            <li><a href="#catalog" data-select-cat="windows" class="mobile-cat-link">Окна</a></li>
-            <li><a href="#catalog" data-select-cat="balconies" class="mobile-cat-link">Балконы и лоджии</a></li>
-            <li><a href="#catalog" data-select-cat="doors" class="mobile-cat-link">Двери и перегородки</a></li>
-            <li><a href="#catalog" data-select-cat="houses" class="mobile-cat-link">Дома, террасы, фасады</a></li>
-            <li><a href="#catalog" data-select-cat="repair" class="mobile-cat-link">Ремонт окон</a></li>
-            <li><a href="#catalog" data-select-cat="blinds" class="mobile-cat-link">Жалюзи</a></li>
-            <li><a href="#catalog" data-select-cat="b2b" class="mobile-cat-link">Юрлицам</a></li>
+        <div class="mobile-drawer__section">
+          <div class="mono-label">КАТАЛОГ · 07 РАЗДЕЛОВ</div>
+          <ul class="mobile-list">
+            <li><a href="#catalog" data-select-cat="windows" class="mobile-link">01 · Окна</a></li>
+            <li><a href="#catalog" data-select-cat="balconies" class="mobile-link">02 · Балконы и лоджии</a></li>
+            <li><a href="#catalog" data-select-cat="doors" class="mobile-link">03 · Двери и перегородки</a></li>
+            <li><a href="#catalog" data-select-cat="houses" class="mobile-link">04 · Дома, террасы, фасады</a></li>
+            <li><a href="#catalog" data-select-cat="repair" class="mobile-link">05 · Ремонт окон</a></li>
+            <li><a href="#catalog" data-select-cat="blinds" class="mobile-link">06 · Жалюзи</a></li>
+            <li><a href="#catalog" data-select-cat="b2b" class="mobile-link">07 · Юрлицам</a></li>
           </ul>
         </div>
-        <div class="mobile-drawer__group">
-          <div class="mobile-drawer__label">Разделы сайта</div>
-          <ul class="mobile-nav-list">
-            <li><a href="#top" class="mobile-nav-link">Главная</a></li>
-            <li><a href="#rehau" class="mobile-nav-link">Цены и рассрочка</a></li>
-            <li><a href="#company" class="mobile-nav-link">О компании</a></li>
-            <li><a href="#works" class="mobile-nav-link">Наши работы</a></li>
-            <li><a href="#reviews" class="mobile-nav-link">Отзывы</a></li>
-            <li><a href="#promo" class="mobile-nav-link">Акции</a></li>
-            <li><a href="#video" class="mobile-nav-link">Видео</a></li>
-            <li><a href="#contacts" class="mobile-nav-link">Контакты</a></li>
+        <div class="mobile-drawer__section">
+          <div class="mono-label">НАВИГАЦИЯ</div>
+          <ul class="mobile-list mobile-list--compact">
+            <li><a href="#top" class="mobile-link">Главная</a></li>
+            <li><a href="#rehau" class="mobile-link">Цены и рассрочка</a></li>
+            <li><a href="#company" class="mobile-link">О компании</a></li>
+            <li><a href="#works" class="mobile-link">Наши работы</a></li>
+            <li><a href="#reviews" class="mobile-link">Отзывы</a></li>
+            <li><a href="#promo" class="mobile-link">Акции</a></li>
+            <li><a href="#video" class="mobile-link">Видео</a></li>
+            <li><a href="#contacts" class="mobile-link">Контакты</a></li>
           </ul>
         </div>
-        <div class="mobile-drawer__contacts">
+        <div class="mobile-drawer__footer">
           <a href="tel:+78362451890" class="mobile-phone">+7 (8362) 45-18-90</a>
           <div class="messengers">
-            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="messenger-pill messenger-pill--max">MAX</a>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="messenger-pill">Telegram</a>
-            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="messenger-pill">VK</a>
+            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="msg-btn msg-btn--accent">MAX</a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="msg-btn">TG</a>
+            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="msg-btn">VK</a>
           </div>
           <button type="button" class="btn btn--primary btn--full" data-open-measure>Вызвать замерщика</button>
         </div>
@@ -151,790 +149,640 @@
   </div>
 
   <main id="main">
-    <!-- HERO SECTION -->
+    <!-- FULL-BLEED ARCHITECTURAL HERO -->
     <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__content">
-          <div class="hero__kicker">
-            <span class="kicker-tag">Йошкар-Ола и Республика Марий Эл</span>
-            <span class="kicker-meta">Монтаж по ГОСТ 30971-2012 · Свой цех</span>
-          </div>
+      <div class="hero__media" aria-hidden="true">
+        <img src="./img/hero.png" alt="Панорамное архитектурное остекление дома OKHA LUMEN" class="hero__img" width="1376" height="768">
+        <div class="hero__scrim"></div>
+      </div>
 
-          <h1 class="hero__title">
-            Тёплое остекление на профиле Rehau Blitz с гарантией 10 лет
-          </h1>
-
-          <p class="hero__lead">
-            Проектируем и устанавливаем пластиковые окна, тёплые балконы, входные группы и панорамные фасады для квартир, коттеджей и бизнеса. Точный замер лазером, монтаж за 1 день, честная смета без доплат на объекте.
-          </p>
-
-          <div class="hero__cta">
-            <a href="#quiz" class="btn btn--primary btn--lg">Пройти квиз и узнать цену</a>
-            <button type="button" class="btn btn--secondary btn--lg" data-open-measure>Вызвать замерщика</button>
-          </div>
-
-          <!-- Engineering Specs Strip -->
-          <dl class="hero-metrics">
-            <div class="hero-metric">
-              <dt>Монтажная глубина</dt>
-              <dd>60 мм</dd>
-            </div>
-            <div class="hero-metric">
-              <dt>Воздушные камеры</dt>
-              <dd>3 камеры</dd>
-            </div>
-            <div class="hero-metric">
-              <dt>Теплоизоляция</dt>
-              <dd>0,64 м²·°C/Вт</dd>
-            </div>
-            <div class="hero-metric">
-              <dt>Срок изготовления</dt>
-              <dd>от 5 дней</dd>
-            </div>
-          </dl>
-
-          <!-- Map Rating Widgets -->
-          <div class="rating-strip" aria-label="Независимые рейтинги на картах">
-            <a href="#reviews" class="rating-widget" data-platform-filter="yandex">
-              <span class="rating-widget__badge rating-widget__badge--yandex" aria-hidden="true">Я</span>
-              <span class="rating-widget__info">
-                <span class="rating-widget__source">Яндекс Карты</span>
-                <span class="rating-widget__score"><strong>4.9</strong> · 148 отзывов</span>
-              </span>
-            </a>
-            <a href="#reviews" class="rating-widget" data-platform-filter="2gis">
-              <span class="rating-widget__badge rating-widget__badge--2gis" aria-hidden="true">2G</span>
-              <span class="rating-widget__info">
-                <span class="rating-widget__source">2ГИС Йошкар-Ола</span>
-                <span class="rating-widget__score"><strong>4.9</strong> · 92 отзыва</span>
-              </span>
-            </a>
-            <a href="#reviews" class="rating-widget" data-platform-filter="google">
-              <span class="rating-widget__badge rating-widget__badge--google" aria-hidden="true">G</span>
-              <span class="rating-widget__info">
-                <span class="rating-widget__source">Google Карты</span>
-                <span class="rating-widget__score"><strong>4.8</strong> · 64 отзыва</span>
-              </span>
-            </a>
-          </div>
+      <div class="container hero__content">
+        <div class="hero__kicker">SYS // REHAU · ARCHITECTURAL GLAZING · ЙОШКАР-ОЛА</div>
+        <h1 class="hero__title">Архитектурное остекление с инженерной точностью</h1>
+        <p class="hero__lead">
+          Пластиковые окна Rehau Blitz, Grazio и Delight, тёплые балконы, входные группы и панорамные фасады в Йошкар-Оле. Изготовление по вашим размерам от 5 дней, монтаж по ГОСТ 30971-2012.
+        </p>
+        <div class="hero__actions">
+          <a href="#quiz" class="btn btn--primary btn--lg">Квиз-спецификация</a>
+          <button type="button" class="btn btn--outline-light btn--lg" data-open-measure>Вызвать замерщика</button>
         </div>
+      </div>
 
-        <div class="hero__visual">
-          <div class="hero-frame">
-            <div class="hero-frame__ruler-top" aria-hidden="true">
-              <span>1400 мм</span>
-              <span class="ruler-line"></span>
-              <span>ГОСТ 23166</span>
-            </div>
-            <div class="hero-frame__media">
-              <img
-                src="./img/hero.png"
-                alt="Панорамное остекление и профиль Rehau Blitz от компании OKHA LUMEN в Йошкар-Оле"
-                class="hero-frame__img"
-                width="720"
-                height="640"
-                onerror="this.classList.add('is-fallback')"
-              >
-              <div class="hero-frame__fallback" aria-hidden="true">
-                <svg viewBox="0 0 400 320" fill="none">
-                  <rect x="20" y="20" width="360" height="280" stroke="#111820" stroke-width="2"/>
-                  <line x1="140" y1="20" x2="140" y2="300" stroke="#111820" stroke-width="2"/>
-                  <line x1="260" y1="20" x2="260" y2="300" stroke="#111820" stroke-width="2"/>
-                  <rect x="32" y="32" width="96" height="256" stroke="#0066CC" stroke-width="1.5"/>
-                  <rect x="152" y="32" width="96" height="256" stroke="#0066CC" stroke-width="1.5"/>
-                  <rect x="272" y="32" width="96" height="256" stroke="#0066CC" stroke-width="1.5"/>
-                </svg>
-                <span>OKHA LUMEN · Rehau Blitz 60 мм</span>
-              </div>
-            </div>
-
-            <!-- Floating Rehau Blitz Spec Preview -->
-            <div class="hero-spec-card">
-              <div class="hero-spec-card__head">
-                <span class="spec-pill">Хит продаж · Rehau</span>
-                <span class="spec-price">от 5 490 ₽/м²</span>
-              </div>
-              <div class="hero-spec-card__title">Профиль Rehau Blitz New</div>
-              <div class="hero-spec-card__rows">
-                <div><span>Стеклопакет</span><strong>до 32 мм (2-камерный)</strong></div>
-                <div><span>Фурнитура</span><strong>Roto NX / Siegenia</strong></div>
-                <div><span>Уплотнение</span><strong>2 контура EPDM</strong></div>
-              </div>
-              <a href="#rehau" class="hero-spec-card__link">Сравнить комплектации</a>
-            </div>
+      <!-- Bottom Architectural Datum Strip -->
+      <div class="hero__datum">
+        <div class="container hero__datum-grid">
+          <div class="datum-cell">
+            <span class="datum-cell__code">01 / СИСТЕМА</span>
+            <span class="datum-cell__val">REHAU 60–70 MM</span>
+          </div>
+          <div class="datum-cell">
+            <span class="datum-cell__code">02 / СРОК</span>
+            <span class="datum-cell__val">ОТ 5 РАБОЧИХ ДНЕЙ</span>
+          </div>
+          <div class="datum-cell">
+            <span class="datum-cell__code">03 / ГАРАНТИЯ</span>
+            <span class="datum-cell__val">10 ЛЕТ НА ПРОФИЛЬ</span>
+          </div>
+          <div class="datum-cell">
+            <span class="datum-cell__code">04 / РЕПУТАЦИЯ</span>
+            <span class="datum-cell__val">4.9 ★ НА КАРТАХ</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7 CATALOG SECTIONS GRID -->
-    <section class="section section--surface" id="catalog">
+    <!-- 01 / 7 CATALOG SERVICES (SWISS ARCHITECTURAL INDEX) -->
+    <section class="section" id="catalog">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">Каталог решений · 7 направлений</div>
-            <h2 class="section-title">Остекление и комплектующие под ключ</h2>
-          </div>
-          <p class="section-desc">
-            Работаем по единому стандарту: замер, производство на автоматизированной линии, доставка собственным транспортом и монтаж с гарантией по договору.
-          </p>
-        </div>
-
-        <div class="catalog-grid" id="catalogGrid">
-          <!-- Rendered / enhanced via HTML + app.js interactivity -->
-          <article class="cat-card" data-cat-card="windows">
-            <div class="cat-card__top">
-              <span class="cat-card__tag">Rehau 60–70 мм</span>
-            </div>
-            <h3 class="cat-card__title">Окна</h3>
-            <p class="cat-card__text">Пластиковые окна для квартир и домов. Базовый Rehau Blitz, тёплый Grazio и светлый Delight-Design.</p>
-            <div class="cat-card__meta">
-              <span>от 5 490 ₽/м²</span>
-              <button type="button" class="cat-card__action" data-preset-quiz="windows">Рассчитать</button>
-            </div>
-          </article>
-
-          <article class="cat-card" data-cat-card="balconies">
-            <div class="cat-card__top">
-              <span class="cat-card__tag">Тёплое / Alutech</span>
-            </div>
-            <h3 class="cat-card__title">Балконы и лоджии</h3>
-            <p class="cat-card__text">Раздвижное алюминиевое и тёплое ПВХ-остекление, вынос по подоконнику, утепление и внутренняя обшивка.</p>
-            <div class="cat-card__meta">
-              <span>от 24 800 ₽</span>
-              <button type="button" class="cat-card__action" data-preset-quiz="balconies">Рассчитать</button>
-            </div>
-          </article>
-
-          <article class="cat-card" data-cat-card="doors">
-            <div class="cat-card__top">
-              <span class="cat-card__tag">ПВХ и алюминий</span>
-            </div>
-            <h3 class="cat-card__title">Двери и перегородки</h3>
-            <p class="cat-card__text">Входные группы для магазинов и коттеджей, межкомнатные, штульповые двери и офисные перегородки.</p>
-            <div class="cat-card__meta">
-              <span>от 18 900 ₽</span>
-              <button type="button" class="cat-card__action" data-preset-quiz="doors">Рассчитать</button>
-            </div>
-          </article>
-
-          <article class="cat-card" data-cat-card="houses">
-            <div class="cat-card__top">
-              <span class="cat-card__tag">Порталы HS / PSK</span>
-            </div>
-            <h3 class="cat-card__title">Дома, террасы, фасады</h3>
-            <p class="cat-card__text">Панорамное остекление коттеджей, веранд и беседок. Ламинация под дуб и антрацит, закалённое стекло.</p>
-            <div class="cat-card__meta">
-              <span>от 7 800 ₽/м²</span>
-              <button type="button" class="cat-card__action" data-preset-quiz="houses">Рассчитать</button>
-            </div>
-          </article>
-
-          <article class="cat-card" data-cat-card="repair">
-            <div class="cat-card__top">
-              <span class="cat-card__tag">Выезд в день заявки</span>
-            </div>
-            <h3 class="cat-card__title">Ремонт окон</h3>
-            <p class="cat-card__text">Устранение продувания, замена уплотнителя, регулировка фурнитуры, замена разбитых стеклопакетов.</p>
-            <div class="cat-card__meta">
-              <span>от 950 ₽</span>
-              <button type="button" class="cat-card__action" data-preset-quiz="repair">Вызвать мастера</button>
-            </div>
-          </article>
-
-          <article class="cat-card" data-cat-card="blinds">
-            <div class="cat-card__top">
-              <span class="cat-card__tag">По вашим размерам</span>
-            </div>
-            <h3 class="cat-card__title">Жалюзи</h3>
-            <p class="cat-card__text">Кассетные рулонные шторы на створку, системы «День-Ночь», горизонтальные и вертикальные жалюзи.</p>
-            <div class="cat-card__meta">
-              <span>от 1 450 ₽</span>
-              <button type="button" class="cat-card__action" data-preset-quiz="blinds">Подобрать</button>
-            </div>
-          </article>
-
-          <article class="cat-card cat-card--wide" data-cat-card="b2b">
-            <div class="cat-card__top">
-              <span class="cat-card__tag">B2B, НДС, ЭДО</span>
-            </div>
-            <h3 class="cat-card__title">Юрлицам и застройщикам</h3>
-            <p class="cat-card__text">Коммерческое остекление объектов в Йошкар-Оле и Марий Эл: подготовка сметы по ТЗ за 24 часа, закрывающие документы, паспорта качества и гарантийное обслуживание.</p>
-            <div class="cat-card__meta">
-              <span>Спецусловия от 20 м²</span>
-              <button type="button" class="cat-card__action" data-preset-quiz="b2b">Запросить КП</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- REHAU BLITZ & PROFILE CONFIGURATOR CARDS -->
-    <section class="section" id="rehau">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">Инженерный разбор профиля</div>
-            <h2 class="section-title">Комплектации Rehau Blitz и старшие серии</h2>
-          </div>
-          <div class="window-type-switch" role="group" aria-label="Выбор конфигурации окна для расчёта">
-            <button type="button" class="switch-btn is-active" data-win-type="two">2-створчатое (1400×1400)</button>
-            <button type="button" class="switch-btn" data-win-type="three">3-створчатое (2100×1400)</button>
-            <button type="button" class="switch-btn" data-win-type="balcony">Балконный блок</button>
+        <div class="section-header">
+          <div class="section-header__index">01 / КАТАЛОГ РЕШЕНИЙ</div>
+          <div class="section-header__body">
+            <h2 class="section-title">Семь направлений остекления и сервиса</h2>
+            <p class="section-sub">Выберите раздел в таблице, чтобы изучить техническую комплектацию и перейти к расчёту стоимости.</p>
           </div>
         </div>
 
-        <div class="rehau-layout">
-          <!-- Profile Cross-Section CAD Preview -->
-          <div class="rehau-cad">
-            <div class="rehau-cad__header">
-              <span class="rehau-cad__badge">Сечение профиля</span>
-              <span class="rehau-cad__model" id="cadModelLabel">Rehau Blitz New · 60 мм</span>
-            </div>
-            <div class="rehau-cad__diagram" aria-hidden="true">
-              <svg viewBox="0 0 300 220" fill="none">
-                <!-- Technical grid -->
-                <line x1="0" y1="40" x2="300" y2="40" stroke="#E2E8F0" stroke-dasharray="4 4"/>
-                <line x1="0" y1="180" x2="300" y2="180" stroke="#E2E8F0" stroke-dasharray="4 4"/>
-                <!-- Profile outer box -->
-                <rect x="45" y="40" width="90" height="140" fill="#F8FAFC" stroke="#111820" stroke-width="2"/>
-                <!-- 3 internal chambers -->
-                <rect x="53" y="48" width="22" height="124" stroke="#64748B" stroke-width="1"/>
-                <rect x="80" y="48" width="24" height="124" fill="#EBF3FA" stroke="#0066CC" stroke-width="1.2"/>
-                <rect x="109" y="48" width="18" height="124" stroke="#64748B" stroke-width="1"/>
-                <!-- Steel reinforcement -->
-                <rect x="85" y="65" width="14" height="90" stroke="#111820" stroke-width="1.5" stroke-dasharray="3 2"/>
-                <!-- Glass unit -->
-                <rect x="148" y="48" width="110" height="124" fill="#EEF6FF" stroke="#0066CC" stroke-width="1.5"/>
-                <line x1="168" y1="48" x2="168" y2="172" stroke="#0066CC" stroke-width="2"/>
-                <line x1="203" y1="48" x2="203" y2="172" stroke="#0066CC" stroke-width="2"/>
-                <line x1="238" y1="48" x2="238" y2="172" stroke="#0066CC" stroke-width="2"/>
-                <!-- Dimension lines -->
-                <line x1="45" y1="26" x2="135" y2="26" stroke="#111820" stroke-width="1"/>
-                <line x1="45" y1="21" x2="45" y2="31" stroke="#111820" stroke-width="1"/>
-                <line x1="135" y1="21" x2="135" y2="31" stroke="#111820" stroke-width="1"/>
-                <text x="90" y="20" text-anchor="middle" fill="#111820" font-size="11" font-family="Inter, sans-serif" font-weight="600" id="cadDepthText">60 мм</text>
-                <text x="203" y="196" text-anchor="middle" fill="#0066CC" font-size="11" font-family="Inter, sans-serif" font-weight="600">Стеклопакет до 32 мм</text>
-              </svg>
-            </div>
-            <ul class="rehau-cad__notes" id="cadNotes">
-              <li><strong>Класс А:</strong> толщина наружной стенки 2,8 мм — жёсткость без провисания</li>
-              <li><strong>Гладкий скос 15°:</strong> влага не задерживается на створке</li>
-              <li><strong>Рассрочка 0%:</strong> на 6 месяцев без первого взноса</li>
-            </ul>
+        <div class="catalog-ledger">
+          <div class="catalog-ledger__rows" role="tablist" aria-label="Направления каталога" id="catalogLedgerRows">
+            <button type="button" class="ledger-row is-active" role="tab" aria-selected="true" data-ledger-cat="windows">
+              <span class="ledger-row__num">01</span>
+              <span class="ledger-row__title">Окна ПВХ</span>
+              <span class="ledger-row__spec">Rehau 60–70 мм · Roto NX</span>
+              <span class="ledger-row__price">от 5 490 ₽/м²</span>
+            </button>
+            <button type="button" class="ledger-row" role="tab" aria-selected="false" data-ledger-cat="balconies">
+              <span class="ledger-row__num">02</span>
+              <span class="ledger-row__title">Балконы и лоджии</span>
+              <span class="ledger-row__spec">Тёплое ПВХ / Alutech</span>
+              <span class="ledger-row__price">от 24 800 ₽</span>
+            </button>
+            <button type="button" class="ledger-row" role="tab" aria-selected="false" data-ledger-cat="doors">
+              <span class="ledger-row__num">03</span>
+              <span class="ledger-row__title">Двери и перегородки</span>
+              <span class="ledger-row__spec">Входные группы · Офис</span>
+              <span class="ledger-row__price">от 18 900 ₽</span>
+            </button>
+            <button type="button" class="ledger-row" role="tab" aria-selected="false" data-ledger-cat="houses">
+              <span class="ledger-row__num">04</span>
+              <span class="ledger-row__title">Дома, террасы, фасады</span>
+              <span class="ledger-row__spec">Порталы HS/PSK · Ламинация</span>
+              <span class="ledger-row__price">от 7 800 ₽/м²</span>
+            </button>
+            <button type="button" class="ledger-row" role="tab" aria-selected="false" data-ledger-cat="repair">
+              <span class="ledger-row__num">05</span>
+              <span class="ledger-row__title">Ремонт окон</span>
+              <span class="ledger-row__spec">Фурнитура · EPDM · Стеклопакеты</span>
+              <span class="ledger-row__price">от 950 ₽</span>
+            </button>
+            <button type="button" class="ledger-row" role="tab" aria-selected="false" data-ledger-cat="blinds">
+              <span class="ledger-row__num">06</span>
+              <span class="ledger-row__title">Жалюзи и рулонные шторы</span>
+              <span class="ledger-row__spec">UNI-2 · Blackout · Зебра</span>
+              <span class="ledger-row__price">от 1 450 ₽</span>
+            </button>
+            <button type="button" class="ledger-row" role="tab" aria-selected="false" data-ledger-cat="b2b">
+              <span class="ledger-row__num">07</span>
+              <span class="ledger-row__title">Юрлицам и застройщикам</span>
+              <span class="ledger-row__spec">НДС · ЭДО · 44-ФЗ / 223-ФЗ</span>
+              <span class="ledger-row__price">Смета за 24 ч</span>
+            </button>
           </div>
 
-          <!-- 3 Interactive Profile Cards -->
-          <div class="rehau-cards" id="rehauCards">
-            <article class="profile-card is-selected" data-profile="blitz-std">
-              <div class="profile-card__head">
-                <span class="profile-card__badge">Базовый выбор</span>
-                <span class="profile-card__depth">60 мм · 3 камеры</span>
-              </div>
-              <h3 class="profile-card__title">Rehau Blitz Стандарт</h3>
-              <p class="profile-card__desc">Надёжная классика для остекления квартир, лоджий и дач. Оптимальный баланс цены и теплозащиты.</p>
-              <dl class="profile-card__specs">
-                <div><dt>Теплопередача</dt><dd>0,64 м²·°C/Вт</dd></div>
-                <div><dt>Стеклопакет</dt><dd>24 мм (1-кам.)</dd></div>
-                <div><dt>Шумоизоляция</dt><dd>до 30 дБ</dd></div>
-              </dl>
-              <div class="profile-card__footer">
-                <div>
-                  <div class="profile-card__price" data-price-two="11 400 ₽" data-price-three="16 900 ₽" data-price-balcony="18 500 ₽">11 400 ₽</div>
-                  <div class="profile-card__installment" data-inst-two="от 1 900 ₽/мес" data-inst-three="от 2 817 ₽/мес" data-inst-balcony="от 3 083 ₽/мес">от 1 900 ₽/мес</div>
-                </div>
-                <button type="button" class="btn btn--secondary btn--sm" data-pick-profile="blitz-std">В квиз</button>
-              </div>
-            </article>
-
-            <article class="profile-card" data-profile="blitz-energo">
-              <div class="profile-card__head">
-                <span class="profile-card__badge profile-card__badge--accent">Хит в Йошкар-Оле</span>
-                <span class="profile-card__depth">60 мм · 3 камеры</span>
-              </div>
-              <h3 class="profile-card__title">Rehau Blitz Энерго</h3>
-              <p class="profile-card__desc">Профиль Blitz с 2-камерным стеклопакетом 32 мм и энергосберегающим i-стеклом для зим Марий Эл.</p>
-              <dl class="profile-card__specs">
-                <div><dt>Теплопередача</dt><dd>0,72 м²·°C/Вт</dd></div>
-                <div><dt>Стеклопакет</dt><dd>32 мм + i-стекло</dd></div>
-                <div><dt>Шумоизоляция</dt><dd>до 34 дБ</dd></div>
-              </dl>
-              <div class="profile-card__footer">
-                <div>
-                  <div class="profile-card__price" data-price-two="13 200 ₽" data-price-three="19 400 ₽" data-price-balcony="21 300 ₽">13 200 ₽</div>
-                  <div class="profile-card__installment" data-inst-two="от 2 200 ₽/мес" data-inst-three="от 3 233 ₽/мес" data-inst-balcony="от 3 550 ₽/мес">от 2 200 ₽/мес</div>
-                </div>
-                <button type="button" class="btn btn--primary btn--sm" data-pick-profile="blitz-energo">В квиз</button>
-              </div>
-            </article>
-
-            <article class="profile-card" data-profile="grazio">
-              <div class="profile-card__head">
-                <span class="profile-card__badge">Максимум тепла</span>
-                <span class="profile-card__depth">70 мм · 5 камер</span>
-              </div>
-              <h3 class="profile-card__title">Rehau Grazio</h3>
-              <p class="profile-card__desc">Изящный пятикамерный профиль для спален, детских комнат и коттеджей с повышенной шумоизоляцией.</p>
-              <dl class="profile-card__specs">
-                <div><dt>Теплопередача</dt><dd>0,85 м²·°C/Вт</dd></div>
-                <div><dt>Стеклопакет</dt><dd>40 мм мульти</dd></div>
-                <div><dt>Шумоизоляция</dt><dd>до 39 дБ</dd></div>
-              </dl>
-              <div class="profile-card__footer">
-                <div>
-                  <div class="profile-card__price" data-price-two="15 800 ₽" data-price-three="22 900 ₽" data-price-balcony="24 700 ₽">15 800 ₽</div>
-                  <div class="profile-card__installment" data-inst-two="от 2 633 ₽/мес" data-inst-three="от 3 817 ₽/мес" data-inst-balcony="от 4 117 ₽/мес">от 2 633 ₽/мес</div>
-                </div>
-                <button type="button" class="btn btn--secondary btn--sm" data-pick-profile="grazio">В квиз</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BUILT-IN 5-STEP QUIZ & CALCULATOR -->
-    <section class="section section--surface" id="quiz">
-      <div class="container">
-        <div class="quiz-shell">
-          <div class="quiz-shell__main">
-            <div class="quiz-header">
-              <div>
-                <div class="section-eyebrow">Квиз-калькулятор · 5 шагов</div>
-                <h2 class="quiz-title">Рассчитайте точную стоимость остекления</h2>
-              </div>
-              <div class="quiz-progress">
-                <span class="quiz-progress__label" id="quizStepLabel">Шаг 1 из 5</span>
-                <div class="quiz-progress__bar" aria-hidden="true">
-                  <div class="quiz-progress__fill" id="quizProgressFill" style="width: 20%"></div>
-                </div>
-              </div>
-            </div>
-
-            <form id="quizForm" novalidate>
-              <!-- Step 1: Object & Category -->
-              <div class="quiz-step is-active" data-step="1">
-                <h3 class="quiz-step__title">1. Что нужно остеклить или установить?</h3>
-                <div class="quiz-options-grid">
-                  <label class="quiz-option">
-                    <input type="radio" name="category" value="windows" checked>
-                    <span class="quiz-option__box">
-                      <strong>Окна в квартиру</strong>
-                      <span>ПВХ Rehau, замена старых рам</span>
-                    </span>
-                  </label>
-                  <label class="quiz-option">
-                    <input type="radio" name="category" value="balconies">
-                    <span class="quiz-option__box">
-                      <strong>Балкон или лоджия</strong>
-                      <span>Тёплое / раздвижное, отделка</span>
-                    </span>
-                  </label>
-                  <label class="quiz-option">
-                    <input type="radio" name="category" value="houses">
-                    <span class="quiz-option__box">
-                      <strong>Коттедж, терраса, фасад</strong>
-                      <span>Нестандарт, порталы, ламинация</span>
-                    </span>
-                  </label>
-                  <label class="quiz-option">
-                    <input type="radio" name="category" value="doors">
-                    <span class="quiz-option__box">
-                      <strong>Двери или перегородки</strong>
-                      <span>Входные группы, офисы, тамбуры</span>
-                    </span>
-                  </label>
-                  <label class="quiz-option">
-                    <input type="radio" name="category" value="repair">
-                    <span class="quiz-option__box">
-                      <strong>Ремонт окон</strong>
-                      <span>Регулировка, уплотнитель, стеклопакет</span>
-                    </span>
-                  </label>
-                  <label class="quiz-option">
-                    <input type="radio" name="category" value="blinds">
-                    <span class="quiz-option__box">
-                      <strong>Жалюзи и рулонные шторы</strong>
-                      <span>Замер и установка на створки</span>
-                    </span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Step 2: Configuration & Dimensions -->
-              <div class="quiz-step" data-step="2" hidden>
-                <h3 class="quiz-step__title">2. Выберите тип конструкции и примерные размеры</h3>
-                <div class="quiz-config-row">
-                  <div class="quiz-field-group">
-                    <label class="quiz-label">Конфигурация</label>
-                    <div class="pill-group" id="quizConfigGroup">
-                      <button type="button" class="pill-btn" data-config="1">1-створчатое</button>
-                      <button type="button" class="pill-btn is-active" data-config="2">2-створчатое</button>
-                      <button type="button" class="pill-btn" data-config="3">3-створчатое</button>
-                      <button type="button" class="pill-btn" data-config="balcony">Балконный блок</button>
-                    </div>
-                  </div>
-
-                  <div class="quiz-sliders">
-                    <div class="slider-field">
-                      <div class="slider-field__top">
-                        <label for="widthRange">Ширина</label>
-                        <output id="widthOut">1400 мм</output>
-                      </div>
-                      <input type="range" id="widthRange" min="600" max="3200" step="50" value="1400">
-                    </div>
-
-                    <div class="slider-field">
-                      <div class="slider-field__top">
-                        <label for="heightRange">Высота</label>
-                        <output id="heightOut">1400 мм</output>
-                      </div>
-                      <input type="range" id="heightRange" min="600" max="2400" step="50" value="1400">
-                    </div>
-
-                    <div class="slider-field">
-                      <div class="slider-field__top">
-                        <label for="qtyInput">Количество конструкций</label>
-                        <div class="qty-control">
-                          <button type="button" id="qtyMinus" aria-label="Уменьшить количество">−</button>
-                          <input type="number" id="qtyInput" value="2" min="1" max="30" readonly>
-                          <button type="button" id="qtyPlus" aria-label="Увеличить количество">+</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 3: Profile & Glass -->
-              <div class="quiz-step" data-step="3" hidden>
-                <h3 class="quiz-step__title">3. Профиль Rehau и стеклопакет</h3>
-                <div class="quiz-options-grid quiz-options-grid--3">
-                  <label class="quiz-option">
-                    <input type="radio" name="quizProfile" value="blitz-std">
-                    <span class="quiz-option__box">
-                      <strong>Rehau Blitz Стандарт</strong>
-                      <span>60 мм · 3 камеры · 24 мм</span>
-                    </span>
-                  </label>
-                  <label class="quiz-option">
-                    <input type="radio" name="quizProfile" value="blitz-energo" checked>
-                    <span class="quiz-option__box">
-                      <strong>Rehau Blitz Энерго</strong>
-                      <span>60 мм · i-стекло 32 мм</span>
-                    </span>
-                  </label>
-                  <label class="quiz-option">
-                    <input type="radio" name="quizProfile" value="grazio">
-                    <span class="quiz-option__box">
-                      <strong>Rehau Grazio</strong>
-                      <span>70 мм · 5 камер · 40 мм</span>
-                    </span>
-                  </label>
-                </div>
-                <div class="quiz-checks">
-                  <label class="check-item">
-                    <input type="checkbox" name="optLamination" value="1">
-                    <span>Цветная ламинация (Антрацит / Золотой дуб)</span>
-                  </label>
-                  <label class="check-item">
-                    <input type="checkbox" name="optSolar" value="1">
-                    <span>Мультифункциональное стекло (защита от жары)</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Step 4: Installation & Extras -->
-              <div class="quiz-step" data-step="4" hidden>
-                <h3 class="quiz-step__title">4. Комплектация и монтаж</h3>
-                <div class="quiz-checks quiz-checks--grid">
-                  <label class="check-item">
-                    <input type="checkbox" name="extraMontage" value="1" checked>
-                    <span>Монтаж по ГОСТ (паро-/гидроленты)</span>
-                  </label>
-                  <label class="check-item">
-                    <input type="checkbox" name="extraSill" value="1" checked>
-                    <span>Подоконник ПВХ + тёплые откосы + отлив</span>
-                  </label>
-                  <label class="check-item">
-                    <input type="checkbox" name="extraMosquito" value="1" checked>
-                    <span>Москитная сетка «Антикошка» / стандарт</span>
-                  </label>
-                  <label class="check-item">
-                    <input type="checkbox" name="extraChildLock" value="1">
-                    <span>Детский замок безопасности</span>
-                  </label>
-                  <label class="check-item">
-                    <input type="checkbox" name="extraRemoval" value="1">
-                    <span>Демонтаж и вывоз старых окон</span>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Step 5: Final Lead Capture -->
-              <div class="quiz-step" data-step="5" hidden>
-                <h3 class="quiz-step__title">5. Зафиксируйте расчёт и получите скидку 7%</h3>
-                <p class="quiz-step__sub">Смета действительна 14 дней. Бесплатный выезд инженера-замерщика по Йошкар-Оле и пригороду (Медведево, Семёновка, Руэм).</p>
-                <div class="quiz-form-grid">
-                  <div class="form-field">
-                    <label for="quizName">Ваше имя</label>
-                    <input type="text" id="quizName" name="name" placeholder="Например, Алексей" required>
-                  </div>
-                  <div class="form-field">
-                    <label for="quizPhone">Телефон для связи</label>
-                    <input type="tel" id="quizPhone" name="phone" placeholder="+7 (9__) ___-__-__" required>
-                  </div>
-                </div>
-                <label class="check-item check-item--agree">
-                  <input type="checkbox" id="quizAgree" checked required>
-                  <span>Согласен на обработку персональных данных и расчёт стоимости</span>
-                </label>
-              </div>
-
-              <div class="quiz-nav">
-                <button type="button" class="btn btn--secondary" id="quizPrev" disabled>Назад</button>
-                <button type="button" class="btn btn--primary" id="quizNext">Далее</button>
-                <button type="submit" class="btn btn--primary" id="quizSubmit" hidden>Зафиксировать цену</button>
-              </div>
-            </form>
-          </div>
-
-          <!-- Live Estimate Summary Panel -->
-          <aside class="quiz-summary" aria-label="Предварительная смета">
-            <div class="quiz-summary__head">
-              <span>Предварительная смета</span>
-              <span class="quiz-summary__city">Йошкар-Ола</span>
-            </div>
-            <div class="quiz-summary__total" id="summaryTotal">29 800 ₽</div>
-            <div class="quiz-summary__installment">
-              В рассрочку 0% на 6 мес: <strong id="summaryMonthly">4 967 ₽/мес</strong>
-            </div>
-
-            <dl class="quiz-summary__breakdown">
-              <div><dt>Направление</dt><dd id="sumCategory">Окна в квартиру</dd></div>
-              <div><dt>Размер и кол-во</dt><dd id="sumDims">1400×1400 мм · 2 шт.</dd></div>
-              <div><dt>Профиль</dt><dd id="sumProfile">Rehau Blitz Энерго (60 мм)</dd></div>
-              <div><dt>Комплектация</dt><dd id="sumExtras">Монтаж ГОСТ, откосы, сетка</dd></div>
-            </dl>
-
-            <div class="quiz-summary__gift">
-              При записи через квиз — <strong>термометр или набор по уходу за уплотнителем</strong> в подарок.
-            </div>
+          <aside class="catalog-inspector" id="catalogInspector" aria-live="polite">
+            <!-- Populated by app.js -->
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- OUR WORKS (YOSHKAR-OLA REAL OBJECTS) -->
+    <!-- 02 / ENGINEERING MATRIX (PANORAMAH TAXONOMY: REHAU BLITZ / GRAZIO / DELIGHT) -->
+    <section class="section section--alt" id="rehau">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__index">02 / ИНЖЕНЕРНАЯ МАТРИЦА</div>
+          <div class="section-header__body">
+            <h2 class="section-title">Системы профилей Rehau: Blitz, Grazio, Delight</h2>
+            <p class="section-sub">Сравнительная ведомость теплофизических и конструктивных характеристик. Выберите систему для выделения или передачи в квиз.</p>
+          </div>
+        </div>
+
+        <div class="matrix-controls" id="matrixFilter" role="group" aria-label="Выбор профиля для акцента">
+          <button type="button" class="matrix-tab is-active" data-profile-filter="all">Все системы (03)</button>
+          <button type="button" class="matrix-tab" data-profile-filter="blitz">Rehau Blitz · 60 мм</button>
+          <button type="button" class="matrix-tab" data-profile-filter="grazio">Rehau Grazio · 70 мм</button>
+          <button type="button" class="matrix-tab" data-profile-filter="delight">Rehau Delight · 70 мм</button>
+        </div>
+
+        <div class="eng-matrix-wrap">
+          <table class="eng-matrix" id="engMatrix">
+            <thead>
+              <tr>
+                <th scope="col" class="eng-matrix__param-col">ПАРАМЕТР / СТАНДАРТ</th>
+                <th scope="col" data-col-profile="blitz">
+                  <span class="matrix-code">SYS-01 · БАЗА</span>
+                  <span class="matrix-name">Rehau Blitz New</span>
+                </th>
+                <th scope="col" data-col-profile="grazio">
+                  <span class="matrix-code">SYS-02 · ТЕПЛО</span>
+                  <span class="matrix-name">Rehau Grazio</span>
+                </th>
+                <th scope="col" data-col-profile="delight">
+                  <span class="matrix-code">SYS-03 · СВЕТ</span>
+                  <span class="matrix-name">Rehau Delight-Design</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Монтажная глубина</th>
+                <td data-col-profile="blitz"><strong>60 мм</strong></td>
+                <td data-col-profile="grazio"><strong>70 мм</strong></td>
+                <td data-col-profile="delight"><strong>70 мм</strong> (заниженная створка)</td>
+              </tr>
+              <tr>
+                <th scope="row">Воздушные камеры</th>
+                <td data-col-profile="blitz">3 камеры</td>
+                <td data-col-profile="grazio">5 камер</td>
+                <td data-col-profile="delight">5 камер</td>
+              </tr>
+              <tr>
+                <th scope="row">Теплоизоляция (R₀ / U-value)</th>
+                <td data-col-profile="blitz">R₀ 0.64 м²·°С/Вт · <code>Uw 1.30</code></td>
+                <td data-col-profile="grazio">R₀ 0.85 м²·°С/Вт · <code>Uw 1.05</code></td>
+                <td data-col-profile="delight">R₀ 0.94 м²·°С/Вт · <code>Uw 0.96</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Стеклопакет (Glass Pack)</th>
+                <td data-col-profile="blitz">24–32 мм · i-стекло (4-10-4-10-4i)</td>
+                <td data-col-profile="grazio">32–40 мм · мультифункциональный</td>
+                <td data-col-profile="delight">32–40 мм · энерго + шумозащита</td>
+              </tr>
+              <tr>
+                <th scope="row">Светопропускание</th>
+                <td data-col-profile="blitz">Стандарт (100%)</td>
+                <td data-col-profile="grazio">+8% светового проёма</td>
+                <td data-col-profile="delight">+10% естественного света</td>
+              </tr>
+              <tr>
+                <th scope="row">Армирование и контуры</th>
+                <td data-col-profile="blitz">Сталь 1.5 мм · 2 контура EPDM</td>
+                <td data-col-profile="grazio">Сталь 1.5–2.0 мм · 2 контура EPDM</td>
+                <td data-col-profile="delight">Сталь 1.5–2.0 мм · 2 контура EPDM</td>
+              </tr>
+              <tr class="eng-matrix__price-row">
+                <th scope="row">Ориентир стоимости</th>
+                <td data-col-profile="blitz">
+                  <div class="matrix-price">от 5 490 ₽/м²</div>
+                  <button type="button" class="btn btn--secondary btn--sm" data-pick-profile="blitz-energo">Выбрать в квиз</button>
+                </td>
+                <td data-col-profile="grazio">
+                  <div class="matrix-price">от 7 600 ₽/м²</div>
+                  <button type="button" class="btn btn--secondary btn--sm" data-pick-profile="grazio">Выбрать в квиз</button>
+                </td>
+                <td data-col-profile="delight">
+                  <div class="matrix-price">от 8 450 ₽/м²</div>
+                  <button type="button" class="btn btn--primary btn--sm" data-pick-profile="delight">Выбрать в квиз</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / ARCHITECTURAL WORKS & COMPANY STUDIO -->
     <section class="section" id="works">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">Выполненные объекты · Йошкар-Ола</div>
-            <h2 class="section-title">Наши работы с реальными сметами</h2>
-          </div>
-          <div class="filter-pills" id="worksFilter">
-            <button type="button" class="pill-btn is-active" data-work-filter="all">Все объекты</button>
-            <button type="button" class="pill-btn" data-work-filter="flat">Квартиры</button>
-            <button type="button" class="pill-btn" data-work-filter="balcony">Балконы</button>
-            <button type="button" class="pill-btn" data-work-filter="house">Коттеджи</button>
+        <div class="section-header">
+          <div class="section-header__index">03 / ОБЪЕКТЫ И ПРОИЗВОДСТВО</div>
+          <div class="section-header__body">
+            <h2 class="section-title">Реализованные проекты в Йошкар-Оле и Марий Эл</h2>
+            <p class="section-sub">Собственный цех сборки с лазерным контролем геометрии, оригинальным профилем Rehau и монтажными бригадами в штате.</p>
           </div>
         </div>
 
-        <div class="works-grid" id="worksGrid">
-          <article class="work-card" data-work-type="flat">
-            <div class="work-card__blueprint" aria-hidden="true">
-              <svg viewBox="0 0 320 160" fill="none">
-                <rect x="24" y="20" width="272" height="120" stroke="#111820" stroke-width="1.5"/>
-                <line x1="114" y1="20" x2="114" y2="140" stroke="#111820" stroke-width="1.5"/>
-                <line x1="206" y1="20" x2="206" y2="140" stroke="#111820" stroke-width="1.5"/>
-                <rect x="122" y="28" width="76" height="104" stroke="#0066CC" stroke-width="1"/>
-                <text x="160" y="84" text-anchor="middle" fill="#52606D" font-size="11" font-family="Inter">2100 × 1420 мм</text>
-              </svg>
+        <div class="works-editorial">
+          <!-- Tall Portrait Frame for ./img/facade.jpg (1200x1800) -->
+          <article class="work-feature work-feature--portrait">
+            <div class="work-feature__media work-feature__media--portrait">
+              <img src="./img/facade.jpg" alt="Панорамное фасадное остекление коттеджа в посёлке Медведево" width="1200" height="1800" loading="lazy">
             </div>
-            <div class="work-card__body">
-              <div class="work-card__loc">ул. Кирова, д. 12 · Сомбатхей</div>
-              <h3 class="work-card__title">Остекление 3-комнатной квартиры «под ключ»</h3>
-              <dl class="work-card__meta">
-                <div><dt>Профиль</dt><dd>Rehau Blitz Энерго</dd></div>
-                <div><dt>Площадь</dt><dd>6,4 м² (3 окна + блок)</dd></div>
-                <div><dt>Срок</dt><dd>6 дней · монтаж 1 день</dd></div>
-                <div><dt>Итого</dt><dd>64 200 ₽</dd></div>
+            <div class="work-feature__meta">
+              <div class="work-feature__loc">ОБЪЕКТ №142 · П. МЕДВЕДЕВО · КП «СОСНОВЫЙ»</div>
+              <h3 class="work-feature__title">Панорамное остекление коттеджа и террасы</h3>
+              <dl class="spec-dl">
+                <div><dt>Система</dt><dd>Rehau Delight · Антрацит</dd></div>
+                <div><dt>Площадь</dt><dd>28.5 м² (11 проёмов)</dd></div>
+                <div><dt>Срок</dt><dd>12 рабочих дней</dd></div>
+                <div><dt>Бюджет</dt><dd>312 000 ₽</dd></div>
               </dl>
             </div>
           </article>
 
-          <article class="work-card" data-work-type="balcony">
-            <div class="work-card__blueprint" aria-hidden="true">
-              <svg viewBox="0 0 320 160" fill="none">
-                <rect x="16" y="24" width="288" height="112" stroke="#111820" stroke-width="1.5"/>
-                <line x1="88" y1="24" x2="88" y2="136" stroke="#111820" stroke-width="1.5"/>
-                <line x1="160" y1="24" x2="160" y2="136" stroke="#111820" stroke-width="1.5"/>
-                <line x1="232" y1="24" x2="232" y2="136" stroke="#111820" stroke-width="1.5"/>
-                <rect x="96" y="32" width="56" height="96" stroke="#0066CC" stroke-width="1"/>
-                <text x="160" y="84" text-anchor="middle" fill="#52606D" font-size="11" font-family="Inter">3100 × 1500 мм</text>
-              </svg>
-            </div>
-            <div class="work-card__body">
-              <div class="work-card__loc">бульвар Чавайна, д. 34</div>
-              <h3 class="work-card__title">Тёплая лоджия с выносом и отделкой</h3>
-              <dl class="work-card__meta">
-                <div><dt>Профиль</dt><dd>Rehau Grazio 70 мм</dd></div>
-                <div><dt>Площадь</dt><dd>4,65 м² + обшивка</dd></div>
-                <div><dt>Срок</dt><dd>8 дней · монтаж 2 дня</dd></div>
-                <div><dt>Итого</dt><dd>58 900 ₽</dd></div>
-              </dl>
-            </div>
-          </article>
+          <div class="works-editorial__right">
+            <!-- Landscape Frame for ./img/balcony.jpg (1200x800) -->
+            <article class="work-feature">
+              <div class="work-feature__media work-feature__media--landscape">
+                <img src="./img/balcony.jpg" alt="Тёплое остекление лоджии в районе Сомбатхей, Йошкар-Ола" width="1200" height="800" loading="lazy">
+              </div>
+              <div class="work-feature__meta">
+                <div class="work-feature__loc">ОБЪЕКТ №138 · ЙОШКАР-ОЛА · СОМБАТХЕЙ</div>
+                <h3 class="work-feature__title">Тёплое остекление лоджии с выносом и отделкой</h3>
+                <dl class="spec-dl">
+                  <div><dt>Система</dt><dd>Rehau Blitz Энерго · 60 мм</dd></div>
+                  <div><dt>Площадь</dt><dd>7.4 м² (мультифункц. стекло)</dd></div>
+                  <div><dt>Срок</dt><dd>6 рабочих дней</dd></div>
+                  <div><dt>Бюджет</dt><dd>68 400 ₽</dd></div>
+                </dl>
+              </div>
+            </article>
 
-          <article class="work-card" data-work-type="house">
-            <div class="work-card__blueprint" aria-hidden="true">
-              <svg viewBox="0 0 320 160" fill="none">
-                <rect x="30" y="16" width="260" height="128" stroke="#111820" stroke-width="1.5"/>
-                <line x1="160" y1="16" x2="160" y2="144" stroke="#111820" stroke-width="1.5"/>
-                <rect x="40" y="26" width="110" height="108" stroke="#0066CC" stroke-width="1.2"/>
-                <rect x="170" y="26" width="110" height="108" stroke="#0066CC" stroke-width="1.2"/>
-                <text x="160" y="84" text-anchor="middle" fill="#52606D" font-size="11" font-family="Inter">Портал 2800 × 2250 мм</text>
-              </svg>
+            <!-- Company Studio Block -->
+            <div class="company-panel" id="company">
+              <div class="mono-label">О КОМПАНИИ OKHA LUMEN · С 2016 ГОДА</div>
+              <h3 class="company-panel__title">Контроль каждого узла примыкания и оригинальный профиль</h3>
+              <p class="company-panel__text">
+                За 10 лет работы мы остеклили более 4 200 квартир и загородных домов в Республике Марий Эл. Используем сертифицированный профиль Rehau с лазерной маркировкой, замкнутое армирование 1.5 мм и немецкую фурнитуру Roto NX.
+              </p>
+              <div class="kpi-strip">
+                <div class="kpi-cell">
+                  <strong>4 200+</strong>
+                  <span>сданных объектов</span>
+                </div>
+                <div class="kpi-cell">
+                  <strong>10 ЛЕТ</strong>
+                  <span>гарантия на профиль</span>
+                </div>
+                <div class="kpi-cell">
+                  <strong>5 ЛЕТ</strong>
+                  <span>сервис на монтаж</span>
+                </div>
+              </div>
             </div>
-            <div class="work-card__body">
-              <div class="work-card__loc">п. Медведево · КП «Сосновый»</div>
-              <h3 class="work-card__title">Панорамное остекление коттеджа и террасы</h3>
-              <dl class="work-card__meta">
-                <div><dt>Профиль</dt><dd>Rehau Delight · Антрацит</dd></div>
-                <div><dt>Площадь</dt><dd>28,5 м² (11 проёмов)</dd></div>
-                <div><dt>Срок</dt><dd>12 дней</dd></div>
-                <div><dt>Итого</dt><dd>312 000 ₽</dd></div>
-              </dl>
+
+            <!-- Promo Strip -->
+            <div class="promo-strip" id="promo">
+              <div class="promo-strip__content">
+                <div class="mono-label mono-label--light">АКЦИЯ И РАССРОЧКА 0%</div>
+                <h3 class="promo-strip__title">Рассрочка 0% на 6 месяцев + скидка 7% при заявке с сайта</h3>
+                <p class="promo-strip__desc">0 ₽ первый взнос, бесплатный выезд инженера по Йошкар-Оле и москитная сетка в подарок от 2 окон.</p>
+              </div>
+              <button type="button" class="btn btn--outline-light" data-open-measure>Зафиксировать скидку 7%</button>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- REVIEWS & MAP RATING WIDGETS -->
-    <section class="section section--surface" id="reviews">
+    <!-- 04 / RESTRAINED MAP RATING STRIP, REVIEWS & VIDEO -->
+    <section class="section section--alt" id="reviews">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">Репутация в городе</div>
-            <h2 class="section-title">Отзывы клиентов и оценки на картах</h2>
-          </div>
-          <div class="filter-pills" id="reviewsFilter">
-            <button type="button" class="pill-btn is-active" data-rev-filter="all">Все площадки</button>
-            <button type="button" class="pill-btn" data-rev-filter="yandex">Яндекс Карты (4.9)</button>
-            <button type="button" class="pill-btn" data-rev-filter="2gis">2ГИС (4.9)</button>
-            <button type="button" class="pill-btn" data-rev-filter="google">Google (4.8)</button>
+        <div class="section-header">
+          <div class="section-header__index">04 / РЕПУТАЦИЯ И ВИДЕО</div>
+          <div class="section-header__body">
+            <h2 class="section-title">Независимые оценки на картах и отзывы клиентов</h2>
+            <p class="section-sub">Проверенные отзывы жителей Йошкар-Олы и корпоративных заказчиков.</p>
           </div>
         </div>
 
-        <div class="reviews-grid" id="reviewsGrid">
-          <article class="review-card" data-platform="yandex">
-            <div class="review-card__top">
-              <span class="review-card__author">Марина Соколова</span>
-              <span class="review-card__source">Яндекс Карты · ★ 5.0</span>
-            </div>
-            <p class="review-card__text">Заказывали замену двух окон на кухне и в детской на ул. Строителей. Замерщик приехал в тот же вечер, показал сечение Rehau Blitz с i-стеклом. Сделали за 6 дней, мусор за собой убрали, откосы ровные.</p>
-            <div class="review-card__meta">Окна Rehau Blitz Энерго · 14 ноября</div>
-          </article>
-
-          <article class="review-card" data-platform="2gis">
-            <div class="review-card__top">
-              <span class="review-card__author">Дмитрий Козлов</span>
-              <span class="review-card__source">2ГИС · ★ 5.0</span>
-            </div>
-            <p class="review-card__text">Остекляли лоджию 3,2 метра в Сомбатхее. Понравилось, что цена в договоре не выросла после замера ни на рубль. Всю зиму на лоджии плюс, ничего не промерзает и не потеет.</p>
-            <div class="review-card__meta">Балконы и лоджии · 28 октября</div>
-          </article>
-
-          <article class="review-card" data-platform="google">
-            <div class="review-card__top">
-              <span class="review-card__author">ООО «Волга-Строй»</span>
-              <span class="review-card__source">Google Карты · ★ 5.0</span>
-            </div>
-            <p class="review-card__text">Сотрудничаем по коммерческим помещениям и офисным перегородкам. Быстро считают смету по чертежам, работают по ЭДО с НДС, привозят изделия точно к графику отделочников.</p>
-            <div class="review-card__meta">Юрлицам · Двери и перегородки</div>
-          </article>
+        <!-- Restrained Map Rating Strip -->
+        <div class="map-rating-strip" aria-label="Рейтинги на картах">
+          <div class="map-rating-cell">
+            <span class="map-rating-cell__platform">ЯНДЕКС КАРТЫ</span>
+            <span class="map-rating-cell__score">4.9 <small>/ 5.0</small></span>
+            <span class="map-rating-cell__count">184 отзыва</span>
+          </div>
+          <div class="map-rating-cell">
+            <span class="map-rating-cell__platform">2ГИС ЙОШКАР-ОЛА</span>
+            <span class="map-rating-cell__score">4.9 <small>/ 5.0</small></span>
+            <span class="map-rating-cell__count">142 отзыва</span>
+          </div>
+          <div class="map-rating-cell">
+            <span class="map-rating-cell__platform">GOOGLE MAPS</span>
+            <span class="map-rating-cell__score">4.8 <small>/ 5.0</small></span>
+            <span class="map-rating-cell__count">76 отзывов</span>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- PROMO, COMPANY & VIDEO -->
-    <section class="section" id="promo">
-      <div class="container">
-        <div class="promo-company-grid">
-          <div class="promo-box">
-            <div class="section-eyebrow">Акции и рассрочка</div>
-            <h2 class="promo-box__title">Рассрочка 0% на 6 месяцев и скидка 7% при заказе с сайта</h2>
-            <ul class="promo-list">
-              <li><strong>0 ₽ первый взнос:</strong> равные платежи без переплаты банку</li>
-              <li><strong>Бесплатный замер и доставка:</strong> по всей Йошкар-Оле и Медведево</li>
-              <li><strong>Москитная сетка в подарок:</strong> при заказе от 2 окон Rehau Blitz</li>
-            </ul>
-            <button type="button" class="btn btn--primary" data-open-measure>Забронировать скидку 7%</button>
+        <div class="reviews-toolbar">
+          <div class="filter-bar" id="reviewsFilter" role="group" aria-label="Фильтр отзывов по площадке">
+            <button type="button" class="filter-btn is-active" data-rev-filter="all">Все площадки</button>
+            <button type="button" class="filter-btn" data-rev-filter="yandex">Яндекс Карты</button>
+            <button type="button" class="filter-btn" data-rev-filter="2gis">2ГИС</button>
+            <button type="button" class="filter-btn" data-rev-filter="google">Google</button>
           </div>
+        </div>
 
-          <div class="company-box" id="company">
-            <div class="section-eyebrow">О компании OKHA LUMEN</div>
-            <h2 class="company-box__title">Собственное производство и контроль каждого узла</h2>
-            <p class="company-box__text">
-              С 2016 года остеклили более 4 200 квартир и частных домов в Республике Марий Эл. Используем оригинальный профиль Rehau с лазерной маркировкой, армирование 1,5 мм и фурнитуру Roto NX.
-            </p>
-            <div class="company-stats">
-              <div><strong>4 200+</strong><span>объектов сдано</span></div>
-              <div><strong>10 лет</strong><span>гарантия на профиль</span></div>
-              <div><strong>5 лет</strong><span>сервис на монтаж</span></div>
+        <div class="reviews-ledger" id="reviewsGrid">
+          <article class="review-entry" data-platform="yandex">
+            <div class="review-entry__meta">
+              <span class="review-entry__author">Марина Соколова</span>
+              <span class="review-entry__source">ЯНДЕКС КАРТЫ · ★ 5.0</span>
+              <span class="review-entry__tag">Rehau Blitz Энерго · 14 ноября</span>
             </div>
-          </div>
+            <p class="review-entry__text">Заказывали замену двух окон на кухне и в детской на ул. Строителей. Замерщик приехал в тот же вечер, показал сечение Rehau Blitz с i-стеклом. Сделали за 6 дней, мусор за собой убрали, откосы ровные.</p>
+          </article>
+
+          <article class="review-entry" data-platform="2gis">
+            <div class="review-entry__meta">
+              <span class="review-entry__author">Дмитрий Козлов</span>
+              <span class="review-entry__source">2ГИС · ★ 5.0</span>
+              <span class="review-entry__tag">Балконы и лоджии · 28 октября</span>
+            </div>
+            <p class="review-entry__text">Остекляли лоджию 3,2 метра в Сомбатхее. Понравилось, что цена в договоре не выросла после замера ни на рубль. Всю зиму на лоджии плюс, ничего не промерзает и не потеет.</p>
+          </article>
+
+          <article class="review-entry" data-platform="google">
+            <div class="review-entry__meta">
+              <span class="review-entry__author">ООО «Волга-Строй»</span>
+              <span class="review-entry__source">GOOGLE MAPS · ★ 5.0</span>
+              <span class="review-entry__tag">Юрлицам · Двери и перегородки</span>
+            </div>
+            <p class="review-entry__text">Сотрудничаем по коммерческим помещениям и офисным перегородкам. Быстро считают смету по чертежам, работают по ЭДО с НДС, привозят изделия точно к графику отделочников.</p>
+          </article>
         </div>
 
         <!-- Video Reviews Strip -->
-        <div class="video-strip" id="video">
-          <div class="video-strip__head">
-            <h3>Видео-обзоры монтажа и производства</h3>
-            <span>Короткие разборы без монтажных склеек</span>
+        <div class="video-ledger" id="video">
+          <div class="video-ledger__head">
+            <span class="mono-label">ВИДЕО-РАЗБОРЫ МОНТАЖА И ПРОИЗВОДСТВА</span>
+            <span class="video-ledger__note">Технические отчёты с объектов без склеек</span>
           </div>
-          <div class="video-grid">
-            <button type="button" class="video-card" data-video-title="Как отличить оригинальный Rehau Blitz 60 мм от подделки">
-              <span class="video-card__play" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 2l9 5-9 5V2z"/></svg>
-              </span>
-              <span class="video-card__body">
-                <strong>Проверка профиля Rehau</strong>
-                <span>02:14 — Лазерная маркировка и армирование</span>
-              </span>
+          <div class="video-ledger__rows">
+            <button type="button" class="video-row" data-video-title="Как отличить оригинальный Rehau Blitz 60 мм от подделки">
+              <span class="video-row__num">01</span>
+              <span class="video-row__title">Проверка профиля Rehau: лазерная маркировка и армирование</span>
+              <span class="video-row__dur">02:14</span>
+              <span class="video-row__play">СМОТРЕТЬ →</span>
             </button>
-            <button type="button" class="video-card" data-video-title="Монтаж по ГОСТ 30971-2012 в панельном доме на ул. Кирова">
-              <span class="video-card__play" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 2l9 5-9 5V2z"/></svg>
-              </span>
-              <span class="video-card__body">
-                <strong>Монтаж по ГОСТ на ул. Кирова</strong>
-                <span>03:40 — Пароизоляция и тёплые откосы</span>
-              </span>
+            <button type="button" class="video-row" data-video-title="Монтаж по ГОСТ 30971-2012 в панельном доме на ул. Кирова">
+              <span class="video-row__num">02</span>
+              <span class="video-row__title">Монтаж по ГОСТ на ул. Кирова: пароизоляция и тёплые откосы</span>
+              <span class="video-row__dur">03:40</span>
+              <span class="video-row__play">СМОТРЕТЬ →</span>
             </button>
-            <button type="button" class="video-card" data-video-title="Тёплое остекление лоджии с выносом в Сомбатхее">
-              <span class="video-card__play" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 2l9 5-9 5V2z"/></svg>
-              </span>
-              <span class="video-card__body">
-                <strong>Лоджия с выносом за 2 дня</strong>
-                <span>01:55 — Утепление и обшивка</span>
-              </span>
+            <button type="button" class="video-row" data-video-title="Тёплое остекление лоджии с выносом в Сомбатхее">
+              <span class="video-row__num">03</span>
+              <span class="video-row__title">Лоджия с выносом в Сомбатхее за 2 дня: утепление и обшивка</span>
+              <span class="video-row__dur">01:55</span>
+              <span class="video-row__play">СМОТРЕТЬ →</span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / ENGINEERING SPEC SHEET QUIZ -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__index">05 / СПЕЦИФИКАЦИЯ ПРОЕКТА</div>
+          <div class="section-header__body">
+            <h2 class="section-title">Инженерный квиз-калькулятор остекления</h2>
+            <p class="section-sub">Заполните 4 шага ведомости, чтобы получить предварительную смету и зафиксировать скидку 7%.</p>
+          </div>
+        </div>
+
+        <div class="spec-sheet">
+          <div class="spec-sheet__main">
+            <div class="spec-progress">
+              <div class="spec-progress__steps" id="quizStepDots">
+                <button type="button" class="spec-step-tab is-active" data-goto-step="1">01 · ОБЪЕКТ</button>
+                <button type="button" class="spec-step-tab" data-goto-step="2">02 · ПРОФИЛЬ</button>
+                <button type="button" class="spec-step-tab" data-goto-step="3">03 · ПЛОЩАДЬ</button>
+                <button type="button" class="spec-step-tab" data-goto-step="4">04 · РАСЧЁТ</button>
+              </div>
+              <div class="spec-progress__bar">
+                <div class="spec-progress__fill" id="quizProgressFill"></div>
+              </div>
+            </div>
+
+            <form id="quizForm" novalidate>
+              <!-- Step 1 -->
+              <div class="quiz-step is-active" data-step="1">
+                <div class="quiz-step__head">
+                  <span class="mono-label">ШАГ 01 / 04</span>
+                  <h3>Что необходимо остеклить или обслужить?</h3>
+                </div>
+                <div class="spec-options" id="quizCategoryOptions">
+                  <label class="spec-option">
+                    <input type="radio" name="category" value="windows" checked>
+                    <span class="spec-option__box">
+                      <strong>Окна в квартиру</strong>
+                      <span>Кухня, спальня, зал · от 5 490 ₽/м²</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="category" value="balconies">
+                    <span class="spec-option__box">
+                      <strong>Балкон или лоджия</strong>
+                      <span>Тёплое ПВХ / алюминий · от 24 800 ₽</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="category" value="houses">
+                    <span class="spec-option__box">
+                      <strong>Коттедж, терраса, фасад</strong>
+                      <span>Панорамы, ламинация · от 7 800 ₽/м²</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="category" value="doors">
+                    <span class="spec-option__box">
+                      <strong>Двери и перегородки</strong>
+                      <span>Входные и офисные · от 18 900 ₽</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="category" value="repair">
+                    <span class="spec-option__box">
+                      <strong>Ремонт окон</strong>
+                      <span>Регулировка, уплотнитель · от 950 ₽</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="category" value="blinds">
+                    <span class="spec-option__box">
+                      <strong>Жалюзи и рулонные шторы</strong>
+                      <span>UNI-2, Blackout · от 1 450 ₽</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="quiz-nav">
+                  <button type="button" class="btn btn--primary" id="quizNext1">Далее: выбор профиля →</button>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="quiz-step" data-step="2">
+                <div class="quiz-step__head">
+                  <span class="mono-label">ШАГ 02 / 04</span>
+                  <h3>Выберите профильную систему Rehau</h3>
+                </div>
+                <div class="spec-options" id="quizProfileOptions">
+                  <label class="spec-option">
+                    <input type="radio" name="profile" value="blitz-std">
+                    <span class="spec-option__box">
+                      <strong>Rehau Blitz Стандарт · 60 мм</strong>
+                      <span>3 камеры, 24 мм · 5 490 ₽/м²</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="profile" value="blitz-energo" checked>
+                    <span class="spec-option__box">
+                      <strong>Rehau Blitz Энерго · 60 мм</strong>
+                      <span>3 камеры, 32 мм i-стекло · 6 350 ₽/м²</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="profile" value="grazio">
+                    <span class="spec-option__box">
+                      <strong>Rehau Grazio · 70 мм</strong>
+                      <span>5 камер, мультифункц. · 7 600 ₽/м²</span>
+                    </span>
+                  </label>
+                  <label class="spec-option">
+                    <input type="radio" name="profile" value="delight">
+                    <span class="spec-option__box">
+                      <strong>Rehau Delight-Design · 70 мм</strong>
+                      <span>5 камер, +10% света · 8 450 ₽/м²</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="quiz-nav">
+                  <button type="button" class="btn btn--secondary" data-prev-step="1">← Назад</button>
+                  <button type="button" class="btn btn--primary" id="quizNext2">Далее: площадь и опции →</button>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="quiz-step" data-step="3">
+                <div class="quiz-step__head">
+                  <span class="mono-label">ШАГ 03 / 04</span>
+                  <h3>Ориентировочная площадь и комплектация</h3>
+                </div>
+                <div class="area-control">
+                  <div class="area-control__top">
+                    <label for="quizAreaRange">Площадь остекления</label>
+                    <span class="area-control__val" id="quizAreaReadout">4.5 м²</span>
+                  </div>
+                  <input type="range" id="quizAreaRange" name="area" min="1.5" max="35" step="0.5" value="4.5">
+                  <div class="area-presets">
+                    <button type="button" class="preset-btn" data-area="2.1">Окно 2.1 м²</button>
+                    <button type="button" class="preset-btn is-active" data-area="4.5">2 окна 4.5 м²</button>
+                    <button type="button" class="preset-btn" data-area="7.5">Лоджия 7.5 м²</button>
+                    <button type="button" class="preset-btn" data-area="20">Дом 20 м²</button>
+                  </div>
+                </div>
+
+                <div class="spec-checks">
+                  <label class="spec-check">
+                    <input type="checkbox" name="optGost" checked>
+                    <span>Монтаж по ГОСТ 30971-2012 (паро- и гидроленты)</span>
+                  </label>
+                  <label class="spec-check">
+                    <input type="checkbox" name="optSlopes" checked>
+                    <span>Тёплые откосы, отлив и подоконник</span>
+                  </label>
+                  <label class="spec-check">
+                    <input type="checkbox" name="optMesh">
+                    <span>Москитные сетки с металлическими креплениями</span>
+                  </label>
+                </div>
+
+                <div class="quiz-nav">
+                  <button type="button" class="btn btn--secondary" data-prev-step="2">← Назад</button>
+                  <button type="button" class="btn btn--primary" id="quizNext3">Далее: фиксация сметы →</button>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="quiz-step" data-step="4">
+                <div class="quiz-step__head">
+                  <span class="mono-label">ШАГ 04 / 04</span>
+                  <h3>Куда направить ведомость расчёта и скидку 7%?</h3>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="qName">Ваше имя</label>
+                    <input type="text" id="qName" name="qName" placeholder="Александр" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="qPhone">Телефон</label>
+                    <input type="tel" id="qPhone" name="qPhone" placeholder="+7 (9__) ___-__-__" required>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="qChannel">Предпочтительный канал связи</label>
+                  <select id="qChannel" name="qChannel">
+                    <option value="call">Перезвонить и проконсультировать</option>
+                    <option value="max">Отправить смету в MAX</option>
+                    <option value="telegram">Отправить смету в Telegram</option>
+                  </select>
+                </div>
+                <div class="quiz-nav">
+                  <button type="button" class="btn btn--secondary" data-prev-step="3">← Назад</button>
+                  <button type="submit" class="btn btn--primary btn--lg">Получить смету со скидкой 7%</button>
+                </div>
+              </div>
+
+              <!-- Success State -->
+              <div class="quiz-success" id="quizSuccess" hidden>
+                <div class="mono-label">СПЕЦИФИКАЦИЯ СФОРМИРОВАНА</div>
+                <h3>Заявка принята в инженерный отдел OKHA LUMEN</h3>
+                <p id="quizSuccessText"></p>
+                <button type="button" class="btn btn--secondary" id="quizResetBtn">Собрать новый расчёт</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Spec Sheet Sidebar -->
+          <aside class="spec-ledger" aria-label="Текущая спецификация">
+            <div class="spec-ledger__head">
+              <span>ВЕДОМОСТЬ РАСЧЁТА</span>
+              <span class="spec-ledger__doc">DOC-OL-2026</span>
+            </div>
+            <dl class="spec-ledger__list">
+              <div>
+                <dt>Направление</dt>
+                <dd id="sumCat">Окна в квартиру</dd>
+              </div>
+              <div>
+                <dt>Профиль</dt>
+                <dd id="sumProfile">Rehau Blitz Энерго (60 мм)</dd>
+              </div>
+              <div>
+                <dt>Площадь</dt>
+                <dd id="sumArea">4.5 м²</dd>
+              </div>
+              <div>
+                <dt>Комплектация</dt>
+                <dd id="sumOpts">ГОСТ-монтаж, откосы</dd>
+              </div>
+            </dl>
+            <div class="spec-ledger__total">
+              <div class="spec-ledger__total-label">ОРИЕНТИР С УЧЁТОМ СКИДКИ 7%</div>
+              <div class="spec-ledger__price" id="sumPrice">30 700 ₽</div>
+              <div class="spec-ledger__installment" id="sumInstallment">Рассрочка 0%: ~5 120 ₽/мес × 6 мес</div>
+            </div>
+            <div class="spec-ledger__foot">
+              Точная стоимость фиксируется в договоре после бесплатного лазерного замера в Йошкар-Оле.
+            </div>
+          </aside>
         </div>
       </div>
     </section>
   </main>
 
   <!-- FOOTER OKHA LUMEN -->
-  <footer class="site-footer" id="contacts">
+  <footer class="swiss-footer" id="contacts">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="brand__name">OKHA LUMEN</div>
-          <p class="footer-desc">Оконная компания полного цикла в Йошкар-Оле. Пластиковые окна Rehau, тёплое остекление балконов, входные группы, жалюзи и ремонт окон.</p>
+          <p class="footer-desc">
+            Оконная компания полного цикла в Йошкар-Оле. Оригинальные системы Rehau, остекление балконов и коттеджей, входные группы, жалюзи и сервис.
+          </p>
           <div class="footer-contacts">
             <a href="tel:+78362451890" class="footer-phone">+7 (8362) 45-18-90</a>
             <span>г. Йошкар-Ола, ул. Строителей, 95, оф. 104</span>
@@ -943,7 +791,7 @@
         </div>
 
         <div class="footer-col">
-          <div class="footer-col__title">Каталог (7 разделов)</div>
+          <div class="footer-col__title">КАТАЛОГ (07)</div>
           <ul>
             <li><a href="#catalog" data-select-cat="windows">Окна</a></li>
             <li><a href="#catalog" data-select-cat="balconies">Балконы и лоджии</a></li>
@@ -956,31 +804,31 @@
         </div>
 
         <div class="footer-col">
-          <div class="footer-col__title">Клиентам</div>
+          <div class="footer-col__title">НАВИГАЦИЯ</div>
           <ul>
-            <li><a href="#quiz">Квиз-калькулятор</a></li>
-            <li><a href="#rehau">Профили Rehau Blitz</a></li>
+            <li><a href="#quiz">Квиз-спецификация</a></li>
+            <li><a href="#rehau">Матрица Rehau</a></li>
             <li><a href="#works">Наши работы</a></li>
-            <li><a href="#reviews">Отзывы и рейтинги</a></li>
+            <li><a href="#reviews">Отзывы и карты</a></li>
             <li><a href="#promo">Цены и рассрочка 0%</a></li>
-            <li><a href="#video">Видео с объектов</a></li>
+            <li><a href="#video">Видео-обзоры</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col__title">Мессенджеры и замер</div>
+          <div class="footer-col__title">СВЯЗЬ И ЗАМЕР</div>
           <div class="footer-messengers">
-            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="messenger-pill messenger-pill--max">MAX</a>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="messenger-pill">Telegram</a>
-            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="messenger-pill">VK</a>
+            <a href="https://max.ru" target="_blank" rel="noopener noreferrer" class="msg-btn msg-btn--accent">MAX</a>
+            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="msg-btn">TG</a>
+            <a href="https://vk.com" target="_blank" rel="noopener noreferrer" class="msg-btn">VK</a>
           </div>
           <button type="button" class="btn btn--primary btn--full" data-open-measure>Вызвать замерщика</button>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 OKHA LUMEN, Йошкар-Ола. Все права защищены.</span>
-        <span>Не является публичной офертой</span>
+        <span>© 2026 OKHA LUMEN · Йошкар-Ола</span>
+        <span>Архитектурное остекление · Не является публичной офертой</span>
       </div>
     </div>
   </footer>
@@ -991,7 +839,7 @@
     <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="measureModalTitle">
       <div class="modal__head">
         <div>
-          <div class="section-eyebrow">Бесплатно по Йошкар-Оле и пригороду</div>
+          <div class="mono-label">БЕСПЛАТНО ПО ЙОШКАР-ОЛЕ И МЕДВЕДЕВО</div>
           <h2 id="measureModalTitle" class="modal__title">Вызов инженера-замерщика</h2>
         </div>
         <button type="button" class="icon-close" data-close-modal aria-label="Закрыть окно">×</button>
@@ -1006,13 +854,13 @@
           <input type="tel" id="mPhone" name="phone" placeholder="+7 (9__) ___-__-__" required>
         </div>
         <div class="form-field">
-          <label for="mAddress">Район или улица в Йошкар-Оле</label>
+          <label for="mAddress">Район или улица</label>
           <input type="text" id="mAddress" name="address" placeholder="Сомбатхей, ул. Кирова">
         </div>
         <div class="form-field">
-          <label for="mDay">Удобное время выезда</label>
+          <label for="mDay">Удобное время</label>
           <select id="mDay" name="day">
-            <option value="today">Сегодня (с 15:00 до 20:00)</option>
+            <option value="today">Сегодня (15:00–20:00)</option>
             <option value="tomorrow-am">Завтра утром (10:00–13:00)</option>
             <option value="tomorrow-pm">Завтра днём (14:00–18:00)</option>
           </select>
@@ -1030,17 +878,17 @@
         <h2 id="videoModalTitle" class="modal__title">Видео с объекта</h2>
         <button type="button" class="icon-close" data-close-modal aria-label="Закрыть окно">×</button>
       </div>
-      <div class="video-player-stub">
-        <div class="video-player-stub__screen">
-          <span class="video-player-stub__badge">OKHA LUMEN · Технический обзор</span>
-          <p id="videoStubDesc">Воспроизведение обзора с объекта в Йошкар-Оле. На реальном сайте DLE здесь подключается плеер VK Видео / Rutube.</p>
+      <div class="video-stub">
+        <div class="video-stub__screen">
+          <span class="mono-label mono-label--light">OKHA LUMEN · ТЕХНИЧЕСКИЙ ОБЗОР</span>
+          <p id="videoStubDesc">Воспроизведение технического обзора с объекта в Йошкар-Оле.</p>
         </div>
         <button type="button" class="btn btn--primary btn--full" data-open-measure>Заказать такой же монтаж</button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
+  <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="./app.js"></script>

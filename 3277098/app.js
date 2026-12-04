@@ -1,546 +1,415 @@
 (() => {
   'use strict';
 
-  // --- SVG COMPANION RENDERER (4 Evolution Stages) ---
-  function getCompanionSVG(stage, size = 76, happy = false) {
-    const moodPath = happy
-      ? 'M34 50C37 55 49 55 52 50'
-      : 'M36 52C39 54.5 47 54.5 49 52';
-    const crownLeaf = stage >= 2
-      ? '<path d="M43 17C43 9.5 51 6.5 54 12C57 17.5 48.5 22 43 17Z" fill="#2D7D5E" stroke="#1E1B18" stroke-width="2"/>'
-      : '<path d="M43 18C43 13 47 11 49 14C51 17 46 20 43 18Z" fill="#2D7D5E" stroke="#1E1B18" stroke-width="2"/>';
-    const aura = stage >= 3
-      ? '<circle cx="43" cy="45" r="34" stroke="#FF6B35" stroke-width="2" stroke-dasharray="5 5" fill="none"/>'
-      : '';
-    const scarf = stage >= 4
-      ? '<path d="M23 58C29 63 57 63 63 58L59 66C51 69 35 69 27 66L23 58Z" fill="#2D7D5E" stroke="#1E1B18" stroke-width="2"/>'
-      : '';
-
-    return `
-      <svg width="${size}" height="${size}" viewBox="0 0 86 86" fill="none" aria-hidden="true">
-        ${aura}
-        <circle cx="43" cy="46" r="26" fill="#FF6B35" stroke="#1E1B18" stroke-width="2.5"/>
-        ${crownLeaf}
-        <ellipse cx="34" cy="43" rx="3" ry="4.2" fill="#1E1B18"/>
-        <ellipse cx="52" cy="43" rx="3" ry="4.2" fill="#1E1B18"/>
-        <circle cx="35" cy="41.5" r="1" fill="#FAF6EE"/>
-        <circle cx="53" cy="41.5" r="1" fill="#FAF6EE"/>
-        <path d="${moodPath}" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
-        ${scarf}
-      </svg>
-    `;
-  }
-
-  // --- STATE ---
   const state = {
-    step: 1,
-    streak: 4,
+    view: 'core',
+    phoneStep: 1,
+    streak: 12,
+    energy: 140,
     stage: 2,
-    xp: 45,
-    selectedTask: null,
-    timerRunning: false,
+    task: 'Разобрать завал по работе',
+    selectedMicroStep: 0,
     timerSeconds: 25 * 60,
     totalSeconds: 25 * 60,
+    timerRunning: false,
+    speedMultiplier: 1,
     timerInterval: null,
-    completedCycles: 0,
-    artifacts: [
-      'Компас ясности — за первую выгрузку головы',
-      'Лист тишины — за фокус без уведомлений'
-    ]
+    retentionDay: 1,
   };
 
-  const STAGE_NAMES = {
-    1: 'Искра (Зародыш)',
-    2: 'Росток внимания',
-    3: 'Тёплый маяк',
-    4: 'Хранитель ритма'
+  const AI_BREAKDOWNS = {
+    'Разобрать завал по работе': [
+      { text: 'Выписать 3 срочных дела на лист', mins: '5 мин' },
+      { text: 'Закрыть самую мелкую задачу за раз', mins: '15 мин' },
+      { text: 'Ответить на 2 зависших сообщения', mins: '5 мин' },
+    ],
+    'Подготовить отчёт за квартал': [
+      { text: 'Собрать 3 ключевые цифры в таблицу', mins: '10 мин' },
+      { text: 'Написать черновик выводов (4 строки)', mins: '10 мин' },
+      { text: 'Сверить графики и отправить', mins: '5 мин' },
+    ],
+    'Навести порядок на столе и в почте': [
+      { text: 'Убрать всё лишнее со стола в 1 коробку', mins: '5 мин' },
+      { text: 'Архивировать 15 старых писем', mins: '15 мин' },
+      { text: 'Поставить стакан воды рядом', mins: '5 мин' },
+    ],
   };
 
-  const REWARDS_POOL = [
+  const REWARDS = [
     {
-      title: 'Искра нашла «Тёплый фонарь»',
-      desc: 'Дело закрыто без надрыва. Спутник вырос и сохранил воспоминание о сегодняшнем фокусе.',
-      artifact: 'Тёплый фонарь — за 25 минут чистого фокуса'
+      title: 'Совёнок нашёл тёплый фонарик',
+      desc: '«Ты не отложил важное на завтра. Росток на голове стал ярче!»',
     },
     {
-      title: 'Искра вырастила «Янтарный лист»',
-      desc: 'Ты не утонул в 10 мелких делах, а дожал одно главное. Ритм недели укреплён.',
-      artifact: 'Янтарный лист — за выбор 1 главного дела'
+      title: 'Открытие: тихая библиотека',
+      desc: '«Мы вдвоём убрали шум. Ещё один спокойный шаг к новой стадии!»',
     },
     {
-      title: 'Искра открыла «Тихую гавань»',
-      desc: 'Ещё один спокойный шаг без выгорания. Щит отдыха заряжен на завтра.',
-      artifact: 'Тихая гавань — за бережную серию дней'
-    }
+      title: 'Найден золотой песок для часов',
+      desc: '«Время сегодня работало на тебя, а не против. Серия растёт!»',
+    },
   ];
 
-  // --- DOM REFERENCES ---
-  const toastEl = document.getElementById('toast');
-  const miniAvatar = document.getElementById('mini-avatar');
-  const companionBigSvg = document.getElementById('companion-big-svg');
-  const rewardMascotStage = document.getElementById('reward-mascot-stage');
-  const simStreakCount = document.getElementById('sim-streak-count');
-  const simCompanionName = document.getElementById('sim-companion-name');
-  const simStageLabel = document.getElementById('sim-stage-label');
-  const simXpBar = document.getElementById('sim-xp-bar');
-  const companionStagePill = document.getElementById('companion-stage-pill');
-  const artifactsList = document.getElementById('artifacts-list');
+  const EVOLUTION_STAGES = {
+    1: { name: 'Яйцо-росток', quote: '«Внутри тепло. Сделай один короткий фокус, чтобы я проклюнулся!»', scale: 0.88, mood: 'Дремлет' },
+    2: { name: 'Любопытный совёнок', quote: '«Когда ты фокусируешься хотя бы на 15 минут, мой росток тянется к свету.»', scale: 1.0, mood: 'Любопытный' },
+    3: { name: 'Хранитель часов', quote: '«Я уже умею беречь твои 25-минутные спринты от прокрастинации.»', scale: 1.06, mood: 'Собранный' },
+    4: { name: 'Лесной навигатор', quote: '«Большие задачи больше не пугают — мы режем их на спокойные шаги.»', scale: 1.11, mood: 'Уверенный' },
+    5: { name: 'Мудрый филин', quote: '«30 дней ритма. Твои дела идут ровно, а каждый день прожит не зря!»', scale: 1.16, mood: 'В потоке' },
+  };
 
-  const dumpInput = document.getElementById('brain-dump-input');
-  const analyzeBtn = document.getElementById('analyze-dump-btn');
-  const triageList = document.getElementById('triage-list');
-  const startFocusBtn = document.getElementById('start-focus-step-btn');
-  const focusTaskBadge = document.getElementById('focus-task-badge');
+  const DISCOVERIES = [
+    { icon: '🏮', title: 'Тёплый фонарик', desc: 'Открывается после первого 25-минутного фокуса', minStage: 1 },
+    { icon: '⏳', title: 'Песочные часы ритма', desc: 'Появляются на 2-й стадии за серию 3+ дня', minStage: 2 },
+    { icon: '🧭', title: 'Компас без тревоги', desc: 'Награда за 5 выгруженных и завершённых задач', minStage: 3 },
+    { icon: '🗺️', title: 'Карта лесных троп', desc: 'Открывается на 14-й день регулярного возвращения', minStage: 4 },
+  ];
 
-  const timerCircle = document.getElementById('timer-progress-circle');
-  const timerReadout = document.getElementById('timer-readout');
-  const timerHint = document.getElementById('timer-hint');
-  const timerToggleBtn = document.getElementById('timer-toggle-btn');
-  const timerFastForwardBtn = document.getElementById('timer-fastforward-btn');
-  const timerSprout = document.getElementById('timer-sprout');
+  const RETENTION_DAYS = {
+    1: {
+      tag: 'ДЕНЬ 1 · АНТИ-БАРЬЕР',
+      title: 'Вход за 15 секунд и первая микро-победа',
+      text: 'Пользователь не заполняет анкету на 10 экранов. Он сразу выгружает тревожную мысль, AI дробит её на 3 шага, и через 2 минуты совёнок уже реагирует на действие.',
+      hook: 'Триггер возврата: лёгкое вечернее напоминание «Совёнок ждёт 1 короткий шаг перед сном».',
+    },
+    7: {
+      tag: 'ДЕНЬ 7 · ЭМОЦИОНАЛЬНАЯ ПРИВЯЗАННОСТЬ',
+      title: 'Первая эволюция компаньона и артефакт',
+      text: 'На 7-й день заканчивается эффект новизны. В этот момент совёнок переходит на новую стадию и приносит уникальное открытие с историей — не сухой бейдж.',
+      hook: 'Триггер возврата: Live Activity на экране блокировки показывает прогресс роста в реальном времени.',
+    },
+    14: {
+      tag: 'ДЕНЬ 14 · ЗАЩИТА ОТ СРЫВА',
+      title: 'Заморозка серии без чувства вины',
+      text: 'Пропуск одного дня — главная причина отвала. Вместо обнуления и красного креста совёнок укрывается пледом и предлагает мягкий 5-минутный «восстановительный шаг».',
+      hook: 'Триггер возврата: «Ничего страшного, серия под щитом. Разберём одну мелочь за 5 минут?»',
+    },
+    30: {
+      tag: 'ДЕНЬ 30 · ДОЛГОСРОЧНЫЙ РИТУАЛ',
+      title: 'Сезонные экспедиции и личная история',
+      text: 'Через месяц у пользователя накапливается карта открытий и своя летопись сделанных дел — видно, что месяц прошёл «НЕ ЗРЯ».',
+      hook: 'Триггер возврата: ежемесячный визуальный отчёт в стиле Flighty Passport.',
+    },
+  };
 
-  const finishCycleBtn = document.getElementById('finish-cycle-btn');
-  const resetSimBtn = document.getElementById('reset-sim-btn');
-
-  // --- TOAST ---
-  let toastTimer = null;
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 3200);
+  function formatTime(secs) {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  // --- RENDER COMPANION & HEADER ---
-  function renderCompanion(happy = false) {
-    if (miniAvatar) miniAvatar.innerHTML = getCompanionSVG(state.stage, 34, happy);
-    if (companionBigSvg) companionBigSvg.innerHTML = getCompanionSVG(state.stage, 104, happy);
-    if (rewardMascotStage) rewardMascotStage.innerHTML = getCompanionSVG(state.stage, 76, true);
-    if (timerSprout) timerSprout.innerHTML = getCompanionSVG(state.stage, 36, happy);
-
-    if (simStreakCount) simStreakCount.textContent = String(state.streak);
-    if (simCompanionName) simCompanionName.textContent = `Искра, ур. ${state.stage}`;
-    if (simStageLabel) simStageLabel.textContent = STAGE_NAMES[state.stage] || STAGE_NAMES[4];
-    if (simXpBar) simXpBar.style.width = `${Math.min(100, state.xp)}%`;
-    if (companionStagePill) {
-      companionStagePill.textContent = `Стадия ${state.stage} из 4 — ${STAGE_NAMES[state.stage]}`;
-    }
-    if (artifactsList) {
-      artifactsList.innerHTML = state.artifacts
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join('');
-    }
-  }
-
-  function escapeHtml(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  // --- STEPPER & TABS ---
-  function goToStep(stepNum) {
-    state.step = stepNum;
-    document.querySelectorAll('.sim-step').forEach((el) => {
-      el.classList.toggle('is-active', Number(el.dataset.simStep) === stepNum);
+  function switchView(viewName) {
+    state.view = viewName;
+    document.querySelectorAll('.view-panel').forEach((panel) => {
+      panel.classList.toggle('is-active', panel.id === `view-${viewName}`);
     });
-    document.querySelectorAll('.step-dot').forEach((btn) => {
-      const idx = Number(btn.dataset.stepJump);
-      btn.classList.toggle('is-active', idx === stepNum);
-      btn.classList.toggle('is-done', idx < stepNum);
+    document.querySelectorAll('.dock-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.view === viewName);
     });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  document.querySelectorAll('.step-dot').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = Number(btn.dataset.stepJump);
-      if (target === 2 && !triageList.children.length) {
-        runAiTriage();
-      }
-      if ((target === 3 || target === 4) && !state.selectedTask) {
-        showToast('Сначала выбери 1 главное дело на шаге 2');
-        return;
-      }
-      goToStep(target);
+  function setPhoneStep(step) {
+    state.phoneStep = step;
+    document.querySelectorAll('.phone-step').forEach((el) => {
+      el.classList.toggle('is-active', el.id === `pstep-${step}`);
     });
-  });
+    document.querySelectorAll('.sdot').forEach((dot) => {
+      dot.classList.toggle('is-active', Number(dot.dataset.pstep) === step);
+    });
+    document.querySelectorAll('.route-node').forEach((node) => {
+      node.classList.toggle('is-active', Number(node.dataset.jumpStep) === step);
+    });
 
-  document.querySelectorAll('.phone-nav-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetTab = btn.dataset.phoneTab;
-      document.querySelectorAll('.phone-nav-btn').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
+    const island = document.getElementById('island-status');
+    if (step === 1) island.textContent = 'AI готов';
+    if (step === 2) island.textContent = '3 шага готовы';
+    if (step === 3) island.textContent = 'Фокус идёт';
+    if (step === 4) island.textContent = 'Рост +25 ✨';
+  }
+
+  function renderMicroSteps() {
+    const container = document.getElementById('micro-steps');
+    const titleEl = document.getElementById('ai-task-title');
+    titleEl.textContent = state.task;
+
+    const steps = AI_BREAKDOWNS[state.task] || [
+      { text: `Сформулировать первый шаг для «${state.task.slice(0, 22)}»`, mins: '5 мин' },
+      { text: 'Сделать основной 15-минутный рывок без отвлечений', mins: '15 мин' },
+      { text: 'Зафиксировать итог и похвалить себя', mins: '5 мин' },
+    ];
+
+    container.innerHTML = steps
+      .map(
+        (item, idx) => `
+      <button type="button" class="micro-step-item ${idx === state.selectedMicroStep ? 'is-selected' : ''}" data-midx="${idx}">
+        <span>${idx === state.selectedMicroStep ? '✅' : '⭕'}</span>
+        <span>${item.text}</span>
+        <span class="micro-time">${item.mins}</span>
+      </button>
+    `
+      )
+      .join('');
+
+    container.querySelectorAll('.micro-step-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.selectedMicroStep = Number(btn.dataset.midx);
+        renderMicroSteps();
       });
-      document.querySelectorAll('.phone-tab-panel').forEach((panel) => {
-        panel.classList.toggle('is-active', panel.dataset.tabPanel === targetTab);
-      });
     });
-  });
-
-  // --- STEP 1: BRAIN DUMP -> AI TRIAGE ---
-  document.querySelectorAll('.preset-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      dumpInput.value = chip.dataset.preset || '';
-      dumpInput.focus();
-    });
-  });
-
-  function classifySphere(text) {
-    const lower = text.toLowerCase();
-    if (/смета|клиент|созвон|презент|прототип|rustore|фич|почт|работ/.test(lower)) return 'Работа';
-    if (/прогул|врач|вод|сон|спорт|бег|здоров|тел/.test(lower)) return 'Здоровье';
-    if (/книг|глав|учеб|иде|личн/.test(lower)) return 'Развитие';
-    return 'Быт и порядок';
   }
-
-  function runAiTriage() {
-    const raw = (dumpInput.value || '').trim() ||
-      'Ответить клиенту по смете, подготовить тезисы к созвону в 16:00, забрать посылку';
-    const parts = raw
-      .split(/[,;\n]+/)
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .slice(0, 4);
-
-    if (parts.length === 1) {
-      parts.push('Разобрать 5 входящих сообщений', 'Выйти на 15-мин прогулку');
-    }
-
-    triageList.innerHTML = '';
-    state.selectedTask = null;
-    startFocusBtn.disabled = true;
-
-    parts.forEach((taskText, idx) => {
-      const sphere = classifySphere(taskText);
-      const isPick = idx === 0;
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'triage-item';
-      item.innerHTML = `
-        <span class="triage-meta">
-          <span>${escapeHtml(sphere)} (25 мин)</span>
-          ${isPick ? '<span class="triage-ai-pick">AI советует</span>' : ''}
-        </span>
-        <span class="triage-title">${escapeHtml(taskText)}</span>
-      `;
-      item.addEventListener('click', () => {
-        document.querySelectorAll('.triage-item').forEach((el) => el.classList.remove('is-selected'));
-        item.classList.add('is-selected');
-        state.selectedTask = taskText;
-        startFocusBtn.disabled = false;
-      });
-      triageList.appendChild(item);
-
-      if (isPick) {
-        item.click();
-      }
-    });
-
-    goToStep(2);
-  }
-
-  analyzeBtn.addEventListener('click', runAiTriage);
-
-  startFocusBtn.addEventListener('click', () => {
-    if (!state.selectedTask) return;
-    focusTaskBadge.textContent = state.selectedTask;
-    resetTimerState();
-    goToStep(3);
-  });
-
-  // --- STEP 3: 25-MIN FOCUS TIMER ---
-  const CIRCUMFERENCE = 2 * Math.PI * 72; // ~452.39
 
   function updateTimerUI() {
-    const mins = Math.floor(state.timerSeconds / 60);
-    const secs = state.timerSeconds % 60;
-    timerReadout.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    const progress = 1 - state.timerSeconds / state.totalSeconds;
-    timerCircle.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - progress));
+    const formatted = formatTime(state.timerSeconds);
+    const pct = Math.min(100, Math.round(((state.totalSeconds - state.timerSeconds) / state.totalSeconds) * 100));
+
+    document.getElementById('focus-clock').textContent = formatted;
+    document.getElementById('focus-progress-fill').style.width = `${pct}%`;
+
+    document.getElementById('lw-timer-val').textContent = formatted;
+    document.getElementById('lw-bar-fill').style.width = `${pct}%`;
+    document.getElementById('lw-pulse').classList.toggle('is-running', state.timerRunning);
+    document.getElementById('lw-focus-label').textContent = state.timerRunning ? `Фокус ${formatted}` : 'Фокус 25:00';
+    document.getElementById('lw-focus-sub').textContent = state.timerRunning
+      ? `Идёт шаг · ×${state.speedMultiplier}`
+      : 'Готов к запуску';
   }
 
-  function stopTimerInterval() {
-    clearInterval(state.timerInterval);
-    state.timerInterval = null;
+  function stopTimer() {
+    if (state.timerInterval) {
+      clearInterval(state.timerInterval);
+      state.timerInterval = null;
+    }
     state.timerRunning = false;
-  }
-
-  function resetTimerState() {
-    stopTimerInterval();
-    state.timerSeconds = state.totalSeconds;
-    timerToggleBtn.textContent = 'Запустить 25 мин';
-    timerHint.textContent = 'Искра ждёт старта';
     updateTimerUI();
   }
 
   function completeFocusSession() {
-    stopTimerInterval();
-    state.timerSeconds = 0;
-    updateTimerUI();
-
-    state.completedCycles += 1;
+    stopTimer();
     state.streak += 1;
-    state.xp += 35;
-    if (state.xp >= 100 && state.stage < 4) {
+    state.energy += 25;
+    if (state.energy >= 200 && state.stage < 5) {
       state.stage += 1;
-      state.xp -= 100;
     }
 
-    const reward = REWARDS_POOL[(state.completedCycles - 1) % REWARDS_POOL.length];
+    const reward = REWARDS[state.streak % REWARDS.length];
     document.getElementById('reward-title').textContent = reward.title;
     document.getElementById('reward-desc').textContent = reward.desc;
-    if (!state.artifacts.includes(reward.artifact)) {
-      state.artifacts.unshift(reward.artifact);
-    }
+    document.getElementById('reward-streak').textContent = `${state.streak} дн.`;
 
-    const mapTodayNode = document.getElementById('map-today-node');
-    const mapTodayStatus = document.getElementById('map-today-status');
-    if (mapTodayNode && mapTodayStatus) {
-      mapTodayNode.classList.remove('is-active');
-      mapTodayNode.classList.add('is-done');
-      mapTodayNode.querySelector('.node-dot').textContent = '✓';
-      mapTodayStatus.textContent = `Закрыто: ${state.selectedTask}`;
-    }
-
-    renderCompanion(true);
-    goToStep(4);
-    showToast('Сессия 25 мин завершена! Спутник вырос.');
+    syncGlobalTelemetry();
+    setPhoneStep(4);
   }
 
-  timerToggleBtn.addEventListener('click', () => {
-    if (state.timerRunning) {
-      stopTimerInterval();
-      timerToggleBtn.textContent = 'Продолжить фокус';
-      timerHint.textContent = 'Пауза — ритм сохранён';
-      return;
-    }
-
+  function startFocusTimer() {
+    stopTimer();
+    state.timerSeconds = state.totalSeconds;
     state.timerRunning = true;
-    timerToggleBtn.textContent = 'Пауза';
-    timerHint.textContent = 'Искра в потоке вместе с тобой';
+    state.speedMultiplier = 1;
+    document.getElementById('btn-toggle-timer').textContent = 'Пауза';
+    document.getElementById('btn-speed-timer').textContent = 'Ускорить ×60';
+
+    const steps = AI_BREAKDOWNS[state.task];
+    const stepText = steps ? steps[state.selectedMicroStep]?.text : state.task;
+    document.getElementById('focus-step-name').textContent = `Шаг ${state.selectedMicroStep + 1} · ${stepText}`;
+
+    setPhoneStep(3);
+    updateTimerUI();
+
     state.timerInterval = setInterval(() => {
-      if (state.timerSeconds <= 1) {
+      if (!state.timerRunning) return;
+      state.timerSeconds = Math.max(0, state.timerSeconds - state.speedMultiplier);
+      updateTimerUI();
+      if (state.timerSeconds <= 0) {
         completeFocusSession();
-      } else {
-        state.timerSeconds -= 1;
-        updateTimerUI();
       }
     }, 1000);
-  });
+  }
 
-  timerFastForwardBtn.addEventListener('click', () => {
-    stopTimerInterval();
-    timerToggleBtn.textContent = 'Идёт демо-ускорение...';
-    timerHint.textContent = 'Симуляция 25 минут за 3 секунды';
-    const stepDrop = Math.max(25, Math.ceil(state.timerSeconds / 24));
-    state.timerInterval = setInterval(() => {
-      if (state.timerSeconds <= stepDrop) {
-        completeFocusSession();
-      } else {
-        state.timerSeconds -= stepDrop;
-        updateTimerUI();
-      }
-    }, 110);
-  });
+  function syncGlobalTelemetry() {
+    document.getElementById('top-streak').textContent = state.streak;
+    document.getElementById('top-energy').textContent = state.energy;
+    document.getElementById('lw-streak-days').textContent = state.streak;
+    document.getElementById('lw-stage-num').textContent = state.stage;
+    document.getElementById('lw-mood').textContent = EVOLUTION_STAGES[state.stage].mood;
+    renderEvolution();
+  }
 
-  // --- STEP 4: MOOD CHECK & NEXT CYCLE ---
-  document.querySelectorAll('.mood-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.mood-btn').forEach((b) => b.classList.remove('is-picked'));
-      btn.classList.add('is-picked');
-      showToast(`Состояние «${btn.dataset.mood}» записано в память Искры`);
+  function renderEvolution() {
+    const info = EVOLUTION_STAGES[state.stage];
+    document.getElementById('evo-stage-badge').textContent = `СТАДИЯ ${state.stage} ИЗ 5`;
+    document.getElementById('evo-name').textContent = info.name;
+    document.getElementById('evo-quote').textContent = info.quote;
+    document.getElementById('evo-mascot-img').style.transform = `scale(${info.scale})`;
+
+    const xpCap = state.stage * 100;
+    const xpPct = Math.min(100, Math.round((state.energy / xpCap) * 100));
+    document.getElementById('evo-xp-label').textContent = `${state.energy} / ${xpCap} ✨`;
+    document.getElementById('evo-meter-fill').style.width = `${xpPct}%`;
+
+    document.querySelectorAll('.stage-pill').forEach((pill) => {
+      pill.classList.toggle('is-active', Number(pill.dataset.stage) === state.stage);
     });
-  });
 
-  finishCycleBtn.addEventListener('click', () => {
-    dumpInput.value = '';
-    state.selectedTask = null;
-    resetTimerState();
-    goToStep(1);
-  });
+    const list = document.getElementById('discoveries-list');
+    list.innerHTML = DISCOVERIES.map((d) => {
+      const unlocked = state.stage >= d.minStage;
+      return `
+        <div class="discovery-row ${unlocked ? '' : 'is-locked'}">
+          <div class="discovery-ico">${unlocked ? d.icon : '🔒'}</div>
+          <div>
+            <div class="discovery-title">${d.title}</div>
+            <div class="discovery-desc">${unlocked ? d.desc : `Откроется на стадии ${d.minStage}`}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
 
-  resetSimBtn.addEventListener('click', () => {
-    state.streak = 4;
-    state.stage = 2;
-    state.xp = 45;
-    state.completedCycles = 0;
-    state.selectedTask = null;
-    dumpInput.value = '';
-    resetTimerState();
-    renderCompanion(false);
-    goToStep(1);
-    showToast('Симулятор сброшен к началу дня');
-  });
-
-  // Companion petting
-  const SPEECHES = [
-    '«Даже одно закрытое дело за 25 минут уже меняет день. Я рядом.»',
-    '«Не нужно делать всё сразу. Достаточно одного честного шага.»',
-    '«Если устанешь — включим Щит отдыха. Твой прогресс не сгорит.»'
-  ];
-  let speechIdx = 0;
-  document.getElementById('companion-pet-btn').addEventListener('click', () => {
-    speechIdx = (speechIdx + 1) % SPEECHES.length;
-    document.getElementById('companion-speech').textContent = SPEECHES[speechIdx];
-    renderCompanion(true);
-  });
-
-  // --- RETENTION LOOP MAP ---
-  const RETENTION_DATA = {
-    trigger: {
-      badge: 'Утро (08:30–10:30)',
-      title: 'Утренний ритуал без давления',
-      psychology: 'Вместо тревожного пуша «У тебя 12 просроченных задач» пользователь получает мягкое приглашение выгрузить шум из головы за 40 секунд.',
-      antiSlop: 'Никаких красных счётчиков долга и чувства вины на старте дня.',
-      metric: 'Целевой эффект: +28% к утреннему открытию приложения (D1→D3).'
-    },
-    triage: {
-      badge: 'AI-ядро: снятие трения',
-      title: 'AI-отсев до 1 главного дела',
-      psychology: 'Паралич выбора убивает действие. AI группирует поток по сферам жизни и предлагает одну посильную точку входа на 25 минут.',
-      antiSlop: 'Не заставляем вручную заполнять 5 полей (тег, приоритет, дедлайн, проект).',
-      metric: 'Целевой эффект: конверсия из открытия в запуск таймера вырастает в 2.1×.'
-    },
-    focus: {
-      badge: '25 минут: механика Forest',
-      title: 'Акт созидания вместо сухого таймера',
-      psychology: 'Пока идёт фокус, спутник «Искра» строит/растит элемент своего мира. Выход из фокуса не наказывается «смертью дерева», а мягко ставится на паузу.',
-      antiSlop: 'Без токсичного стыда за отвлечение — только поддержка возврата.',
-      metric: 'Целевой эффект: до 64% пользователей доводят первую 25-мин сессию до конца.'
-    },
-    reward: {
-      badge: 'Вечер и возврат (Finch + Duolingo)',
-      title: 'Эмоциональное открытие и Щит отдыха',
-      psychology: 'Вместо «+10 XP» пользователь получает артефакт дня и короткую рефлексию облегчения. Пропуск дня закрывается «Щитом отдыха» — стрик не сгорает.',
-      antiSlop: 'Запрет на обнуление многодневного прогресса из-за одного сложного дня.',
-      metric: 'Целевой эффект: D7 Retention растёт на +35–50% за счёт сохранённых стриков.'
-    }
-  };
-
-  const retInspector = document.getElementById('ret-inspector');
-  function renderRetentionInspector(key) {
-    const item = RETENTION_DATA[key];
-    if (!item || !retInspector) return;
-    retInspector.innerHTML = `
-      <div class="insp-badge-row">
-        <span class="tag-pill tag-pill-warm">${escapeHtml(item.badge)}</span>
-      </div>
-      <h3 class="insp-title">${escapeHtml(item.title)}</h3>
-      <div class="insp-block">
-        <h4>Психологический механизм</h4>
-        <p>${escapeHtml(item.psychology)}</p>
-      </div>
-      <div class="insp-block">
-        <h4>Правило против формальных бейджей</h4>
-        <p>${escapeHtml(item.antiSlop)}</p>
-      </div>
-      <div class="insp-block">
-        <h4>Влияние на метрики</h4>
-        <p><strong>${escapeHtml(item.metric)}</strong></p>
-      </div>
+  function renderRetentionDetail() {
+    const data = RETENTION_DAYS[state.retentionDay];
+    const panel = document.getElementById('ret-detail-panel');
+    panel.innerHTML = `
+      <span class="ret-detail-tag">${data.tag}</span>
+      <h3 class="ret-detail-title">${data.title}</h3>
+      <p class="ret-detail-text">${data.text}</p>
+      <div class="ret-hook-box">${data.hook}</div>
     `;
+    document.querySelectorAll('.ret-day').forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.rday) === state.retentionDay);
+    });
   }
 
-  document.querySelectorAll('.ret-node').forEach((node) => {
-    node.addEventListener('click', () => {
-      document.querySelectorAll('.ret-node').forEach((n) => {
-        n.classList.remove('is-active');
-        n.setAttribute('aria-selected', 'false');
+  function recalcRetention() {
+    let boost = 0;
+    document.querySelectorAll('#ret-toggles input[type="checkbox"]').forEach((cb) => {
+      if (cb.checked) boost += Number(cb.dataset.boost || 0);
+    });
+    const d30 = 9 + boost;
+    const d14 = Math.min(82, 17 + boost);
+    const d7 = Math.min(90, 29 + boost);
+
+    document.getElementById('ret-d30-val').textContent = `${d30}%`;
+    document.getElementById('ret-delta-val').textContent = `+${boost} п.п. к базе`;
+    document.getElementById('val-d7').textContent = `${d7}%`;
+    document.getElementById('bar-d7').style.width = `${d7}%`;
+    document.getElementById('val-d14').textContent = `${d14}%`;
+    document.getElementById('bar-d14').style.width = `${d14}%`;
+    document.getElementById('val-d30').textContent = `${d30}%`;
+    document.getElementById('bar-d30').style.width = `${d30}%`;
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('.dock-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('btn-jump-sim').addEventListener('click', () => {
+      const phone = document.getElementById('phone-frame');
+      phone.classList.add('is-focused');
+      phone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('task-input').focus();
+    });
+
+    document.getElementById('btn-fast-demo').addEventListener('click', () => {
+      renderMicroSteps();
+      startFocusTimer();
+      state.speedMultiplier = 180;
+      document.getElementById('btn-speed-timer').textContent = '×180 Демо';
+    });
+
+    document.querySelectorAll('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.preset-chip').forEach((c) => c.classList.remove('is-selected'));
+        chip.classList.add('is-selected');
+        state.task = chip.dataset.task;
+        document.getElementById('task-input').value = state.task;
       });
-      node.classList.add('is-active');
-      node.setAttribute('aria-selected', 'true');
-      renderRetentionInspector(node.dataset.retId);
     });
-  });
 
-  // --- DAU IMPACT CALCULATOR ---
-  const mauSlider = document.getElementById('calc-mau');
-  const d7Slider = document.getElementById('calc-d7');
-  const upliftSlider = document.getElementById('calc-uplift');
+    document.getElementById('task-input').addEventListener('input', (e) => {
+      state.task = e.target.value.trim() || 'Сделать первый спокойный шаг';
+    });
 
-  function updateCalculator() {
-    const mau = Number(mauSlider.value);
-    const d7 = Number(d7Slider.value);
-    const uplift = Number(upliftSlider.value);
+    document.getElementById('btn-ai-split').addEventListener('click', () => {
+      const inputVal = document.getElementById('task-input').value.trim();
+      if (inputVal) state.task = inputVal;
+      state.selectedMicroStep = 0;
+      renderMicroSteps();
+      setPhoneStep(2);
+    });
 
-    document.getElementById('calc-mau-val').textContent = mau.toLocaleString('ru-RU');
-    document.getElementById('calc-d7-val').textContent = `${d7}%`;
-    document.getElementById('calc-uplift-val').textContent = `+${uplift}%`;
+    document.getElementById('btn-back-1').addEventListener('click', () => setPhoneStep(1));
+    document.getElementById('btn-start-focus').addEventListener('click', startFocusTimer);
 
-    const baseDau = Math.round(mau * (0.09 + d7 * 0.01));
-    const newDau = Math.round(baseDau * (1 + uplift / 100));
-    const delta = newDau - baseDau;
-    const weeklySessions = Math.round(newDau * 0.5 * 7);
+    document.getElementById('btn-toggle-timer').addEventListener('click', () => {
+      state.timerRunning = !state.timerRunning;
+      document.getElementById('btn-toggle-timer').textContent = state.timerRunning ? 'Пауза' : 'Продолжить';
+      updateTimerUI();
+    });
 
-    document.getElementById('res-dau').textContent = `${baseDau.toLocaleString('ru-RU')} → ${newDau.toLocaleString('ru-RU')}`;
-    document.getElementById('res-dau-delta').textContent = `+${delta.toLocaleString('ru-RU')} ежедневных пользователей`;
-    document.getElementById('res-sessions').textContent = weeklySessions.toLocaleString('ru-RU');
+    document.getElementById('btn-speed-timer').addEventListener('click', () => {
+      state.speedMultiplier = state.speedMultiplier === 1 ? 60 : 1;
+      document.getElementById('btn-speed-timer').textContent = state.speedMultiplier === 60 ? 'Обычная ×1' : 'Ускорить ×60';
+      updateTimerUI();
+    });
+
+    document.getElementById('btn-finish-now').addEventListener('click', completeFocusSession);
+
+    document.getElementById('btn-new-cycle').addEventListener('click', () => {
+      stopTimer();
+      state.timerSeconds = state.totalSeconds;
+      updateTimerUI();
+      setPhoneStep(1);
+    });
+
+    document.querySelectorAll('.route-node').forEach((node) => {
+      node.addEventListener('click', () => {
+        const target = Number(node.dataset.jumpStep);
+        if (target === 2) renderMicroSteps();
+        if (target === 3) {
+          startFocusTimer();
+          return;
+        }
+        if (target === 4) {
+          completeFocusSession();
+          return;
+        }
+        stopTimer();
+        setPhoneStep(target);
+      });
+    });
+
+    document.querySelectorAll('.stage-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        state.stage = Number(pill.dataset.stage);
+        syncGlobalTelemetry();
+      });
+    });
+
+    document.getElementById('btn-feed-companion').addEventListener('click', () => {
+      state.energy += 30;
+      if (state.energy >= state.stage * 100 && state.stage < 5) {
+        state.stage += 1;
+      }
+      syncGlobalTelemetry();
+    });
+
+    document.querySelectorAll('.ret-day').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.retentionDay = Number(btn.dataset.rday);
+        renderRetentionDetail();
+      });
+    });
+
+    document.querySelectorAll('#ret-toggles input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener('change', recalcRetention);
+    });
   }
 
-  [mauSlider, d7Slider, upliftSlider].forEach((slider) => {
-    slider.addEventListener('input', updateCalculator);
-  });
-
-  // --- MOBILE DRAWER ---
-  const burgerBtn = document.getElementById('burger-btn');
-  const mobileDrawer = document.getElementById('mobile-drawer');
-  burgerBtn.addEventListener('click', () => {
-    const isOpen = !mobileDrawer.hidden;
-    mobileDrawer.hidden = isOpen;
-    burgerBtn.setAttribute('aria-expanded', String(!isOpen));
-  });
-
-  mobileDrawer.querySelectorAll('a, button').forEach((el) => {
-    el.addEventListener('click', () => {
-      mobileDrawer.hidden = true;
-      burgerBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // --- MODAL & FORM VALIDATION ---
-  const modal = document.getElementById('brief-modal');
-  document.querySelectorAll('[data-open-modal="brief-modal"]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      modal.hidden = false;
-      document.getElementById('fb-name').focus();
-    });
-  });
-
-  modal.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      modal.hidden = true;
-    });
-  });
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.hidden = true;
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.hidden) modal.hidden = true;
-  });
-
-  document.getElementById('feedback-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nameInput = document.getElementById('fb-name');
-    const commentInput = document.getElementById('fb-comment');
-    if (!nameInput.value.trim() || !commentInput.value.trim()) {
-      showToast('Заполни имя и комментарий перед отправкой');
-      return;
-    }
-    modal.hidden = true;
-    e.target.reset();
-    showToast('Комментарий зафиксирован! Готовы к Этапу 2.');
-  });
-
-  // --- INIT ---
-  renderCompanion(false);
+  bindEvents();
+  syncGlobalTelemetry();
+  renderRetentionDetail();
+  recalcRetention();
   updateTimerUI();
-  renderRetentionInspector('trigger');
-  updateCalculator();
 })();
