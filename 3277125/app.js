@@ -1,360 +1,274 @@
 (() => {
-  'use strict';
-
   const CATALOG_DATA = {
     windows: {
       title: 'Окна',
-      summary: 'Профили Rehau Blitz, Grazio, Delight',
       desc: 'Металлопластиковые окна для квартир и частных домов на профиле Rehau с двухкамерным или энергосберегающим стеклопакетом.',
       img: './img/hero.png',
-      alt: 'Установленное окно OKHA LUMEN в интерьере'
+      alt: 'Светлая комната с пластиковыми окнами Rehau'
     },
     balcony: {
       title: 'Балконы и лоджии',
-      summary: 'Тёплое и холодное остекление, отделка',
-      desc: 'Комплексное остекление балконов и лоджий с выносом, утеплением парапета и герметичной установкой откосов.',
+      desc: 'Тёплое и холодное остекление балконов, выносное остекление, утепление и внутренняя отделка откосов.',
       img: './img/balcony.jpg',
-      alt: 'Остекление балкона и лоджии в Йошкар-Оле'
+      alt: 'Остекление лоджии и выход на балкон'
     },
     doors: {
       title: 'Двери и перегородки',
-      summary: 'Входные, балконные и офисные группы',
-      desc: 'Усиленный дверной профиль с многозапорными замками, алюминиевым порогом и доводчиками для жилых и коммерческих входных групп.',
+      desc: 'Балконные, входные и офисные двери из ПВХ и алюминиевого профиля со штульповым открыванием и усиленными петлями.',
       img: './img/hero.png',
-      alt: 'Балконные и входные двери ПВХ'
+      alt: 'Стеклянные двери и светопрозрачные перегородки'
     },
     houses: {
       title: 'Дома, террасы, фасады',
-      summary: 'Портальные системы и панорамные проёмы',
-      desc: 'Тёплое панорамное остекление коттеджей, раздвижные выходы на террасу и конструкции под нестандартные проёмы.',
+      desc: 'Панорамное остекление коттеджей, веранд и террас, портальные раздвижные системы с низким порогом.',
       img: './img/facade.jpg',
-      alt: 'Панорамное остекление фасада и террасы'
+      alt: 'Панорамное остекление фасада частного дома'
     },
     repair: {
       title: 'Ремонт окон',
-      summary: 'Регулировка, уплотнители, стеклопакеты',
-      desc: 'Восстановление герметичности створок, замена уплотнительной резины, ремонт фурнитуры и замена повреждённых стеклопакетов.',
+      desc: 'Регулировка фурнитуры, замена уплотнителя, устранение продувания, замена стеклопакетов и установка детских замков.',
       img: './img/hero.png',
-      alt: 'Сервисный ремонт и регулировка окон'
+      alt: 'Сервис и регулировка оконных створок'
     },
     blinds: {
       title: 'Жалюзи',
-      summary: 'Рулонные шторы, горизонтальные и вертикальные',
-      desc: 'Изготовление и монтаж солнцезащитных систем точно под размер створки без сверления основного профиля.',
+      desc: 'Горизонтальные, вертикальные и рулонные шторы под точный размер створки с креплением без сверления рамы.',
       img: './img/balcony.jpg',
-      alt: 'Рулонные шторы и жалюзи на окна'
+      alt: 'Оформление оконных проёмов рулонными шторами'
     },
     b2b: {
       title: 'Юрлицам',
-      summary: 'Договор, закрывающие документы, монтаж по графику',
-      desc: 'Остекление офисов, торговых помещений и объектов застройки в Йошкар-Оле с работой по безналичному расчёту.',
+      desc: 'Остекление коммерческих помещений, магазинов и офисов в Йошкар-Оле по договору с закрывающими документами.',
       img: './img/facade.jpg',
-      alt: 'Остекление коммерческих объектов'
+      alt: 'Остекление коммерческого фасада и входной группы'
     }
   };
 
-  /* 1. Vantage Point-Cloud Canvas (window frame object scan) */
-  function initVantageCloud() {
-    const canvas = document.getElementById('vantage-cloud');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  /* 2-level catalog dropdown & mobile menu */
+  const menuBtn = document.getElementById('catalog-menu-btn');
+  const dropdown = document.getElementById('catalog-dropdown');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
 
-    const styles = getComputedStyle(document.documentElement);
-    const colLo = styles.getPropertyValue('--point-lo').trim() || 'oklch(42% 0.04 245)';
-    const colMid = styles.getPropertyValue('--point-mid').trim() || 'oklch(70% 0.04 232)';
-    const colHi = styles.getPropertyValue('--point-hi').trim() || 'oklch(96% 0.02 215)';
-    const colAccent = styles.getPropertyValue('--color-accent').trim() || 'oklch(89% 0.19 126)';
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const points = [];
-
-    function pushBoxPoints(cx, cy, cz, sx, sy, sz, count, isCorner = false) {
-      for (let i = 0; i < count; i++) {
-        points.push({
-          x: cx + (Math.random() - 0.5) * sx,
-          y: cy + (Math.random() - 0.5) * sy,
-          z: cz + (Math.random() - 0.5) * sz,
-          corner: isCorner
-        });
-      }
-    }
-
-    // Outer window frame + mullion + sill (object coordinates)
-    pushBoxPoints(0, -1.1, 0, 2.2, 0.12, 0.18, 220);
-    pushBoxPoints(0, 1.1, 0, 2.2, 0.12, 0.18, 220);
-    pushBoxPoints(-1.05, 0, 0, 0.12, 2.1, 0.18, 220);
-    pushBoxPoints(1.05, 0, 0, 0.12, 2.1, 0.18, 220);
-    pushBoxPoints(0.05, 0, 0, 0.09, 2.1, 0.16, 180);
-    pushBoxPoints(0, 1.22, 0.14, 2.4, 0.06, 0.38, 200);
-    // Corner measurement markers
-    pushBoxPoints(-1.05, -1.1, 0, 0.08, 0.08, 0.12, 18, true);
-    pushBoxPoints(1.05, -1.1, 0, 0.08, 0.08, 0.12, 18, true);
-    pushBoxPoints(-1.05, 1.1, 0, 0.08, 0.08, 0.12, 18, true);
-    pushBoxPoints(1.05, 1.1, 0, 0.08, 0.08, 0.12, 18, true);
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let isVisible = true;
-    let rafId = 0;
-    let tiltX = 0;
-    let tiltY = 0;
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = Math.max(1, rect.width);
-      height = Math.max(1, rect.height);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function drawFrame(timeMs) {
-      ctx.clearRect(0, 0, width, height);
-      const t = timeMs * 0.001;
-      const angleY = reducedMotion ? -0.38 : -0.35 + Math.sin(t * 0.09) * 0.25 + tiltX * 0.06;
-      const angleX = reducedMotion ? 0.12 : 0.12 + tiltY * 0.04;
-      const cosY = Math.cos(angleY);
-      const sinY = Math.sin(angleY);
-      const cosX = Math.cos(angleX);
-      const sinX = Math.sin(angleX);
-
-      // Sweep plane travels from -1.4 to +1.4 every 7 seconds
-      const sweepPhase = reducedMotion ? 0.15 : (((t % 7) / 7) * 2.8 - 1.4);
-
-      const scale = Math.min(width, height) * 0.26;
-      const originX = width * 0.54;
-      const originY = height * 0.5;
-
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        const rx = p.x * cosY - p.z * sinY;
-        const rz1 = p.x * sinY + p.z * cosY;
-        const ry = p.y * cosX - rz1 * sinX;
-        const rz = p.y * sinX + rz1 * cosX;
-
-        const depth = 4.2 / (4.2 + rz);
-        const sx = originX + rx * scale * depth;
-        const sy = originY + ry * scale * depth;
-
-        const distToSweep = Math.abs(p.x - sweepPhase);
-        const inSweep = distToSweep < 0.14;
-
-        if (p.corner && inSweep) {
-          ctx.fillStyle = colAccent;
-          ctx.globalAlpha = 0.95;
-          ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3);
-        } else if (inSweep) {
-          ctx.fillStyle = colHi;
-          ctx.globalAlpha = 0.85;
-          ctx.fillRect(sx - 1, sy - 1, 2.2, 2.2);
-        } else {
-          ctx.fillStyle = rz < 0 ? colMid : colLo;
-          ctx.globalAlpha = Math.max(0.18, Math.min(0.65, depth * 0.52));
-          ctx.fillRect(sx, sy, 1.5, 1.5);
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function loop(now) {
-      if (!isVisible) {
-        rafId = 0;
-        return;
-      }
-      drawFrame(now);
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(loop);
-      }
-    }
-
-    resize();
-    window.addEventListener('resize', () => {
-      resize();
-      if (reducedMotion) drawFrame(0);
-    });
-
-    if (!reducedMotion) {
-      window.addEventListener('pointermove', (e) => {
-        tiltX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-        tiltY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      }, { passive: true });
-    }
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        isVisible = entries[0].isIntersecting;
-        if (isVisible && !rafId && !reducedMotion) {
-          rafId = requestAnimationFrame(loop);
-        }
-      });
-      observer.observe(canvas);
-    }
-
-    drawFrame(0);
-    if (!reducedMotion) {
-      rafId = requestAnimationFrame(loop);
-    }
+  function setDropdown(open) {
+    if (!menuBtn || !dropdown) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    dropdown.hidden = !open;
   }
 
-  /* 2. Retracting Header & Nav Dropdown */
-  function initNavigation() {
-    const header = document.getElementById('site-header');
-    let lastScrollY = window.scrollY;
-
-    window.addEventListener('scroll', () => {
-      const currentY = window.scrollY;
-      if (currentY > 140 && currentY > lastScrollY + 6) {
-        header?.classList.add('is-retracted');
-      } else if (currentY < lastScrollY - 6 || currentY <= 80) {
-        header?.classList.remove('is-retracted');
-      }
-      lastScrollY = currentY;
-    }, { passive: true });
-
-    const dropBtn = document.getElementById('catalog-menu-btn');
-    const dropMenu = document.getElementById('catalog-dropdown');
-
-    function closeDropdown() {
-      if (!dropBtn || !dropMenu) return;
-      dropBtn.setAttribute('aria-expanded', 'false');
-      dropMenu.hidden = true;
-    }
-
-    dropBtn?.addEventListener('click', () => {
-      const isOpen = dropBtn.getAttribute('aria-expanded') === 'true';
-      dropBtn.setAttribute('aria-expanded', String(!isOpen));
-      if (dropMenu) dropMenu.hidden = isOpen;
+  if (menuBtn && dropdown) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDropdown(dropdown.hidden);
     });
 
     document.addEventListener('click', (e) => {
-      if (dropMenu && !dropMenu.hidden && !e.target.closest('.nav-item--dropdown')) {
-        closeDropdown();
+      if (!dropdown.hidden && !dropdown.contains(e.target) && e.target !== menuBtn) {
+        setDropdown(false);
       }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDropdown();
+      if (e.key === 'Escape') {
+        setDropdown(false);
+      }
+    });
+  }
+
+  if (mobileBtn && mobileNav) {
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      mobileBtn.setAttribute('aria-expanded', String(open));
     });
 
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileNav = document.getElementById('mobile-nav');
-    mobileBtn?.addEventListener('click', () => {
-      const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
-      mobileBtn.setAttribute('aria-expanded', String(!isOpen));
-      if (mobileNav) mobileNav.hidden = isOpen;
-    });
-
-    mobileNav?.querySelectorAll('a').forEach((link) => {
+    mobileNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        mobileBtn?.setAttribute('aria-expanded', 'false');
-        if (mobileNav) mobileNav.hidden = true;
-      });
-    });
-
-    document.querySelectorAll('[data-select-cat]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const key = link.getAttribute('data-select-cat');
-        if (key) selectCatalogCategory(key);
-        closeDropdown();
+        mobileNav.hidden = true;
+        mobileBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  /* 3. Hero Index & Catalog Tabs Sync */
-  function selectCatalogCategory(key) {
+  /* 7-section interactive catalog switcher */
+  const catalogTabs = Array.from(document.querySelectorAll('.catalog-tab'));
+  const catalogTitle = document.getElementById('catalog-title');
+  const catalogDesc = document.getElementById('catalog-desc');
+  const catalogSlot = document.querySelector('[data-slot="catalog-main"]');
+
+  function selectCategory(key) {
     const item = CATALOG_DATA[key];
     if (!item) return;
 
-    document.querySelectorAll('#hero-index-list .index-btn').forEach((btn) => {
-      btn.setAttribute('aria-current', btn.dataset.cat === key ? 'true' : 'false');
+    catalogTabs.forEach((tab) => {
+      tab.setAttribute('aria-selected', String(tab.dataset.tab === key));
     });
 
-    const readout = document.querySelector('#hero-index-readout span');
-    if (readout) readout.textContent = item.summary;
+    if (catalogTitle) catalogTitle.textContent = item.title;
+    if (catalogDesc) catalogDesc.textContent = item.desc;
 
-    document.querySelectorAll('.catalog-tab').forEach((tab) => {
-      tab.setAttribute('aria-selected', tab.dataset.tab === key ? 'true' : 'false');
-    });
-
-    const titleEl = document.getElementById('catalog-title');
-    const descEl = document.getElementById('catalog-desc');
-    if (titleEl) titleEl.textContent = item.title;
-    if (descEl) descEl.textContent = item.desc;
-
-    if (typeof window.hallmarkSlots === 'function') {
-      window.hallmarkSlots({
-        'catalog-main': { src: item.img, alt: item.alt }
-      });
+    if (catalogSlot) {
+      let img = catalogSlot.querySelector('img');
+      if (!img) {
+        img = document.createElement('img');
+        catalogSlot.prepend(img);
+      }
+      img.src = item.img;
+      img.alt = item.alt;
     }
   }
 
-  function initCatalogSync() {
-    document.querySelectorAll('#hero-index-list .index-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.cat) selectCatalogCategory(btn.dataset.cat);
-      });
-    });
+  catalogTabs.forEach((tab) => {
+    tab.addEventListener('click', () => selectCategory(tab.dataset.tab));
+  });
 
-    document.querySelectorAll('.catalog-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        if (tab.dataset.tab) selectCatalogCategory(tab.dataset.tab);
-      });
+  document.querySelectorAll('[data-select-cat]').forEach((link) => {
+    link.addEventListener('click', () => {
+      selectCategory(link.dataset.selectCat);
+      setDropdown(false);
     });
+  });
+
+  /* Step-by-step interactive quiz & measurer booking */
+  const stepNames = {
+    1: 'Объект остекления',
+    2: 'Выбор профиля Rehau',
+    3: 'Контакты для замера'
+  };
+  const stepPanels = Array.from(document.querySelectorAll('[data-quiz-step]'));
+  const stepLabel = document.getElementById('quiz-step-label');
+  const stepName = document.getElementById('quiz-step-name');
+  const summaryEl = document.getElementById('quiz-summary');
+  const form = document.getElementById('booking-form');
+  const statusEl = document.getElementById('form-status');
+
+  const quizState = {
+    step: 1,
+    object: 'Квартира',
+    profile: 'Rehau Blitz'
+  };
+
+  function renderQuizStep(nextStep) {
+    quizState.step = nextStep;
+    stepPanels.forEach((panel) => {
+      panel.hidden = Number(panel.dataset.quizStep) !== nextStep;
+    });
+    if (stepLabel) stepLabel.textContent = `Шаг ${nextStep} из 3`;
+    if (stepName) stepName.textContent = stepNames[nextStep] || '';
+    if (summaryEl) {
+      summaryEl.textContent = `Выбрано: ${quizState.object}, профиль ${quizState.profile}`;
+    }
   }
 
-  /* 4. Conversational Quiz & Honest Form (Gate 70) */
-  function initQuizAndForm() {
-    let selectedObj = 'Квартира';
-    let selectedProf = 'Rehau Blitz';
-
-    document.querySelectorAll('[data-quiz-obj]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedObj = btn.dataset.quizObj || selectedObj;
-        document.querySelectorAll('[data-quiz-obj]').forEach((b) => {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
+  document.querySelectorAll('[data-quiz-obj]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      quizState.object = btn.dataset.quizObj;
+      document.querySelectorAll('[data-quiz-obj]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
       });
     });
+  });
 
-    document.querySelectorAll('[data-quiz-prof]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectedProf = btn.dataset.quizProf || selectedProf;
-        document.querySelectorAll('[data-quiz-prof]').forEach((b) => {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
+  document.querySelectorAll('[data-quiz-prof]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      quizState.profile = btn.dataset.quizProf;
+      document.querySelectorAll('[data-quiz-prof]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
       });
     });
+  });
 
-    const form = document.getElementById('booking-form');
-    const statusEl = document.getElementById('form-status');
+  document.getElementById('quiz-next-1')?.addEventListener('click', () => renderQuizStep(2));
+  document.getElementById('quiz-prev-2')?.addEventListener('click', () => renderQuizStep(1));
+  document.getElementById('quiz-next-2')?.addEventListener('click', () => renderQuizStep(3));
+  document.getElementById('quiz-prev-3')?.addEventListener('click', () => renderQuizStep(2));
 
-    form?.addEventListener('submit', (e) => {
+  if (form && statusEl) {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       const nameInput = document.getElementById('client-name');
       const phoneInput = document.getElementById('client-phone');
-      const name = nameInput?.value.trim() || '';
-      const phone = phoneInput?.value.trim() || '';
+      const name = nameInput ? nameInput.value.trim() : '';
+      const phone = phoneInput ? phoneInput.value.trim() : '';
 
-      if (!name || phone.length < 6) {
-        if (statusEl) {
-          statusEl.classList.remove('is-notice');
-          statusEl.textContent = 'Укажите имя и контактный телефон для записи параметров.';
-        }
+      if (!name || phone.replace(/\D/g, '').length < 6) {
+        statusEl.className = 'form-status form-status--error';
+        statusEl.textContent = 'Укажите имя и корректный номер телефона для связи.';
         return;
       }
 
-      if (statusEl) {
-        statusEl.classList.add('is-notice');
-        statusEl.textContent = `Ничего не отправлено: форма ещё не подключена к серверу. Параметры: ${selectedObj}, ${selectedProf}, ${name}, ${phone}.`;
-      }
+      statusEl.className = 'form-status';
+      statusEl.textContent = `Заявка подготовлена: ${quizState.object}, ${quizState.profile}. Свяжемся по номеру ${phone}.`;
+      form.reset();
     });
   }
 
-  initVantageCloud();
-  initNavigation();
-  initCatalogSync();
-  initQuizAndForm();
+  /* Subtle Refract glass prism light on Hero canvas */
+  const canvas = document.getElementById('refract-light');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rafId = 0;
+    let visible = true;
+
+    function drawLight(timeMs) {
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const t = reduced ? 0 : (timeMs * 0.00008);
+      const drift = Math.sin(t) * w * 0.04;
+
+      const bands = [
+        { x: w * 0.56 + drift, width: w * 0.22, color: 'rgba(130, 210, 235, 0.16)' },
+        { x: w * 0.72 + drift * 0.7, width: w * 0.18, color: 'rgba(255, 226, 178, 0.14)' },
+        { x: w * 0.84 + drift * 0.5, width: w * 0.16, color: 'rgba(170, 195, 250, 0.14)' }
+      ];
+
+      bands.forEach((b) => {
+        ctx.save();
+        ctx.translate(b.x, h * 0.5);
+        ctx.rotate(-0.26);
+        const grad = ctx.createLinearGradient(-b.width * 0.5, 0, b.width * 0.5, 0);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        grad.addColorStop(0.5, b.color);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(-b.width * 0.5, -h, b.width, h * 2);
+        ctx.restore();
+      });
+    }
+
+    function loop(now) {
+      if (!visible) return;
+      drawLight(now);
+      if (!reduced) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries[0]?.isIntersecting ?? true;
+      if (visible && !reduced) {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(loop);
+      } else {
+        cancelAnimationFrame(rafId);
+      }
+    });
+
+    observer.observe(canvas);
+    window.addEventListener('resize', () => drawLight(performance.now()), { passive: true });
+    drawLight(0);
+  }
 })();

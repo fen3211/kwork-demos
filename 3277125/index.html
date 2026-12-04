@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OKHA LUMEN: оконная компания в Йошкар-Оле</title>
+  <title>Okna Lumen: окна Rehau и остекление в Йошкар-Оле</title>
   <meta name="description" content="Пластиковые окна Rehau, остекление балконов, дверей и террас в Йошкар-Оле. Точный замер, монтаж и ремонт окон.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./tokens.css?v=20261204-4">
-  <link rel="stylesheet" href="./base.css?v=20261204-4">
-  <link rel="stylesheet" href="./styles.css?v=20261204-4">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css?v=20261204-5">
+  <link rel="stylesheet" href="./base.css?v=20261204-5">
+  <link rel="stylesheet" href="./styles.css?v=20261204-5">
 </head>
 <body>
-  <div class="top-banner">
-    <div class="container top-banner__inner">
+  <div class="top-strip">
+    <div class="container top-strip__inner">
       <span>Йошкар-Ола</span>
-      <div class="top-banner__contacts">
-        <a class="top-banner__phone" href="tel:+78362000000">+7 (8362) 00-00-00</a>
-        <div class="top-banner__channels" aria-label="Мессенджеры и соцсети">
-          <a class="channel-link" href="#contacts">MAX</a>
+      <div class="top-strip__contacts">
+        <a class="top-strip__phone" href="tel:+78362000000">+7 (8362) 00-00-00</a>
+        <div class="top-strip__channels" aria-label="Мессенджеры и соцсети">
+          <a class="channel-link" href="#contacts">Max</a>
           <a class="channel-link" href="#contacts">Telegram</a>
           <a class="channel-link" href="#contacts">VK</a>
         </div>
@@ -29,13 +29,14 @@
 
   <header class="site-header" id="site-header">
     <div class="container nav-bar">
-      <a class="brand-mark" href="#top">OKHA LUMEN</a>
+      <a class="brand-mark" href="#top">Okna Lumen</a>
 
       <nav aria-label="Основная навигация">
         <ul class="nav-links">
           <li class="nav-item--dropdown">
             <button class="nav-dropdown-btn" type="button" id="catalog-menu-btn" aria-expanded="false" aria-controls="catalog-dropdown">
-              Каталог
+              <span>Каталог</span>
+              <span class="nav-dropdown-caret" aria-hidden="true"></span>
             </button>
             <div class="nav-dropdown" id="catalog-dropdown" hidden>
               <a href="#catalog" data-select-cat="windows">Окна</a>
@@ -48,15 +49,14 @@
             </div>
           </li>
           <li><a href="#rehau">Профили</a></li>
-          <li><a href="#works">Наши работы</a></li>
+          <li><a href="#works">Работы</a></li>
           <li><a href="#faq">Вопросы</a></li>
           <li><a href="#contacts">Контакты</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn--line" href="#quiz">Квиз</a>
-        <a class="btn" href="#quiz">Вызвать замерщика</a>
+        <a class="btn btn--sm" href="#quiz">Вызвать замерщика</a>
         <button class="nav-toggle" type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Меню</button>
       </div>
     </div>
@@ -64,10 +64,10 @@
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container">
         <ul class="mobile-nav__list">
-          <li><a href="#catalog">Каталог (7 разделов)</a></li>
+          <li><a href="#catalog">Каталог</a></li>
           <li><a href="#rehau">Профили Rehau</a></li>
-          <li><a href="#works">Наши работы</a></li>
-          <li><a href="#faq">Вопросы и ответы</a></li>
+          <li><a href="#works">Работы</a></li>
+          <li><a href="#faq">Вопросы</a></li>
           <li><a href="#quiz">Квиз и запись на замер</a></li>
           <li><a href="#contacts">Контакты</a></li>
         </ul>
@@ -77,58 +77,72 @@
 
   <main id="top">
     <section class="hero">
-      <canvas class="hero__canvas" id="vantage-cloud" aria-hidden="true"></canvas>
+      <canvas class="refract-light" id="refract-light" aria-hidden="true"></canvas>
       <div class="container hero__grid">
         <div class="hero__copy">
-          <h1>Окна для дома в Йошкар-Оле</h1>
-          <p class="hero__lede">Системы Rehau, остекление балконов, дверей и террас по точному замеру.</p>
+          <h1>Свет и тишина в каждом окне</h1>
+          <p class="hero__lede">Окна Rehau, остекление балконов, дверей и террас в Йошкар-Оле по точному замеру.</p>
           <div class="hero__actions">
             <a class="btn" href="#quiz">Вызвать замерщика</a>
-            <a class="btn btn--line" href="#quiz">Пройти квиз</a>
+            <a class="btn btn--clear" href="#rehau">Сравнить профили</a>
           </div>
+          <p class="hero__note">Замер по Йошкар-Оле ежедневно с 09:00 до 20:00</p>
         </div>
 
-        <aside class="hero__index ticks" aria-label="Индекс разделов каталога">
-          <div class="hero__index-head">
-            <span>Разделы каталога</span>
-            <span class="num">7</span>
+        <div class="hero__stage">
+          <div class="hero__frame" data-slot="hero-window" data-alt="Светлая комната с панорамными окнами Rehau">
+            <img src="./img/hero.png" alt="Светлая комната с панорамными окнами Rehau в дневном свете" width="1408" height="768" fetchpriority="high">
           </div>
-          <ul class="index-list" id="hero-index-list">
-            <li class="index-item"><button class="index-btn" type="button" data-cat="windows" aria-current="true"><span>Окна</span><span class="index-btn__dot" aria-hidden="true"></span></button></li>
-            <li class="index-item"><button class="index-btn" type="button" data-cat="balcony"><span>Балконы и лоджии</span><span class="index-btn__dot" aria-hidden="true"></span></button></li>
-            <li class="index-item"><button class="index-btn" type="button" data-cat="doors"><span>Двери и перегородки</span><span class="index-btn__dot" aria-hidden="true"></span></button></li>
-            <li class="index-item"><button class="index-btn" type="button" data-cat="houses"><span>Дома, террасы, фасады</span><span class="index-btn__dot" aria-hidden="true"></span></button></li>
-            <li class="index-item"><button class="index-btn" type="button" data-cat="repair"><span>Ремонт окон</span><span class="index-btn__dot" aria-hidden="true"></span></button></li>
-            <li class="index-item"><button class="index-btn" type="button" data-cat="blinds"><span>Жалюзи</span><span class="index-btn__dot" aria-hidden="true"></span></button></li>
-            <li class="index-item"><button class="index-btn" type="button" data-cat="b2b"><span>Юрлицам</span><span class="index-btn__dot" aria-hidden="true"></span></button></li>
-          </ul>
-          <div class="index-readout" id="hero-index-readout">
-            <span>Профили Rehau Blitz, Grazio, Delight</span>
-            <a href="#catalog">Подробнее</a>
+          <div class="hero__clear-pill">
+            <strong>Профили Rehau</strong>
+            <span>Blitz, Grazio и Delight для квартир и частных домов</span>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
     <section class="section section--paper2" id="catalog">
       <div class="container">
         <div class="section-head">
-          <h2>Что мы производим и устанавливаем?</h2>
+          <h2>Что мы производим и устанавливаем</h2>
+          <p>Семь направлений остекления и сервиса для квартир, частных домов и бизнеса.</p>
         </div>
+
         <div class="catalog-layout">
-          <div class="catalog-tabs" role="tablist" aria-label="Направления работы">
-            <button class="catalog-tab" type="button" role="tab" aria-selected="true" data-tab="windows">Окна</button>
-            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="balcony">Балконы и лоджии</button>
-            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="doors">Двери и перегородки</button>
-            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="houses">Дома, террасы, фасады</button>
-            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="repair">Ремонт окон</button>
-            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="blinds">Жалюзи</button>
-            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="b2b">Юрлицам</button>
+          <div class="catalog-tabs" role="tablist" aria-label="Разделы каталога">
+            <button class="catalog-tab" type="button" role="tab" aria-selected="true" data-tab="windows">
+              <span>Окна</span>
+              <span class="catalog-tab__num">01</span>
+            </button>
+            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="balcony">
+              <span>Балконы и лоджии</span>
+              <span class="catalog-tab__num">02</span>
+            </button>
+            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="doors">
+              <span>Двери и перегородки</span>
+              <span class="catalog-tab__num">03</span>
+            </button>
+            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="houses">
+              <span>Дома, террасы, фасады</span>
+              <span class="catalog-tab__num">04</span>
+            </button>
+            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="repair">
+              <span>Ремонт окон</span>
+              <span class="catalog-tab__num">05</span>
+            </button>
+            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="blinds">
+              <span>Жалюзи</span>
+              <span class="catalog-tab__num">06</span>
+            </button>
+            <button class="catalog-tab" type="button" role="tab" aria-selected="false" data-tab="b2b">
+              <span>Юрлицам</span>
+              <span class="catalog-tab__num">07</span>
+            </button>
           </div>
 
           <div class="catalog-panel">
-            <div class="catalog-slot ticks" data-slot="catalog-main" data-alt="Оконная система OKHA LUMEN">
-              <img src="./img/hero.png" alt="Установленное окно OKHA LUMEN в интерьере" width="1200" height="750" fetchpriority="high">
+            <div class="catalog-slot" data-slot="catalog-main" data-alt="Оконная система в светлом интерьере">
+              <img src="./img/hero.png" alt="Металлопластиковые окна в светлой комнате" width="1408" height="768" loading="lazy">
             </div>
             <div class="catalog-meta">
               <h3 id="catalog-title">Окна</h3>
@@ -142,8 +156,10 @@
     <section class="section" id="rehau">
       <div class="container">
         <div class="section-head">
-          <h2>Какой профиль Rehau выбрать?</h2>
+          <h2>Сравнение профилей Rehau</h2>
+          <p>Три базовые линейки для разных задач по теплу, тишине и количеству света.</p>
         </div>
+
         <div class="table-wrap">
           <table class="spec-table">
             <thead>
@@ -157,9 +173,9 @@
             <tbody>
               <tr>
                 <td>Монтажная глубина</td>
-                <td class="num">60 <span class="u">мм</span></td>
-                <td class="num">70 <span class="u">мм</span></td>
-                <td class="num">70 <span class="u">мм</span></td>
+                <td class="num">60 мм</td>
+                <td class="num">70 мм</td>
+                <td class="num">70 мм</td>
               </tr>
               <tr>
                 <td>Количество камер</td>
@@ -169,9 +185,9 @@
               </tr>
               <tr>
                 <td>Стеклопакет до</td>
-                <td class="num">32 <span class="u">мм</span></td>
-                <td class="num">40 <span class="u">мм</span></td>
-                <td class="num">40 <span class="u">мм</span></td>
+                <td class="num">32 мм</td>
+                <td class="num">40 мм</td>
+                <td class="num">40 мм</td>
               </tr>
               <tr>
                 <td>Контуры уплотнения</td>
@@ -182,7 +198,7 @@
               <tr>
                 <td>Назначение</td>
                 <td>Базовое остекление и лоджии</td>
-                <td>Жилые комнаты, тихие окна</td>
+                <td>Жилые комнаты и тихие окна</td>
                 <td>Увеличенный световой проём</td>
               </tr>
             </tbody>
@@ -191,23 +207,25 @@
       </div>
     </section>
 
-    <section class="section section--compact" id="works">
+    <section class="section section--paper2" id="works">
       <div class="container">
         <div class="section-head">
-          <h2>Как выглядят готовые объекты?</h2>
+          <h2>Готовые объекты</h2>
         </div>
+
         <div class="works-grid">
           <figure class="work-figure">
-            <div class="work-slot ticks" data-slot="work-balcony">
-              <img src="./img/balcony.jpg" alt="Остекление балкона и лоджии в Йошкар-Оле" width="960" height="720" loading="lazy">
+            <div class="work-slot" data-slot="work-balcony" data-alt="Остекление балкона и лоджии">
+              <img src="./img/balcony.jpg" alt="Остекление балкона и выход на лоджию в светлом интерьере" width="1200" height="800" loading="lazy">
             </div>
-            <figcaption>Остекление балкона с тёплым контуром и отделкой откосов.</figcaption>
+            <figcaption>Остекление лоджии с тёплым контуром и отделкой откосов.</figcaption>
           </figure>
+
           <figure class="work-figure">
-            <div class="work-slot ticks" data-slot="work-facade">
-              <img src="./img/facade.jpg" alt="Панорамное остекление фасада и террасы" width="960" height="720" loading="lazy">
+            <div class="work-slot" data-slot="work-facade" data-alt="Остекление частного дома и террасы">
+              <img src="./img/facade.jpg" alt="Панорамное остекление фасада частного дома и входной группы" width="900" height="1200" loading="lazy">
             </div>
-            <figcaption>Остекление частного дома и выход на террасу.</figcaption>
+            <figcaption>Панорамное остекление частного дома и выход на террасу.</figcaption>
           </figure>
         </div>
       </div>
@@ -216,8 +234,9 @@
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
-          <h2>Какие вопросы задают перед замером?</h2>
+          <h2>Вопросы перед замером</h2>
         </div>
+
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>
@@ -228,93 +247,121 @@
               <p>Инженер снимает точные размеры проёмов, проверяет состояние стен и подбирает профиль с учётом стороны света и этажа.</p>
             </div>
           </details>
+
           <details class="faq-item">
             <summary>
-              <h3>Как устроены цены и рассрочка?</h3>
+              <h3>Как рассчитывается стоимость остекления?</h3>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              <p>Смета фиксируется после замера и зависит от размеров, выбранного профиля Rehau и комплектации фурнитуры. Условия рассрочки уточняются при расчёте.</p>
+              <p>Смета фиксируется после замера и зависит от размеров проёмов, выбранного профиля Rehau и комплектации фурнитуры.</p>
             </div>
           </details>
+
           <details class="faq-item">
             <summary>
               <h3>Можно ли отремонтировать существующие окна?</h3>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              <p>Да. Меняем уплотнитель, регулируем прижим створок, устраняем продувание и заменяем разбитые стеклопакеты.</p>
+              <p>Да. Меняем уплотнитель, регулируем прижим створок, устраняем продувание и заменяем стеклопакеты.</p>
             </div>
           </details>
+
           <details class="faq-item">
             <summary>
-              <h3>Где посмотреть отзывы клиентов?</h3>
+              <h3>Как связаться для консультации?</h3>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              <p>Актуальные оценки и отзывы жителей Йошкар-Олы размещены в карточках компании на картах и в официальных каналах.</p>
-              <a class="faq-link" href="#contacts">Перейти к контактам и каналам</a>
+              <p>Позвоните по городскому номеру или напишите в удобный мессенджер в разделе контактов.</p>
+              <a class="faq-link" href="#contacts">Перейти к контактам</a>
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="section section--paper2" id="quiz">
+    <section class="section section--paper2 quiz-section" id="quiz">
       <div class="container">
         <div class="section-head">
-          <h2>Как рассчитать стоимость остекления?</h2>
+          <h2>Подбор остекления и запись на замер</h2>
+          <p>Ответьте на два вопроса и оставьте телефон для согласования времени замера.</p>
         </div>
-        <div class="quiz-box ticks">
-          <div class="quiz-grid">
-            <div class="quiz-step">
-              <span class="quiz-step__label">1. Что нужно остеклить</span>
-              <div class="chip-row" role="group" aria-label="Тип объекта">
-                <button class="chip" type="button" data-quiz-obj="Квартира" aria-pressed="true">Квартира</button>
-                <button class="chip" type="button" data-quiz-obj="Балкон" aria-pressed="false">Балкон</button>
-                <button class="chip" type="button" data-quiz-obj="Частный дом" aria-pressed="false">Частный дом</button>
-                <button class="chip" type="button" data-quiz-obj="Офис" aria-pressed="false">Офис</button>
-              </div>
 
-              <span class="quiz-step__label">2. Профиль Rehau</span>
-              <div class="chip-row" role="group" aria-label="Профиль Rehau">
-                <button class="chip" type="button" data-quiz-prof="Rehau Blitz" aria-pressed="true">Rehau Blitz</button>
-                <button class="chip" type="button" data-quiz-prof="Rehau Grazio" aria-pressed="false">Rehau Grazio</button>
-                <button class="chip" type="button" data-quiz-prof="Rehau Delight" aria-pressed="false">Rehau Delight</button>
+        <div class="quiz-shell">
+          <div class="quiz-progress">
+            <span class="quiz-progress__step" id="quiz-step-label">Шаг 1 из 3</span>
+            <span id="quiz-step-name">Объект остекления</span>
+          </div>
+
+          <form id="booking-form" novalidate>
+            <div class="quiz-panel" data-quiz-step="1">
+              <h3>Что нужно остеклить?</h3>
+              <div class="chip-grid" role="group" aria-label="Тип объекта">
+                <button class="chip" type="button" data-quiz-obj="Квартира" aria-pressed="true">Квартира</button>
+                <button class="chip" type="button" data-quiz-obj="Балкон или лоджия" aria-pressed="false">Балкон</button>
+                <button class="chip" type="button" data-quiz-obj="Частный дом" aria-pressed="false">Частный дом</button>
+                <button class="chip" type="button" data-quiz-obj="Офис или коммерция" aria-pressed="false">Офис</button>
+              </div>
+              <div class="quiz-nav">
+                <span></span>
+                <button class="btn" type="button" id="quiz-next-1">Далее</button>
               </div>
             </div>
 
-            <form class="booking-form" id="booking-form" data-endpoint="" novalidate>
-              <div class="field-group">
-                <label for="client-name">Ваше имя</label>
-                <input class="field-input" id="client-name" name="name" type="text" placeholder="Алексей" autocomplete="name" required>
+            <div class="quiz-panel" data-quiz-step="2" hidden>
+              <h3>Какой профиль Rehau рассматриваете?</h3>
+              <div class="chip-grid" role="group" aria-label="Профиль Rehau">
+                <button class="chip" type="button" data-quiz-prof="Rehau Blitz" aria-pressed="true">Rehau Blitz</button>
+                <button class="chip" type="button" data-quiz-prof="Rehau Grazio" aria-pressed="false">Rehau Grazio</button>
+                <button class="chip" type="button" data-quiz-prof="Rehau Delight" aria-pressed="false">Rehau Delight</button>
+                <button class="chip" type="button" data-quiz-prof="По совету замерщика" aria-pressed="false">Подберёт замерщик</button>
               </div>
-              <div class="field-group">
-                <label for="client-phone">Телефон в Йошкар-Оле</label>
-                <input class="field-input" id="client-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" autocomplete="tel" required>
+              <div class="quiz-nav">
+                <button class="btn btn--clear" type="button" id="quiz-prev-2">Назад</button>
+                <button class="btn" type="button" id="quiz-next-2">Далее</button>
               </div>
-              <button class="btn" type="submit">Записать параметры</button>
+            </div>
+
+            <div class="quiz-panel" data-quiz-step="3" hidden>
+              <h3>Куда позвонить для согласования замера?</h3>
+              <div class="quiz-summary" id="quiz-summary">Выбрано: Квартира, профиль Rehau Blitz</div>
+              <div class="booking-fields">
+                <div class="field-group">
+                  <label for="client-name">Ваше имя</label>
+                  <input class="field-input" id="client-name" name="name" type="text" placeholder="Алексей" autocomplete="name" required>
+                </div>
+                <div class="field-group">
+                  <label for="client-phone">Телефон в Йошкар-Оле</label>
+                  <input class="field-input" id="client-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" autocomplete="tel" required>
+                </div>
+              </div>
+              <div class="quiz-nav">
+                <button class="btn btn--clear" type="button" id="quiz-prev-3">Назад</button>
+                <button class="btn" type="submit">Записаться на замер</button>
+              </div>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="contacts">
-    <div class="container footer-letter">
-      <div class="footer-letter__note">
-        <p>Если вы планируете замену окон, остекление балкона или расчёт для загородного дома в Йошкар-Оле, напишите нам в мессенджер или позвоните напрямую.</p>
-        <p class="footer-letter__sign">OKHA LUMEN, Йошкар-Ола</p>
+    <div class="container footer-grid">
+      <div class="footer-note">
+        <p>Замена окон, остекление балконов и загородных домов в Йошкар-Оле по точному замеру.</p>
+        <p class="footer-sign">Okna Lumen, Йошкар-Ола</p>
       </div>
       <ul class="footer-links">
         <li><a href="tel:+78362000000">+7 (8362) 00-00-00</a></li>
         <li><a href="#catalog">Каталог</a></li>
-        <li><a href="#rehau">Профили Rehau</a></li>
+        <li><a href="#rehau">Профили</a></li>
         <li><a href="#works">Работы</a></li>
         <li><a href="#faq">Вопросы</a></li>
-        <li><a href="#contacts">MAX</a></li>
+        <li><a href="#contacts">Max</a></li>
         <li><a href="#contacts">Telegram</a></li>
         <li><a href="#contacts">VK</a></li>
       </ul>
@@ -338,6 +385,6 @@
       else i.addEventListener('error', () => i.remove(), { once: true });
     });
   </script>
-  <script src="./app.js?v=20261204-4" defer></script>
+  <script src="./app.js?v=20261204-5" defer></script>
 </body>
 </html>
