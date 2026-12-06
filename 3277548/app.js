@@ -131,6 +131,7 @@
   const CAR_PRESETS = {
     "bmw-g30": {
       id: "bmw-g30",
+      photo: "./img/hero.jpg",
       reportId: "AK-2026-88412",
       updatedAt: "06.12.2026, 19:40 МСК",
       title: "BMW 520d xDrive (G30), 2019",
@@ -209,6 +210,7 @@
 
     "vw-tiguan": {
       id: "vw-tiguan",
+      photo: "./img/tiguan.jpg",
       reportId: "AK-2026-88419",
       updatedAt: "06.12.2026, 19:41 МСК",
       title: "Volkswagen Tiguan 2.0 TSI 4Motion, 2020",
@@ -294,6 +296,7 @@
 
     "kia-rio": {
       id: "kia-rio",
+      photo: "./img/rio.jpg",
       reportId: "AK-2026-88425",
       updatedAt: "06.12.2026, 19:42 МСК",
       title: "Kia Rio 1.6 AT Luxe, 2021",
@@ -766,6 +769,16 @@
     const heroVin = $("#hero-car-vin");
     const heroMileage = $("#hero-car-mileage");
     const heroRisk = $("#hero-car-risk");
+    const heroPhoto = $("#hero-car-photo");
+    if (heroPhoto) {
+      const nextSrc = car.photo || "./img/hero.jpg";
+      if (heroPhoto.getAttribute("src") !== nextSrc) {
+        heroPhoto.style.opacity = "0.25";
+        heroPhoto.src = nextSrc;
+        heroPhoto.alt = `${car.title} — профиль автомобиля`;
+        requestAnimationFrame(() => { heroPhoto.style.opacity = "1"; });
+      }
+    }
     if (heroName) heroName.textContent = car.title;
     if (heroVin) heroVin.textContent = car.vin;
     if (heroMileage) heroMileage.textContent = `${formatNum(car.latestMileage)} км`;
