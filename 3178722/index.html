@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>СделкаПро — Биржа фриланса: гиги, проекты, эскроу и арбитраж</title>
-  <meta name="description" content="Интерактивный прототип гибридной биржи фриланса: каталог микроуслуг (гигов), биржа проектов с откликами, единый аккаунт 2-в-1, безопасный эскроу, диспуты, биллинг, ЛС и сравнение готовых CMS.">
+  <title>СделкаПро — Биржа фриланса: гиги, конкурсы, эскроу и арбитраж</title>
+  <meta name="description" content="Интерактивный прототип гибридной биржи фриланса: каталог гигов с апсейлами, конкурсные проекты со ставками, 1 аккаунт и 2 роли, единый баланс, эскроу, диспуты, ЛС, реферальная программа и сравнение CMS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261206-1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261206-2">
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -16,42 +16,40 @@
       <div class="topbar-inner">
         <a href="#top" class="brand" aria-label="СделкаПро — на главную">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12L10 17L19 7" />
-              <rect x="3" y="3" width="18" height="18" rx="5" stroke-opacity="0.45" />
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <path d="M8 12.5 11 15.5 16.5 9" />
             </svg>
           </span>
           <span class="brand-name">СделкаПро</span>
-          <span class="brand-tag">Прототип биржи</span>
         </a>
 
-        <nav class="nav-pill desktop-nav" id="desktopNav" aria-label="Основные разделы биржи">
-          <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <nav class="primary-nav desktop-nav" id="desktopNav" aria-label="Основные разделы биржи">
           <button type="button" class="nav-tab is-active" data-tab="gigs">
-            <span>Каталог гигов</span>
-            <span class="nav-tab-badge tabular" id="navGigsCount">6</span>
+            <span>Гиги</span>
+            <sup class="nav-sup tabular" id="navGigsCount">6</sup>
           </button>
           <button type="button" class="nav-tab" data-tab="projects">
-            <span>Биржа проектов</span>
-            <span class="nav-tab-badge tabular" id="navProjectsCount">5</span>
+            <span>Конкурсы и ставки</span>
+            <sup class="nav-sup tabular" id="navProjectsCount">5</sup>
           </button>
           <button type="button" class="nav-tab" data-tab="escrow">
             <span>Эскроу и диспуты</span>
-            <span class="nav-tab-badge tabular" id="navEscrowCount">3</span>
+            <sup class="nav-sup tabular" id="navEscrowCount">3</sup>
           </button>
           <button type="button" class="nav-tab" data-tab="cms">
-            <span>Готовые CMS и стек</span>
+            <span>CMS и стек</span>
           </button>
         </nav>
 
         <div class="topbar-actions">
-          <div class="role-switch" role="group" aria-label="Переключение роли аккаунта">
+          <div class="role-switch" role="group" aria-label="Переключение роли в едином аккаунте">
             <button type="button" class="role-btn is-active" data-role="buyer" aria-pressed="true">Заказчик</button>
             <button type="button" class="role-btn" data-role="freelancer" aria-pressed="false">Исполнитель</button>
           </div>
 
-          <button type="button" class="balance-pill" id="openBalanceBtn" title="Единый баланс и история операций">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" class="balance-btn" id="openBalanceBtn" title="Единый баланс и история операций">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
               <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
               <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
@@ -61,7 +59,7 @@
 
           <div class="notif-wrap">
             <button type="button" class="icon-btn" id="notifToggleBtn" aria-label="Уведомления" aria-expanded="false">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                 <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
               </svg>
@@ -71,14 +69,14 @@
             <div class="notif-popover" id="notifPopover" role="dialog" aria-label="Лента уведомлений">
               <div class="notif-head">
                 <span>Уведомления</span>
-                <button type="button" class="metric-action" id="markAllReadBtn">Прочитать все</button>
+                <button type="button" class="text-link" id="markAllReadBtn">Прочитать все</button>
               </div>
               <div class="notif-list" id="notifList"></div>
             </div>
           </div>
 
           <button type="button" class="icon-btn" id="openDmBtn" aria-label="Личные сообщения">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
             </svg>
             <span class="icon-badge tabular" id="dmBadge">2</span>
@@ -87,9 +85,9 @@
       </div>
 
       <div class="mobile-nav-wrap">
-        <nav class="nav-pill" id="mobileNav" aria-label="Разделы биржи (мобильная навигация)">
+        <nav class="primary-nav mobile-nav" id="mobileNav" aria-label="Разделы биржи (мобильная навигация)">
           <button type="button" class="nav-tab is-active" data-tab="gigs">Гиги</button>
-          <button type="button" class="nav-tab" data-tab="projects">Проекты</button>
+          <button type="button" class="nav-tab" data-tab="projects">Конкурсы</button>
           <button type="button" class="nav-tab" data-tab="escrow">Эскроу</button>
           <button type="button" class="nav-tab" data-tab="cms">CMS и стек</button>
         </nav>
@@ -98,259 +96,240 @@
   </header>
 
   <main id="top">
-    <section class="hero">
+    <!-- EDITORIAL DIRECTORY HEADER -->
+    <section class="editorial-header">
       <div class="container">
-        <div class="hero-grid">
-          <div class="hero-left">
-            <div>
-              <div class="hero-eyebrow-row">
-                <span class="status-chip is-emerald" id="heroRoleChip">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span id="heroRoleLabel">Единый аккаунт • Режим заказчика</span>
-                </span>
-                <span class="status-chip is-accent" id="heroPlanChip">Тариф PRO • Комиссия 5%</span>
-              </div>
-
-              <h1 class="hero-title" id="heroTitle">
-                Гиги по фикс-цене и проекты<br><span class="hero-title-muted">с безопасным эскроу</span>
-              </h1>
-              <p class="hero-sub" id="heroSub">
-                Покупайте готовые микроуслуги с доп-опциями или собирайте отклики на тендер. Один аккаунт, общий кошелёк, поэтапные дедлайны и встроенный арбитраж.
-              </p>
-
-              <div class="hero-cta-row">
-                <button type="button" class="btn btn-primary" id="heroPrimaryCta">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                  <span id="heroPrimaryCtaText">Опубликовать проект</span>
-                </button>
-                <button type="button" class="btn btn-secondary" id="heroSecondaryCta">
-                  <span id="heroSecondaryCtaText">Выбрать гиг в каталоге</span>
-                </button>
-
-                <div class="hero-proof">
-                  <div class="avatar-stack" aria-hidden="true">
-                    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/300f41b1-3de5-4153-afde-06e15e753ad0.webp" alt="" width="30" height="30">
-                    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/bfff4cdf-4fda-4491-ada6-62f3b6236492.webp" alt="" width="30" height="30">
-                    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/943b121e-fe72-479f-93ae-aa8cd1650f69.webp" alt="" width="30" height="30">
-                    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/c673306f-2b81-4c3d-a7d2-3df61d481abb.webp" alt="" width="30" height="30">
-                  </div>
-                  <div class="hero-proof-text">
-                    <strong class="tabular">1 420</strong> спецов онлайн
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="balance-strip">
-              <div class="metric-box">
-                <span class="metric-label">
-                  <span>Доступный баланс</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-                </span>
-                <span class="metric-value tabular" id="metricAvailable">148 500 ₽</span>
-                <button type="button" class="metric-action" id="metricBalanceAction">Пополнить счёт</button>
-              </div>
-
-              <div class="metric-box">
-                <span class="metric-label">
-                  <span>Заморожено в эскроу</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                </span>
-                <span class="metric-value tabular" id="metricEscrow">64 000 ₽</span>
-                <button type="button" class="metric-action" data-jump-tab="escrow">Открыть трекер сделок</button>
-              </div>
-
-              <div class="metric-box">
-                <span class="metric-label">
-                  <span>Реферальный доход</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </span>
-                <span class="metric-value tabular" id="metricReferral">18 450 ₽</span>
-                <button type="button" class="metric-action" id="jumpReferralBtn">Калькулятор и вывод</button>
-              </div>
-            </div>
+        <div class="editorial-head-inner">
+          <div class="editorial-meta-line">
+            <span class="verified-dot" aria-hidden="true"></span>
+            <span id="heroRoleLabel">Единый аккаунт · Режим заказчика</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span id="heroPlanChip">Тариф PRO · Комиссия 5%</span>
           </div>
 
-          <aside class="active-contract-card" id="activeContractCard" aria-label="Активный контракт в эскроу"></aside>
+          <h1 class="editorial-title" id="heroTitle">
+            Гиги по фикс-цене и конкурсы<br><span class="editorial-title-muted">с единым балансом и защитой эскроу</span>
+          </h1>
+
+          <p class="editorial-sub" id="heroSub">
+            Покупайте готовые услуги с доп-опциями или собирайте ставки на проект. Два режима в одном профиле, поэтапная оплата, арбитраж и мгновенный чат по сделке.
+          </p>
+
+          <div class="editorial-command-bar">
+            <label class="command-search">
+              <span class="sr-only">Поиск гигов и проектов</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="globalSearchInput" placeholder="Поиск гигов, навыков или исполнителя...">
+            </label>
+            <button type="button" class="btn btn-ink" id="heroPrimaryCta">
+              <span id="heroPrimaryCtaText">Опубликовать проект</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="ledger-strip" aria-label="Сводка единого счёта и эскроу">
+            <button type="button" class="ledger-item" id="metricBalanceAction">
+              <span class="ledger-label">Доступный баланс</span>
+              <strong class="ledger-val tabular" id="metricAvailable">148 500 ₽</strong>
+            </button>
+            <span class="ledger-divider" aria-hidden="true"></span>
+            <button type="button" class="ledger-item" data-jump-tab="escrow">
+              <span class="ledger-label">
+                <span class="verified-dot-sm" aria-hidden="true"></span>
+                В защите эскроу
+              </span>
+              <strong class="ledger-val is-escrow tabular" id="metricEscrow">64 000 ₽</strong>
+            </button>
+            <span class="ledger-divider" aria-hidden="true"></span>
+            <button type="button" class="ledger-item" id="jumpReferralBtn">
+              <span class="ledger-label">Реферальный доход</span>
+              <strong class="ledger-val tabular" id="metricReferral">18 450 ₽</strong>
+            </button>
+            <span class="ledger-divider" aria-hidden="true"></span>
+            <button type="button" class="ledger-item" id="heroActiveDealBtn">
+              <span class="ledger-label" id="heroActiveDealLabel">Сделка #4821 · На проверке</span>
+              <strong class="ledger-val is-action" id="heroActiveDealAction">Открыть трекер</strong>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="workspace">
       <div class="container">
-        <!-- TAB 1: GIGS CATALOG -->
+        <!-- VIEW 1: GIGS DIRECTORY -->
         <div class="tab-panel is-active" id="panel-gigs" role="tabpanel">
-          <div class="section-bar">
-            <div class="section-heading">
-              <h2>Каталог гигов и микроуслуг</h2>
-              <p>Фиксированные пакеты с мгновенным оформлением в эскроу, доп-опциями (апсейлами) и прозрачными сроками.</p>
-            </div>
-            <div class="pill-group">
-              <button type="button" class="btn btn-dark btn-sm" id="createGigBtn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                <span>Создать гиг</span>
-              </button>
-            </div>
-          </div>
+          <div class="directory-toolbar">
+            <div class="category-bar" id="gigCategoryFilters" role="tablist" aria-label="Категории гигов"></div>
 
-          <div class="filter-strip">
-            <div class="pill-group" id="gigCategoryFilters">
-              <button type="button" class="filter-pill is-active" data-cat="all">Все категории</button>
-              <button type="button" class="filter-pill" data-cat="dev">Разработка</button>
-              <button type="button" class="filter-pill" data-cat="design">Дизайн</button>
-              <button type="button" class="filter-pill" data-cat="marketing">Маркетинг</button>
-              <button type="button" class="filter-pill" data-cat="ai">AI и автоматизация</button>
-            </div>
-
-            <div class="search-sort-group">
-              <label class="search-box">
-                <span class="sr-only">Поиск по гигам</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" class="input-field" id="gigSearchInput" placeholder="Поиск гигов...">
-              </label>
+            <div class="toolbar-right">
               <select class="select-field" id="gigSortSelect" aria-label="Сортировка гигов">
-                <option value="featured">Сначала продвинутые и топ</option>
+                <option value="featured">Рекомендуемые и топ</option>
                 <option value="price-asc">Сначала дешевле</option>
                 <option value="days-asc">Быстрее по срокам</option>
               </select>
+              <button type="button" class="btn btn-outline btn-sm" id="createGigBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Создать гиг</span>
+              </button>
             </div>
           </div>
 
           <div class="gigs-grid" id="gigsGrid"></div>
         </div>
 
-        <!-- TAB 2: PROJECTS EXCHANGE -->
+        <!-- VIEW 2: COMPETITIVE PROJECTS & BIDS -->
         <div class="tab-panel" id="panel-projects" role="tabpanel">
-          <div class="section-bar">
-            <div class="section-heading">
-              <h2>Биржа проектов с откликами</h2>
-              <p>Конкурсные задачи от проверенных заказчиков: подавайте отклики с ценой и сроками или выбирайте исполнителя прямо в эскроу.</p>
-            </div>
-            <div class="pill-group">
-              <button type="button" class="btn btn-primary btn-sm" id="publishProjectBtn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                <span>Опубликовать проект</span>
-              </button>
-            </div>
-          </div>
+          <div class="directory-toolbar">
+            <div class="category-bar" id="projectCategoryFilters" role="tablist" aria-label="Категории конкурсных проектов"></div>
 
-          <div class="filter-strip">
-            <div class="pill-group" id="projectCategoryFilters">
-              <button type="button" class="filter-pill is-active" data-pcat="all">Все проекты</button>
-              <button type="button" class="filter-pill" data-pcat="dev">Разработка</button>
-              <button type="button" class="filter-pill" data-pcat="design">Дизайн</button>
-              <button type="button" class="filter-pill" data-pcat="marketing">Маркетинг</button>
-              <button type="button" class="filter-pill" data-pcat="ai">AI и автоматизация</button>
-            </div>
-
-            <div class="search-sort-group">
-              <label class="checkbox-row">
+            <div class="toolbar-right">
+              <label class="checkbox-inline">
                 <input type="checkbox" id="urgentOnlyCheck">
                 <span>Только срочные</span>
               </label>
+              <button type="button" class="btn btn-ink btn-sm" id="publishProjectBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Опубликовать проект</span>
+              </button>
             </div>
           </div>
 
           <div class="projects-layout" id="projectsList"></div>
         </div>
 
-        <!-- TAB 3: ESCROW, DISPUTES, SUBSCRIPTIONS & REFERRAL -->
+        <!-- VIEW 3: ESCROW, DISPUTES, BILLING & REFERRAL (DARK RAIL + WHITE BENTO WORKSPACE) -->
         <div class="tab-panel" id="panel-escrow" role="tabpanel">
-          <div class="section-bar">
-            <div class="section-heading">
-              <h2>Эскроу, дедлайны и арбитраж</h2>
-              <p>Поэтапное резервирование средств, таймер автоприёмки, мгновенная выплата или перевод спора арбитру.</p>
-            </div>
-          </div>
-
-          <div class="escrow-grid">
-            <div class="contracts-list" id="escrowContractsList"></div>
-            <div class="card escrow-detail-card" id="escrowDetailPanel"></div>
-          </div>
-
-          <div class="billing-ref-grid" id="referralSection">
-            <div class="card">
-              <div class="section-heading">
-                <h2>Подписки и биллинг платформы</h2>
-                <p>Снижайте комиссию биржи на все сделки, получайте бесплатные поднятия гигов и выделение откликов.</p>
-              </div>
-              <div class="plans-grid" id="plansGrid"></div>
-            </div>
-
-            <div class="card ref-calc">
-              <div class="section-heading">
-                <h2>Реферальная программа и калькулятор</h2>
-                <p>Приглашайте заказчиков и исполнителей по единой ссылке — получайте процент с каждой закрытой сделки.</p>
-              </div>
-
-              <div class="range-block">
-                <div class="range-head">
-                  <span>Активных приглашённых пользователей</span>
-                  <strong class="tabular" id="refUsersVal">28 чел.</strong>
+          <div class="escrow-shell">
+            <!-- Crisp Dark Charcoal Left Rail -->
+            <aside class="escrow-rail" aria-label="Навигация по сделкам эскроу">
+              <div class="rail-profile">
+                <div class="rail-avatar" aria-hidden="true">АК</div>
+                <div class="rail-user-meta">
+                  <div class="rail-user-name">Александр К.</div>
+                  <div class="rail-user-role" id="railRoleText">Заказчик · Единый профиль</div>
                 </div>
-                <input type="range" id="refUsersRange" min="2" max="150" step="1" value="28" aria-label="Количество приглашённых пользователей">
               </div>
 
-              <div class="range-block">
-                <div class="range-head">
-                  <span>Средний оборот одного пользователя в месяц</span>
-                  <strong class="tabular" id="refTurnoverVal">65 000 ₽</strong>
+              <div class="rail-section">
+                <div class="rail-section-label">Активные сделки</div>
+                <div class="rail-contracts" id="escrowContractsList"></div>
+              </div>
+
+              <div class="rail-section">
+                <div class="rail-section-label">Инструменты счёта</div>
+                <div class="rail-links">
+                  <button type="button" class="rail-link-btn" id="railOpenWalletBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                    <span>Кошелёк и операции</span>
+                  </button>
+                  <button type="button" class="rail-link-btn" id="railOpenDmBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Чат по сделке</span>
+                  </button>
+                  <button type="button" class="rail-link-btn" id="railScrollBillingBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                    <span>Тарифы и рефералка</span>
+                  </button>
                 </div>
-                <input type="range" id="refTurnoverRange" min="15000" max="250000" step="5000" value="65000" aria-label="Средний оборот пользователя в месяц">
               </div>
 
-              <div class="pill-group" id="refTierPills" role="group" aria-label="Уровень партнёрской ставки">
-                <button type="button" class="filter-pill" data-rate="0.03">Старт 3%</button>
-                <button type="button" class="filter-pill is-active" data-rate="0.045">Партнёр 4.5%</button>
-                <button type="button" class="filter-pill" data-rate="0.06">Амбассадор 6%</button>
-              </div>
+              <div class="rail-status-card" id="railStatusCard"></div>
+            </aside>
 
-              <div class="ref-result-box">
-                <div>
-                  <div class="ref-sub">Прогноз пассивного дохода в месяц</div>
-                  <div class="ref-income tabular" id="refMonthlyIncome">81 900 ₽</div>
-                  <div class="ref-sub tabular" id="refYearlyIncome">982 800 ₽ в год</div>
+            <!-- Pure White Bento Workspace -->
+            <div class="escrow-workspace">
+              <div class="escrow-detail-panel" id="escrowDetailPanel"></div>
+
+              <div class="bento-bottom-grid" id="referralSection">
+                <div class="bento-card">
+                  <div class="bento-card-head">
+                    <h3>Подписки и комиссия биржи</h3>
+                    <p>Единая подписка снижает комиссию для всех сделок и даёт приоритет в выдаче и арбитраже.</p>
+                  </div>
+                  <div class="plans-grid" id="plansGrid"></div>
                 </div>
-                <button type="button" class="btn btn-white btn-sm" id="claimReferralBtn">
-                  Перевести <span class="tabular" id="claimReferralVal">18 450 ₽</span> на баланс
-                </button>
-              </div>
 
-              <div class="ref-link-row">
-                <span class="ref-link-code" id="refLinkText">https://sdelkapro.ru/r/alex-pro-4821</span>
-                <button type="button" class="btn btn-dark btn-sm" id="copyRefLinkBtn">Копировать</button>
+                <div class="bento-card ref-card">
+                  <div class="bento-card-head">
+                    <h3>Реферальная программа</h3>
+                    <p>Приглашайте заказчиков и исполнителей по единой ссылке — получайте процент на общий баланс.</p>
+                  </div>
+
+                  <div class="range-block">
+                    <div class="range-head">
+                      <span>Приглашённых пользователей</span>
+                      <strong class="tabular" id="refUsersVal">28 чел.</strong>
+                    </div>
+                    <input type="range" id="refUsersRange" min="2" max="150" step="1" value="28" aria-label="Количество приглашённых пользователей">
+                  </div>
+
+                  <div class="range-block">
+                    <div class="range-head">
+                      <span>Средний оборот в месяц</span>
+                      <strong class="tabular" id="refTurnoverVal">65 000 ₽</strong>
+                    </div>
+                    <input type="range" id="refTurnoverRange" min="15000" max="250000" step="5000" value="65000" aria-label="Средний оборот пользователя в месяц">
+                  </div>
+
+                  <div class="tier-pills-row" id="refTierPills" role="group" aria-label="Партнёрская ставка">
+                    <button type="button" class="cat-tab" data-rate="0.03">Старт 3%</button>
+                    <button type="button" class="cat-tab is-active" data-rate="0.045">Партнёр 4.5%</button>
+                    <button type="button" class="cat-tab" data-rate="0.06">Амбассадор 6%</button>
+                  </div>
+
+                  <div class="ref-summary-box">
+                    <div>
+                      <div class="ref-caption">Прогноз дохода в месяц</div>
+                      <div class="ref-income tabular" id="refMonthlyIncome">81 900 ₽</div>
+                      <div class="ref-sub tabular" id="refYearlyIncome">982 800 ₽ в год</div>
+                    </div>
+                    <button type="button" class="btn btn-ink btn-sm" id="claimReferralBtn">
+                      Зачислить <span class="tabular" id="claimReferralVal">18 450 ₽</span>
+                    </button>
+                  </div>
+
+                  <div class="ref-link-row">
+                    <code class="ref-link-code" id="refLinkText">https://sdelkapro.ru/r/alex-pro-4821</code>
+                    <button type="button" class="btn btn-outline btn-sm" id="copyRefLinkBtn">Копировать</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- TAB 4: READY CMS & STACK COMPARISON -->
+        <!-- VIEW 4: CMS & STACK COMPARISON -->
         <div class="tab-panel" id="panel-cms" role="tabpanel">
-          <div class="section-bar">
-            <div class="section-heading">
-              <h2>Сравнение готовых CMS и технического стека</h2>
-              <p>Оцените покрытие требований ТЗ (гиги + проекты, 2 роли в 1 аккаунте, РФ-эскроу, диспуты, биллинг) и выберите оптимальную архитектуру запуска.</p>
+          <div class="cms-header-block">
+            <div>
+              <h2 class="section-title">Сравнение готовых CMS и кастомного стека</h2>
+              <p class="section-sub">Сравните Sharetribe, WordPress + MicrojobEngine, WordPress + TaskHive и кастомный Laravel Marketplace по критичным модулям ТЗ.</p>
             </div>
           </div>
 
-          <div class="card cms-requirements-card">
-            <div class="field-label">Отметьте критичные модули для вашего запуска — индекс совпадения стека пересчитается автоматически:</div>
+          <div class="cms-req-box">
+            <div class="field-label">Выберите обязательные требования — индекс соответствия каждого стека пересчитается автоматически:</div>
             <div class="req-chips" id="cmsReqChips"></div>
           </div>
 
           <div class="cms-cards-grid" id="cmsCardsGrid"></div>
 
-          <div class="card table-card">
+          <div class="table-card">
             <div class="table-wrap">
               <table class="compare-table">
                 <thead>
                   <tr>
                     <th>Критерий из ТЗ</th>
                     <th>Sharetribe</th>
-                    <th>WordPress + MicrojobEngine</th>
-                    <th class="is-highlight">Laravel Marketplace (Рекомендуется)</th>
+                    <th>MicrojobEngine</th>
+                    <th>TaskHive (HivePress)</th>
+                    <th class="is-highlight">Laravel Marketplace</th>
                   </tr>
                 </thead>
                 <tbody id="cmsTableBody"></tbody>
@@ -365,11 +344,14 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-inner">
-        <div>СделкаПро — интерактивный прототип гибридной биржи фриланса (гиги + тендеры + эскроу + биллинг).</div>
-        <div class="footer-links">
-          <span>Единый аккаунт 2-в-1</span>
+        <div class="footer-brand">
+          <strong>СделкаПро</strong>
+          <span>Гибридная биржа фриланса: гиги, конкурсы, единый баланс, эскроу и арбитраж.</span>
+        </div>
+        <div class="footer-meta">
+          <span>1 профиль · 2 роли</span>
           <span>Защита эскроу</span>
-          <span>Арбитраж и дедлайны</span>
+          <span>Сравнение CMS</span>
         </div>
       </div>
     </div>
@@ -383,7 +365,7 @@
     <div class="drawer-header">
       <h3>Личные сообщения</h3>
       <button type="button" class="icon-btn" data-close-overlay aria-label="Закрыть чат">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="drawer-body">
@@ -395,7 +377,7 @@
       <div class="dm-quick-replies" id="dmQuickReplies"></div>
       <form class="dm-input-row" id="dmForm">
         <input type="text" class="input-field" id="dmInput" placeholder="Написать сообщение по сделке..." autocomplete="off">
-        <button type="submit" class="btn btn-primary btn-sm">Отправить</button>
+        <button type="submit" class="btn btn-ink btn-sm">Отправить</button>
       </form>
     </div>
   </aside>
@@ -405,7 +387,7 @@
     <div class="drawer-header">
       <h3>Оформление заказа в эскроу</h3>
       <button type="button" class="icon-btn" data-close-overlay aria-label="Закрыть корзину">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="drawer-body" id="cartBody"></div>
@@ -415,9 +397,9 @@
   <!-- Unified Balance & Billing Modal -->
   <div class="modal" id="balanceModal" role="dialog" aria-modal="true" aria-labelledby="balanceModalTitle" aria-hidden="true">
     <div class="drawer-header">
-      <h3 id="balanceModalTitle">Единый кошелёк и история операций</h3>
+      <h3 id="balanceModalTitle">Единый кошелёк и операции</h3>
       <button type="button" class="icon-btn" data-close-overlay aria-label="Закрыть окно баланса">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-body" id="balanceModalBody"></div>
@@ -428,7 +410,7 @@
     <div class="drawer-header">
       <h3 id="actionModalTitle">Новая публикация</h3>
       <button type="button" class="icon-btn" data-close-overlay aria-label="Закрыть форму">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-body" id="actionModalBody"></div>
@@ -437,6 +419,6 @@
   <!-- Toast Stack -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-  <script src="./app.js?v=20261206-1"></script>
+  <script src="./app.js?v=20261206-2"></script>
 </body>
 </html>

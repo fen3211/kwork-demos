@@ -694,8 +694,8 @@
       const val = Math.round((niceMax / gridSteps) * i);
       const y = padT + plotH - (i / gridSteps) * plotH;
       gridLines += `
-        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#E2E8F0" stroke-width="1" />
-        <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono, monospace">${Math.round(val / 1000)}k</text>
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#DDE0E4" stroke-width="1" />
+        <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#767D89" font-size="11" font-family="JetBrains Mono, monospace">${Math.round(val / 1000)}k</text>
       `;
     }
 
@@ -708,10 +708,10 @@
         <line
           x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}"
           x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}"
-          stroke="${isDrop ? "#DC2626" : "#0A66C2"}"
-          stroke-width="${isDrop ? "3" : "2.8"}"
+          stroke="${isDrop ? "#B91C1C" : "#111214"}"
+          stroke-width="${isDrop ? "2.6" : "2.2"}"
           ${isDrop ? 'stroke-dasharray="6 4"' : ""}
-          stroke-linecap="round"
+          stroke-linecap="square"
         />
       `;
     }
@@ -724,15 +724,15 @@
     const nodes = pts
       .map((p, idx) => {
         const isDrop = p.rollback || (idx > 0 && p.km < pts[idx - 1].km);
-        const dotColor = isDrop ? "#DC2626" : "#0A66C2";
+        const dotColor = isDrop ? "#B91C1C" : "#E04F16";
         const labelY = p.y < padT + 22 ? p.y + 18 : p.y - 11;
         return `
           <g>
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.2" fill="#FFFFFF" stroke="${dotColor}" stroke-width="2.6">
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.6" fill="#FFFFFF" stroke="${dotColor}" stroke-width="2.4">
               <title>${esc(p.date)} — ${esc(p.source)}: ${formatNum(p.km)} км</title>
             </circle>
-            <text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${isDrop ? "#B91C1C" : "#0F172A"}" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${Math.round(p.km / 1000)}k</text>
-            <text x="${p.x.toFixed(1)}" y="${(H - 12).toFixed(1)}" text-anchor="middle" fill="#475569" font-size="11" font-family="Inter, sans-serif">${esc(p.date)}</text>
+            <text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${isDrop ? "#A91B1B" : "#111214"}" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${Math.round(p.km / 1000)}k</text>
+            <text x="${p.x.toFixed(1)}" y="${(H - 12).toFixed(1)}" text-anchor="middle" fill="#4D535E" font-size="11" font-family="Inter, sans-serif">${esc(p.date)}</text>
           </g>
         `;
       })
@@ -742,8 +742,8 @@
       <svg class="mileage-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="График истории пробега автомобиля">
         <defs>
           <linearGradient id="mileageAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0A66C2" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#0A66C2" stop-opacity="0.01"/>
+            <stop offset="0%" stop-color="#111214" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#111214" stop-opacity="0.00"/>
           </linearGradient>
         </defs>
         ${gridLines}
@@ -761,6 +761,18 @@
     $("#toolbar-car-name").textContent = car.title;
     $("#toolbar-car-vin").textContent = car.vin;
     $("#tab-badge-plate").textContent = plate.raw;
+
+    const heroName = $("#hero-car-name");
+    const heroVin = $("#hero-car-vin");
+    const heroMileage = $("#hero-car-mileage");
+    const heroRisk = $("#hero-car-risk");
+    if (heroName) heroName.textContent = car.title;
+    if (heroVin) heroVin.textContent = car.vin;
+    if (heroMileage) heroMileage.textContent = `${formatNum(car.latestMileage)} км`;
+    if (heroRisk) {
+      heroRisk.textContent = car.riskLabel;
+      heroRisk.className = `stage-risk-tag stage-risk-tag--${car.riskLevel}`;
+    }
 
     $("#report-id").textContent = `ОТЧЁТ № ${car.reportId}`;
     $("#report-updated").textContent = `Обновлено: ${car.updatedAt}`;
@@ -873,8 +885,8 @@
       `;
     }
 
-    /* Update preset chips highlight */
-    $$(".preset-chip").forEach((chip) => {
+    /* Update preset swatches highlight */
+    $$(".preset-swatch").forEach((chip) => {
       chip.classList.toggle("is-selected", chip.getAttribute("data-car-preset") === car.id);
     });
   };
@@ -915,6 +927,82 @@
     return offers;
   };
 
+  const renderPartsCompare = (offers) => {
+    const gridEl = $("#parts-compare-grid");
+    const sectionEl = $("#parts-compare-section");
+    const cityTag = $("#compare-city-tag");
+    if (!gridEl || !sectionEl) return;
+
+    if (cityTag) cityTag.textContent = state.parts.city;
+
+    if (!offers.length) {
+      sectionEl.hidden = true;
+      return;
+    }
+
+    sectionEl.hidden = false;
+
+    const byPrice = [...offers].sort((a, b) => a.price - b.price || a.days - b.days);
+    const bySpeed = [...offers].sort((a, b) => a.days - b.days || a.price - b.price);
+    const oems = offers.filter((o) => o.type === "oem").sort((a, b) => a.price - b.price);
+
+    const picks = [];
+    const used = new Set();
+
+    const addPick = (item, role, accent) => {
+      if (!item || used.has(item.id)) return;
+      used.add(item.id);
+      picks.push({ item, role, accent });
+    };
+
+    addPick(byPrice[0], "Минимальная цена", true);
+    addPick(bySpeed.find((o) => !used.has(o.id)) || byPrice[1], "Быстрая доставка", false);
+    addPick(oems.find((o) => !used.has(o.id)) || byPrice.find((o) => !used.has(o.id)), oems.length ? "Оригинал OEM" : "Оптимальный выбор", false);
+
+    gridEl.innerHTML = picks
+      .map(({ item, role, accent }) => {
+        const inCart = state.parts.cartIds.includes(item.id);
+        const daysLabel = item.days === 0 ? "Сегодня, 4 ч" : item.days === 1 ? "Завтра (1 день)" : `${item.days} дн.`;
+        return `
+          <article class="compare-col ${accent ? "compare-col--accent" : ""}">
+            <div class="compare-col-banner">
+              <div class="compare-col-role">
+                ${accent ? '<span class="accent-square" aria-hidden="true"></span>' : ""}
+                <span>${esc(role)}</span>
+              </div>
+              <h4 class="compare-col-brand">${esc(item.brand)}</h4>
+              <p class="compare-col-name">${esc(item.name)}</p>
+              <div class="compare-col-price mono-code">${formatRub(item.price)}</div>
+            </div>
+            <div class="compare-col-specs">
+              <div class="compare-spec-row">
+                <span class="compare-spec-k">Поставщик · Склад</span>
+                <span class="compare-spec-v">${esc(item.supplier)} (${item.rating.toFixed(1)})</span>
+              </div>
+              <div class="compare-spec-row">
+                <span class="compare-spec-k">Артикул OEM / Исполнение</span>
+                <span class="compare-spec-v mono-code">${esc(item.article)} · ${item.type === "oem" ? "OEM" : "Аналог"}</span>
+              </div>
+              <div class="compare-spec-row">
+                <span class="compare-spec-k">Срок доставки</span>
+                <span class="compare-spec-v">${esc(daysLabel)} · ${item.stock} шт.</span>
+              </div>
+              <div class="compare-spec-row">
+                <span class="compare-spec-k">Экономия к OEM</span>
+                <span class="compare-spec-v">${item.savingsPct > 0 ? `−${item.savingsPct}% к оригиналу` : "Заводской оригинал"}</span>
+              </div>
+            </div>
+            <div class="compare-col-foot">
+              <button type="button" class="btn ${inCart ? "btn-selected" : "btn-outline"} btn-sm btn-full" data-toggle-cart="${esc(item.id)}">
+                ${inCart ? "В смете" : "Добавить в смету"}
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  };
+
   const renderParts = () => {
     const offers = computePartsOffers();
     const cityInfo = CITY_LOGISTICS[state.parts.city] || CITY_LOGISTICS["Москва"];
@@ -927,6 +1015,8 @@
     $("#tab-badge-parts").textContent = offers.length ? `от ${formatRub(minPrice)}` : "0 шт";
     $("#parts-savings-val").textContent = maxSavings > 0 ? `до ${maxSavings}%` : "OEM";
     $("#parts-hub-val").textContent = `${state.parts.city} · ${cityInfo.hubCount} складов`;
+
+    renderPartsCompare(offers);
 
     if (offers.length === 0) {
       listEl.innerHTML = `
@@ -946,7 +1036,7 @@
               <div class="part-main">
                 <div class="part-tags">
                   <span class="part-type-badge part-type-badge--${item.type}">${item.type === "oem" ? "Оригинал OEM" : "Аналог"}</span>
-                  <span class="mono-pill">${esc(item.article)}</span>
+                  <span class="mono-tag">${esc(item.article)}</span>
                   ${isCheapest ? '<span class="best-price-badge">Минимальная цена</span>' : ""}
                 </div>
                 <h3 class="part-title">${esc(item.brand)} — ${esc(item.name)}</h3>
@@ -968,7 +1058,7 @@
                   <div class="part-price-val mono-code">${formatRub(item.price)}</div>
                   ${item.savingsPct > 0 ? `<div class="part-save-note">Дешевле OEM на ${item.savingsPct}%</div>` : ""}
                 </div>
-                <button type="button" class="btn ${inCart ? "btn-solid" : "btn-ghost"} btn-sm" data-toggle-cart="${esc(item.id)}">
+                <button type="button" class="btn ${inCart ? "btn-selected" : "btn-outline"} btn-sm" data-toggle-cart="${esc(item.id)}">
                   ${inCart ? "В смете" : "В подборку"}
                 </button>
               </div>
@@ -1038,7 +1128,7 @@
     $("#printable-dkp-sheet").innerHTML = `
       <div class="sheet-top-bar">
         <div class="sheet-brand">
-          <span class="sheet-brand-dot" aria-hidden="true"></span>
+          <span class="accent-square" aria-hidden="true"></span>
           <span>БЛАНК ДЛЯ РЕГИСТРАЦИИ В ГИБДД РФ</span>
         </div>
         <span class="mono-code">ст. 454 ГК РФ</span>
@@ -1317,7 +1407,7 @@
     $$("[data-module-target]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-module-target");
-        const isHeaderNav = btn.classList.contains("nav-pill");
+        const isHeaderNav = btn.classList.contains("nav-link");
         switchModule(target, isHeaderNav);
       });
     });
@@ -1450,8 +1540,31 @@
       const btn = e.target.closest("[data-city]");
       if (!btn) return;
       state.parts.city = btn.getAttribute("data-city");
-      $$("#parts-city-group .seg-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+      $$("#parts-city-group .facet-option").forEach((b) => b.classList.toggle("is-active", b === btn));
       renderParts();
+    });
+
+    $("#parts-reset-btn")?.addEventListener("click", () => {
+      state.parts.query = "";
+      state.parts.car = "all";
+      state.parts.city = "Москва";
+      state.parts.type = "all";
+      state.parts.maxDays = 99;
+      state.parts.sort = "price-asc";
+      if ($("#parts-search-input")) $("#parts-search-input").value = "";
+      if ($("#parts-car-select")) $("#parts-car-select").value = "all";
+      if ($("#parts-sort-select")) $("#parts-sort-select").value = "price-asc";
+      $$("#parts-city-group .facet-option").forEach((b) =>
+        b.classList.toggle("is-active", b.getAttribute("data-city") === "Москва")
+      );
+      $$("#parts-type-group .seg-btn").forEach((b) =>
+        b.classList.toggle("is-active", b.getAttribute("data-part-type") === "all")
+      );
+      $$("#parts-delivery-group .seg-btn").forEach((b) =>
+        b.classList.toggle("is-active", b.getAttribute("data-max-days") === "99")
+      );
+      renderParts();
+      showToast("Фильтры каталога сброшены");
     });
 
     $("#parts-type-group")?.addEventListener("click", (e) => {
@@ -1470,7 +1583,7 @@
       renderParts();
     });
 
-    $("#parts-results-list")?.addEventListener("click", (e) => {
+    const toggleCartHandler = (e) => {
       const btn = e.target.closest("[data-toggle-cart]");
       if (!btn) return;
       const id = btn.getAttribute("data-toggle-cart");
@@ -1481,7 +1594,10 @@
         state.parts.cartIds.push(id);
       }
       renderParts();
-    });
+    };
+
+    $("#parts-results-list")?.addEventListener("click", toggleCartHandler);
+    $("#parts-compare-grid")?.addEventListener("click", toggleCartHandler);
 
     $("#btn-clear-cart")?.addEventListener("click", () => {
       state.parts.cartIds = [];
@@ -1648,8 +1764,8 @@
     try {
       tg.ready();
       tg.expand();
-      if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#0B1220");
-      if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#0B1220");
+      if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#F2F3F5");
+      if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#F2F3F5");
     } catch (_) {
       /* standalone browser fallback */
     }
