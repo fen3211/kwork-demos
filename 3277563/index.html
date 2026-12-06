@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelia Clinic — ИИ-администратор 24/7 и МИС/CRM клиники косметологии</title>
+  <meta name="description" content="Интерактивный прототип ИИ-автоматизации для клиники эстетической косметологии: ответ за 3–7 секунд в WhatsApp, Telegram и по телефону, прямая запись в МИС, заполнение окон, реактивация базы, сбор отзывов и ежедневный дайджест.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261206-1">
+</head>
+<body>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Aurelia Clinic — наверх">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="1.25" y="1.25" width="29.5" height="29.5" rx="9" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M16 7.5C18.8 11.4 20.2 14.3 20.2 17.2C20.2 19.6 18.3 21.5 16 21.5C13.7 21.5 11.8 19.6 11.8 17.2C11.8 14.3 13.2 11.4 16 7.5Z" stroke="#B69B74" stroke-width="1.35"/>
+            <path d="M10.2 19.8C12 19.6 14 20.5 16 22.8C18 20.5 20 19.6 21.8 19.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">AURELIA</span>
+          <span class="brand-sub">Aesthetic AI OS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Разделы системы">
+        <a href="#simulator" class="nav-link">ИИ-администратор</a>
+        <a href="#schedule" class="nav-link">Расписание МИС</a>
+        <a href="#automation" class="nav-link">Реактивация и отзывы</a>
+        <a href="#digest" class="nav-link">Почта и отчёт</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="live-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>ИИ онлайн 24/7</span>
+          <span class="status-divider" aria-hidden="true"></span>
+          <strong id="header-latency">4.2 сек</strong>
+        </div>
+        <a href="#simulator" class="btn btn-primary btn-sm">
+          <span>Тест записи</span>
+          <span class="btn-arrow-disc" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <path d="M4 7H20M4 12H20M4 17H14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobile-nav" hidden>
+    <div class="mobile-nav-backdrop" data-close-menu></div>
+    <div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="Мобильная навигация">
+      <div class="mobile-nav-head">
+        <span class="brand-name">AURELIA</span>
+        <button type="button" class="icon-close-btn" data-close-menu aria-label="Закрыть меню">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#simulator" data-close-menu>ИИ-администратор 24/7</a>
+        <a href="#schedule" data-close-menu>Расписание МИС и лист ожидания</a>
+        <a href="#automation" data-close-menu>Реактивация и отзывы</a>
+        <a href="#digest" data-close-menu>Почта и дайджест руководителя</a>
+      </nav>
+      <div class="mobile-nav-footer">
+        <span class="live-badge-inline"><span class="status-dot" aria-hidden="true"></span>SLA ответа 3–7 секунд · МИС синхронизирована</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero / Command Overview -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-item">
+          <div class="eyebrow">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span>Интеллектуальная автоматизация клиники косметологии</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="title-line">ИИ-администратор,</span>
+            <span class="title-line">который <em>отвечает за 4 сек</em></span>
+            <span class="title-line">и заполняет МИС</span>
+          </h1>
+          <p class="hero-sub">
+            Принимает обращения 24/7 в WhatsApp, Telegram и по телефону, подбирает протокол с деликатной допродажей, вносит визит прямо в расписание врачей и закрывает отменённые окна из листа ожидания.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#simulator" class="btn btn-primary">
+              <span>Протестировать диалог</span>
+              <span class="btn-arrow-disc" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-simulate-cancel">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M14.5 9A5.5 5.5 0 1 1 12.89 5.11M14.5 3.5V6.5H11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Смоделировать отмену окна</span>
+            </button>
+          </div>
+          <div class="hero-channels-strip" aria-label="Подключённые каналы">
+            <span class="channel-chip">
+              <svg viewBox="0 0 18 18" width="14" height="14" fill="none" aria-hidden="true"><path d="M9 2.25A6.75 6.75 0 0 0 3.16 12.39L2.25 15.75L5.71 14.84A6.75 6.75 0 1 0 9 2.25Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+              WhatsApp Business
+            </span>
+            <span class="channel-chip">
+              <svg viewBox="0 0 18 18" width="14" height="14" fill="none" aria-hidden="true"><path d="M15.75 3.25L2.5 8.35L7.35 10.1L13.15 5.85L8.95 11.55L13.95 14.75L15.75 3.25Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              Telegram Bot
+            </span>
+            <span class="channel-chip">
+              <svg viewBox="0 0 18 18" width="14" height="14" fill="none" aria-hidden="true"><path d="M4.2 3.2H6.9L8.1 6.4L6.4 7.5A8.2 8.2 0 0 0 10.5 11.6L11.6 9.9L14.8 11.1V13.8A1.4 1.4 0 0 1 13.3 15.2C7.4 14.8 3.2 10.6 2.8 4.7A1.4 1.4 0 0 1 4.2 3.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+              Голосовая телефония
+            </span>
+            <span class="channel-chip">
+              <svg viewBox="0 0 18 18" width="14" height="14" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11.5" rx="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M6 2V4.7M12 2V4.7M2.5 7.5H15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Прямая запись в МИС
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry-card reveal-item" aria-label="Живые показатели клиники за сегодня">
+          <div class="telemetry-head">
+            <div>
+              <span class="telemetry-kicker">Смена сегодня · 6 декабря</span>
+              <h2 class="telemetry-title">Операционная сводка ИИ</h2>
+            </div>
+            <span class="telemetry-sync-tag">
+              <span class="status-dot status-dot--gold" aria-hidden="true"></span>
+              МИС Sync OK
+            </span>
+          </div>
+
+          <div class="telemetry-metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">Выручка через ИИ</span>
+              <strong class="metric-value" id="kpi-ai-revenue">184 500 ₽</strong>
+              <span class="metric-delta" id="kpi-ai-bookings">11 записей в МИС</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Умные допродажи</span>
+              <strong class="metric-value metric-value--gold" id="kpi-upsell-revenue">+28 900 ₽</strong>
+              <span class="metric-delta" id="kpi-upsell-rate">Конверсия upsell 38%</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Среднее время ответа</span>
+              <strong class="metric-value" id="kpi-avg-latency">4.2 сек</strong>
+              <span class="metric-delta">Коридор SLA: 3–7 сек</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Загрузка кабинетов</span>
+              <strong class="metric-value" id="kpi-occupancy">78%</strong>
+              <span class="metric-delta" id="kpi-open-windows">Открыто 2 окна</span>
+            </div>
+          </div>
+
+          <div class="telemetry-footer">
+            <div class="telemetry-log-preview">
+              <span class="log-badge">Событие</span>
+              <span id="telemetry-last-event">Голосовой ИИ подтвердил визит Елены К. на 14:00 за 4.6 сек</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Module 1: Live AI Administrator Simulator -->
+    <section class="workspace-section" id="simulator">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <div class="section-head-left">
+            <span class="section-kicker">Живой диалог и прямая запись</span>
+            <h2 class="section-title">Симулятор ИИ-администратора 24/7</h2>
+          </div>
+          <p class="section-desc">
+            Переключайте каналы связи, протестируйте консультацию с допродажей и нажмите «Записать в МИС за 1 клик» — карточка пациента мгновенно появится в расписании врачей ниже.
+          </p>
+        </div>
+
+        <div class="simulator-layout">
+          <!-- Left: Messenger & Voice Console -->
+          <div class="card chat-shell reveal-item">
+            <div class="chat-shell-top">
+              <div class="channel-tabs" role="tablist" aria-label="Канал обращения пациента">
+                <button type="button" class="channel-tab is-active" role="tab" aria-selected="true" data-channel="whatsapp">
+                  <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M9 2.25A6.75 6.75 0 0 0 3.16 12.39L2.25 15.75L5.71 14.84A6.75 6.75 0 1 0 9 2.25Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  </svg>
+                  <span>WhatsApp</span>
+                </button>
+                <button type="button" class="channel-tab" role="tab" aria-selected="false" data-channel="telegram">
+                  <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M15.75 3.25L2.5 8.35L7.35 10.1L13.15 5.85L8.95 11.55L13.95 14.75L15.75 3.25Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Telegram</span>
+                </button>
+                <button type="button" class="channel-tab" role="tab" aria-selected="false" data-channel="call">
+                  <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M4.2 3.2H6.9L8.1 6.4L6.4 7.5A8.2 8.2 0 0 0 10.5 11.6L11.6 9.9L14.8 11.1V13.8A1.4 1.4 0 0 1 13.3 15.2C7.4 14.8 3.2 10.6 2.8 4.7A1.4 1.4 0 0 1 4.2 3.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Звонок</span>
+                </button>
+              </div>
+
+              <div class="latency-pill" id="chat-latency-pill" aria-live="polite">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M8 4.8V8.2L10.3 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span id="chat-latency-text">Ответ ИИ: 4.1 сек</span>
+              </div>
+            </div>
+
+            <div class="chat-peer-bar">
+              <div class="peer-identity">
+                <div class="peer-avatar" id="chat-peer-avatar" aria-hidden="true">АВ</div>
+                <div>
+                  <div class="peer-name" id="chat-peer-name">Анастасия Ветрова</div>
+                  <div class="peer-meta" id="chat-peer-meta">+7 (926) 418-29-10 · Первичное обращение</div>
+                </div>
+              </div>
+              <span class="channel-mode-tag" id="chat-channel-badge">WhatsApp Business API</span>
+            </div>
+
+            <!-- Voice Call Bar (shown only on Call tab) -->
+            <div class="voice-call-banner" id="voice-call-banner" hidden>
+              <div class="voice-status-left">
+                <span class="voice-live-ring" aria-hidden="true"></span>
+                <div>
+                  <div class="voice-title">Входящий звонок · Голосовой ассистент Aurelia</div>
+                  <div class="voice-subtitle">Распознавание речи + синтез в реальном времени · 01:18</div>
+                </div>
+              </div>
+              <div class="voice-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="История диалога">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="quick-prompts" id="quick-prompts" aria-label="Быстрые сценарии диалога">
+              <!-- Populated by app.js -->
+            </div>
+
+            <form class="chat-composer" id="chat-form">
+              <label for="chat-input" class="sr-only">Напишите сообщение от лица пациента</label>
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="Напишите вопрос пациента: цены, подготовка, свободное время..."
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn-primary btn-send">
+                <span>Отправить</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                  <path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Smart Upsell & 1-Click Booking Card -->
+          <aside class="card booking-inspector reveal-item" aria-label="Карточка записи в МИС и умная допродажа">
+            <div class="inspector-head">
+              <div>
+                <span class="inspector-kicker">Извлечено ИИ из диалога</span>
+                <h3 class="inspector-title">Карточка записи в МИС</h3>
+              </div>
+              <span class="slot-tag slot-tag--gold" id="booking-source-tag">WhatsApp ИИ</span>
+            </div>
+
+            <div class="inspector-section">
+              <div class="field-grid">
+                <div class="field-block">
+                  <label for="booking-patient-name" class="field-label">Пациент</label>
+                  <input type="text" id="booking-patient-name" class="field-input" value="Анастасия Ветрова">
+                </div>
+                <div class="field-block">
+                  <label for="booking-patient-phone" class="field-label">Телефон</label>
+                  <input type="text" id="booking-patient-phone" class="field-input" value="+7 (926) 418-29-10">
+                </div>
+              </div>
+
+              <div class="field-block">
+                <label for="booking-service-select" class="field-label">Основная процедура</label>
+                <select id="booking-service-select" class="field-select">
+                  <!-- Populated by app.js -->
+                </select>
+              </div>
+
+              <div class="field-grid">
+                <div class="field-block">
+                  <label for="booking-specialist-select" class="field-label">Врач-специалист</label>
+                  <select id="booking-specialist-select" class="field-select">
+                    <!-- Populated by app.js -->
+                  </select>
+                </div>
+                <div class="field-block">
+                  <label for="booking-slot-select" class="field-label">Свободный слот сегодня</label>
+                  <select id="booking-slot-select" class="field-select">
+                    <!-- Populated by app.js -->
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="upsell-box">
+              <div class="upsell-box-head">
+                <span class="upsell-badge">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true">
+                    <path d="M8 2L9.65 5.95L14 6.45L10.75 9.35L11.7 13.6L8 11.45L4.3 13.6L5.25 9.35L2 6.45L6.35 5.95L8 2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                  </svg>
+                  Умная допродажа ИИ
+                </span>
+                <span class="upsell-hint">Рекомендация по протоколу</span>
+              </div>
+              <div class="upsell-options" id="upsell-options">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <div class="booking-summary-box">
+              <div class="summary-line">
+                <span>Основная процедура</span>
+                <strong id="summary-base-price">24 000 ₽</strong>
+              </div>
+              <div class="summary-line">
+                <span>Допродажа протокола</span>
+                <strong class="text-gold" id="summary-upsell-price">+3 400 ₽</strong>
+              </div>
+              <div class="summary-total">
+                <span>Итого к внесению в МИС</span>
+                <strong id="summary-total-price">27 400 ₽</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="book-into-crm-btn">
+              <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+                <rect x="2.5" y="3.5" width="13" height="11.5" rx="2.2" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M6.2 9.3L8.2 11.3L12 7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Записать в МИС за 1 клик</span>
+            </button>
+
+            <div class="booking-feedback" id="booking-feedback" hidden>
+              <div class="booking-feedback-text" id="booking-feedback-text"></div>
+              <a href="#schedule" class="booking-feedback-link">Показать в расписании →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 2: Live MIS/CRM Schedule & Waitlist -->
+    <section class="workspace-section workspace-section--alt" id="schedule">
+      <div class="container">
+        <div class="section-head section-head--row reveal-item">
+          <div class="section-head-left">
+            <span class="section-kicker">Живая интеграция с расписанием</span>
+            <h2 class="section-title">Расписание МИС/CRM и лист ожидания</h2>
+          </div>
+          <div class="schedule-controls">
+            <div class="filter-pills" id="specialist-filters" role="group" aria-label="Фильтр по врачу">
+              <button type="button" class="filter-pill is-active" data-specialist="all">Все врачи</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="simulate-cancel-btn">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M5.75 5.75L10.25 10.25M10.25 5.75L5.75 10.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+              </svg>
+              <span>Смоделировать отмену</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="schedule-layout">
+          <!-- Multi-Specialist Timeline -->
+          <div class="card timeline-card reveal-item">
+            <div class="timeline-legend">
+              <span class="legend-item"><span class="legend-swatch swatch-confirmed"></span>Подтверждено ИИ</span>
+              <span class="legend-item"><span class="legend-swatch swatch-upsell"></span>С допродажей</span>
+              <span class="legend-item"><span class="legend-swatch swatch-open"></span>Отменённое окно</span>
+              <span class="legend-item"><span class="legend-swatch swatch-new"></span>Новая запись</span>
+            </div>
+
+            <div class="timeline-scroll" tabindex="0" aria-label="Таблица расписания врачей">
+              <div class="timeline-grid" id="timeline-grid">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Waitlist & AI Auto-Fill Sidebar -->
+          <aside class="card waitlist-card reveal-item" aria-label="Лист ожидания и ИИ-обзвон">
+            <div class="waitlist-head">
+              <div>
+                <span class="inspector-kicker">Спасение выручки</span>
+                <h3 class="inspector-title">Лист ожидания</h3>
+              </div>
+              <span class="slot-tag slot-tag--navy" id="waitlist-count-tag">4 пациента</span>
+            </div>
+
+            <div class="open-windows-callout" id="open-windows-callout">
+              <div class="callout-top">
+                <span class="callout-label" id="open-windows-label">Найдено 2 свободных окна после отмен</span>
+                <span class="callout-risk" id="open-windows-risk">Риск простоя: 36 500 ₽</span>
+              </div>
+              <button type="button" class="btn btn-gold btn-full" id="autofill-window-btn">
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M4.2 3.2H6.9L8.1 6.4L6.4 7.5A8.2 8.2 0 0 0 10.5 11.6L11.6 9.9L14.8 11.1V13.8A1.4 1.4 0 0 1 13.3 15.2C7.4 14.8 3.2 10.6 2.8 4.7A1.4 1.4 0 0 1 4.2 3.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span>Заполнить окно ИИ-обзвоном</span>
+              </button>
+            </div>
+
+            <!-- Live AI Call Progress Tracker -->
+            <div class="ai-call-progress" id="ai-call-progress" hidden aria-live="polite">
+              <div class="progress-head">
+                <span class="status-dot status-dot--gold" aria-hidden="true"></span>
+                <strong id="ai-call-title">Запуск голосового ИИ-обзвона</strong>
+              </div>
+              <ul class="progress-steps" id="ai-call-steps">
+                <!-- Dynamic steps -->
+              </ul>
+            </div>
+
+            <div class="waitlist-list" id="waitlist-list">
+              <!-- Populated by app.js -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: Reactivation, Post-Visit Reviews, Inbox & Daily Digest -->
+    <section class="workspace-section" id="automation">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <div class="section-head-left">
+            <span class="section-kicker">Удержание, репутация и рутина</span>
+            <h2 class="section-title">Реактивация базы, отзывы и почта клиники</h2>
+          </div>
+          <p class="section-desc">
+            ИИ автоматически возвращает пациентов с завершённым циклом процедур, перехватывает негатив до публикации на картах и разбирает входящую почту с ежедневным отчётом руководителю.
+          </p>
+        </div>
+
+        <div class="automation-grid">
+          <!-- Card A: Dormant Patient Reactivation -->
+          <article class="card module-card reveal-item">
+            <div class="module-card-head">
+              <div>
+                <span class="inspector-kicker">Возврат «спящей» базы</span>
+                <h3 class="inspector-title">ИИ-кампании реактивации</h3>
+              </div>
+              <span class="slot-tag slot-tag--emerald" id="reactivation-recovered-tag">+94 000 ₽ за неделю</span>
+            </div>
+
+            <div class="segment-list" id="reactivation-segments">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="campaign-preview-box">
+              <div class="preview-meta-row">
+                <span class="preview-label">Персональное сообщение ИИ</span>
+                <span class="preview-channel" id="campaign-channel-label">WhatsApp · Мягкое напоминание</span>
+              </div>
+              <p class="campaign-message-text" id="campaign-preview-text"></p>
+              <div class="campaign-action-row">
+                <span class="campaign-forecast" id="campaign-forecast">Прогноз конверсии: 6–8 записей</span>
+                <button type="button" class="btn btn-primary btn-sm" id="launch-reactivation-btn">
+                  <span>Запустить ИИ-кампанию</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card B: Post-Visit Reviews & Reputation Shield -->
+          <article class="card module-card reveal-item">
+            <div class="module-card-head">
+              <div>
+                <span class="inspector-kicker">Контроль NPS через 2 часа после визита</span>
+                <h3 class="inspector-title">Сбор отзывов и щит репутации</h3>
+              </div>
+              <span class="slot-tag slot-tag--gold">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 1.6L9.9 5.5L14.2 6.1L11.1 9.1L11.8 13.4L8 11.4L4.2 13.4L4.9 9.1L1.8 6.1L6.1 5.5L8 1.6Z"/></svg>
+                Рейтинг 4.96
+              </span>
+            </div>
+
+            <div class="review-routing-banner">
+              <div class="routing-rule">
+                <span class="routing-badge routing-badge--high">4–5 / 5</span>
+                <span>ИИ отправляет прямую ссылку на Яндекс.Карты и 2ГИС</span>
+              </div>
+              <div class="routing-rule">
+                <span class="routing-badge routing-badge--low">1–3 / 5</span>
+                <span>Приватный перехват и мгновенный алерт главному врачу</span>
+              </div>
+            </div>
+
+            <div class="review-queue" id="review-queue">
+              <!-- Populated by app.js -->
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 2: Inbox Triage + Executive Daily Digest -->
+        <div class="automation-grid automation-grid--digest" id="digest">
+          <!-- Card C: Routine Inbox & Requests -->
+          <article class="card module-card reveal-item">
+            <div class="module-card-head">
+              <div>
+                <span class="inspector-kicker">Автоматизация административной рутины</span>
+                <h3 class="inspector-title">Входящая почта и запросы клиники</h3>
+              </div>
+              <span class="slot-tag slot-tag--navy" id="inbox-pending-tag">3 ждут подтверждения</span>
+            </div>
+
+            <div class="inbox-list" id="inbox-list">
+              <!-- Populated by app.js -->
+            </div>
+          </article>
+
+          <!-- Card D: Executive Daily Digest -->
+          <aside class="card digest-card reveal-item" aria-label="Ежедневный дайджест руководителя">
+            <div class="digest-head">
+              <div>
+                <span class="telemetry-kicker">Отправляется в 21:00 в Telegram</span>
+                <h3 class="telemetry-title">Дайджест руководителя</h3>
+              </div>
+              <span class="telemetry-sync-tag">Автоотчёт</span>
+            </div>
+
+            <div class="digest-rows" id="digest-rows">
+              <div class="digest-row">
+                <span>Записей создано ИИ сегодня</span>
+                <strong id="digest-bookings">11 визитов</strong>
+              </div>
+              <div class="digest-row">
+                <span>Выручка по записям ИИ</span>
+                <strong id="digest-revenue">184 500 ₽</strong>
+              </div>
+              <div class="digest-row">
+                <span>Допродано доп. процедур</span>
+                <strong class="text-gold-light" id="digest-upsell">+28 900 ₽</strong>
+              </div>
+              <div class="digest-row">
+                <span>Спасено отмен из листа ожидания</span>
+                <strong id="digest-saved">1 окно (+18 500 ₽)</strong>
+              </div>
+              <div class="digest-row">
+                <span>Реактивировано «спящих» пациентов</span>
+                <strong id="digest-reactivated">4 пациента</strong>
+              </div>
+              <div class="digest-row">
+                <span>Опубликовано отзывов 5/5 / перехвачено</span>
+                <strong id="digest-reviews">3 на картах · 1 перехват</strong>
+              </div>
+              <div class="digest-row">
+                <span>Разобрано писем и заявок ИИ</span>
+                <strong id="digest-inbox">14 из 17</strong>
+              </div>
+              <div class="digest-row">
+                <span>Сэкономлено времени администраторов</span>
+                <strong class="text-gold-light" id="digest-hours">5.4 ч / смена</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-gold btn-full" id="send-digest-btn">
+              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M15.75 3.25L2.5 8.35L7.35 10.1L13.15 5.85L8.95 11.55L13.95 14.75L15.75 3.25Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+              <span>Отправить отчёт владельцу в Telegram</span>
+            </button>
+            <p class="digest-note" id="digest-status-note">Последняя синхронизация с МИС: только что</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">AURELIA</span>
+        <span class="footer-meta">Интерактивный прототип ИИ-сотрудника 24/7 и МИС/CRM для клиники эстетической косметологии</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="reset-demo-btn">Сбросить демо-данные</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Appointment Detail Modal -->
+  <div class="modal-overlay" id="appointment-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <span class="inspector-kicker" id="modal-channel-kicker">Запись из WhatsApp ИИ</span>
+          <h3 class="modal-title" id="modal-title">Карточка визита</h3>
+        </div>
+        <button type="button" class="icon-close-btn" data-close-modal aria-label="Закрыть окно">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="modal-actions" id="modal-actions">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js?v=20261206-1" defer></script>
+</body>
+</html>

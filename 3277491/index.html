@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NEREID Energy — Инвестиционная презентация волновой энергетики</title>
+  <meta name="description" content="Запатентованная морская волновая электростанция Nereid WEC-750 с прямым электромагнитным приводом. Интерактивный 3D-прототип, расчёт LCOE и патентный портфель для международных инвесторов.">
+  <meta name="theme-color" content="#061826">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261206-1">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержанию</a>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="guide-rails" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nereid Energy">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2"/>
+          <path d="M6.5 20.5C10.2 15.8 14.3 15.8 18 20.5C21.7 25.2 25.8 25.2 29.5 20.5" stroke="#D49446" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M9.5 14.8C12.3 11.4 15.3 11.4 18 14.8C20.7 18.2 23.7 18.2 26.5 14.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.88"/>
+          <circle cx="18" cy="18" r="2.2" fill="#D49446"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">NEREID<sup>®</sup></span>
+          <span class="brand-sub" data-i18n="brandSub">Wave Energy Systems</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#prototype" data-i18n="navPrototype">Прототип</a>
+        <a href="#technology" data-i18n="navTech">Технология</a>
+        <a href="#performance" data-i18n="navPerformance">Экономика</a>
+        <a href="#patents" data-i18n="navPatents">Патенты</a>
+        <a href="#investors" data-i18n="navInvestors">Инвесторам</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">DE</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm header-cta" data-open-modal="dataroom">
+          <span data-i18n="ctaDataRoom">Data Room</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-panel">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#prototype" data-i18n="navPrototype">Прототип</a>
+        <a href="#technology" data-i18n="navTech">Технология</a>
+        <a href="#performance" data-i18n="navPerformance">Экономика</a>
+        <a href="#patents" data-i18n="navPatents">Патенты</a>
+        <a href="#investors" data-i18n="navInvestors">Инвесторам</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-primary btn-full" data-open-modal="dataroom">
+          <span data-i18n="ctaRequestDeck">Запросить Data Room</span>
+        </button>
+        <p class="mono-meta">54°19'N 10°08'E · North Sea Testbed</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- HERO + INTERACTIVE 3D PROTOTYPE -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill reveal-in">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">РАУНД SERIES A · TRL 6 · ИСПЫТАНИЯ В СЕВЕРНОМ МОРЕ</span>
+          </div>
+
+          <h1 class="hero-title reveal-in">
+            <span class="title-line" data-i18n="heroTitle1">Энергия океана,</span>
+            <span class="title-line"><em data-i18n="heroTitleAccent">предсказуемая</em> <span data-i18n="heroTitle2">как базовая генерация</span></span>
+          </h1>
+
+          <p class="hero-sub reveal-in" data-i18n="heroSub">
+            Модульный волновой преобразователь Nereid WEC-750 превращает кинетику морского волнения в стабильную электроэнергию с LCOE от $48/МВт·ч и защитой штормового погружения.
+          </p>
+
+          <div class="hero-ctas reveal-in">
+            <button type="button" class="btn btn-primary" data-open-modal="dataroom">
+              <span data-i18n="ctaRequestDeck">Запросить Data Room</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <a class="btn btn-glass" href="#performance">
+              <span data-i18n="ctaExploreCurve">Кривая мощности</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.5V12.5M8 12.5L4.25 8.75M8 12.5L11.75 8.75" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+
+          <dl class="hero-strip reveal-in">
+            <div class="hero-strip-item">
+              <dt data-i18n="stripCapLabel">Номинал модуля</dt>
+              <dd>750 kW</dd>
+            </div>
+            <div class="hero-strip-item">
+              <dt data-i18n="stripPatentLabel">Патентная защита</dt>
+              <dd data-i18n="stripPatentVal">PCT / EPO · 4 семьи</dd>
+            </div>
+            <div class="hero-strip-item">
+              <dt data-i18n="stripFactorLabel">КИУМ (Северное море)</dt>
+              <dd>46.5%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- INTERACTIVE 3D WAVE ENERGY CONVERTER -->
+        <div class="prototype-shell reveal-in" id="prototype">
+          <div class="stage-frame" id="wec-stage-frame">
+            <div class="stage-topbar">
+              <div class="stage-tag">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="12" rx="2.5" stroke="#D49446" stroke-width="1.3"/>
+                  <path d="M5 8.5C6.2 6.8 7.4 6.8 8.2 8.5C9 10.2 10.2 10.2 11.2 8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <span data-i18n="stageTitle">ЦИФРОВОЙ ПРОТОТИП · WEC-750</span>
+              </div>
+              <div class="stage-controls" role="toolbar" aria-label="3D view controls">
+                <button type="button" class="stage-chip is-active" id="btn-cutaway" aria-pressed="true" data-i18n="btnCutaway">Разрез PTO</button>
+                <button type="button" class="stage-chip" id="btn-wireframe" aria-pressed="false" data-i18n="btnWireframe">Сетка волн</button>
+                <button type="button" class="stage-chip" id="btn-reset-cam" data-i18n="btnResetCam">Сброс</button>
+              </div>
+            </div>
+
+            <div class="stage-viewport" id="wec-stage" tabindex="0" role="application" aria-label="Интерактивная 3D-модель волнового преобразователя Nereid WEC-750">
+              <canvas id="wec-canvas" class="wec-canvas"></canvas>
+
+              <!-- Fallback vector schematic when WebGL is unavailable -->
+              <div class="wec-fallback" id="wec-fallback" hidden>
+                <svg viewBox="0 0 420 260" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fbWave" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1A587A" stop-opacity="0.7"/>
+                      <stop offset="100%" stop-color="#061826" stop-opacity="0.1"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 140 Q70 112 140 140 T280 140 T420 140 L420 260 L0 260 Z" fill="url(#fbWave)"/>
+                  <path d="M0 140 Q70 112 140 140 T280 140 T420 140" stroke="#4FA6CC" stroke-width="1.6"/>
+                  <rect x="196" y="64" width="28" height="148" rx="6" fill="#0E3048" stroke="#9AB0C1" stroke-width="1.4"/>
+                  <ellipse cx="210" cy="116" rx="46" ry="15" fill="#103651" stroke="#D49446" stroke-width="2"/>
+                  <rect x="203" y="132" width="14" height="44" rx="3" fill="#D49446" fill-opacity="0.85"/>
+                  <path d="M168 212 H252" stroke="#9AB0C1" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <p class="mono-meta" data-i18n="webglFallback">2D-схема активна (WebGL недоступен)</p>
+              </div>
+
+              <div class="stage-hud-bottom">
+                <span class="drag-hint">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 2.5V13.5M2.5 8H13.5M8 2.5L6.2 4.3M8 2.5L9.8 4.3M8 13.5L6.2 11.7M8 13.5L9.8 11.7M2.5 8L4.3 6.2M2.5 8L4.3 9.8M13.5 8L11.7 6.2M13.5 8L11.7 9.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n="dragHint">Вращайте мышью или касанием</span>
+                </span>
+                <span class="stage-status-badge" id="sea-mode-badge" data-i18n="modeNominal">Номинальный режим</span>
+              </div>
+            </div>
+
+            <!-- SEA-STATE SIMULATOR CONTROLS + LIVE OUTPUTS -->
+            <div class="sim-deck">
+              <div class="sim-presets" role="group" aria-label="Sea state presets">
+                <span class="sim-presets-label" data-i18n="presetsLabel">Акватория:</span>
+                <button type="button" class="preset-pill" data-hs="1.4" data-tp="6.2" data-i18n="presetBaltic">Балтика</button>
+                <button type="button" class="preset-pill is-active" data-hs="2.8" data-tp="8.5" data-i18n="presetNorthSea">Северное море</button>
+                <button type="button" class="preset-pill" data-hs="4.2" data-tp="10.8" data-i18n="presetAtlantic">Атлантика</button>
+                <button type="button" class="preset-pill" data-hs="5.6" data-tp="12.5" data-i18n="presetStorm">Шторм</button>
+              </div>
+
+              <div class="sim-sliders">
+                <label class="slider-control" for="slider-hs">
+                  <span class="slider-head">
+                    <span data-i18n="labelHs">Высота волны (Hs)</span>
+                    <output id="val-hs" class="mono-val">2.8 m</output>
+                  </span>
+                  <input type="range" id="slider-hs" min="0.8" max="6.0" step="0.1" value="2.8">
+                </label>
+
+                <label class="slider-control" for="slider-tp">
+                  <span class="slider-head">
+                    <span data-i18n="labelTp">Период волны (Tp)</span>
+                    <output id="val-tp" class="mono-val">8.5 s</output>
+                  </span>
+                  <input type="range" id="slider-tp" min="4.0" max="14.0" step="0.1" value="8.5">
+                </label>
+              </div>
+
+              <div class="sim-readouts" aria-live="polite">
+                <div class="readout-card">
+                  <span class="readout-label" data-i18n="readoutKw">Генерация (1 модуль)</span>
+                  <strong class="readout-num accent-num" id="out-kw">498 <small>kW</small></strong>
+                </div>
+                <div class="readout-card">
+                  <span class="readout-label" data-i18n="readoutLcoe">Расчётный LCOE</span>
+                  <strong class="readout-num" id="out-lcoe">$52 <small>/MWh</small></strong>
+                </div>
+                <div class="readout-card">
+                  <span class="readout-label" data-i18n="readoutCo2">Снижение CO₂ (парк 10 ед.)</span>
+                  <strong class="readout-num" id="out-co2">18 320 <small data-i18n="unitTonsYr">т/год</small></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY & CORE KPIs -->
+    <section class="section section-elevated" id="technology">
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <p class="section-eyebrow" data-i18n="techEyebrow">ИНЖЕНЕРНАЯ АРХИТЕКТУРА</p>
+          <h2 class="section-title">
+            <span data-i18n="techTitle1">Прямой привод без гидравлики</span>
+            <em data-i18n="techTitleAccent">и штормовая живучесть</em>
+          </h2>
+          <p class="section-lede" data-i18n="techLede">
+            Исключение масляных контуров и редукторов снижает OPEX на 38% и позволяет развёртывать массивы WEC-750 на глубинах от 35 до 180 метров стандартными судами обеспечения.
+          </p>
+        </div>
+
+        <div class="kpi-grid reveal-scroll">
+          <article class="kpi-card">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" stroke="#D49446" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="kpi-value">750 <span class="kpi-unit">kW</span></p>
+            <h3 class="kpi-label" data-i18n="kpi1Label">Номинальная мощность узла</h3>
+            <p class="kpi-note" data-i18n="kpi1Note">Масштабируемые массивы от 7.5 до 120 МВт на один береговой фидер.</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="#D49446" stroke-width="1.6"/>
+                <path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="kpi-value">46.5<span class="kpi-unit">%</span></p>
+            <h3 class="kpi-label" data-i18n="kpi2Label">Среднегодовой КИУМ</h3>
+            <p class="kpi-note" data-i18n="kpi2Note">Прогнозируемость волнового профиля до 72 часов с точностью &gt;92%.</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 17L9 12L13 15L20 7" stroke="#D49446" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 7H20V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="kpi-value">$48<span class="kpi-unit">/MWh</span></p>
+            <h3 class="kpi-label" data-i18n="kpi3Label">Целевой LCOE (100 МВт)</h3>
+            <p class="kpi-note" data-i18n="kpi3Note">Конкурентоспособность с оффшорным ветром без зависимости от штилей.</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L4 6.5V12.5C4 17.2 7.4 20.6 12 22C16.6 20.6 20 17.2 20 12.5V6.5L12 3Z" stroke="#D49446" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M9 12.2L11 14.2L15.5 9.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="kpi-value">25 <span class="kpi-unit" data-i18n="unitYrs">лет</span></p>
+            <h3 class="kpi-label" data-i18n="kpi4Label">Расчётный ресурс корпуса</h3>
+            <p class="kpi-note" data-i18n="kpi4Note">Композитно-стальная колонна с катодной защитой класса DNV-OS-C101.</p>
+          </article>
+        </div>
+
+        <!-- INTERACTIVE SUBSYSTEM BREAKDOWN -->
+        <div class="arch-layout reveal-scroll">
+          <div class="arch-tabs" role="tablist" aria-label="Subsystems">
+            <button type="button" class="arch-tab is-active" role="tab" aria-selected="true" data-sub="pto">
+              <span class="arch-code">PTO · DIRECT DRIVE</span>
+              <strong data-i18n="subPtoTitle">Линейно-роторный генератор</strong>
+              <span class="arch-brief" data-i18n="subPtoBrief">КПД преобразования 88.4%, постоянные магниты NdFeB, без редуктора.</span>
+            </button>
+
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-sub="spar">
+              <span class="arch-code">HYDRO · SPAR</span>
+              <strong data-i18n="subSparTitle">Тороидальный буй и демпфер</strong>
+              <span class="arch-brief" data-i18n="subSparBrief">Резонансная настройка под спектр волн 5–13 секунд с фазовым контролем.</span>
+            </button>
+
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-sub="storm">
+              <span class="arch-code">SAFETY · STORM</span>
+              <strong data-i18n="subStormTitle">Автономное штормовое погружение</strong>
+              <span class="arch-brief" data-i18n="subStormBrief">При Hs &gt; 5.2 м активный балласт снижает ударную нагрузку на 74%.</span>
+            </button>
+
+            <button type="button" class="arch-tab" role="tab" aria-selected="false" data-sub="grid">
+              <span class="arch-code">GRID · SUBSEA</span>
+              <strong data-i18n="subGridTitle">Подводная шина 33 кВ</strong>
+              <span class="arch-brief" data-i18n="subGridBrief">Встроенный буфер сглаживания пиков и соответствие кодексу ENTSO-E.</span>
+            </button>
+          </div>
+
+          <div class="arch-detail" id="arch-detail-panel" role="tabpanel">
+            <div class="arch-blueprint">
+              <svg class="blueprint-svg" viewBox="0 0 460 270" fill="none" aria-hidden="true">
+                <g stroke="#214E6E" stroke-opacity="0.35" stroke-width="1">
+                  <line x1="0" y1="54" x2="460" y2="54"/>
+                  <line x1="0" y1="108" x2="460" y2="108"/>
+                  <line x1="0" y1="162" x2="460" y2="162"/>
+                  <line x1="0" y1="216" x2="460" y2="216"/>
+                  <line x1="92" y1="0" x2="92" y2="270"/>
+                  <line x1="184" y1="0" x2="184" y2="270"/>
+                  <line x1="276" y1="0" x2="276" y2="270"/>
+                  <line x1="368" y1="0" x2="368" y2="270"/>
+                </g>
+                <!-- Waterline -->
+                <path d="M12 108 C84 94 140 122 230 108 C320 94 376 122 448 108" stroke="#4FA6CC" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <!-- Spar & float schematic -->
+                <g id="bp-spar" class="bp-group">
+                  <ellipse cx="230" cy="108" rx="76" ry="22" fill="#0D314B" stroke="#8FB4CC" stroke-width="1.6"/>
+                  <rect x="210" y="42" width="40" height="174" rx="8" fill="#092336" stroke="#8FB4CC" stroke-width="1.5"/>
+                  <line x1="162" y1="216" x2="298" y2="216" stroke="#8FB4CC" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <!-- PTO core -->
+                <g id="bp-pto" class="bp-group is-highlighted">
+                  <rect x="218" y="88" width="24" height="72" rx="4" fill="#D49446" fill-opacity="0.22" stroke="#D49446" stroke-width="1.8"/>
+                  <line x1="223" y1="100" x2="237" y2="100" stroke="#D49446" stroke-width="1.6"/>
+                  <line x1="223" y1="112" x2="237" y2="112" stroke="#D49446" stroke-width="1.6"/>
+                  <line x1="223" y1="124" x2="237" y2="124" stroke="#D49446" stroke-width="1.6"/>
+                  <line x1="223" y1="136" x2="237" y2="136" stroke="#D49446" stroke-width="1.6"/>
+                  <line x1="223" y1="148" x2="237" y2="148" stroke="#D49446" stroke-width="1.6"/>
+                </g>
+                <!-- Storm ballast -->
+                <g id="bp-storm" class="bp-group">
+                  <path d="M230 222 V248 M222 240 L230 249 L238 240" stroke="#D49446" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="190" y="182" width="80" height="24" rx="5" fill="#0B2A40" stroke="#6E8A9E" stroke-width="1.3"/>
+                </g>
+                <!-- Subsea grid cable -->
+                <g id="bp-grid" class="bp-group">
+                  <path d="M250 198 C302 214 340 246 436 244" stroke="#6E8A9E" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="436" cy="244" r="5" fill="#0A2538" stroke="#D49446" stroke-width="1.8"/>
+                </g>
+                <!-- Callout indicator -->
+                <text x="20" y="28" fill="#9AB0C1" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">NEREID WEC-750 // CROSS-SECTION</text>
+                <text id="bp-tag" x="20" y="254" fill="#D49446" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.2">ACTIVE MODULE: DIRECT-DRIVE PTO</text>
+              </svg>
+            </div>
+
+            <div class="arch-copy">
+              <div class="arch-detail-head">
+                <span class="status-tag" id="sub-trl">TRL 6 · Verified</span>
+                <span class="mono-meta" id="sub-spec-code">ISO 19901 / DNV-RP-C205</span>
+              </div>
+              <h3 id="sub-title">Линейно-роторный генератор прямого привода</h3>
+              <p id="sub-desc">Магнитно-редукторный преобразователь трансформирует вертикальные колебания буя напрямую во вращение высокомоментного генератора без гидравлических масел и механических шестерён.</p>
+              <dl class="arch-specs" id="sub-specs"></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE POWER-CURVE CHART & ECONOMICS -->
+    <section class="section" id="performance">
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <p class="section-eyebrow" data-i18n="perfEyebrow">ПРОИЗВОДИТЕЛЬНОСТЬ И ЭКОНОМИКА</p>
+          <h2 class="section-title">
+            <span data-i18n="perfTitle1">Кривая мощности и</span>
+            <em data-i18n="perfTitleAccent">юнит-экономика</em>
+          </h2>
+          <p class="section-lede" data-i18n="perfLede">
+            График синхронизирован с 3D-симулятором выше: наведите курсор или выберите период волны Tp, чтобы оценить выходную мощность и зону штормового ограничения.
+          </p>
+        </div>
+
+        <div class="perf-grid reveal-scroll">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title" data-i18n="chartTitle">Зависимость мощности (кВт) от высоты волны Hs</h3>
+                <p class="chart-sub" data-i18n="chartSub">Одиночный модуль WEC-750 · верифицировано на бассейновых испытаниях 1:15</p>
+              </div>
+              <div class="period-tabs" role="group" aria-label="Wave period curves">
+                <button type="button" class="period-btn" data-curve-tp="6.0">Tp 6.0 s</button>
+                <button type="button" class="period-btn is-active" data-curve-tp="8.5">Tp 8.5 s</button>
+                <button type="button" class="period-btn" data-curve-tp="11.0">Tp 11.0 s</button>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="power-chart" class="power-chart-canvas" aria-label="Интерактивный график кривой мощности WEC-750"></canvas>
+              <div class="chart-tooltip" id="chart-tooltip" hidden>
+                <div class="tt-row"><span data-i18n="ttHs">Высота Hs</span><strong id="tt-hs">2.8 m</strong></div>
+                <div class="tt-row"><span data-i18n="ttPower">Мощность</span><strong id="tt-kw" class="accent-num">498 kW</strong></div>
+                <div class="tt-row"><span data-i18n="ttEff">КПД захвата</span><strong id="tt-eff">42%</strong></div>
+                <div class="tt-row"><span data-i18n="ttLcoe">LCOE</span><strong id="tt-lcoe">$52/MWh</strong></div>
+              </div>
+            </div>
+
+            <div class="chart-legend">
+              <span class="legend-item"><i class="swatch swatch-gold"></i><span data-i18n="legActive">Выбранная кривая Tp</span></span>
+              <span class="legend-item"><i class="swatch swatch-sync"></i><span data-i18n="legSync">Текущая точка 3D-симулятора</span></span>
+              <span class="legend-item"><i class="swatch swatch-storm"></i><span data-i18n="legStorm">Зона штормового погружения (&gt;5.2 м)</span></span>
+            </div>
+          </div>
+
+          <aside class="economics-panel">
+            <div class="econ-block">
+              <span class="mono-meta" data-i18n="econTag">БАЗОВАЯ КОМПЛЕМЕНТАРНОСТЬ</span>
+              <h3 data-i18n="econHeading">Стабильность генерации против ветра и солнца</h3>
+              <p class="econ-desc" data-i18n="econDesc">
+                Морская зыбь сохраняет инерцию 18–36 часов после затихания ветра, выравнивая профиль суточной выдачи и снижая потребность в накопителях BESS.
+              </p>
+
+              <div class="bar-compare">
+                <div class="bar-row">
+                  <div class="bar-meta">
+                    <span data-i18n="barWave">Nereid Wave (WEC-750)</span>
+                    <strong class="accent-num">46.5%</strong>
+                  </div>
+                  <div class="bar-track"><span class="bar-fill bar-fill-gold" style="width: 84%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta">
+                    <span data-i18n="barWind">Оффшорный ветер (ЕС)</span>
+                    <strong>41.0%</strong>
+                  </div>
+                  <div class="bar-track"><span class="bar-fill" style="width: 74%"></span></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta">
+                    <span data-i18n="barSolar">Промышленная СЭС (Сев. Европа)</span>
+                    <strong>14.5%</strong>
+                  </div>
+                  <div class="bar-track"><span class="bar-fill bar-fill-muted" style="width: 28%"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="econ-metrics">
+              <div class="econ-metric-row">
+                <span data-i18n="finCapexLabel">CAPEX (серия 100 МВт)</span>
+                <strong>$2.35M / MW</strong>
+              </div>
+              <div class="econ-metric-row">
+                <span data-i18n="finOpexLabel">OPEX (прогноз)</span>
+                <strong>$62k / MW·yr</strong>
+              </div>
+              <div class="econ-metric-row">
+                <span data-i18n="finIrrLabel">Проектный IRR (без субсидий)</span>
+                <strong class="accent-num">14.8% – 17.2%</strong>
+              </div>
+              <div class="econ-metric-row">
+                <span data-i18n="finPaybackLabel">Срок окупаемости</span>
+                <strong data-i18n="finPaybackVal">6.4 года</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATENT PORTFOLIO & PROTECTION TIMELINE -->
+    <section class="section section-elevated" id="patents">
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <p class="section-eyebrow" data-i18n="patEyebrow">ИНТЕЛЛЕКТУАЛЬНАЯ СОБСТВЕННОСТЬ</p>
+          <h2 class="section-title">
+            <span data-i18n="patTitle1">Патентный барьер в</span>
+            <em data-i18n="patTitleAccent">ключевых морских юрисдикциях</em>
+          </h2>
+          <p class="section-lede" data-i18n="patLede">
+            Четыре независимых патентных семейства защищают геометрию резонансного поплавка, магнитный прямой привод и алгоритм штормового погружения на рынках Европы, США и Великобритании.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE TIMELINE -->
+        <div class="timeline-shell reveal-scroll">
+          <div class="timeline-track" role="tablist" aria-label="Patent protection timeline">
+            <button type="button" class="tl-node is-active" role="tab" aria-selected="true" data-patent="0">
+              <span class="tl-year">2022</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-label" data-i18n="tlNode0">Приоритет DPMA</span>
+            </button>
+            <button type="button" class="tl-node" role="tab" aria-selected="false" data-patent="1">
+              <span class="tl-year">2023</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-label" data-i18n="tlNode1">Международная PCT</span>
+            </button>
+            <button type="button" class="tl-node" role="tab" aria-selected="false" data-patent="2">
+              <span class="tl-year">2024</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-label" data-i18n="tlNode2">Публикация EPO</span>
+            </button>
+            <button type="button" class="tl-node" role="tab" aria-selected="false" data-patent="3">
+              <span class="tl-year">2025</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-label" data-i18n="tlNode3">Национальные фазы US/UK</span>
+            </button>
+            <button type="button" class="tl-node" role="tab" aria-selected="false" data-patent="4">
+              <span class="tl-year">2026</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <span class="tl-label" data-i18n="tlNode4">Выдача и сертификация DNV</span>
+            </button>
+          </div>
+
+          <div class="patent-dossier" id="patent-dossier" role="tabpanel">
+            <div class="dossier-meta">
+              <span class="dossier-code" id="pat-code">DE 10 2022 119 402 B4</span>
+              <span class="dossier-status" id="pat-status">Выдан · Granted</span>
+            </div>
+            <h3 class="dossier-title" id="pat-title">Тороидальный волновой резонатор с переменным демпфированием</h3>
+            <p class="dossier-desc" id="pat-desc">Базовый приоритетный патент в Германии (DPMA), фиксирующий геометрию двухконтурного буя и соотношение масс колонны для расширения полосы резонанса.</p>
+            <div class="dossier-foot">
+              <div>
+                <span class="mono-meta" data-i18n="patJurisdictionLabel">Юрисдикции</span>
+                <p id="pat-jurisdiction">Germany (DPMA) · Priority Anchor</p>
+              </div>
+              <div>
+                <span class="mono-meta" data-i18n="patScopeLabel">Покрытие формулы</span>
+                <p id="pat-scope">18 независимых и зависимых пунктов</p>
+              </div>
+              <button type="button" class="btn btn-glass btn-sm" data-open-modal="dataroom" data-preset-doc="patents">
+                <span data-i18n="ctaPatentDossier">Запросить выписку IP</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ip-pillars reveal-scroll">
+          <article class="pillar-card">
+            <span class="pillar-badge">FAMILY A · PTO</span>
+            <h3 data-i18n="pil1Title">Бесшестерёнчатый магнитный привод</h3>
+            <p data-i18n="pil1Desc">Защищает топологию магнитной муфты и схему рекуперации реактивной мощности при смене фазы волны.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-badge">FAMILY B · HYDRO</span>
+            <h3 data-i18n="pil2Title">Адаптивная гидродинамика буя</h3>
+            <p data-i18n="pil2Desc">Охватывает профиль тороидального поплавка и пассивную стабилизацию крена при косом фронте волнения.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-badge">FAMILY C · SAFETY</span>
+            <h3 data-i18n="pil3Title">Предиктивное штормовое погружение</h3>
+            <p data-i18n="pil3Desc">Патент на алгоритм прогнозирования пиковых нагрузок по датчикам давления и автоматический перевод в защищённый горизонт.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTOR ROUND & DATA ROOM CTA -->
+    <section class="section" id="investors">
+      <div class="container">
+        <div class="investor-card reveal-scroll">
+          <div class="investor-copy">
+            <p class="section-eyebrow" data-i18n="invEyebrow">ИНВЕСТИЦИОННОЕ ПРЕДЛОЖЕНИЕ · SERIES A</p>
+            <h2 class="section-title">
+              <span data-i18n="invTitle1">Масштабирование к</span>
+              <em data-i18n="invTitleAccent">коммерческому пилоту 7.5 МВт</em>
+            </h2>
+            <p class="section-lede" data-i18n="invLede">
+              Мы открываем раунд €18M для изготовления полномасштабного демонстрационного узла WEC-750, получения сертификата типа DNV и заключения PPA с прибрежными энергосетями Северного моря.
+            </p>
+
+            <div class="allocation-block">
+              <span class="mono-meta" data-i18n="allocLabel">РАСПРЕДЕЛЕНИЕ КАПИТАЛА РАУНДА</span>
+              <div class="alloc-bar" aria-hidden="true">
+                <span style="width: 48%"></span>
+                <span style="width: 27%"></span>
+                <span style="width: 15%"></span>
+                <span style="width: 10%"></span>
+              </div>
+              <ul class="alloc-list">
+                <li><i class="dot dot-1"></i><span data-i18n="alloc1">48% — Производство и морской монтаж пилота</span></li>
+                <li><i class="dot dot-2"></i><span data-i18n="alloc2">27% — Сертификация DNV и береговая интеграция</span></li>
+                <li><i class="dot dot-3"></i><span data-i18n="alloc3">15% — Расширение патентного портфеля (US/EU/NO)</span></li>
+                <li><i class="dot dot-4"></i><span data-i18n="alloc4">10% — Команда и развитие коммерческих PPA</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="investor-action-box">
+            <div class="round-highlights">
+              <div>
+                <span class="mono-meta" data-i18n="roundTargetLabel">Целевой объём</span>
+                <strong>€18.0M</strong>
+              </div>
+              <div>
+                <span class="mono-meta" data-i18n="roundStageLabel">Текущая стадия</span>
+                <strong>TRL 6 → TRL 7</strong>
+              </div>
+              <div>
+                <span class="mono-meta" data-i18n="roundAuditLabel">Аудит IP и LCOE</span>
+                <strong data-i18n="roundAuditVal">Независимый (DNV)</strong>
+              </div>
+            </div>
+
+            <div class="dataroom-contents">
+              <p class="mono-meta" data-i18n="drContentsTitle">ВНУТРИ DATA ROOM</p>
+              <ul>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#D49446" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-i18n="drItem1">Технический Whitepaper WEC-750 (64 стр., EN/DE)</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#D49446" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-i18n="drItem2">Финансовая модель 100 МВт и аудит LCOE (.xlsx)</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#D49446" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-i18n="drItem3">Реестр патентов PCT/EPO/DPMA и отчёт FTO</span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#D49446" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-i18n="drItem4">Телеметрия бассейновых испытаний (1:15)</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" data-open-modal="dataroom">
+              <span data-i18n="ctaOpenDataRoom">Открыть доступ к Data Room</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">NEREID<sup>®</sup> ENERGY GMBH</span>
+        <p class="mono-meta">54°19'N 10°08'E · Kiel / North Sea Offshore Engineering</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:ir@nereid-energy.example">ir@nereid-energy.example</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <button type="button" class="footer-link-btn" data-open-modal="dataroom" data-i18n="footerNda">Запрос NDA</button>
+      </div>
+      <p class="footer-copy" data-i18n="footerCopy">© 2026 Nereid Energy. Конфиденциальные материалы для квалифицированных инвесторов.</p>
+    </div>
+  </footer>
+
+  <!-- INVESTOR DATA-ROOM MODAL DRAWER -->
+  <div class="modal-backdrop" id="dataroom-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-drawer">
+      <div class="modal-head">
+        <div>
+          <span class="mono-meta" data-i18n="modalEyebrow">ЗАЩИЩЁННЫЙ ДОСТУП · NDA</span>
+          <h2 id="modal-title" data-i18n="modalTitle">Запрос доступа к Investor Data Room</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть окно">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="dataroom-form" class="modal-form" novalidate>
+        <div class="form-field">
+          <label for="inv-name" data-i18n="formName">Имя и фамилия</label>
+          <input type="text" id="inv-name" name="name" required autocomplete="name" placeholder="Александр Волков" data-i18n-placeholder="phName">
+        </div>
+
+        <div class="form-field">
+          <label for="inv-email" data-i18n="formEmail">Корпоративный Email</label>
+          <input type="email" id="inv-email" name="email" required autocomplete="email" placeholder="partner@fund.eu" data-i18n-placeholder="phEmail">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="inv-org" data-i18n="formOrg">Фонд / Компания</label>
+            <input type="text" id="inv-org" name="org" required autocomplete="organization" placeholder="Nordic CleanTech Capital" data-i18n-placeholder="phOrg">
+          </div>
+          <div class="form-field">
+            <label for="inv-type" data-i18n="formType">Профиль инвестора</label>
+            <select id="inv-type" name="type">
+              <option value="vc" data-i18n="optVc">Венчурный / ClimateTech фонд</option>
+              <option value="family" data-i18n="optFamily">Family Office</option>
+              <option value="utility" data-i18n="optUtility">Энергетическая корпорация</option>
+              <option value="esg" data-i18n="optEsg">Институциональный / ESG фонд</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="form-fieldset">
+          <legend data-i18n="formDocs">Пакет документов</legend>
+          <label class="check-item"><input type="checkbox" name="docs" value="whitepaper" checked><span data-i18n="docWp">Технический Whitepaper WEC-750</span></label>
+          <label class="check-item"><input type="checkbox" name="docs" value="finmodel" checked><span data-i18n="docFin">Финансовая модель и LCOE-аудит</span></label>
+          <label class="check-item"><input type="checkbox" name="docs" value="patents" id="doc-patents" checked><span data-i18n="docPat">Патентное досье PCT / EPO / DPMA</span></label>
+        </fieldset>
+
+        <label class="check-item check-nda">
+          <input type="checkbox" id="inv-nda" required checked>
+          <span data-i18n="formNdaAgree">Подтверждаю статус квалифицированного инвестора и согласие со стандартным взаимным NDA.</span>
+        </label>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          <span data-i18n="formSubmit">Отправить запрос на доступ</span>
+        </button>
+      </form>
+
+      <div class="modal-success" id="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#D49446" stroke-width="1.6"/>
+            <path d="M8 12.4L10.8 15.2L16.2 9.4" stroke="#F1F6FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 data-i18n="successTitle">Запрос зарегистрирован</h3>
+        <p data-i18n="successDesc">Персональная ссылка на зашифрованный Data Room и копия NDA подготовлены для подтверждения командой IR в течение 4 рабочих часов.</p>
+        <div class="success-ref">
+          <span class="mono-meta" data-i18n="successRefLabel">Идентификатор досье</span>
+          <strong id="success-ref-code" class="mono-val">NRD-2026-4819</strong>
+        </div>
+        <button type="button" class="btn btn-glass btn-full" id="modal-done-btn" data-i18n="successClose">Вернуться к презентации</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="app.js?v=20261206-1" defer></script>
+</body>
+</html>

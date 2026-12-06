@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <title>АвтоКонтур — Проверка авто по VIN, поиск запчастей, ДКП и ЕАИСТО</title>
+  <meta name="description" content="Интерактивный портал и Telegram Mini App для проверки автомобиля по VIN и госномеру, поиска дешёвых запчастей по городам, конструктора ДКП и проверки диагностических карт ЕАИСТО.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect width='28' height='28' rx='7' fill='%230B1220'/%3E%3Cpath d='M14 4.5L22 8.2v5.4c0 4.8-3.2 8.5-8 9.9-4.8-1.4-8-5.1-8-9.9V8.2L14 4.5Z' stroke='%2338BDF8' stroke-width='1.8'/%3E%3Cpath d='M10.2 14.3l2.6 2.6 5.2-5.4' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261206-1">
+</head>
+<body style="background:#0B1220;color:#F1F5F9;">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cockpit-grid" aria-hidden="true"></div>
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="site-header" id="top">
+      <a href="#top" class="brand appear appear--scale" style="--d:0.06s" aria-label="АвтоКонтур — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M14 3.5L23 7.6v6c0 5.4-3.6 9.6-9 11.2-5.4-1.6-9-5.8-9-11.2v-6L14 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9.8 14.4l2.9 2.9 5.7-6" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">АвтоКонтур<span class="brand-suffix">.ТГ</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основные разделы">
+        <button type="button" class="nav-pill is-active appear appear--scale" style="--d:0.12s" data-module-target="report">Отчёт по VIN</button>
+        <button type="button" class="nav-pill appear appear--soft" style="--d:0.20s" data-module-target="parts">Запчасти</button>
+        <button type="button" class="nav-pill appear appear--scale" style="--d:0.28s" data-module-target="dkp">Конструктор ДКП</button>
+        <button type="button" class="nav-pill appear appear--soft" style="--d:0.36s" data-module-target="to">Техосмотр ТО</button>
+      </nav>
+
+      <div class="header-actions appear appear--scale" style="--d:0.24s">
+        <button type="button" class="tg-status-chip" id="tg-mode-toggle" title="Переключить превью режима Telegram Mini App">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span id="tg-mode-label">Mini App</span>
+        </button>
+        <button type="button" class="btn btn-solid header-cta" id="header-check-cta">Проверить авто</button>
+        <button type="button" class="burger" id="burger-btn" aria-label="Открыть меню" aria-controls="site-nav" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- HERO TELEMETRY COCKPIT -->
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow-badge appear appear--pop" style="--d:0.16s">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v3m0 12v3M3 12h3m12 0h3M6.34 6.34l2.12 2.12m7.08 7.08 2.12 2.12m0-11.32-2.12 2.12M8.46 15.54l-2.12 2.12" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="3" fill="#38BDF8"/>
+            </svg>
+            <span>Телеметрия РФ · ГИБДД · ФНП · ФССП · ЕАИСТО</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="headline-line"><span class="appear appear--mask" style="--d:0.26s">Проверка авто, запчасти</span></span>
+            <span class="headline-line"><span class="appear appear--mask" style="--d:0.40s">и юридический <span class="title-accent">ДКП за минуту.</span></span></span>
+          </h1>
+
+          <p class="hero-lede appear appear--soft" style="--d:0.52s">
+            Мгновенный аудит пробега, ДТП, залогов и такси по VIN или госномеру, сравнение минимальных цен на запчасти по городам, генератор ДКП и проверка карт ЕАИСТО.
+          </p>
+
+          <form class="vin-search-bar appear appear--btn" style="--d:0.62s" id="vin-search-form" novalidate>
+            <label for="vin-input" class="sr-only">Введите VIN или госномер РФ</label>
+            <div class="vin-input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="text"
+                id="vin-input"
+                name="vin"
+                class="vin-input"
+                placeholder="VIN (17 знаков) или госномер РФ"
+                autocomplete="off"
+                spellcheck="false"
+                maxlength="24"
+              >
+            </div>
+            <button type="submit" class="btn btn-electric vin-submit-btn">
+              <span>Проверить</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="preset-row appear appear--soft" style="--d:0.72s" role="group" aria-label="Готовые примеры автомобилей">
+            <span class="preset-caption">Демо-авто:</span>
+            <button type="button" class="preset-chip is-selected" data-car-preset="bmw-g30">
+              <span class="risk-dot risk-dot--low" aria-hidden="true"></span>
+              <span>BMW 520d</span>
+              <span class="mono-code">А777МР97</span>
+            </button>
+            <button type="button" class="preset-chip" data-car-preset="vw-tiguan">
+              <span class="risk-dot risk-dot--mid" aria-hidden="true"></span>
+              <span>VW Tiguan</span>
+              <span class="mono-code">Е412КХ199</span>
+            </button>
+            <button type="button" class="preset-chip" data-car-preset="kia-rio">
+              <span class="risk-dot risk-dot--high" aria-hidden="true"></span>
+              <span>Kia Rio</span>
+              <span class="mono-code">О905ТВ777</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="telemetry-strip appear appear--stat" style="--d:0.84s" aria-label="Ключевые показатели сервиса">
+          <div class="telemetry-stat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 19h16M6 16V8m6 8V5m6 11v-6" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span><strong>14 баз РФ</strong> в одном отчёте</span>
+          </div>
+          <span class="strip-divider" aria-hidden="true"></span>
+          <div class="telemetry-stat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span><strong>4 хаба запчастей</strong> с сортировкой по цене</span>
+          </div>
+          <span class="strip-divider" aria-hidden="true"></span>
+          <div class="telemetry-stat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0Z" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>API ЕАИСТО + ДКП</strong> готовы к печати и Telegram</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKSPACE TABS -->
+      <section class="workspace-shell" id="workspace" aria-label="Рабочее пространство АвтоКонтур">
+        <div class="module-tabs-wrap">
+          <div class="module-tabs" role="tablist" aria-label="Модули портала">
+            <button type="button" class="module-tab is-active" role="tab" aria-selected="true" aria-controls="panel-report" id="tab-report" data-module-target="report">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 5h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+              <span>Проверка VIN / Госномер</span>
+              <span class="tab-badge mono-code" id="tab-badge-plate">А777МР97</span>
+            </button>
+
+            <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="panel-parts" id="tab-parts" data-module-target="parts">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14.7 6.3a4 4 0 00-5.4 5.4l-5.6 5.6a1.5 1.5 0 002.1 2.1l5.6-5.6a4 4 0 005.4-5.4l-2.3 2.3-2.1-2.1 2.3-2.3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              </svg>
+              <span>Дешёвые запчасти</span>
+              <span class="tab-badge" id="tab-badge-parts">от 790 ₽</span>
+            </button>
+
+            <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="panel-dkp" id="tab-dkp" data-module-target="dkp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+              <span>Конструктор ДКП</span>
+              <span class="tab-badge">А4 / PDF</span>
+            </button>
+
+            <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="panel-to" id="tab-to" data-module-target="to">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3l8 3.5v5.5c0 4.6-3.2 8.2-8 9.5-4.8-1.3-8-4.9-8-9.5V6.5L12 3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                <path d="M9.5 12.2l1.8 1.8 3.6-3.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Диагностическая карта (ТО)</span>
+              <span class="tab-badge">ЕАИСТО API</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             MODULE 1: VIN / LICENSE PLATE REPORT
+             ========================================================= -->
+        <section class="module-panel is-active" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
+          <div class="cockpit-toolbar">
+            <div class="toolbar-meta">
+              <span class="meta-label">Активный отчёт</span>
+              <strong id="toolbar-car-name">BMW 520d xDrive (G30), 2019</strong>
+              <span class="mono-pill" id="toolbar-car-vin">WBAJB91040B124891</span>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-to-parts">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M14.7 6.3a4 4 0 00-5.4 5.4l-5.6 5.6a1.5 1.5 0 002.1 2.1l5.6-5.6a4 4 0 005.4-5.4l-2.3 2.3-2.1-2.1 2.3-2.3Z" stroke="currentColor" stroke-width="1.75"/>
+                </svg>
+                <span>Запчасти для авто</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-fill-dkp">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 3h7l5 5v13H7V3Zm7 0v5h5" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                </svg>
+                <span>Подставить в ДКП</span>
+              </button>
+              <button type="button" class="btn btn-electric btn-sm" id="btn-open-pdf-preview">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9V4h12v5M6 18H4a1 1 0 01-1-1v-6a1 1 0 011-1h16a1 1 0 011 1v6a1 1 0 01-1 1h-2M7 14h10v6H7v-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                </svg>
+                <span>PDF / Печать</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CRISP WHITE REPORT SHEET -->
+          <article class="white-sheet report-sheet" id="printable-report-sheet" aria-live="polite">
+            <div class="sheet-top-bar">
+              <div class="sheet-brand">
+                <span class="sheet-brand-dot" aria-hidden="true"></span>
+                <span>АВТОКОНТУР · ОТЧЁТ ПРОВЕРКИ ТС</span>
+              </div>
+              <div class="sheet-meta-right">
+                <span class="mono-code" id="report-id">ОТЧЁТ № AK-2026-88412</span>
+                <span class="sheet-sep" aria-hidden="true">•</span>
+                <span id="report-updated">Актуально на 06.12.2026</span>
+              </div>
+            </div>
+
+            <div class="report-hero-row">
+              <div class="report-car-identity">
+                <h2 class="report-car-title" id="report-car-title">BMW 520d xDrive (G30), 2019</h2>
+                <div class="report-identifiers">
+                  <div class="ru-plate" aria-label="Государственный регистрационный знак">
+                    <span class="ru-plate-main" id="report-plate-main">А 777 МР</span>
+                    <span class="ru-plate-region">
+                      <span id="report-plate-region">97</span>
+                      <span class="ru-plate-rus">RUS</span>
+                    </span>
+                  </div>
+                  <div class="vin-badge-box">
+                    <span class="vin-badge-label">VIN</span>
+                    <span class="vin-badge-value mono-code" id="report-vin">WBAJB91040B124891</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="risk-card risk-card--low" id="report-risk-card">
+                <div class="risk-card-head">
+                  <span class="risk-pill" id="report-risk-pill">Риск: Низкий</span>
+                  <span class="risk-score mono-code" id="report-risk-score">94 / 100</span>
+                </div>
+                <p class="risk-summary" id="report-risk-summary">
+                  Автомобиль без зафиксированных ДТП, юридических ограничений и работы в такси. Пробег подтверждён историей ТО.
+                </p>
+              </div>
+            </div>
+
+            <div class="spec-grid" id="report-spec-grid">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="audit-cards-grid" id="report-audit-grid">
+              <!-- Populated by JS: ДТП, Залоги/ФССП, Такси/Каршеринг, Владельцы/ОСАГО -->
+            </div>
+
+            <div class="mileage-section">
+              <div class="mileage-header">
+                <div>
+                  <h3 class="sheet-subheading">График истории пробега</h3>
+                  <p class="sheet-subcaption" id="mileage-verdict">Линейный рост пробега без аномалий и откатов</p>
+                </div>
+                <div class="mileage-kpi">
+                  <span class="mileage-kpi-label">Последняя фиксация</span>
+                  <strong class="mileage-kpi-val mono-code" id="mileage-latest">108 400 км</strong>
+                </div>
+              </div>
+
+              <div class="mileage-chart-frame" id="mileage-chart-container">
+                <!-- Responsive inline SVG chart rendered by JS -->
+              </div>
+
+              <div class="mileage-table-wrap">
+                <table class="sheet-table">
+                  <thead>
+                    <tr>
+                      <th>Дата</th>
+                      <th>Источник фиксации</th>
+                      <th>Пробег</th>
+                      <th>Изменение</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mileage-table-body">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="accidents-detail-block" id="report-accidents-detail">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+        </section>
+
+        <!-- =========================================================
+             MODULE 2: CHEAP CAR PARTS FINDER
+             ========================================================= -->
+        <section class="module-panel" id="panel-parts" role="tabpanel" aria-labelledby="tab-parts" hidden>
+          <div class="parts-controls-card">
+            <div class="parts-search-row">
+              <div class="search-field-wrap">
+                <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <label for="parts-search-input" class="sr-only">Поиск запчасти по названию или артикулу</label>
+                <input type="text" id="parts-search-input" class="cockpit-input" placeholder="Название детали или артикул OEM (колодки, фильтр, свечи, рычаг...)" autocomplete="off">
+              </div>
+
+              <div class="select-field-wrap">
+                <label for="parts-car-select" class="field-mini-label">Автомобиль</label>
+                <select id="parts-car-select" class="cockpit-select">
+                  <option value="all">Все модели</option>
+                  <option value="bmw-g30">BMW 520d (G30)</option>
+                  <option value="vw-tiguan">VW Tiguan 2.0 TSI</option>
+                  <option value="kia-rio">Kia Rio 1.6 AT</option>
+                </select>
+              </div>
+
+              <div class="select-field-wrap">
+                <label for="parts-sort-select" class="field-mini-label">Сортировка</label>
+                <select id="parts-sort-select" class="cockpit-select">
+                  <option value="price-asc">Сначала самые дешёвые</option>
+                  <option value="delivery-asc">Быстрее доставка</option>
+                  <option value="rating-desc">Выше рейтинг склада</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="parts-filters-row">
+              <div class="filter-group">
+                <span class="filter-group-label">Город поставки:</span>
+                <div class="segmented-group" id="parts-city-group" role="group" aria-label="Выбор города">
+                  <button type="button" class="seg-btn is-active" data-city="Москва">Москва</button>
+                  <button type="button" class="seg-btn" data-city="СПб">СПб</button>
+                  <button type="button" class="seg-btn" data-city="Казань">Казань</button>
+                  <button type="button" class="seg-btn" data-city="Екатеринбург">Екатеринбург</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-group-label">Исполнение:</span>
+                <div class="segmented-group" id="parts-type-group" role="group" aria-label="Оригинал или аналог">
+                  <button type="button" class="seg-btn is-active" data-part-type="all">Все</button>
+                  <button type="button" class="seg-btn" data-part-type="oem">Оригинал (OEM)</button>
+                  <button type="button" class="seg-btn" data-part-type="analog">Аналог</button>
+                </div>
+              </div>
+
+              <div class="filter-group">
+                <span class="filter-group-label">Срок доставки:</span>
+                <div class="segmented-group" id="parts-delivery-group" role="group" aria-label="Максимальный срок доставки">
+                  <button type="button" class="seg-btn is-active" data-max-days="99">Любой</button>
+                  <button type="button" class="seg-btn" data-max-days="1">До 1 дня</button>
+                  <button type="button" class="seg-btn" data-max-days="3">До 3 дней</button>
+                  <button type="button" class="seg-btn" data-max-days="7">До 7 дней</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="parts-summary-bar" id="parts-summary-bar">
+            <div class="parts-kpi-item">
+              <span class="parts-kpi-label">Найдено предложений</span>
+              <strong id="parts-count-val">18</strong>
+            </div>
+            <div class="parts-kpi-item">
+              <span class="parts-kpi-label">Минимальная цена</span>
+              <strong class="text-cyan mono-code" id="parts-min-price-val">790 ₽</strong>
+            </div>
+            <div class="parts-kpi-item">
+              <span class="parts-kpi-label">Выгода на аналогах</span>
+              <strong class="text-emerald" id="parts-savings-val">до 46%</strong>
+            </div>
+            <div class="parts-kpi-item">
+              <span class="parts-kpi-label">Активный хаб</span>
+              <strong id="parts-hub-val">Москва · 6 складов</strong>
+            </div>
+          </div>
+
+          <div class="parts-list" id="parts-results-list" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="parts-cart-bar" id="parts-cart-bar" hidden>
+            <div class="cart-bar-info">
+              <strong id="cart-items-count">Выбрано позиций: 0</strong>
+              <span id="cart-items-meta" class="mono-code">Итого: 0 ₽</span>
+            </div>
+            <div class="cart-bar-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-cart">Очистить</button>
+              <button type="button" class="btn btn-electric btn-sm" id="btn-copy-cart">Скопировать смету</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODULE 3: RUSSIAN ДКП CONTRACT BUILDER
+             ========================================================= -->
+        <section class="module-panel" id="panel-dkp" role="tabpanel" aria-labelledby="tab-dkp" hidden>
+          <div class="cockpit-toolbar">
+            <div class="toolbar-meta">
+              <span class="meta-label">Юридическая форма РФ</span>
+              <strong>Договор купли-продажи ТС (ст. 454 ГК РФ)</strong>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="dkp-sync-car-btn">Взять авто из отчёта</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="dkp-copy-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.75"/>
+                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" stroke-width="1.75"/>
+                </svg>
+                <span>Копировать ДКП</span>
+              </button>
+              <button type="button" class="btn btn-electric btn-sm" id="dkp-print-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9V4h12v5M6 18H4a1 1 0 01-1-1v-6a1 1 0 011-1h16a1 1 0 011 1v6a1 1 0 01-1 1h-2M7 14h10v6H7v-6Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+                </svg>
+                <span>Печать / PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dkp-layout">
+            <form class="dkp-editor" id="dkp-form" novalidate>
+              <fieldset class="editor-fieldset">
+                <legend>Условия сделки</legend>
+                <div class="field-grid-2">
+                  <label class="form-field">
+                    <span>Город составления</span>
+                    <input type="text" id="dkp-city" class="cockpit-input" value="г. Москва">
+                  </label>
+                  <label class="form-field">
+                    <span>Дата подписания</span>
+                    <input type="date" id="dkp-date" class="cockpit-input" value="2026-12-06">
+                  </label>
+                </div>
+                <label class="form-field">
+                  <span>Стоимость автомобиля (₽)</span>
+                  <input type="number" id="dkp-price" class="cockpit-input mono-code" value="2850000" min="10000" step="10000">
+                </label>
+                <p class="price-words-hint" id="dkp-price-words-hint">Два миллиона восемьсот пятьдесят тысяч рублей 00 копеек</p>
+              </fieldset>
+
+              <fieldset class="editor-fieldset">
+                <legend>Данные Продавца</legend>
+                <label class="form-field">
+                  <span>ФИО полностью</span>
+                  <input type="text" id="dkp-seller-name" class="cockpit-input" value="Соколов Алексей Владимирович">
+                </label>
+                <div class="field-grid-2">
+                  <label class="form-field">
+                    <span>Дата рождения</span>
+                    <input type="text" id="dkp-seller-dob" class="cockpit-input" value="14.05.1986">
+                  </label>
+                  <label class="form-field">
+                    <span>Паспорт (серия и номер)</span>
+                    <input type="text" id="dkp-seller-passport" class="cockpit-input mono-code" value="45 11 842910">
+                  </label>
+                </div>
+                <label class="form-field">
+                  <span>Кем и когда выдан</span>
+                  <input type="text" id="dkp-seller-issued" class="cockpit-input" value="ГУ МВД России по г. Москве, 21.06.2016">
+                </label>
+                <label class="form-field">
+                  <span>Адрес регистрации</span>
+                  <input type="text" id="dkp-seller-address" class="cockpit-input" value="г. Москва, ул. Профсоюзная, д. 42, кв. 118">
+                </label>
+              </fieldset>
+
+              <fieldset class="editor-fieldset">
+                <legend>Данные Покупателя</legend>
+                <label class="form-field">
+                  <span>ФИО полностью</span>
+                  <input type="text" id="dkp-buyer-name" class="cockpit-input" value="Морозов Дмитрий Сергеевич">
+                </label>
+                <div class="field-grid-2">
+                  <label class="form-field">
+                    <span>Дата рождения</span>
+                    <input type="text" id="dkp-buyer-dob" class="cockpit-input" value="28.09.1991">
+                  </label>
+                  <label class="form-field">
+                    <span>Паспорт (серия и номер)</span>
+                    <input type="text" id="dkp-buyer-passport" class="cockpit-input mono-code" value="46 18 395104">
+                  </label>
+                </div>
+                <label class="form-field">
+                  <span>Кем и когда выдан</span>
+                  <input type="text" id="dkp-buyer-issued" class="cockpit-input" value="ОВМ УМВД России по г. Химки, 11.10.2018">
+                </label>
+                <label class="form-field">
+                  <span>Адрес регистрации</span>
+                  <input type="text" id="dkp-buyer-address" class="cockpit-input" value="Московская обл., г. Химки, ул. Молодёжная, д. 16, кв. 54">
+                </label>
+              </fieldset>
+
+              <fieldset class="editor-fieldset">
+                <legend>Сведения об автомобиле</legend>
+                <div class="field-grid-2">
+                  <label class="form-field">
+                    <span>Марка и модель</span>
+                    <input type="text" id="dkp-car-model" class="cockpit-input" value="BMW 520d xDrive (G30)">
+                  </label>
+                  <label class="form-field">
+                    <span>Год выпуска</span>
+                    <input type="text" id="dkp-car-year" class="cockpit-input mono-code" value="2019">
+                  </label>
+                </div>
+                <div class="field-grid-2">
+                  <label class="form-field">
+                    <span>VIN</span>
+                    <input type="text" id="dkp-car-vin" class="cockpit-input mono-code" value="WBAJB91040B124891">
+                  </label>
+                  <label class="form-field">
+                    <span>Госномер</span>
+                    <input type="text" id="dkp-car-plate" class="cockpit-input mono-code" value="А777МР97">
+                  </label>
+                </div>
+                <div class="field-grid-3">
+                  <label class="form-field">
+                    <span>Цвет кузова</span>
+                    <input type="text" id="dkp-car-color" class="cockpit-input" value="Чёрный сапфир">
+                  </label>
+                  <label class="form-field">
+                    <span>ПТС / ЭПТС</span>
+                    <input type="text" id="dkp-car-pts" class="cockpit-input mono-code" value="77 УХ 492811">
+                  </label>
+                  <label class="form-field">
+                    <span>СТС</span>
+                    <input type="text" id="dkp-car-sts" class="cockpit-input mono-code" value="99 14 782310">
+                  </label>
+                </div>
+                <div class="field-grid-2">
+                  <label class="form-field">
+                    <span>Пробег при передаче (км)</span>
+                    <input type="text" id="dkp-car-mileage" class="cockpit-input mono-code" value="108 400">
+                  </label>
+                  <label class="form-field">
+                    <span>Комплектов ключей</span>
+                    <input type="text" id="dkp-car-keys" class="cockpit-input mono-code" value="2">
+                  </label>
+                </div>
+              </fieldset>
+            </form>
+
+            <!-- CRISP WHITE A4 CONTRACT SHEET -->
+            <article class="white-sheet dkp-sheet" id="printable-dkp-sheet" aria-live="polite">
+              <!-- Live rendered Russian legal contract -->
+            </article>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             MODULE 4: DIAGNOSTIC CARD (ТО) & OPERATOR API
+             ========================================================= -->
+        <section class="module-panel" id="panel-to" role="tabpanel" aria-labelledby="tab-to" hidden>
+          <div class="to-layout">
+            <div class="to-column">
+              <div class="cockpit-card">
+                <div class="cockpit-card-head">
+                  <div>
+                    <span class="meta-label">Реестр ЕАИСТО ГИБДД</span>
+                    <h2 class="cockpit-card-title">Проверка диагностической карты</h2>
+                  </div>
+                  <span class="api-badge mono-code">LIVE SYNC</span>
+                </div>
+
+                <form class="to-check-form" id="to-check-form" novalidate>
+                  <label for="to-query-input" class="sr-only">VIN, госномер или 15-значный номер ЕАИСТО</label>
+                  <input type="text" id="to-query-input" class="cockpit-input mono-code" placeholder="VIN, госномер или номер ЕАИСТО (15 цифр)" value="WBAJB91040B124891">
+                  <button type="submit" class="btn btn-electric btn-sm">Проверить ДК</button>
+                </form>
+
+                <div class="to-quick-presets">
+                  <button type="button" class="mini-pill" data-to-preset="bmw-g30">BMW · Действует</button>
+                  <button type="button" class="mini-pill" data-to-preset="vw-tiguan">Tiguan · Истекает</button>
+                  <button type="button" class="mini-pill" data-to-preset="kia-rio">Rio · Истекла</button>
+                </div>
+
+                <div class="white-sheet to-result-sheet" id="to-result-sheet" aria-live="polite">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="cockpit-card api-console-card">
+                <div class="cockpit-card-head">
+                  <div>
+                    <span class="meta-label">Интеграция операторов и Telegram Bot</span>
+                    <h3 class="cockpit-card-title">Инспектор API-шлюза</h3>
+                  </div>
+                  <div class="api-tabs" role="tablist">
+                    <button type="button" class="api-tab is-active" data-api-view="eaisto">ЕАИСТО Check</button>
+                    <button type="button" class="api-tab" data-api-view="booking">PTO Booking</button>
+                    <button type="button" class="api-tab" data-api-view="webhook">TG Webhook</button>
+                  </div>
+                </div>
+                <div class="api-meta-line">
+                  <span class="http-badge" id="api-http-badge">200 OK</span>
+                  <span class="mono-code" id="api-endpoint-label">POST /api/v1/eaisto/verify</span>
+                  <span class="mono-code api-latency" id="api-latency-label">138 ms</span>
+                </div>
+                <pre class="api-code-block" id="api-json-output"></pre>
+              </div>
+            </div>
+
+            <div class="to-column">
+              <div class="cockpit-card">
+                <div class="cockpit-card-head">
+                  <div>
+                    <span class="meta-label">Аккредитованные пункты РСА</span>
+                    <h2 class="cockpit-card-title">Запись на техосмотр через API оператора</h2>
+                  </div>
+                </div>
+
+                <div class="to-booking-filters">
+                  <label class="form-field">
+                    <span>Город ПТО</span>
+                    <select id="to-city-select" class="cockpit-select">
+                      <option value="Москва">Москва</option>
+                      <option value="СПб">СПб</option>
+                      <option value="Казань">Казань</option>
+                      <option value="Екатеринбург">Екатеринбург</option>
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span>Категория ТС</span>
+                    <select id="to-category-select" class="cockpit-select">
+                      <option value="M1">M1 — Легковые авто</option>
+                      <option value="N1">N1 — Коммерческие до 3,5 т</option>
+                      <option value="L">L — Мототранспорт</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="pto-station-list" id="pto-station-list">
+                  <!-- Populated by JS -->
+                </div>
+
+                <form class="pto-booking-form" id="pto-booking-form" novalidate>
+                  <div class="field-grid-2">
+                    <label class="form-field">
+                      <span>Выбранный слот</span>
+                      <select id="pto-slot-select" class="cockpit-select">
+                        <option value="Завтра, 10:30">Завтра, 10:30</option>
+                        <option value="Завтра, 13:00">Завтра, 13:00</option>
+                        <option value="Завтра, 16:15">Завтра, 16:15</option>
+                        <option value="Послезавтра, 09:45">Послезавтра, 09:45</option>
+                      </select>
+                    </label>
+                    <label class="form-field">
+                      <span>Контакт или @telegram</span>
+                      <input type="text" id="pto-contact-input" class="cockpit-input" placeholder="+7 (999) 123-45-67 или @username" value="@alexey_auto">
+                    </label>
+                  </div>
+                  <button type="submit" class="btn btn-electric btn-full">
+                    <span>Зарезервировать слот на ПТО через API</span>
+                  </button>
+                </form>
+
+                <div class="booking-confirmation" id="booking-confirmation" hidden aria-live="polite">
+                  <!-- Populated on submit -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-col">
+          <strong>АвтоКонтур</strong>
+          <span>Интерактивный прототип Telegram Mini App и веб-портала проверки авто, подбора запчастей, ДКП и ЕАИСТО.</span>
+        </div>
+        <div class="footer-tech-col">
+          <span class="mono-pill">bot_blueprint.py (aiogram 3 + FastAPI)</span>
+          <span class="mono-pill">Standalone Web + TG WebApp</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PDF / PRINT PREVIEW MODAL -->
+  <div class="modal-overlay" id="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="meta-label">Готово к экспорту A4</span>
+          <h2 class="modal-title" id="pdf-modal-title">Предпросмотр PDF-отчёта</h2>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-electric btn-sm" id="modal-print-btn">Печать / Сохранить PDF</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="modal-close-btn" aria-label="Закрыть окно">Закрыть</button>
+        </div>
+      </div>
+      <div class="modal-body" id="pdf-modal-body">
+        <!-- Cloned crisp white report sheet -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=20261206-1"></script>
+</body>
+</html>
