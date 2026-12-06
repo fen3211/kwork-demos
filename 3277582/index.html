@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Оценка рекламного потенциала Telegram-канала — Mini App #3277582</title>
+  <meta name="description" content="Telegram Mini App: вводите канал, цену размещения и формат — получаете оценку 0–100, вердикт «Брать / Торговаться / Пропустить», CPM, ER и проверку на накрутку.">
+  <meta name="theme-color" content="#F3F5F8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207-1">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('tgscore-theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) { /* storage blocked */ }
+    })();
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18.5" cy="12" r="1.7" fill="currentColor"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.2 4.1 2.9 11.2c-1 .4-1 1.8 0 2.1l4.6 1.5 1.8 5.4c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.6.1 1.8-.7l3-15.3c.2-1-.8-1.8-1.7-1.5Z M7.5 14.8l10.3-7.1-7.9 8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="m12 17 3.6-5.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Ad Score для Telegram</span>
+          <span class="brand__meta">Демо Mini App · заказ #3277582</span>
+        </span>
+      </div>
+      <div class="theme-switch" role="radiogroup" aria-label="Тема Telegram">
+        <button type="button" class="theme-switch__btn" role="radio" data-theme-set="light" aria-checked="true">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-sun"/></svg><span>Светлая</span>
+        </button>
+        <button type="button" class="theme-switch__btn" role="radio" data-theme-set="dark" aria-checked="false">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-moon"/></svg><span>Тёмная</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===== Mini App stage ===== -->
+    <section class="stage" aria-label="Telegram Mini App">
+      <div class="phone">
+        <div class="phone__island" aria-hidden="true"></div>
+        <div class="phone__screen">
+          <div class="statusbar" aria-hidden="true">
+            <span class="statusbar__time">9:41</span>
+            <span class="statusbar__icons">
+              <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+              <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".45"/></svg>
+            </span>
+          </div>
+
+          <div class="tg-header">
+            <button type="button" class="tg-header__link" id="tgClose">Закрыть</button>
+            <div class="tg-header__title">
+              <span class="tg-header__name">Ad Score</span>
+              <span class="tg-header__sub">мини-приложение</span>
+            </div>
+            <button type="button" class="tg-header__icon" id="appThemeToggle" aria-label="Переключить тему">
+              <svg width="20" height="20" aria-hidden="true" class="ico-dark"><use href="#i-moon"/></svg>
+              <svg width="20" height="20" aria-hidden="true" class="ico-light"><use href="#i-sun"/></svg>
+            </button>
+          </div>
+
+          <div class="app" id="app">
+            <div class="app__scroll" id="appScroll">
+
+              <div class="block">
+                <div class="block__head">
+                  <h2 class="block__title">Примеры каналов</h2>
+                  <span class="block__hint">нажмите, чтобы подставить</span>
+                </div>
+                <div class="presets" id="presets" role="list"></div>
+              </div>
+
+              <form class="card form" id="scoreForm" novalidate>
+                <div class="field">
+                  <label class="field__label" for="fHandle">Канал</label>
+                  <div class="input input--prefix">
+                    <span class="input__prefix" aria-hidden="true">@</span>
+                    <input id="fHandle" name="handle" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="channel или t.me/channel" aria-describedby="fHandleErr">
+                  </div>
+                  <p class="field__error" id="fHandleErr" role="alert"></p>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label class="field__label" for="fPrice">Цена размещения</label>
+                    <div class="input input--suffix">
+                      <input id="fPrice" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="9 500" aria-describedby="fPriceErr">
+                      <span class="input__suffix" aria-hidden="true">₽</span>
+                    </div>
+                    <p class="field__error" id="fPriceErr" role="alert"></p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="fNiche">Тематика</label>
+                    <div class="input input--select">
+                      <select id="fNiche" name="niche"></select>
+                      <svg width="16" height="16" aria-hidden="true"><use href="#i-chevron"/></svg>
+                    </div>
+                  </div>
+                </div>
+
+                <fieldset class="field">
+                  <legend class="field__label">Формат размещения</legend>
+                  <div class="segmented" id="fFormat" role="radiogroup" aria-label="Формат размещения"></div>
+                </fieldset>
+
+                <div class="field-row">
+                  <div class="field">
+                    <span class="field__label" id="lTop">Часов в топе</span>
+                    <div class="stepper" data-stepper="top" role="group" aria-labelledby="lTop">
+                      <button type="button" class="stepper__btn" data-step="-1" aria-label="Меньше часов в топе"><svg width="16" height="16" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                      <output class="stepper__value" id="vTop" aria-live="polite">1 ч</output>
+                      <button type="button" class="stepper__btn" data-step="1" aria-label="Больше часов в топе"><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <span class="field__label" id="lFeed">Часов в ленте</span>
+                    <div class="stepper" data-stepper="feed" role="group" aria-labelledby="lFeed">
+                      <button type="button" class="stepper__btn" data-step="-1" aria-label="Меньше часов в ленте"><svg width="16" height="16" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                      <output class="stepper__value" id="vFeed" aria-live="polite">24 ч</output>
+                      <button type="button" class="stepper__btn" data-step="1" aria-label="Больше часов в ленте"><svg width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+              <section class="result" id="result" aria-live="polite" aria-busy="false">
+                <!-- idle / loading / ready rendered by app.js -->
+              </section>
+
+              <p class="app__foot">Статистика каналов в демо — модельная выборка. В рабочей версии данные приходят из TGStat API и Telethon.</p>
+            </div>
+
+            <div class="app__bar">
+              <p class="app__stale" id="staleNote" hidden>Параметры изменены — пересчитайте оценку</p>
+              <button type="submit" form="scoreForm" class="main-btn" id="evalBtn">
+                <span class="main-btn__label">Оценить</span>
+                <span class="main-btn__spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Methodology ===== -->
+    <section class="method" aria-labelledby="methodTitle">
+      <header class="method__intro">
+        <p class="method__kicker">Методика оценки</p>
+        <h1 class="method__title" id="methodTitle">Одна цифра от 0 до 100 — стоит ли покупать рекламу в канале</h1>
+        <p class="method__lead">Приложение берёт статистику канала за последние 30 дней, сравнивает цену с рыночным CPM в тематике и проверяет аудиторию на накрутку. Итог — взвешенная сумма пяти факторов и понятный вердикт.</p>
+      </header>
+
+      <article class="card formula" aria-labelledby="formulaTitle">
+        <div class="formula__head">
+          <h2 class="formula__title" id="formulaTitle">Формула на текущем расчёте</h2>
+          <span class="formula__channel" id="mChannel">—</span>
+        </div>
+        <div class="formula__expr" aria-label="Формула итоговой оценки">
+          <code>Score = 0,30·S<sub>cpm</sub> + 0,20·S<sub>er</sub> + 0,25·S<sub>auth</sub> + 0,15·S<sub>place</sub> + 0,10·S<sub>load</sub></code>
+        </div>
+        <div class="formula__live" id="mLive"></div>
+        <p class="formula__cap" id="mCap">Ограничение: если S<sub>auth</sub> &lt; 40, итог не поднимается выше 35 — при накрутке дешёвая цена не спасает.</p>
+      </article>
+
+      <div class="factors-grid" id="mFactors"></div>
+
+      <article class="card verdicts" aria-labelledby="verdictsTitle">
+        <h2 class="card__title" id="verdictsTitle">Пороги вердикта</h2>
+        <div class="verdicts__scale" aria-hidden="true">
+          <span class="verdicts__seg verdicts__seg--neg"></span>
+          <span class="verdicts__seg verdicts__seg--mid"></span>
+          <span class="verdicts__seg verdicts__seg--pos"></span>
+          <span class="verdicts__marker" id="mMarker"></span>
+        </div>
+        <ul class="verdicts__list">
+          <li><span class="tag tag--neg">Пропустить</span><span class="verdicts__range">0–49</span><span class="verdicts__text">Переплата или риск ботов. Размещение не окупится.</span></li>
+          <li><span class="tag tag--mid">Торговаться</span><span class="verdicts__range">50–74</span><span class="verdicts__text">Канал рабочий, но условия завышены. Приложение считает справедливую цену.</span></li>
+          <li><span class="tag tag--pos">Брать</span><span class="verdicts__range">75–100</span><span class="verdicts__text">Цена ниже рынка, аудитория живая. Можно оплачивать.</span></li>
+        </ul>
+      </article>
+
+      <article class="card stack" aria-labelledby="stackTitle">
+        <h2 class="card__title" id="stackTitle">Как это работает в Telegram</h2>
+        <div class="stack__flow">
+          <div class="stack__step">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-plane"/></svg>
+            <div><strong>Бот открывает Mini App</strong><span>Кнопка WebApp в чате, тема и язык берутся из Telegram.</span></div>
+          </div>
+          <div class="stack__step">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+            <div><strong>Сбор статистики</strong><span>TGStat API: подписчики, охват поста, ER, динамика. Telethon: просмотры последних 12 постов и реакции.</span></div>
+          </div>
+          <div class="stack__step">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-check"/></svg>
+            <div><strong>Расчёт и отчёт</strong><span>Одна функция скоринга на Python и JS — цифры в боте и в приложении совпадают.</span></div>
+          </div>
+        </div>
+        <ul class="files">
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-file"/></svg><a href="bot_miniapp.py">bot_miniapp.py</a><span>бот на aiogram 3 + та же формула, команда /score</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-file"/></svg><a href="app.js?v=20261207-1">app.js</a><span>скоринг и интерфейс Mini App</span></li>
+          <li><svg width="16" height="16" aria-hidden="true"><use href="#i-file"/></svg><a href="README.md">README.md</a><span>запуск, переменные окружения, деплой</span></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js?v=20261207-1" defer></script>
+  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+</body>
+</html>

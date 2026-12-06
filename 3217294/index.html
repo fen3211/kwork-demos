@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КОНТУР — Каркасно-панельные дома, минидома, бани и микродома под ключ</title>
+  <meta name="description" content="Строительная компания КОНТУР: заводское производство и монтаж каркасно-панельных домов. Минидома, дома около 100 м², бани и микродома до 20 м² с фиксированной сметой.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207-1">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top" aria-label="КОНТУР — на главную">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="15" height="15" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M2.5 11.5H11.5V17.5" stroke="currentColor" stroke-width="1.75"/>
+        </svg>
+        <span>КОНТУР</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a class="nav-link is-active" href="#projects" data-nav="projects">Проекты</a>
+        <a class="nav-link" href="#packages" data-nav="packages">Комплектации</a>
+        <a class="nav-link" href="#technology" data-nav="technology">Технология</a>
+        <a class="nav-link" href="#about" data-nav="about">О компании</a>
+        <a class="nav-link" href="#contacts" data-nav="contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+78124092814">+7 (812) 409-28-14</a>
+        <a class="btn btn-dark btn-sm" href="#contacts">Рассчитать проект</a>
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-inner">
+        <a class="mobile-nav-link" href="#projects">Проекты</a>
+        <a class="mobile-nav-link" href="#packages">Комплектации и расчёт</a>
+        <a class="mobile-nav-link" href="#technology">Технология производства</a>
+        <a class="mobile-nav-link" href="#about">О компании и архитектура сайта</a>
+        <a class="mobile-nav-link" href="#contacts">Контакты</a>
+        <a class="btn btn-primary" href="tel:+78124092814">+7 (812) 409-28-14</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 00. Hero -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-meta-strip">
+          <div class="hero-meta-item">
+            <span class="meta-label">Направление</span>
+            <span class="meta-value">Каркасно-панельные дома заводской готовности</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="meta-label">Срок монтажа</span>
+            <span class="meta-value">Сборка на участке 14–45 дней круглый год</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="meta-label">Линейка проектов</span>
+            <span class="meta-value">4 категории · от 16 до 112 м² под ключ</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <h1 class="hero-wordmark" id="hero-heading">КОНТУР</h1>
+          <figure class="hero-media">
+            <img
+              class="hero-photo"
+              src="./img/hero.jpg"
+              width="1600"
+              height="1000"
+              alt="Двухэтажный каркасно-панельный дом КОНТУР 112 с панорамным остеклением и тёплой подсветкой в сумерках"
+            >
+            <figcaption class="hero-media-bar">
+              <div class="hero-caption-group">
+                <span class="hero-caption-kicker">Флагман линейки · Серия 100+</span>
+                <p class="hero-caption-text">Контур 112 м² — силовой каркас C24, утепление 250 мм, панорамная терраса и фиксированная смета</p>
+              </div>
+              <div class="hero-cta-group">
+                <a class="btn btn-primary" href="#projects">Смотреть 4 линейки</a>
+                <button class="btn btn-outline" type="button" data-open-project="kontur-112">Планировка и смета</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Manifesto & Hairline KPI Strip -->
+    <section class="manifesto-section" aria-label="Ключевые показатели компании">
+      <div class="container">
+        <div class="manifesto-grid">
+          <h2 class="manifesto-headline">
+            Точная <em>архитектура</em> для участков, где хочется <em>жить, работать</em> и отдыхать круглый год.
+          </h2>
+          <div class="manifesto-copy">
+            <p>
+              Мы собираем стеновые и кровельные панели в отапливаемом цехе на ЧПУ-линии: сухая строганая доска камерной сушки, герметичная пароизоляция и точная геометрия до миллиметра. На участок приезжает готовый домокомплект без строительного хаоса и срыва сроков.
+            </p>
+            <a class="text-action-link" href="#technology">
+              <span>Разобрать конструктив стены</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <span class="kpi-number">140+</span>
+            <span class="kpi-desc">Сданных домов, бань и микродомов в Северо-Западном и Центральном регионах</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-number">14–45</span>
+            <span class="kpi-desc">Дней занимает монтаж тёплого контура и инженерии на готовом фундаменте</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-number">98%</span>
+            <span class="kpi-desc">Объектов сдано точно в календарный срок по фиксированной смете договора</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-number">10 лет</span>
+            <span class="kpi-desc">Гарантия на силовой каркас, геометрию панелей и тепловой контур</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Catalog (4 clear categories + numbered showcase) -->
+    <section class="section-block" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-index">01 / Каталог проектов</span>
+            <h2 class="section-title" id="projects-heading">Четыре линейки каркасно-панельных проектов</h2>
+            <p class="section-subtitle">
+              От автономных микродомов до 20 м² и модульных бань до просторных семейных домов около 100 м². Откройте любую карточку, чтобы увидеть схему планировки и рассчитать цену в трёх комплектациях.
+            </p>
+          </div>
+          <a class="btn btn-outline" href="#packages">Сравнить комплектации</a>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Категории проектов">
+            <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-category="all">
+              <span>Все проекты</span>
+              <span class="filter-count" data-count="all">8</span>
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-category="mini">
+              <span>Минидома</span>
+              <span class="filter-count" data-count="mini">2</span>
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-category="house100">
+              <span>Дома ~100 м²</span>
+              <span class="filter-count" data-count="house100">2</span>
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-category="sauna">
+              <span>Бани</span>
+              <span class="filter-count" data-count="sauna">2</span>
+            </button>
+            <button class="filter-tab" type="button" role="tab" aria-selected="false" data-category="micro">
+              <span>Микродома до 20 м²</span>
+              <span class="filter-count" data-count="micro">2</span>
+            </button>
+          </div>
+          <span class="catalog-result-note" id="catalog-status">Показано: 8 проектов</span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Static fallback / SSR-friendly initial cards hydrated & filtered by app.js -->
+          <article class="project-card" data-category="mini">
+            <div class="project-card-media">
+              <img class="project-card-img" src="./img/mini.jpg" width="1200" height="800" alt="Минидом Норд 38 м² — компактный каркасно-панельный дом на холме">
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <div class="project-card-id-row">
+                  <span class="project-num">01.</span>
+                  <span class="project-category-tag">Минидома</span>
+                </div>
+                <span class="project-area-badge">38 м²</span>
+              </div>
+              <div>
+                <h3 class="project-title">Норд 38</h3>
+                <p class="project-excerpt">Компактный дом для постоянного проживания пары или сдачи в аренду: кухня-гостиная, спальня, санузел и техблок.</p>
+              </div>
+              <div class="project-specs-row">
+                <div class="spec-cell"><span class="spec-label">Габариты</span><span class="spec-value">6,0 × 7,2 м</span></div>
+                <div class="spec-cell"><span class="spec-label">Утепление</span><span class="spec-value">200 / 250 мм</span></div>
+                <div class="spec-cell"><span class="spec-label">Монтаж</span><span class="spec-value">21 день</span></div>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-price-wrap">
+                  <span class="price-caption">Тёплый контур от</span>
+                  <span class="price-value">2 690 000 ₽</span>
+                </div>
+                <button class="btn btn-dark btn-sm" type="button" data-open-project="nord-38">Планировка и расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="house100">
+            <div class="project-card-media">
+              <img class="project-card-img" src="./img/house100.jpg" width="1200" height="800" alt="Каркасно-панельный дом Вектор 96 м² с панорамными окнами и террасой">
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <div class="project-card-id-row">
+                  <span class="project-num">02.</span>
+                  <span class="project-category-tag">Дома ~100 м²</span>
+                </div>
+                <span class="project-area-badge">96 м²</span>
+              </div>
+              <div>
+                <h3 class="project-title">Вектор 96</h3>
+                <p class="project-excerpt">Семейный двухэтажный дом с плоской кровлей, тремя спальнями, двумя санузлами и просторной гостиной.</p>
+              </div>
+              <div class="project-specs-row">
+                <div class="spec-cell"><span class="spec-label">Габариты</span><span class="spec-value">9,0 × 11,4 м</span></div>
+                <div class="spec-cell"><span class="spec-label">Утепление</span><span class="spec-value">250 / 300 мм</span></div>
+                <div class="spec-cell"><span class="spec-label">Монтаж</span><span class="spec-value">38 дней</span></div>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-price-wrap">
+                  <span class="price-caption">Тёплый контур от</span>
+                  <span class="price-value">6 480 000 ₽</span>
+                </div>
+                <button class="btn btn-dark btn-sm" type="button" data-open-project="vektor-96">Планировка и расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="sauna">
+            <div class="project-card-media">
+              <img class="project-card-img" src="./img/sauna.jpg" width="1200" height="800" alt="Модульная каркасная баня Кедр 24 м² в хвойном ландшафте">
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <div class="project-card-id-row">
+                  <span class="project-num">03.</span>
+                  <span class="project-category-tag">Бани</span>
+                </div>
+                <span class="project-area-badge">24 м²</span>
+              </div>
+              <div>
+                <h3 class="project-title">Кедр 24</h3>
+                <p class="project-excerpt">Круглогодичная баня из заводских панелей: парная из липы и ольхи, душевая зона и светлая комната отдыха.</p>
+              </div>
+              <div class="project-specs-row">
+                <div class="spec-cell"><span class="spec-label">Габариты</span><span class="spec-value">4,2 × 6,4 м</span></div>
+                <div class="spec-cell"><span class="spec-label">Утепление</span><span class="spec-value">150 / 200 мм</span></div>
+                <div class="spec-cell"><span class="spec-label">Монтаж</span><span class="spec-value">16 дней</span></div>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-price-wrap">
+                  <span class="price-caption">Тёплый контур от</span>
+                  <span class="price-value">1 890 000 ₽</span>
+                </div>
+                <button class="btn btn-dark btn-sm" type="button" data-open-project="kedr-24">Планировка и расчёт</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="micro">
+            <div class="project-card-media">
+              <img class="project-card-img" src="./img/micro.jpg" width="1200" height="800" alt="Микродом Студия 16 м² среди соснового леса">
+            </div>
+            <div class="project-card-body">
+              <div class="project-card-top">
+                <div class="project-card-id-row">
+                  <span class="project-num">04.</span>
+                  <span class="project-category-tag">Микродома до 20 м²</span>
+                </div>
+                <span class="project-area-badge">16 м²</span>
+              </div>
+              <div>
+                <h3 class="project-title">Студия 16</h3>
+                <p class="project-excerpt">Автономный микродом для удалённой работы, глэмпинга или гостевого размещения. Установка за 14 дней без тяжёлой техники.</p>
+              </div>
+              <div class="project-specs-row">
+                <div class="spec-cell"><span class="spec-label">Габариты</span><span class="spec-value">3,4 × 5,2 м</span></div>
+                <div class="spec-cell"><span class="spec-label">Утепление</span><span class="spec-value">150 / 200 мм</span></div>
+                <div class="spec-cell"><span class="spec-label">Монтаж</span><span class="spec-value">14 дней</span></div>
+              </div>
+              <div class="project-card-footer">
+                <div class="project-price-wrap">
+                  <span class="price-caption">Тёплый контур от</span>
+                  <span class="price-value">1 290 000 ₽</span>
+                </div>
+                <button class="btn btn-dark btn-sm" type="button" data-open-project="studiya-16">Планировка и расчёт</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Turnkey Packages & Live Configurator -->
+    <section class="section-block" id="packages" aria-labelledby="packages-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-index">02 / Комплектации и расчёт</span>
+            <h2 class="section-title" id="packages-heading">Прозрачный конфигуратор стоимости</h2>
+            <p class="section-subtitle">
+              Выберите модель и формат сдачи — калькулятор сразу покажет ориентировочную смету, стоимость за квадратный метр и срок монтажа на участке.
+            </p>
+          </div>
+        </div>
+
+        <div class="packages-layout">
+          <div class="quick-calc-panel">
+            <h3 class="panel-heading">Быстрый расчёт проекта</h3>
+
+            <div class="field-group">
+              <label class="field-label" for="calc-project-select">Проект из каталога</label>
+              <select class="field-select" id="calc-project-select"></select>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Комплектация</span>
+              <div class="package-radio-grid" id="calc-package-buttons" role="radiogroup" aria-label="Выбор комплектации">
+                <button class="package-option-btn is-active" type="button" role="radio" aria-checked="true" data-pkg="contour">
+                  <span class="package-option-name">Тёплый контур</span>
+                  <span class="package-option-meta">Базовая · 1.00×</span>
+                </button>
+                <button class="package-option-btn" type="button" role="radio" aria-checked="false" data-pkg="turnkey">
+                  <span class="package-option-name">Под ключ</span>
+                  <span class="package-option-meta">С отделкой · 1.38×</span>
+                </button>
+                <button class="package-option-btn" type="button" role="radio" aria-checked="false" data-pkg="terrace">
+                  <span class="package-option-name">С террасой</span>
+                  <span class="package-option-meta">Под ключ + лиственница</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="addon-list">
+              <label class="addon-row">
+                <span class="addon-left">
+                  <input type="checkbox" id="calc-addon-foundation">
+                  <span>ЖБ-свайный фундамент с обвязкой</span>
+                </span>
+                <span class="addon-price" id="calc-foundation-price">+ 210 000 ₽</span>
+              </label>
+              <label class="addon-row">
+                <span class="addon-left">
+                  <input type="checkbox" id="calc-addon-climate">
+                  <span>Водяной тёплый пол и рекуператор</span>
+                </span>
+                <span class="addon-price" id="calc-climate-price">+ 165 000 ₽</span>
+              </label>
+            </div>
+
+            <div class="calc-summary-box">
+              <div class="calc-summary-top">
+                <div>
+                  <div class="calc-total-label" id="calc-selected-summary">Норд 38 · Тёплый контур</div>
+                  <div class="calc-total-price" id="calc-total-price">2 690 000 ₽</div>
+                </div>
+                <button class="btn btn-ghost-light btn-sm" type="button" id="calc-apply-btn">Зафиксировать в заявке</button>
+              </div>
+              <div class="calc-meta-row">
+                <span id="calc-per-sqm">70 789 ₽ / м²</span>
+                <span id="calc-duration">Сборка: 21 день</span>
+                <button class="btn btn-outline btn-sm" type="button" id="calc-open-modal-btn" style="color:#FFFFFF;border-color:rgba(255,255,255,0.35);">Планировка</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="packages-matrix">
+            <article class="package-tier-card">
+              <div>
+                <span class="tier-code">Формат 01</span>
+                <h3 class="tier-title">Тёплый контур</h3>
+                <div class="tier-rate">Базовая стоимость проекта</div>
+              </div>
+              <ul class="tier-list">
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Заводские стеновые и кровельные панели из доски C24</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Базальтовое утепление 150–250 мм и мембраны</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Фальцевая или мембранная кровля, водосток</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Энергосберегающие окна 70 мм и тёплая входная дверь</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Вентилируемый фасад с покраской в цехе</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="package-tier-card is-highlighted">
+              <div>
+                <span class="tier-code">Формат 02 · Популярный</span>
+                <h3 class="tier-title">Под ключ</h3>
+                <div class="tier-rate">Готовность к заезду и мебели</div>
+              </div>
+              <ul class="tier-list">
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Всё из комплектации «Тёплый контур»</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Скрытая электрика, щиток, водоснабжение и канализация</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Система отопления (конвекторы или котельная)</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Чистовая отделка стен, потолков, кварцвинил / доска</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Межкомнатные двери, плитка и сантехника в санузле</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="package-tier-card">
+              <div>
+                <span class="tier-code">Формат 03 · Максимум</span>
+                <h3 class="tier-title">С террасой</h3>
+                <div class="tier-rate">Под ключ + архитектура участка</div>
+              </div>
+              <ul class="tier-list">
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Полный состав комплектации «Под ключ»</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Пристроенная крытая терраса на свайном основании</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Настил из террасной доски лиственницы класса AB</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Архитектурное фасадное освещение и уличные розетки</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                  <span>Входная лестница и пергола в едином стиле фасада</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Prefab Panel Technology -->
+    <section class="section-block" id="technology" aria-labelledby="tech-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-index">03 / Каркасно-панельная технология</span>
+            <h2 class="section-title" id="tech-heading">Заводской конструктив без мостиков холода</h2>
+            <p class="section-subtitle">
+              Нажмите на любой слой стенового пирога, чтобы проверить толщину, материал и роль в энергоэффективности дома.
+            </p>
+          </div>
+        </div>
+
+        <div class="tech-grid">
+          <div class="wall-diagram-card">
+            <svg class="wall-diagram-svg" viewBox="0 0 640 280" fill="none" role="img" aria-label="Схема шестислойной каркасно-панельной стены">
+              <rect x="0" y="0" width="640" height="280" fill="#F4F5F6"/>
+              <!-- Architectural grid hairlines -->
+              <line x1="0" y1="56" x2="640" y2="56" stroke="#E1E5E9" stroke-width="1"/>
+              <line x1="0" y1="224" x2="640" y2="224" stroke="#E1E5E9" stroke-width="1"/>
+              <text x="36" y="38" fill="#767D86" font-family="IBM Plex Mono, monospace" font-size="11">УЛИЦА (-30 °C)</text>
+              <text x="506" y="38" fill="#767D86" font-family="IBM Plex Mono, monospace" font-size="11">ИНТЕРЬЕР (+22 °C)</text>
+
+              <!-- 6 Interactive Layers -->
+              <g data-wall-svg="1">
+                <rect x="40" y="68" width="54" height="144" fill="#8A694F" stroke="#141517" stroke-width="1.2"/>
+                <text x="58" y="145" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="13">01</text>
+              </g>
+              <g data-wall-svg="2">
+                <rect x="98" y="68" width="32" height="144" fill="#D8DCE0" stroke="#141517" stroke-width="1.2"/>
+                <text x="106" y="145" fill="#141517" font-family="IBM Plex Mono, monospace" font-size="12">02</text>
+              </g>
+              <g data-wall-svg="3">
+                <rect x="134" y="68" width="44" height="144" fill="#586B56" stroke="#141517" stroke-width="1.2"/>
+                <text x="148" y="145" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="13">03</text>
+              </g>
+              <g data-wall-svg="4">
+                <rect x="182" y="68" width="210" height="144" fill="#E3DDD2" stroke="#141517" stroke-width="1.2"/>
+                <path d="M196 92L218 114L240 92L262 114L284 92L306 114L328 92L350 114L372 92" stroke="#8A694F" stroke-width="1.2" opacity="0.6"/>
+                <path d="M196 146L218 168L240 146L262 168L284 146L306 168L328 146L350 168L372 146" stroke="#8A694F" stroke-width="1.2" opacity="0.6"/>
+                <text x="278" y="145" fill="#141517" font-family="IBM Plex Mono, monospace" font-size="13">04 · 195 мм</text>
+              </g>
+              <g data-wall-svg="5">
+                <rect x="396" y="68" width="28" height="144" fill="#141517" stroke="#141517" stroke-width="1.2"/>
+                <text x="403" y="145" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="11">05</text>
+              </g>
+              <g data-wall-svg="6">
+                <rect x="428" y="68" width="172" height="144" fill="#FFFFFF" stroke="#141517" stroke-width="1.2"/>
+                <line x1="546" y1="68" x2="546" y2="212" stroke="#BFC5CC" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <text x="466" y="145" fill="#141517" font-family="IBM Plex Mono, monospace" font-size="13">06 · 50 мм + ГКЛ</text>
+              </g>
+
+              <!-- Dimension bar -->
+              <line x1="40" y1="246" x2="600" y2="246" stroke="#141517" stroke-width="1"/>
+              <line x1="40" y1="238" x2="40" y2="254" stroke="#141517" stroke-width="1"/>
+              <line x1="600" y1="238" x2="600" y2="254" stroke="#141517" stroke-width="1"/>
+              <text x="220" y="264" fill="#141517" font-family="IBM Plex Mono, monospace" font-size="11">ОБЩАЯ ТОЛЩИНА СТЕНЫ: 315 ММ · R = 5.4 м²·°C/Вт</text>
+            </svg>
+
+            <div class="wall-layer-list" id="wall-layer-list">
+              <button class="wall-layer-btn is-active" type="button" data-layer="1">
+                <span class="wall-layer-num">01</span>
+                <span><strong class="wall-layer-title">Вентфасад из планкена</strong><span class="wall-layer-note">Лиственница / скандинавская доска 20 мм</span></span>
+              </button>
+              <button class="wall-layer-btn" type="button" data-layer="2">
+                <span class="wall-layer-num">02</span>
+                <span><strong class="wall-layer-title">Вентиляционный зазор</strong><span class="wall-layer-note">Контрбрус 45 мм для отвода влаги</span></span>
+              </button>
+              <button class="wall-layer-btn" type="button" data-layer="3">
+                <span class="wall-layer-num">03</span>
+                <span><strong class="wall-layer-title">МДВП Белтермо + мембрана</strong><span class="wall-layer-note">Ветрозащитная плита 25 мм шип-паз</span></span>
+              </button>
+              <button class="wall-layer-btn" type="button" data-layer="4">
+                <span class="wall-layer-num">04</span>
+                <span><strong class="wall-layer-title">Силовой каркас + базальт</strong><span class="wall-layer-note">Сухая доска С24 45×195 мм, плотность 50 кг/м³</span></span>
+              </button>
+              <button class="wall-layer-btn" type="button" data-layer="5">
+                <span class="wall-layer-num">05</span>
+                <span><strong class="wall-layer-title">Герметичная пароизоляция</strong><span class="wall-layer-note">Плёнка 200 мкм с проклейкой швов Delta</span></span>
+              </button>
+              <button class="wall-layer-btn" type="button" data-layer="6">
+                <span class="wall-layer-num">06</span>
+                <span><strong class="wall-layer-title">Перекрёстное утепление</strong><span class="wall-layer-note">50 мм + скрытая разводка + чистовая отделка</span></span>
+              </button>
+            </div>
+
+            <div class="wall-detail-bar" id="wall-detail-bar">
+              <strong>01 · Вентфасад из планкена:</strong> заводская покраска в 3 слоя укрывной или лессирующей системой Teknos. Защищает панель от осадков и сохраняет геометрию до 15 лет без обновления.
+            </div>
+          </div>
+
+          <div class="tech-pillars">
+            <article class="tech-pillar">
+              <span class="pillar-index">01.</span>
+              <div>
+                <h3 class="pillar-title">Заводская точность сборки ±1 мм</h3>
+                <p class="pillar-text">
+                  Все узлы панелей раскраиваются по 3D-модели КД в сухом отапливаемом цехе. Древесина не намокает под дождём во время сборки, а стыки панелей замыкаются через тёплый уплотнительный контур.
+                </p>
+              </div>
+            </article>
+            <article class="tech-pillar">
+              <span class="pillar-index">02.</span>
+              <div>
+                <h3 class="pillar-title">Камерная сушка и калибровка C24</h3>
+                <p class="pillar-text">
+                  Используем только хвойный пиломатериал влажностью 12–14%, строганный с четырёх сторон. Каркас не ведёт после запуска отопления, гипсокартон и отделка не дают трещин.
+                </p>
+              </div>
+            </article>
+            <article class="tech-pillar">
+              <span class="pillar-index">03.</span>
+              <div>
+                <h3 class="pillar-title">Отопление как в городской квартире</h3>
+                <p class="pillar-text">
+                  Перекрёстное утепление 250 мм по стенам и 300 мм по кровле в сочетании с двухкамерными стеклопакетами снижает затраты на отопление дома 100 м² до 4 500–6 000 ₽ в зимний месяц.
+                </p>
+              </div>
+            </article>
+            <article class="tech-pillar">
+              <span class="pillar-index">04.</span>
+              <div>
+                <h3 class="pillar-title">Чистый участок и монтаж в любой сезон</h3>
+                <p class="pillar-text">
+                  Панели доставляются манипулятором и собираются на фундаменте за 5–10 дней. Отсутствие «мокрых» процессов позволяет строиться зимой без потери качества и удорожания.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. About, Process & Multi-page / CMS Structure -->
+    <section class="section-block" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-index">04 / О компании и этапы</span>
+            <h2 class="section-title" id="about-heading">Собственный цех и пять понятных этапов до ключей</h2>
+            <p class="section-subtitle">
+              Работаем по договору с поэтапной оплатой, ипотечными программами с эскроу-счетами и открытыми визитами на производство.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="process-step-num">Этап 01</span>
+            <h3 class="process-step-title">Выбор проекта и смета</h3>
+            <p class="process-step-text">Адаптируем планировку под стороны света и участок, фиксируем итоговую цену в договоре.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step-num">Этап 02</span>
+            <h3 class="process-step-title">Производство панелей</h3>
+            <p class="process-step-text">За 2–3 недели выпускаем стеновые, кровельные панели и фасад в цехе площадью 1 800 м².</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step-num">Этап 03</span>
+            <h3 class="process-step-title">Фундамент на участке</h3>
+            <p class="process-step-text">Параллельно с цехом монтируем ЖБ-сваи или утеплённую плиту с закладными под коммуникации.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step-num">Этап 04</span>
+            <h3 class="process-step-title">Сборка тёплого контура</h3>
+            <p class="process-step-text">Ставим домокомплект, кровлю и окна за 5–12 дней с фотоотчётом каждого скрытого узла.</p>
+          </div>
+          <div class="process-step">
+            <span class="process-step-num">Этап 05</span>
+            <h3 class="process-step-title">Инженерия и передача</h3>
+            <p class="process-step-text">Завершаем отделку, проверяем контур тепловизором и передаём ключи с гарантией 10 лет.</p>
+          </div>
+        </div>
+
+        <div class="about-split">
+          <article class="about-card">
+            <span class="section-index">Производство и гарантии</span>
+            <h3>Открытый цех и честная комплектация</h3>
+            <p>
+              Перед подписанием договора приглашаем в цех и на 2 действующих выставочных дома. Вы лично проверяете влажность древесины, плотность утеплителя, качество покраски фасада и общаетесь с инженером-конструктором.
+            </p>
+            <p>
+              Доступна семейная и IT-ипотека с аккредитацией в ведущих банках, материнский капитал и фиксированный график платежей без скрытых доплат за доставку крепежа или бытовку бригады.
+            </p>
+          </article>
+
+          <article class="about-card">
+            <span class="section-index">Архитектура сайта · 6 страниц и CMS</span>
+            <h3>Готовая структура каталога для масштабирования</h3>
+            <p>
+              Проект спроектирован как 6-страничный корпоративный сайт (Главная, Каталог 4 линеек, Карточка проекта с планировкой и калькулятором, Технология, О компании, Контакты) с удобным редактированием менеджером без программиста.
+            </p>
+            <div class="cms-specs-grid">
+              <div class="cms-spec-item">
+                <strong>WordPress + ACF Pro</strong>
+                <span>Оптимально для самостоятельного добавления проектов, цен, планировок и SEO-страниц.</span>
+              </div>
+              <div class="cms-spec-item">
+                <strong>1С-Битрикс / Headless</strong>
+                <span>Интеграция с CRM (amoCRM / Битрикс24) и выгрузка прайс-листа комплектаций.</span>
+              </div>
+              <div class="cms-spec-item">
+                <strong>4 независимых раздела</strong>
+                <span>Отдельные URL-категории под Минидома, Дома ~100 м², Бани и Микродома до 20 м².</span>
+              </div>
+              <div class="cms-spec-item">
+                <strong>Скорость и SEO-база</strong>
+                <span>Семантическая вёрстка, микроразметка, чистая мобильная адаптация без перегруза.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Contacts & Estimate Request -->
+    <section class="section-block" id="contacts" aria-labelledby="contacts-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-main">
+            <span class="section-index">05 / Контакты и расчёт сметы</span>
+            <h2 class="section-title" id="contacts-heading">Обсудим ваш участок и подготовим точную смету</h2>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-info-card">
+            <h3 class="panel-heading">Выставочная площадка и производство</h3>
+            <p class="section-subtitle" style="margin-top:8px;">
+              Приезжайте посмотреть готовый минидом, баню и образцы стеновых панелей в разрезе. Показ ведёт инженер проекта.
+            </p>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <span class="contact-row-label">Телефон отдела проектов</span>
+                <a class="contact-row-val" href="tel:+78124092814">+7 (812) 409-28-14</a>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-label">Почта для смет и планировок</span>
+                <a class="contact-row-val" href="mailto:hello@kontur-dom.ru">hello@kontur-dom.ru</a>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-label">Выставочный дом и офис</span>
+                <span class="contact-row-val">Санкт-Петербург, Приморское шоссе, 42</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-label">Режим работы</span>
+                <span class="contact-row-val">Ежедневно, 10:00 — 19:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3 class="panel-heading" style="margin-bottom:20px;">Запрос детальной сметы</h3>
+            <form class="contact-form" id="estimate-form" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="form-name">Ваше имя *</label>
+                  <input class="field-input" id="form-name" name="name" type="text" placeholder="Алексей" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="form-phone">Телефон *</label>
+                  <input class="field-input" id="form-phone" name="phone" type="tel" placeholder="+7 (921) 000-00-00" required>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="form-project">Интересующий проект</label>
+                  <select class="field-select" id="form-project" name="project"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="form-package">Комплектация</label>
+                  <select class="field-select" id="form-package" name="package">
+                    <option value="Тёплый контур">Тёплый контур</option>
+                    <option value="Под ключ">Под ключ</option>
+                    <option value="С террасой">С террасой</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="form-comment">Комментарий по участку или планировке</label>
+                <textarea class="field-textarea" id="form-comment" name="comment" placeholder="Укажите район строительства, желаемые сроки или правки по планировке"></textarea>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+                <button class="btn btn-primary" type="submit">Получить смету и планировку PDF</button>
+                <span style="font-size:12px;color:var(--ink-muted);">Ответим в течение рабочего дня · без навязчивых звонков</span>
+              </div>
+
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-mark" href="#top">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="15" height="15" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M2.5 11.5H11.5V17.5" stroke="currentColor" stroke-width="1.75"/>
+            </svg>
+            <span>КОНТУР</span>
+          </a>
+          <p class="footer-brand-note">
+            Проектирование, заводской выпуск и строительство каркасно-панельных домов, минидомов, бань и автономных микродомов под ключ.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Линейки проектов</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-filter="mini">Минидома (32–48 м²)</button></li>
+            <li><button type="button" data-footer-filter="house100">Дома около 100 м²</button></li>
+            <li><button type="button" data-footer-filter="sauna">Модульные бани</button></li>
+            <li><button type="button" data-footer-filter="micro">Микродома до 20 м²</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Карта сайта (6 страниц)</h4>
+          <ul class="footer-links">
+            <li><a href="#top">Главная страница</a></li>
+            <li><a href="#projects">Каталог проектов</a></li>
+            <li><a href="#packages">Комплектации и цены</a></li>
+            <li><a href="#technology">Технология производства</a></li>
+            <li><a href="#about">О компании и CMS-архитектура</a></li>
+            <li><a href="#contacts">Контакты и заявка</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Связь</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+78124092814">+7 (812) 409-28-14</a></li>
+            <li><a href="mailto:hello@kontur-dom.ru">hello@kontur-dom.ru</a></li>
+            <li><span>Приморское шоссе, 42</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ООО «КОНТУР ДОМ». Каркасно-панельное домостроение.</span>
+        <span>Не является публичной офертой. Расчёт в конфигураторе носит ориентировочный характер.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal with Floor Plan & Live Configurator -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-title-wrap">
+          <span class="project-category-tag" id="modal-category-tag">Минидома</span>
+          <h2 class="modal-title" id="modal-project-title">Норд 38</h2>
+        </div>
+        <button class="modal-close-btn" type="button" id="modal-close-btn" aria-label="Закрыть окно проекта">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-left">
+          <img class="modal-photo" id="modal-photo" src="./img/mini.jpg" width="1200" height="800" alt="Фотография выбранного проекта">
+
+          <div class="floorplan-card">
+            <div class="floorplan-head">
+              <span class="floorplan-title">Схема планировки и экспликация</span>
+              <span class="project-area-badge" id="modal-footprint-badge">6,0 × 7,2 м</span>
+            </div>
+            <div class="floorplan-svg-wrap" id="modal-floorplan-svg"></div>
+            <ul class="room-list" id="modal-room-list"></ul>
+          </div>
+        </div>
+
+        <div class="modal-right">
+          <p class="project-excerpt" id="modal-description" style="margin:0;"></p>
+
+          <div class="modal-specs-grid" id="modal-specs-grid"></div>
+
+          <div class="field-group">
+            <span class="field-label">Выберите комплектацию</span>
+            <div class="package-radio-grid" id="modal-package-buttons" role="radiogroup" aria-label="Комплектация в карточке проекта">
+              <button class="package-option-btn is-active" type="button" role="radio" aria-checked="true" data-modal-pkg="contour">
+                <span class="package-option-name">Тёплый контур</span>
+                <span class="package-option-meta">Каркас + фасад</span>
+              </button>
+              <button class="package-option-btn" type="button" role="radio" aria-checked="false" data-modal-pkg="turnkey">
+                <span class="package-option-name">Под ключ</span>
+                <span class="package-option-meta">С отделкой</span>
+              </button>
+              <button class="package-option-btn" type="button" role="radio" aria-checked="false" data-modal-pkg="terrace">
+                <span class="package-option-name">С террасой</span>
+                <span class="package-option-meta">+ лиственница</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="addon-list">
+            <label class="addon-row">
+              <span class="addon-left">
+                <input type="checkbox" id="modal-addon-foundation">
+                <span>Фундамент на ЖБ-сваях с обвязкой</span>
+              </span>
+              <span class="addon-price" id="modal-foundation-price">+ 210 000 ₽</span>
+            </label>
+            <label class="addon-row">
+              <span class="addon-left">
+                <input type="checkbox" id="modal-addon-climate">
+                <span>Тёплый пол + приточная рекуперация</span>
+              </span>
+              <span class="addon-price" id="modal-climate-price">+ 165 000 ₽</span>
+            </label>
+          </div>
+
+          <div class="calc-summary-box">
+            <div class="calc-summary-top">
+              <div>
+                <div class="calc-total-label" id="modal-price-label">Итого · Тёплый контур</div>
+                <div class="calc-total-price" id="modal-total-price">2 690 000 ₽</div>
+              </div>
+              <span class="meta-label" style="color:rgba(255,255,255,0.75);" id="modal-sqm-price">70 789 ₽ / м²</span>
+            </div>
+            <div class="calc-meta-row">
+              <span id="modal-build-days">Срок монтажа: 21 день</span>
+              <span>Гарантия 10 лет</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label" style="display:block;margin-bottom:8px;">Что входит в выбранный пакет</span>
+            <ul class="included-pills" id="modal-included-list"></ul>
+          </div>
+
+          <button class="btn btn-primary" type="button" id="modal-request-btn">Запросить смету по этой комплектации</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261207-1" defer></script>
+</body>
+</html>

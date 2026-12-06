@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Грузовой диспетчер — парсер чатов, LLM-фильтр и Telegram-бот</title>
+  <meta name="description" content="Прототип: Telethon-парсер грузовых чатов, LLM-очистка в строгий JSON, сводки по 8 федеральным округам и бот Aiogram 3 с проверкой подписки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207-1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flow" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5L9 4Z M9 4v13 M15 6.5v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z M3 12l9 4.5 9-4.5 M3 16.5 12 21l9-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m6.5 6.5 11 11" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="17.5" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.3a10 10 0 0 0 5.7 5.7L16 13l4 1.5v3A2.5 2.5 0 0 1 17.5 20 13.5 13.5 0 0 1 4 6.5 2.5 2.5 0 0 1 6.5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.6l6.6 2.8 2.8 6.6 7.6-16.5Z M10.1 13.4l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 8.5 4.5 9.5 6-.5.8-1.6 2.2-3.1 3.5M6.6 7.6C4.6 8.9 3.2 10.8 2.5 12c1 1.5 4.5 6 9.5 6 1.4 0 2.7-.3 3.8-.9M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <aside class="rail" aria-label="Разделы">
+    <a class="rail__logo" href="#" aria-label="Грузовой диспетчер">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#111317"/><path d="M9 20.5h8.5M9 15.5h14M9 10.5h10" stroke="#F4C63D" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </a>
+    <nav class="rail__nav" role="tablist" aria-label="Разделы панели">
+      <button class="rail__btn is-active" role="tab" aria-selected="true" aria-controls="tab-flow" id="t-flow" data-tab="flow" title="Поток парсера и LLM-очистка">
+        <svg width="22" height="22"><use href="#i-flow"/></svg><span>Поток</span>
+      </button>
+      <button class="rail__btn" role="tab" aria-selected="false" aria-controls="tab-districts" id="t-districts" data-tab="districts" title="Сводки по 8 округам и Telegram-канал">
+        <svg width="22" height="22"><use href="#i-map"/></svg><span>Округа</span>
+      </button>
+      <button class="rail__btn" role="tab" aria-selected="false" aria-controls="tab-admin" id="t-admin" data-tab="admin" title="Админ-панель бота">
+        <svg width="22" height="22"><use href="#i-sliders"/></svg><span>Админка</span>
+      </button>
+      <button class="rail__btn" role="tab" aria-selected="false" aria-controls="tab-arch" id="t-arch" data-tab="arch" title="Архитектура Python">
+        <svg width="22" height="22"><use href="#i-stack"/></svg><span>Код</span>
+      </button>
+    </nav>
+    <div class="rail__user" aria-label="Оператор">ДК</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumbs"><span>Грузовой диспетчер</span><svg width="14" height="14" aria-hidden="true"><use href="#i-arrow"/></svg><strong id="crumb">Поток парсера</strong></div>
+      <label class="search">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Город, груз или ID заявки" autocomplete="off">
+      </label>
+      <div class="topbar__status" id="sysStatus">
+        <span class="sig" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>Telethon</b> 3 сессии онлайн</span>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Показатели за сутки">
+      <article class="kpi kpi--ink">
+        <div class="kpi__head"><span>Чистые заявки за сутки</span><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></div>
+        <div class="kpi__value" id="kLeads">1 284</div>
+        <div class="kpi__foot">из <span id="kTotal">5 196</span> сообщений в 14 чатах</div>
+        <div class="kpi__bars" id="kBars" aria-hidden="true"></div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__head"><span>Отсеяно LLM</span><svg width="18" height="18" aria-hidden="true"><use href="#i-ban"/></svg></div>
+        <div class="kpi__value" id="kRejected">3 912</div>
+        <div class="kpi__foot"><span id="kSpam">2 740</span> спам · <span id="kDup">1 172</span> дубли</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi__head"><span>Средняя ставка</span><svg width="18" height="18" aria-hidden="true"><use href="#i-truck"/></svg></div>
+        <div class="kpi__value"><span id="kRate">74 600</span> <small>₽</small></div>
+        <div class="kpi__foot">по извлечённым заявкам</div>
+      </article>
+      <article class="kpi kpi--amber" id="kPostTile">
+        <div class="kpi__head"><span>Автопостинг в канал</span><svg width="18" height="18" aria-hidden="true"><use href="#i-send"/></svg></div>
+        <div class="kpi__value" id="kPostState">Активен</div>
+        <div class="kpi__foot" id="kPostFoot">следующая сводка через <b id="kCountdown">14:32</b></div>
+      </article>
+    </section>
+
+    <main class="panels">
+      <!-- TAB: FLOW -->
+      <section class="panel is-active" id="tab-flow" role="tabpanel" aria-labelledby="t-flow">
+        <div class="panel__head">
+          <div>
+            <h1>Поток парсера и LLM-очистка</h1>
+            <p>Telethon слушает грузовые чаты 24/7. Каждое сообщение проходит LLM-фильтр: спам и дубли отсеиваются, заявка сохраняется в строгий JSON.</p>
+          </div>
+          <div class="panel__actions">
+            <button class="btn btn--ghost" id="btnClear" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-reset"/></svg>Очистить ленту</button>
+            <button class="btn btn--ink" id="btnSimulate" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Сымитировать входящее из чатов</button>
+          </div>
+        </div>
+
+        <ol class="pipeline" id="pipeline" aria-label="Этапы обработки">
+          <li data-stage="0"><b>Telethon</b><span>NewMessage из 14 чатов</span></li>
+          <li data-stage="1"><b>Нормализация</b><span>телефоны, города, ₽</span></li>
+          <li data-stage="2"><b>LLM-фильтр</b><span id="pipeModel">gpt-4o-mini · JSON schema</span></li>
+          <li data-stage="3"><b>Дедупликация</b><span>хэш маршрута + телефона</span></li>
+          <li data-stage="4"><b>PostgreSQL</b><span>очередь на сводку</span></li>
+        </ol>
+
+        <div class="grid-flow">
+          <div class="card card--feed">
+            <div class="card__head">
+              <h2>Входящие сообщения</h2>
+              <div class="seg" role="group" aria-label="Фильтр ленты" id="feedFilter">
+                <button type="button" class="is-on" data-f="all">Все <span id="cAll">0</span></button>
+                <button type="button" data-f="lead">Заявки <span id="cLead">0</span></button>
+                <button type="button" data-f="spam">Спам <span id="cSpam">0</span></button>
+                <button type="button" data-f="dup">Дубли <span id="cDup">0</span></button>
+              </div>
+            </div>
+            <ul class="feed" id="feed" aria-live="polite"></ul>
+            <div class="empty" id="feedEmpty">
+              <svg width="28" height="28" aria-hidden="true"><use href="#i-flow"/></svg>
+              <p>Лента пуста. Нажмите «Сымитировать входящее из чатов» — придёт пачка реальных по стилю сообщений из грузовых чатов.</p>
+            </div>
+          </div>
+
+          <div class="card card--json">
+            <div class="card__head">
+              <h2>Строгий JSON</h2>
+              <button class="icon-btn" id="btnCopy" type="button" aria-label="Скопировать JSON"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg></button>
+            </div>
+            <div class="verdict" id="verdict">
+              <p class="muted">Выберите сообщение в ленте, чтобы увидеть ответ модели.</p>
+            </div>
+            <pre class="code code--json" id="jsonOut" tabindex="0" aria-label="JSON ответа модели"><span class="c">// ответ модели появится здесь</span></pre>
+            <dl class="meta" id="llmMeta">
+              <div><dt>Токены</dt><dd id="mTok">—</dd></div>
+              <div><dt>Задержка</dt><dd id="mLat">—</dd></div>
+              <div><dt>Стоимость</dt><dd id="mCost">—</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: DISTRICTS -->
+      <section class="panel" id="tab-districts" role="tabpanel" aria-labelledby="t-districts" hidden>
+        <div class="panel__head">
+          <div>
+            <h1>Сводки по 8 федеральным округам</h1>
+            <p>Заявки группируются по округу погрузки. Бот публикует одну сводку на округ с единственной кнопкой «Получить контакты» — источник в посте не раскрывается.</p>
+          </div>
+        </div>
+
+        <div class="districts" role="group" aria-label="Федеральный округ" id="districtFilter"></div>
+
+        <div class="grid-dist">
+          <div class="dist-left">
+            <div class="card card--map">
+              <div class="card__head">
+                <h2>Плотность заявок по округам</h2>
+                <span class="muted small" id="mapHint">нажмите на округ</span>
+              </div>
+              <div class="cartogram" id="cartogram"></div>
+            </div>
+            <div class="card">
+              <div class="card__head">
+                <h2 id="routesTitle">Маршруты: все округа</h2>
+                <span class="muted small" id="routesCount"></span>
+              </div>
+              <ul class="routes" id="routes"></ul>
+            </div>
+          </div>
+
+          <div class="tg">
+            <div class="tg__frame">
+              <div class="tg__bar">
+                <div class="tg__ava" aria-hidden="true">ГР</div>
+                <div><b>Грузы РФ · сводки</b><span>канал · 18 420 подписчиков</span></div>
+              </div>
+              <div class="tg__body">
+                <article class="tg__post" id="tgPost"></article>
+                <button class="tg__inline" id="btnContacts" type="button">Получить контакты</button>
+                <div class="tg__note"><svg width="14" height="14" aria-hidden="true"><use href="#i-eye-off"/></svg>Ссылки на исходные чаты в посте отсутствуют</div>
+              </div>
+            </div>
+
+            <div class="bot card" id="botPanel">
+              <div class="card__head">
+                <h2>Бот: выдача контактов</h2>
+                <div class="seg seg--sub" role="group" aria-label="Статус подписки для теста">
+                  <button type="button" class="is-on" data-sub="1">Подписан</button>
+                  <button type="button" data-sub="0">Не подписан</button>
+                </div>
+              </div>
+              <div class="bot__chat" id="botChat" aria-live="polite">
+                <p class="muted">Нажмите «Получить контакты» под постом. Бот проверит подписку через <code>getChatMember</code> и только после этого выдаст телефоны.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ADMIN -->
+      <section class="panel" id="tab-admin" role="tabpanel" aria-labelledby="t-admin" hidden>
+        <div class="panel__head">
+          <div>
+            <h1>Админ-панель бота</h1>
+            <p>Управление источниками, защитой от FloodWait и автопостингом. В продакшене это команды <code>/admin</code> в боте с inline-клавиатурой, доступные только ID из списка администраторов.</p>
+          </div>
+        </div>
+
+        <div class="grid-admin">
+          <div class="card">
+            <div class="card__head">
+              <h2>Парсируемые чаты</h2>
+              <span class="muted small" id="chatsCount"></span>
+            </div>
+            <ul class="chats" id="chats"></ul>
+          </div>
+
+          <div class="admin-side">
+            <div class="card fw" id="fwCard">
+              <div class="card__head">
+                <h2>FloodWait-защита</h2>
+                <span class="state state--ok" id="fwState">Норма</span>
+              </div>
+              <div class="fw__gauge">
+                <div class="fw__meter"><i id="fwFill"></i></div>
+                <div class="fw__nums"><span>Запросов/мин: <b id="fwRpm">18</b> из 30</span><span id="fwTimer">пауз нет</span></div>
+              </div>
+              <ul class="fw__sessions" id="fwSessions"></ul>
+              <button class="btn btn--ghost btn--full" id="btnFlood" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-bolt"/></svg>Сымитировать FloodWaitError на 45 с</button>
+            </div>
+
+            <div class="card">
+              <div class="card__head">
+                <h2>Автопостинг</h2>
+                <label class="switch">
+                  <input type="checkbox" id="swPost" checked>
+                  <span class="switch__track" aria-hidden="true"></span>
+                  <span class="switch__label" id="swPostLabel">Включён</span>
+                </label>
+              </div>
+              <div class="field">
+                <span class="field__label" id="intLabel">Интервал сводок</span>
+                <div class="seg" role="group" aria-labelledby="intLabel" id="intervalSeg">
+                  <button type="button" data-int="15">15 мин</button>
+                  <button type="button" class="is-on" data-int="30">30 мин</button>
+                  <button type="button" data-int="60">60 мин</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="field__label" id="llmLabel">LLM-провайдер</span>
+                <div class="seg" role="group" aria-labelledby="llmLabel" id="llmSeg">
+                  <button type="button" class="is-on" data-llm="gpt-4o-mini">GPT-4o-mini</button>
+                  <button type="button" data-llm="deepseek-chat">DeepSeek</button>
+                </div>
+              </div>
+              <button class="btn btn--ink btn--full" id="btnPostNow" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-send"/></svg>Опубликовать сводки сейчас</button>
+            </div>
+
+            <div class="card">
+              <div class="card__head"><h2>Журнал событий</h2></div>
+              <ul class="log" id="log"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ARCH -->
+      <section class="panel" id="tab-arch" role="tabpanel" aria-labelledby="t-arch" hidden>
+        <div class="panel__head">
+          <div>
+            <h1>Архитектура: Telethon + Aiogram 3 + Docker</h1>
+            <p>Пять сервисов в docker-compose. Userbot и бот разделены: падение одного не останавливает другой, очередь в Redis переживает рестарты.</p>
+          </div>
+        </div>
+
+        <div class="arch" id="archDiagram">
+          <div class="arch__node arch__node--ink"><b>userbot</b><span>Telethon · 3 сессии</span><em>чтение 14 чатов, FloodWait-guard</em></div>
+          <div class="arch__link" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg><span>Redis Stream</span></div>
+          <div class="arch__node"><b>llm-worker</b><span>GPT-4o-mini / DeepSeek</span><em>фильтр спама, JSON schema, дедуп</em></div>
+          <div class="arch__link" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg><span>INSERT</span></div>
+          <div class="arch__node"><b>postgres</b><span>leads, chats, users</span><em>уникальный индекс dedup_hash</em></div>
+          <div class="arch__link" aria-hidden="true"><svg width="20" height="20"><use href="#i-arrow"/></svg><span>APScheduler</span></div>
+          <div class="arch__node arch__node--amber"><b>bot</b><span>Aiogram 3</span><em>сводки по 8 ФО, подписка, контакты, /admin</em></div>
+        </div>
+
+        <div class="grid-arch">
+          <div class="card card--code">
+            <div class="card__head">
+              <h2>Ключевой код</h2>
+              <div class="seg seg--wrap" role="tablist" aria-label="Файлы" id="codeTabs"></div>
+            </div>
+            <pre class="code" id="codeView" tabindex="0"></pre>
+          </div>
+          <div class="arch-side">
+            <div class="card">
+              <div class="card__head"><h2>Структура проекта</h2></div>
+              <pre class="code code--tree" tabindex="0">freight-dispatcher/
+├─ docker-compose.yml
+├─ .env.example
+├─ userbot/
+│  ├─ main.py          # Telethon client
+│  ├─ flood_guard.py   # FloodWait + rate limit
+│  └─ sessions/        # *.session (volume)
+├─ worker/
+│  ├─ llm_filter.py    # OpenAI/DeepSeek
+│  ├─ schema.py        # Pydantic Lead
+│  └─ dedup.py
+├─ bot/
+│  ├─ main.py          # Aiogram 3 Dispatcher
+│  ├─ handlers/
+│  │  ├─ contacts.py   # подписка + выдача
+│  │  └─ admin.py
+│  └─ poster.py        # сводки по ФО
+├─ db/migrations/      # alembic
+└─ README.md</pre>
+            </div>
+            <div class="card">
+              <div class="card__head"><h2>Что входит в сдачу</h2></div>
+              <ul class="checklist">
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Исходники, Docker-образы и <code>.env.example</code> без секретов</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Инструкция деплоя на VPS одной командой</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Промпт и JSON schema для LLM с тестами на 60 реальных сообщениях</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Systemd-free: <code>restart: unless-stopped</code> и healthcheck</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+  <div class="drawer__head">
+    <div>
+      <span class="muted small" id="drawerId">LD-0000</span>
+      <h2 id="drawerTitle">Заявка</h2>
+    </div>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="Закрыть карточку"><svg width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=20261207-1"></script>
+</body>
+</html>

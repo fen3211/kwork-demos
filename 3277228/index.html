@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЗВУККАДР — ИИ-студия создания песен и музыкальных клипов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261207-1" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- TOP STUDIO HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="#top" aria-label="ЗвукКадр Студия">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10v4" />
+              <path d="M8 6v12" />
+              <path d="M12 3v18" />
+              <path d="M16 7v10" />
+              <path d="M20 10v4" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ЗВУККАДР</span>
+            <span class="brand-sub">ИИ-студия песен и клипов</span>
+          </span>
+        </a>
+
+        <span class="project-divider" aria-hidden="true"></span>
+        <div class="project-meta">
+          <span>Проект:</span>
+          <strong id="projectName">Релиз · Осень 2026</strong>
+        </div>
+      </div>
+
+      <div class="topbar-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="trackSearchInput" type="search" placeholder="Поиск треков, жанров, текста..." autocomplete="off" aria-label="Поиск по библиотеке треков" />
+      </div>
+
+      <div class="topbar-right">
+        <div class="credits-box" title="Доступный баланс генераций">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+          </svg>
+          <span>Баланс:</span>
+          <strong id="creditsCount">120</strong>
+        </div>
+
+        <button id="openApiModalBtn" type="button" class="btn btn-ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>API и тарифы</span>
+        </button>
+
+        <button id="exportBtn" type="button" class="btn btn-gold export-desktop-only">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Экспорт MP4</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MOBILE WORKSPACE TABS -->
+    <nav class="mobile-nav" aria-label="Разделы студии">
+      <button type="button" class="mobile-nav-btn is-active" data-mobile-switch="stage">Сцена и плеер</button>
+      <button type="button" class="mobile-nav-btn" data-mobile-switch="create">ИИ-генератор</button>
+      <button type="button" class="mobile-nav-btn" data-mobile-switch="library">Треки</button>
+    </nav>
+
+    <!-- 3-ZONE STUDIO WORKSPACE -->
+    <main id="workspace" class="workspace" data-mobile-tab="stage">
+      <!-- ZONE 1: LEFT TRACK LIBRARY -->
+      <aside class="panel library-panel" aria-label="Библиотека треков">
+        <div class="panel-head">
+          <h2 class="panel-title">Библиотека треков</h2>
+          <span id="trackCountBadge" class="panel-count">6</span>
+        </div>
+
+        <div class="library-tabs" role="tablist" aria-label="Фильтр треков">
+          <button type="button" class="lib-tab is-active" data-lib-filter="all" role="tab" aria-selected="true">Все</button>
+          <button type="button" class="lib-tab" data-lib-filter="video" role="tab" aria-selected="false">С клипом</button>
+          <button type="button" class="lib-tab" data-lib-filter="fav" role="tab" aria-selected="false">Избранное</button>
+        </div>
+
+        <div id="trackList" class="track-list" role="list"></div>
+
+        <div class="library-foot">
+          <span>Движок: <strong>Suno v4 · Kling 1.6</strong></span>
+          <span>48 кГц / WAV</span>
+        </div>
+      </aside>
+
+      <!-- ZONE 2: CENTER STAGE + WAVEFORM + TIMELINE -->
+      <section class="panel center-panel" aria-label="Сцена и монтажная лента">
+        <div class="stage-toolbar">
+          <div class="stage-track-meta">
+            <h1 id="activeTrackTitle" class="stage-title">Огни на Садовом</h1>
+            <div class="meta-tags">
+              <span id="metaGenre" class="studio-tag is-accent">Поп</span>
+              <span id="metaBpm" class="studio-tag">118 BPM</span>
+              <span id="metaKey" class="studio-tag">Am</span>
+              <span id="metaVoice" class="studio-tag">Женский</span>
+            </div>
+          </div>
+
+          <div class="stage-modes" role="tablist" aria-label="Режим сцены">
+            <button type="button" class="mode-btn is-active" data-stage-mode="cover" role="tab" aria-selected="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+              <span>Обложка</span>
+            </button>
+            <button type="button" class="mode-btn" data-stage-mode="video" role="tab" aria-selected="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <polygon points="10 9 15 12 10 15 10 9" />
+              </svg>
+              <span>Клип 16:9</span>
+            </button>
+            <button type="button" class="mode-btn" data-stage-mode="lyrics" role="tab" aria-selected="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="16" y2="12" />
+                <line x1="4" y1="17" x2="18" y2="17" />
+              </svg>
+              <span>Текст</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- VISUAL STAGE -->
+        <div class="stage-canvas-zone">
+          <!-- Mode 1: Circular Album Stage (Ref 1 inspired) -->
+          <div id="viewCover" class="stage-view is-visible">
+            <div class="cover-carousel">
+              <button id="prevCoverBtn" type="button" class="side-disc" title="Предыдущий трек">
+                <img id="prevCoverImg" src="./img/cover3.jpg" alt="Предыдущая обложка" />
+                <span id="prevCoverLabel" class="side-disc-label">Стадион огней</span>
+              </button>
+
+              <div class="hero-disc-wrap">
+                <canvas id="haloCanvas" width="262" height="262" aria-hidden="true"></canvas>
+                <div id="heroDisc" class="hero-disc">
+                  <img id="heroCoverImg" src="./img/cover1.jpg" alt="Обложка активного трека" />
+                  <button id="heroPlayOverlay" type="button" class="hero-disc-center-btn" aria-label="Воспроизвести или поставить на паузу">
+                    <svg id="heroPlayIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="7 5 19 12 7 19 7 5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button id="nextCoverBtn" type="button" class="side-disc" title="Следующий трек">
+                <img id="nextCoverImg" src="./img/cover2.jpg" alt="Следующая обложка" />
+                <span id="nextCoverLabel" class="side-disc-label">Неоновый пульс</span>
+              </button>
+            </div>
+
+            <div class="stage-caption-bar" aria-live="polite">
+              <div id="captionCurrent" class="stage-caption-line">Огни на Садовом горят до утра</div>
+              <div id="captionNext" class="stage-caption-next">И ритм мегаполиса шепчет нам да</div>
+            </div>
+          </div>
+
+          <!-- Mode 2: Live Canvas Music Video Preview -->
+          <div id="viewVideo" class="stage-view">
+            <div class="video-stage-frame">
+              <canvas id="videoStageCanvas" width="960" height="540"></canvas>
+              <div class="video-hud-top">
+                <span id="videoSceneBadge" class="video-hud-chip">СЦЕНА 01 · ИНТРО</span>
+                <span id="videoTimecodeBadge" class="video-hud-chip">00:00:00 · 24 FPS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 3: Synced Russian Lyrics Editor/View -->
+          <div id="viewLyrics" class="stage-view">
+            <div id="lyricsStageBox" class="lyrics-stage-box"></div>
+          </div>
+        </div>
+
+        <!-- WAVEFORM SCRUBBER + TRANSPORT -->
+        <div class="transport-section">
+          <div id="waveformWrap" class="waveform-wrap" role="slider" aria-label="Перемотка по аудиоволне" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <canvas id="waveformCanvas"></canvas>
+            <div id="waveTooltip" class="wave-tooltip">00:00</div>
+          </div>
+
+          <div class="transport-bar">
+            <div class="time-readout">
+              <strong id="timeCurrent">00:00</strong>
+              <span>/</span>
+              <span id="timeDuration">02:28</span>
+            </div>
+
+            <div class="transport-controls">
+              <button id="prevTrackBtn" type="button" class="icon-btn" title="Предыдущий трек" aria-label="Предыдущий трек">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="4" y="5" width="2.5" height="14" rx="1" />
+                  <polygon points="19 5 8 12 19 19 19 5" />
+                </svg>
+              </button>
+
+              <button id="seekBackBtn" type="button" class="icon-btn" title="Назад на 10 сек" aria-label="Назад на 10 секунд">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+
+              <button id="playPauseBtn" type="button" class="play-btn" title="Воспроизвести / Пауза" aria-label="Воспроизвести или поставить на паузу">
+                <svg id="playPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="7 5 19 12 7 19 7 5" />
+                </svg>
+              </button>
+
+              <button id="seekFwdBtn" type="button" class="icon-btn" title="Вперёд на 10 сек" aria-label="Вперёд на 10 секунд">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-3-6.7L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+              </button>
+
+              <button id="nextTrackBtn" type="button" class="icon-btn" title="Следующий трек" aria-label="Следующий трек">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5 5 16 12 5 19 5 5" />
+                  <rect x="17.5" y="5" width="2.5" height="14" rx="1" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="transport-right">
+              <button id="loopBtn" type="button" class="icon-btn is-active" title="Повтор трека" aria-label="Повтор трека">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              </button>
+
+              <div class="volume-control">
+                <button id="muteBtn" type="button" class="icon-btn" title="Звук" aria-label="Отключить или включить звук">
+                  <svg id="volumeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                </button>
+                <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="78" aria-label="Громкость" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MULTI-TRACK TIMELINE LANES (Ref 2 inspired) -->
+        <div class="timeline-section" aria-label="Многодорожечный таймлайн">
+          <div class="timeline-head">
+            <div class="timeline-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+                <circle cx="8" cy="6" r="2" fill="currentColor" />
+                <circle cx="16" cy="12" r="2" fill="currentColor" />
+                <circle cx="11" cy="18" r="2" fill="currentColor" />
+              </svg>
+              <span>Монтажная лента клипа</span>
+            </div>
+            <div id="timelineTicks" class="timeline-ticks">
+              <span>00:00</span>
+              <span>00:37</span>
+              <span>01:14</span>
+              <span>01:51</span>
+              <span>02:28</span>
+            </div>
+          </div>
+
+          <div id="timelineGrid" class="timeline-grid">
+            <div id="timelinePlayhead" class="timeline-playhead" aria-hidden="true"></div>
+
+            <!-- Video Lane -->
+            <div class="timeline-row">
+              <div class="lane-meta">
+                <span class="lane-name is-video">ВИДЕО</span>
+                <button id="toggleVideoLane" type="button" class="lane-toggle" title="Включить/скрыть эффекты клипа" aria-label="Переключить видеодорожку">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <div id="videoLane" class="lane-track"></div>
+            </div>
+
+            <!-- Audio Lane -->
+            <div class="timeline-row">
+              <div class="lane-meta">
+                <span class="lane-name is-audio">АУДИО</span>
+                <button id="toggleAudioLane" type="button" class="lane-toggle" title="Отключить/включить аудиодорожку" aria-label="Переключить аудиодорожку">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                </button>
+              </div>
+              <div id="audioLane" class="lane-track"></div>
+            </div>
+
+            <!-- Lyrics Lane -->
+            <div class="timeline-row">
+              <div class="lane-meta">
+                <span class="lane-name is-lyrics">ТИТРЫ</span>
+                <button id="toggleLyricsLane" type="button" class="lane-toggle" title="Показать/скрыть субтитры на клипе" aria-label="Переключить дорожку титров">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <line x1="7" y1="13" x2="13" y2="13" />
+                    <line x1="7" y1="16" x2="17" y2="16" />
+                  </svg>
+                </button>
+              </div>
+              <div id="lyricsLane" class="lane-track"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONE 3: RIGHT AI PROMPT STUDIO -->
+      <aside class="panel prompt-panel" aria-label="ИИ-генератор песен и клипов">
+        <div class="assistant-head">
+          <h2 class="assistant-title">Создайте песню и клип по описанию</h2>
+          <p class="assistant-sub">Введите текст или идею — нейросеть сведёт вокал, аранжировку и видеоряд.</p>
+        </div>
+
+        <!-- Ref 1 signature gold + charcoal prompt starters -->
+        <div class="preset-cards">
+          <button type="button" class="preset-card is-gold" data-preset="birthday">
+            <span class="preset-card-title">Хит-поздравление на юбилей с клипом</span>
+            <span class="preset-tag">Поп · Женский</span>
+          </button>
+          <button type="button" class="preset-card is-dark" data-preset="cyber">
+            <span class="preset-card-title">Ночной проспект · синтвейв 80-х</span>
+            <span class="preset-tag">Синтвейв · Дуэт</span>
+          </button>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-label" for="promptInput">Текст песни или промпт</label>
+            <button id="autoLyricsBtn" type="button" class="field-action">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z" />
+              </svg>
+              <span>Сгенерировать текст</span>
+            </button>
+          </div>
+          <textarea id="promptInput" class="prompt-textarea" placeholder="Например: Трек о ночной Москве, неоновые витрины, драйвовый припев про свободу и огни дорог..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Жанр</span>
+          <div id="genreChips" class="chip-grid" role="group" aria-label="Выбор жанра">
+            <button type="button" class="chip is-selected" data-genre="Поп">Поп</button>
+            <button type="button" class="chip" data-genre="Рэп">Рэп</button>
+            <button type="button" class="chip" data-genre="Рок">Рок</button>
+            <button type="button" class="chip" data-genre="Шансон">Шансон</button>
+            <button type="button" class="chip" data-genre="Синтвейв">Синтвейв</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Настроение</span>
+          <div id="moodChips" class="chip-grid" role="group" aria-label="Выбор настроения">
+            <button type="button" class="chip is-selected" data-mood="Драйв">Драйв</button>
+            <button type="button" class="chip" data-mood="Ночной">Ночной</button>
+            <button type="button" class="chip" data-mood="Лирика">Лирика</button>
+            <button type="button" class="chip" data-mood="Праздник">Праздник</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Вокал</span>
+          <div id="voiceToggle" class="segmented" role="group" aria-label="Выбор голоса">
+            <button type="button" class="seg-btn is-selected" data-voice="Женский">Женский</button>
+            <button type="button" class="seg-btn" data-voice="Мужской">Мужской</button>
+            <button type="button" class="seg-btn" data-voice="Дуэт">Дуэт</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Формат клипа</span>
+          <div id="videoFormatToggle" class="segmented is-two" role="group" aria-label="Формат видео">
+            <button type="button" class="seg-btn is-selected" data-format="16:9">Клип 16:9</button>
+            <button type="button" class="seg-btn" data-format="9:16">Reels 9:16</button>
+          </div>
+        </div>
+
+        <div class="generate-cta-wrap">
+          <div id="genProgress" class="gen-progress" aria-live="polite">
+            <div class="gen-progress-top">
+              <span id="genStageLabel">Подготовка промпта...</span>
+              <span id="genPercent">0%</span>
+            </div>
+            <div class="gen-bar-track">
+              <div id="genBarFill" class="gen-bar-fill"></div>
+            </div>
+          </div>
+
+          <button id="generateBtn" type="button" class="btn-generate">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            <span>Создать песню и клип</span>
+          </button>
+
+          <p class="gen-hint">Спишется 10 кредитов · Доступно скачивание MP3, WAV и MP4</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL: API И ТАРИФЫ -->
+  <div id="apiModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h2 id="apiModalTitle">API-интеграция и тарифы студии</h2>
+          <p>Готовое подключение генерации музыки, разделения стемов и рендера клипов по Webhook.</p>
+        </div>
+        <button id="closeApiModalBtn" type="button" class="modal-close" aria-label="Закрыть окно">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="api-grid">
+        <div class="api-card">
+          <div class="api-card-top">
+            <span class="api-provider">Suno v4 API</span>
+            <span class="api-state">200 OK · 142ms</span>
+          </div>
+          <div class="api-endpoint">POST /v1/suno/generate-song</div>
+          <p class="api-desc">Генерация полного трека до 4 минут, русский вокал, выбор темпа и структуры куплетов.</p>
+        </div>
+
+        <div class="api-card">
+          <div class="api-card-top">
+            <span class="api-provider">Udio Stem API</span>
+            <span class="api-state">200 OK · 188ms</span>
+          </div>
+          <div class="api-endpoint">POST /v1/udio/stems-master</div>
+          <p class="api-desc">Разделение на дорожки (вокал, бас, ударные, синтезатор) и авто-мастеринг -14 LUFS.</p>
+        </div>
+
+        <div class="api-card">
+          <div class="api-card-top">
+            <span class="api-provider">Kling 1.6 Video API</span>
+            <span class="api-state">200 OK · 215ms</span>
+          </div>
+          <div class="api-endpoint">POST /v1/kling/render-clip</div>
+          <p class="api-desc">Рендер музыкального клипа 1080p с нарезкой сцен в такт BPM и синхронными титрами.</p>
+        </div>
+      </div>
+
+      <div class="webhook-bar">
+        <div class="webhook-info">
+          <span class="webhook-label">Webhook Callback URL для асинхронной доставки готовых MP3/MP4</span>
+          <code id="webhookUrlCode" class="webhook-url">https://api.zvukkadr.ru/webhooks/v1/render-complete</code>
+        </div>
+        <div class="webhook-actions">
+          <button id="copyWebhookBtn" type="button" class="btn btn-subtle">Копировать URL</button>
+          <button id="testWebhookBtn" type="button" class="btn btn-gold">Проверить Webhook</button>
+        </div>
+      </div>
+
+      <div class="plans-head">
+        <h3>Тарифы для пользователей и бизнеса</h3>
+        <div id="billingToggle" class="segmented is-two" role="group" aria-label="Период оплаты">
+          <button type="button" class="seg-btn is-selected" data-billing="month">Помесячно</button>
+          <button type="button" class="seg-btn" data-billing="year">Год -25%</button>
+        </div>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <div class="plan-name">Старт</div>
+          <div class="plan-price" data-month="990 ₽" data-year="740 ₽">990 ₽ <span>/ мес</span></div>
+          <ul class="plan-list">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>150 кредитов (~15 песен и клипов)</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Экспорт MP3 и видео 1080p</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Лицензия для соцсетей и Reels</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-ghost plan-select-btn" data-plan="Старт">Выбрать Старт</button>
+        </div>
+
+        <div class="plan-card is-featured">
+          <div class="plan-name">Продюсер</div>
+          <div class="plan-price" data-month="2 490 ₽" data-year="1 860 ₽">2 490 ₽ <span>/ мес</span></div>
+          <ul class="plan-list">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>600 кредитов + приоритетная очередь</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>WAV 48 кГц, стемы Udio и титры</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Полные коммерческие права</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-gold plan-select-btn" data-plan="Продюсер">Подключить Продюсер</button>
+        </div>
+
+        <div class="plan-card">
+          <div class="plan-name">Студия API</div>
+          <div class="plan-price" data-month="7 900 ₽" data-year="5 920 ₽">7 900 ₽ <span>/ мес</span></div>
+          <ul class="plan-list">
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>2 500 кредитов + REST / Webhook API</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>White-label интеграция на ваш сайт</span>
+            </li>
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              <span>Поддержка платёжных шлюзов РФ</span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-ghost plan-select-btn" data-plan="Студия API">Запросить API-ключ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261207-1"></script>
+</body>
+</html>
