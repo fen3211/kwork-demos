@@ -210,7 +210,7 @@
 
     "vw-tiguan": {
       id: "vw-tiguan",
-      photo: "./img/tiguan.jpg",
+      photo: "./img/tiguan.jpg?v=2",
       reportId: "AK-2026-88419",
       updatedAt: "06.12.2026, 19:41 МСК",
       title: "Volkswagen Tiguan 2.0 TSI 4Motion, 2020",
