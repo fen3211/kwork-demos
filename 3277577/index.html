@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GEO Passport Studio РБ — Редактор Цифрового паспорта и валидатор JSON-LD sameAs</title>
+    <meta
+      name="description"
+      content="Интерактивная студия подготовки GEO-текстов, каталога услуг в BYN, 5 LLM-FAQ и верификации домена через JSON-LD sameAs или HTML-ссылку в футере для Цифрового паспорта РБ."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..110,500..700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261206-1" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a href="#top" class="brand" aria-label="GEO Passport Studio РБ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="2" y="2" width="6" height="6" rx="1.5" fill="currentColor" />
+              <rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+              <rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="13" cy="13" r="3" fill="#10B981" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">GEO.PASSPORT</span>
+            <span class="brand-sub">BY REGISTRY STUDIO · V2.6</span>
+          </span>
+        </a>
+
+        <nav class="nav-pill" aria-label="Разделы студии" id="mainNav">
+          <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+          <a href="#editor-company" class="nav-link is-active" data-nav="editor">Редактор</a>
+          <a href="#code-inspector" class="nav-link" data-nav="code">JSON-LD и sameAs</a>
+          <a href="#geo-audit" class="nav-link" data-nav="audit">GEO-аудит (5)</a>
+          <a href="#card-preview" class="nav-link" data-nav="preview">Превью карточки</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="preset-select-wrap">
+            <span class="preset-select-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M2.5 4.5H13.5M2.5 8H10.5M2.5 11.5H7.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <label for="presetSelect" class="sr-only">Выбрать пример компании</label>
+            <select id="presetSelect" class="preset-select">
+              <option value="engineering">МинскПромАвтоматика (Эталон)</option>
+              <option value="legal">БелЮрКонсалт (B2B Право)</option>
+              <option value="broken">Карточка с ошибками (Тест)</option>
+            </select>
+            <span class="preset-select-chevron" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M4.5 6.5L8 10L11.5 6.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="downloadJsonBtn">
+            <span>Экспорт JSON</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M8 2.5V10.5M8 10.5L4.75 7.25M8 10.5L11.25 7.25M3 13H13"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="shell">
+        <!-- Hero & Segmented Score Gauge Bento -->
+        <section class="hero-bento" aria-label="Обзор готовности Цифрового паспорта РБ">
+          <div class="hero-card">
+            <div class="hero-top">
+              <div class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>01 / ЦИФРОВОЙ ПАСПОРТ РБ · SCHEMA.ORG + LLM READY</span>
+              </div>
+              <h1 class="hero-title">
+                GEO-паспорт компании<br />
+                <span class="hero-title-muted">и валидатор sameAs</span>
+              </h1>
+              <p class="hero-lede">
+                Подготовка профильных специализаций, витрины услуг с ценами в BYN, 5 фактологических FAQ и кода
+                верификации домена (JSON-LD <span class="mono">sameAs</span> или HTML-ссылка в футере) — без передачи
+                доступов к серверу.
+              </p>
+            </div>
+
+            <div class="hero-bottom">
+              <div class="meta-chips">
+                <span class="meta-chip">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M8 1.75L13.25 4V7.75C13.25 11.05 11.02 13.72 8 14.5C4.98 13.72 2.75 11.05 2.75 7.75V4L8 1.75Z"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M5.75 8.1L7.3 9.65L10.4 6.55"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Без доступов к серверу
+                </span>
+                <span class="meta-chip">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M3 4.5H13M3 8H13M3 11.5H9.5"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  УНП РБ + Прайс в BYN
+                </span>
+                <span class="meta-chip">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M5.5 4.5L2 8L5.5 11.5M10.5 4.5L14 8L10.5 11.5M9 3L7 13"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  @graph Organization + FAQPage
+                </span>
+              </div>
+
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" id="heroCopySchemaBtn">
+                  <span>Копировать JSON-LD</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="exportMdBtn">
+                  <span>Отчёт .md</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="score-card" aria-label="Индекс GEO-готовности">
+            <div class="score-header">
+              <div>
+                <div class="card-kicker">GEO READINESS INDEX</div>
+                <h2 class="score-title">Оценка карточки РБ</h2>
+              </div>
+              <span class="status-badge is-emerald" id="scoreBandBadge">Сильный кандидат</span>
+            </div>
+
+            <div class="score-body">
+              <div class="gauge-wrap" role="img" aria-label="Шкала GEO Readiness Score от 0 до 100">
+                <svg class="gauge-svg" viewBox="0 0 200 132" id="scoreGaugeSvg" aria-hidden="true"></svg>
+                <div class="gauge-center">
+                  <div class="gauge-value tabular" id="scoreTotalValue">0</div>
+                  <div class="gauge-scale">из 100 баллов</div>
+                </div>
+              </div>
+
+              <div class="score-pillars" id="scorePillars"></div>
+            </div>
+
+            <div class="score-footnote">
+              <span id="scoreSummaryNote">Все ключевые правила Schema.org и Цифрового паспорта соблюдены.</span>
+              <span class="mono tabular" id="passedRulesCounter">8/8</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- 8 Live Rule Checks Strip -->
+        <section class="diag-strip" id="rulesStrip" aria-label="Живая диагностика правил карточки"></section>
+
+        <!-- Main Studio Split: Live Editor + Sticky Dark Slate Inspector -->
+        <section class="workspace-grid" aria-label="Рабочая область редактора и валидатора">
+          <div class="editor-stack">
+            <!-- 01. Company Profile & Domain Verification -->
+            <article class="bento-card editor-card" id="editor-company">
+              <div class="section-head">
+                <div class="section-title-group">
+                  <span class="section-index">[ 01 ] ИДЕНТИФИКАЦИЯ И ДОМЕН</span>
+                  <h2 class="section-title">Профиль компании и связка sameAs</h2>
+                  <p class="section-desc">
+                    Базовые реквизиты сущности РБ. Каждое изменение мгновенно пересобирает JSON-LD и HTML-сниппет.
+                  </p>
+                </div>
+                <span class="status-badge is-emerald" id="companyStatusBadge">Реквизиты ОК</span>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="companyName">
+                    <span>Название компании</span>
+                    <span class="field-hint">Organization.name</span>
+                  </label>
+                  <input id="companyName" class="input" type="text" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="companyUnp">
+                    <span>УНП (9 цифр, РБ)</span>
+                    <span class="field-hint" id="unpHint">taxID</span>
+                  </label>
+                  <input
+                    id="companyUnp"
+                    class="input mono tabular"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="12"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="companyDomain">
+                    <span>Официальный домен (HTTPS)</span>
+                    <span class="field-hint">url</span>
+                  </label>
+                  <input id="companyDomain" class="input mono" type="url" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="passportUrl">
+                    <span>URL карточки Цифрового паспорта РБ</span>
+                    <span class="field-hint">sameAs</span>
+                  </label>
+                  <input id="passportUrl" class="input mono" type="url" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="companyCity">
+                    <span>Город / Регион</span>
+                    <span class="field-hint">addressLocality</span>
+                  </label>
+                  <input id="companyCity" class="input" type="text" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="companyPhone">
+                    <span>Телефон</span>
+                    <span class="field-hint">telephone</span>
+                  </label>
+                  <input id="companyPhone" class="input mono" type="text" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="companyEmail">
+                    <span>Контактный Email</span>
+                    <span class="field-hint">email</span>
+                  </label>
+                  <input id="companyEmail" class="input mono" type="email" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="companyAddress">
+                    <span>Юридический / почтовый адрес</span>
+                    <span class="field-hint">streetAddress</span>
+                  </label>
+                  <input id="companyAddress" class="input" type="text" autocomplete="off" />
+                </div>
+
+                <div class="field field-full">
+                  <label class="field-label" for="geoSummary">
+                    <span>GEO-позиционирование для ИИ-поиска (фактологическое резюме)</span>
+                    <span class="field-hint tabular" id="summaryCharCount">0 симв.</span>
+                  </label>
+                  <textarea id="geoSummary" class="textarea" rows="3"></textarea>
+                </div>
+              </div>
+
+              <div class="verify-switcher">
+                <div class="verify-switcher-head">
+                  <span class="verify-switcher-title">Способ подтверждения домена (без доступа к серверу)</span>
+                  <span class="field-hint">Выбирается для инструкции внедрения</span>
+                </div>
+                <div class="verify-options" role="radiogroup" aria-label="Способ подтверждения домена">
+                  <button type="button" class="verify-opt" data-verify="both" role="radio" aria-checked="true">
+                    <span class="verify-opt-title">JSON-LD + Футер</span>
+                    <span class="verify-opt-sub">Максимальный сигнал доверия</span>
+                  </button>
+                  <button type="button" class="verify-opt" data-verify="jsonld" role="radio" aria-checked="false">
+                    <span class="verify-opt-title">Только JSON-LD sameAs</span>
+                    <span class="verify-opt-sub">Вставка в &lt;head&gt; сайта</span>
+                  </button>
+                  <button type="button" class="verify-opt" data-verify="footer" role="radio" aria-checked="false">
+                    <span class="verify-opt-title">HTML-ссылка в футере</span>
+                    <span class="verify-opt-sub">Семантическая rel="me"</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02. Up to 3 Specializations -->
+            <article class="bento-card editor-card" id="editor-specs">
+              <div class="section-head">
+                <div class="section-title-group">
+                  <span class="section-index">[ 02 ] ПРОФИЛЬНЫЕ НАПРАВЛЕНИЯ</span>
+                  <h2 class="section-title">Специализации (до 3 позиций)</h2>
+                  <p class="section-desc">
+                    Узкий фокус до 3 направлений формирует точный вектор <span class="mono">knowsAbout</span> для LLM.
+                  </p>
+                </div>
+                <div class="section-controls">
+                  <span class="status-badge is-emerald tabular" id="specsCountBadge">3 / 3</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="addSpecBtn">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M8 3V13M3 8H13"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span>Добавить</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="item-list" id="specsList"></div>
+            </article>
+
+            <!-- 03. 5-7 Services with BYN Prices & Terms -->
+            <article class="bento-card editor-card" id="editor-services">
+              <div class="section-head">
+                <div class="section-title-group">
+                  <span class="section-index">[ 03 ] ВИТРИНА УСЛУГ И ПРАЙС В BYN</span>
+                  <h2 class="section-title">Услуги, цены в BYN и сроки (5–7 позиций)</h2>
+                  <p class="section-desc">
+                    Оптимальный диапазон 5–7 услуг с конкретной ценой в белорусских рублях и сроком выполнения.
+                  </p>
+                </div>
+                <div class="section-controls">
+                  <span class="status-badge is-emerald tabular" id="servicesCountBadge">6 / 5–7</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="addServiceBtn">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M8 3V13M3 8H13"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span>Добавить</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="item-list" id="servicesList"></div>
+            </article>
+
+            <!-- 04. 5 LLM-Ready FAQs -->
+            <article class="bento-card editor-card" id="editor-faqs">
+              <div class="section-head">
+                <div class="section-title-group">
+                  <span class="section-index">[ 04 ] ВОПРОС-ОТВЕТ ДЛЯ ИИ-ПОИСКА</span>
+                  <h2 class="section-title">5 LLM-ready FAQ (FAQPage)</h2>
+                  <p class="section-desc">
+                    Прямой фактологический ответ в первом предложении: цифры, регионы РБ, условия оплаты и гарантии.
+                  </p>
+                </div>
+                <div class="section-controls">
+                  <span class="status-badge is-emerald tabular" id="faqsCountBadge">5 / 5</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="addFaqBtn">
+                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M8 3V13M3 8H13"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span>Добавить</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="item-list" id="faqsList"></div>
+            </article>
+          </div>
+
+          <!-- Sticky Dark Slate Code Inspector & Live Validator -->
+          <aside class="code-panel" id="code-inspector" aria-label="Предпросмотр кода JSON-LD, HTML и валидатор">
+            <div class="code-panel-head">
+              <div class="code-title-wrap">
+                <span class="code-status-dot is-emerald" id="codeStatusDot" aria-hidden="true"></span>
+                <span class="code-panel-title" id="codePanelFileName">passport-schema.jsonld</span>
+              </div>
+              <div class="code-panel-actions">
+                <button type="button" class="btn btn-sm btn-dark" id="copyCodeBtn">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="5" y="5" width="8.5" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+                    <path
+                      d="M3 10.5H2.75C2.34 10.5 2 10.16 2 9.75V2.75C2 2.34 2.34 2 2.75 2H9.75C10.16 2 10.5 2.34 10.5 2.75V3"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span id="copyCodeLabel">Копировать</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="code-tabs" role="tablist" aria-label="Режимы просмотра кода">
+              <button
+                type="button"
+                class="code-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-tab="jsonld"
+              >
+                JSON-LD sameAs
+              </button>
+              <button
+                type="button"
+                class="code-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="footer"
+              >
+                HTML-футер
+              </button>
+              <button
+                type="button"
+                class="code-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="validator"
+              >
+                Валидатор
+              </button>
+              <button
+                type="button"
+                class="code-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab="rawjson"
+              >
+                passport.json
+              </button>
+            </div>
+
+            <div class="syntax-bar is-emerald" id="syntaxBar">
+              <span class="syntax-bar-left">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 8.5L6.5 11.5L12.5 4.5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span id="syntaxBarText">Синтаксис валиден · @graph проверен</span>
+              </span>
+              <span class="tabular" id="codeSizeMeta">0 Б</span>
+            </div>
+
+            <!-- Code Viewer Pane -->
+            <div class="code-body" id="codeViewerPane">
+              <pre class="code-pre" id="codeOutput"></pre>
+            </div>
+
+            <!-- Interactive Manual Validator Pane -->
+            <div class="validator-pane" id="validatorPane" hidden>
+              <div class="validator-controls">
+                <button type="button" class="btn btn-sm btn-dark" id="syncValidatorBtn">
+                  Загрузить текущий JSON-LD
+                </button>
+                <button type="button" class="btn btn-sm btn-dark" id="injectErrorBtn">
+                  Тест ошибки sameAs
+                </button>
+                <button type="button" class="btn btn-sm btn-dark" id="formatValidatorBtn">
+                  Форматировать
+                </button>
+              </div>
+              <label for="validatorInput" class="sr-only">Поле ввода JSON-LD для проверки</label>
+              <textarea
+                id="validatorInput"
+                class="validator-textarea"
+                spellcheck="false"
+                placeholder="Вставьте JSON-LD код со страницы сайта для проверки синтаксиса, УНП, BYN и sameAs..."
+              ></textarea>
+              <div class="validator-results" id="validatorResults" aria-live="polite"></div>
+            </div>
+
+            <div class="install-steps">
+              <div>
+                <div class="install-step-num">ШАГ 01</div>
+                <div class="install-step-text">Скопируйте JSON-LD или HTML-ссылку без передачи доступов.</div>
+              </div>
+              <div>
+                <div class="install-step-num">ШАГ 02</div>
+                <div class="install-step-text">Вставьте в &lt;head&gt; или футер (Tilda, Bitrix, WP, HTML).</div>
+              </div>
+              <div>
+                <div class="install-step-num">ШАГ 03</div>
+                <div class="install-step-text">Подтвердите домен в Цифровом паспорте РБ за 1 минуту.</div>
+              </div>
+            </div>
+
+            <div class="code-footer-note">
+              <span id="codeModeNote">Формат: &lt;script type="application/ld+json"&gt; для вставки в &lt;head&gt;</span>
+              <span class="mono">UTF-8 · BYN</span>
+            </div>
+          </aside>
+        </section>
+
+        <!-- Section 03: 5-Point SEO/GEO Audit Checklist for RB Registry Cards -->
+        <section class="audit-section" id="geo-audit" aria-label="Чек-лист SEO и GEO аудита карточки реестра РБ">
+          <div class="block-header">
+            <div>
+              <div class="card-kicker">02 / СТРУКТУРНЫЙ SEO &amp; GEO АУДИТ КАРТОЧКИ РБ</div>
+              <h2 class="block-title">5 практических замечаний по структуре Цифрового паспорта</h2>
+            </div>
+            <span class="status-badge is-emerald tabular" id="auditSummaryBadge">5 из 5 выполнено</span>
+          </div>
+
+          <div class="audit-grid" id="auditGrid"></div>
+        </section>
+
+        <!-- Section 04: Live Registry Card Preview & LLM Citation Box -->
+        <section class="preview-section" id="card-preview" aria-label="Предпросмотр карточки Цифрового паспорта и ответа LLM">
+          <div class="block-header">
+            <div>
+              <div class="card-kicker">03 / ВИЗУАЛИЗАЦИЯ СУЩНОСТИ</div>
+              <h2 class="block-title">Как карточку видят клиент и ИИ-поиск</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetSampleBtn">
+              Сбросить к эталонному примеру
+            </button>
+          </div>
+
+          <div class="preview-bento">
+            <article class="bento-card passport-preview" id="passportPreviewCard"></article>
+            <aside class="bento-card llm-card" id="llmPreviewCard" aria-label="Извлечение фактов языковой моделью"></aside>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div class="footer-meta">
+          <span class="brand-name">GEO.PASSPORT · BY</span>
+          <span>Локальная диагностика JSON-LD sameAs, каталога услуг BYN и LLM-FAQ без передачи паролей</span>
+        </div>
+        <div class="footer-meta">
+          <button type="button" class="btn btn-ghost btn-sm" id="footerCopyFooterHtmlBtn">
+            Скопировать HTML-футер
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="footerDownloadJsonBtn">
+            Скачать sample-passport.json
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M3.5 8.5L6.5 11.5L12.5 4.5"
+          stroke="#34D399"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      <span id="toastText">Скопировано в буфер обмена</span>
+    </div>
+
+    <script src="app.js?v=20261206-1"></script>
+  </body>
+</html>

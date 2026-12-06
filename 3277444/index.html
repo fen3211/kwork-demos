@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Визави — ИИ видео-консультант для сайта, база знаний и анализ звонков (152-ФЗ)</title>
+  <meta name="description" content="Интерактивный прототип ИИ видео-консультанта для сайта: русский голос и текст с lip-sync, живой подбор и сравнение товаров из каталога, обновляемая база знаний, анализ звонков менеджеров и калькулятор 152-ФЗ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261206-1">
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Визави — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="3.5" width="19" height="17" rx="5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8.5 14.2C9.5 15.6 10.7 16.3 12 16.3C13.3 16.3 14.5 15.6 15.5 14.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="9.2" cy="9.8" r="1.25" fill="currentColor"/>
+            <circle cx="14.8" cy="9.8" r="1.25" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-word">Визави<sup>AI</sup></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#widget" class="nav-link">Виджет</a>
+        <a href="#knowledge" class="nav-link">База знаний</a>
+        <a href="#calls" class="nav-link">Анализ звонков</a>
+        <a href="#calculator" class="nav-link">152-ФЗ и смета</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#calculator" class="btn btn-primary btn-sm">
+          <span>Рассчитать смету</span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#widget" class="mobile-link">Видео-виджет</a>
+        <a href="#knowledge" class="mobile-link">База знаний RAG</a>
+        <a href="#calls" class="mobile-link">Анализ звонков</a>
+        <a href="#calculator" class="mobile-link">Калькулятор 152-ФЗ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + LIVE VIDEO CONSULTANT WIDGET -->
+    <section class="hero-section" id="widget">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono-label">152-ФЗ · ЦОД РФ · LIP-SYNC 30 FPS</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line">ИИ видео-консультант,</span>
+            <span class="title-line">который продаёт</span>
+            <span class="title-line title-muted">прямо на сайте</span>
+          </h1>
+
+          <p class="hero-sub">
+            Живой аватар с русским голосом и синхронизацией губ подбирает и сравнивает товары из вашего каталога прямо в окне чата, учится на обновляемой базе знаний и разбирает звонки менеджеров.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="heroDemoBtn">
+              <span>Запустить живой подбор</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+            <a href="#calculator" class="btn btn-secondary">Смета и контур 152-ФЗ</a>
+          </div>
+
+          <dl class="hero-metrics" aria-label="Ключевые показатели системы">
+            <div class="metric-item">
+              <dt>Отклик голоса</dt>
+              <dd class="tabular">&lt; 1.1 сек</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Контур данных</dt>
+              <dd class="tabular">152-ФЗ РФ</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Рост конверсии</dt>
+              <dd class="tabular">+34%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- MODULAR AI VIDEO WIDGET SHOWCASE -->
+        <div class="widget-stage" aria-label="Интерактивный виджет ИИ видео-консультанта">
+          <div class="widget-shell">
+            <!-- LEFT: TALL VERTICAL VIDEO-AVATAR CARD -->
+            <div class="avatar-column" id="avatarColumn">
+              <div class="avatar-viewport" id="avatarViewport">
+                <div class="avatar-media-wrap">
+                  <img
+                    src="./img/avatar.png"
+                    alt="Анна — ИИ видео-консультант с синхронизацией губ"
+                    class="avatar-photo"
+                    id="avatarPhoto"
+                  >
+                  <!-- Graceful inline SVG portrait fallback if image is missing -->
+                  <div class="avatar-fallback" id="avatarFallback" hidden aria-hidden="true">
+                    <svg viewBox="0 0 360 520" fill="none" xmlns="http://www.w3.org/2000/svg" class="avatar-fallback-svg">
+                      <defs>
+                        <linearGradient id="studioBg" x1="180" y1="0" x2="180" y2="520" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#1A2623"/>
+                          <stop offset="0.55" stop-color="#111817"/>
+                          <stop offset="1" stop-color="#090D0C"/>
+                        </linearGradient>
+                        <linearGradient id="skinTone" x1="180" y1="125" x2="180" y2="270" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#E7CBB7"/>
+                          <stop offset="1" stop-color="#CCA58D"/>
+                        </linearGradient>
+                        <linearGradient id="blazerTone" x1="180" y1="280" x2="180" y2="510" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#212B29"/>
+                          <stop offset="1" stop-color="#101615"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="360" height="520" fill="url(#studioBg)"/>
+                      <ellipse cx="180" cy="200" rx="135" ry="135" fill="#17B27A" fill-opacity="0.09"/>
+                      <path d="M88 228C88 148 124 102 180 102C236 102 272 148 272 228V312H88V228Z" fill="#1B191C"/>
+                      <path d="M62 520C68 386 105 322 180 322C255 322 292 386 298 520H62Z" fill="url(#blazerTone)"/>
+                      <path d="M150 322L180 392L210 322H150Z" fill="#EAECE9"/>
+                      <rect x="157" y="254" width="46" height="74" rx="22" fill="#C9A28A"/>
+                      <ellipse cx="180" cy="206" rx="54" ry="67" fill="url(#skinTone)"/>
+                      <path d="M126 190C132 136 158 118 184 118C214 118 234 140 236 190C222 162 204 150 180 150C156 150 138 164 126 190Z" fill="#1B191C"/>
+                      <ellipse cx="160" cy="202" rx="4.5" ry="3.2" fill="#1E2022"/>
+                      <ellipse cx="200" cy="202" rx="4.5" ry="3.2" fill="#1E2022"/>
+                      <path d="M150 191C156 188 164 188 170 190" stroke="#2D2522" stroke-width="2.4" stroke-linecap="round"/>
+                      <path d="M190 190C196 188 204 188 210 191" stroke="#2D2522" stroke-width="2.4" stroke-linecap="round"/>
+                      <path d="M179 206V224C179 226 182 227 185 226" stroke="#B68B73" stroke-width="2" stroke-linecap="round"/>
+                      <path id="fallbackMouth" d="M167 242C174 247 186 247 193 242" stroke="#9B5650" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Animated Canvas Lip-Sync & Voice-Wave Ring Overlay -->
+                <canvas id="avatarWaveCanvas" class="avatar-wave-canvas" width="360" height="500" aria-hidden="true"></canvas>
+
+                <!-- Top Avatar HUD -->
+                <div class="avatar-hud-top">
+                  <div class="live-status-chip" id="avatarStatusChip">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="avatarStatusText">Готова помочь</span>
+                  </div>
+                  <button type="button" class="icon-glass-btn" id="ttsToggleBtn" aria-pressed="false" title="Включить или выключить озвучку браузером">
+                    <svg class="icon-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                      <path d="M22 9L16 15M16 9L22 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M11 5L6 9H3V15H6L11 19V5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                      <path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5M18.5 5.8C21.2 8.5 21.2 15.5 18.5 18.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Bottom Glass Caption & Lip-Sync Telemetry -->
+                <div class="avatar-hud-bottom">
+                  <div class="avatar-identity">
+                    <span class="avatar-name">Анна · ИИ-консультант</span>
+                    <span class="avatar-meta mono-label" id="lipSyncTelemetry">IDLE · 30 FPS</span>
+                  </div>
+                  <div class="avatar-caption-glass" id="avatarCaption">
+                    Подберу технику из каталога, сравню характеристики и рассчитаю доставку.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Voice / Text Mode Controls -->
+              <div class="avatar-controls">
+                <div class="mode-switch" role="tablist" aria-label="Режим общения с консультантом">
+                  <button type="button" class="mode-tab is-active" id="modeVoiceBtn" role="tab" aria-selected="true" data-mode="voice">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M5.5 11.5C5.5 15.1 8.4 18 12 18C15.6 18 18.5 15.1 18.5 11.5M12 18V21M8.5 21H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>Голос</span>
+                  </button>
+                  <button type="button" class="mode-tab" id="modeTextBtn" role="tab" aria-selected="false" data-mode="text">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 6.5C4 5.1 5.1 4 6.5 4H17.5C18.9 4 20 5.1 20 6.5V14.5C20 15.9 18.9 17 17.5 17H9L4 20V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Текст</span>
+                  </button>
+                </div>
+
+                <button type="button" class="ptt-btn" id="voiceCaptureBtn">
+                  <span class="ptt-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M5.5 11.5C5.5 15.1 8.4 18 12 18C15.6 18 18.5 15.1 18.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span id="voiceCaptureLabel">Сказать голосом</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT: CHAT STREAM + LIVE COMPARISON CARDS -->
+            <div class="chat-column">
+              <div class="chat-header">
+                <div class="chat-header-left">
+                  <span class="chat-title">Живой диалог и подбор</span>
+                  <span class="chat-feed-pill" id="widgetKbIndicator">БЗ: 4/4 источников · 1 420 SKU</span>
+                </div>
+                <button type="button" class="text-action-btn" id="clearChatBtn" title="Сбросить диалог">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 12A8 8 0 1 1 6.3 17.6M4 12V7M4 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Сброс</span>
+                </button>
+              </div>
+
+              <div class="chat-stream" id="chatStream" role="log" aria-live="polite" aria-label="История диалога с консультантом">
+                <!-- Populated by app.js on init -->
+              </div>
+
+              <div class="quick-prompts" id="quickPrompts" aria-label="Быстрые запросы">
+                <button type="button" class="prompt-chip" data-prompt="Сравни кофемашины до 95 000 ₽ для офиса">Сравни кофемашины до 95 000 ₽</button>
+                <button type="button" class="prompt-chip" data-prompt="Какая модель самая тихая для переговорной?">Самая тихая для офиса</button>
+                <button type="button" class="prompt-chip" data-prompt="Какие сейчас акции, рассрочка и условия доставки?">Акции и доставка</button>
+                <button type="button" class="prompt-chip" data-prompt="Помоги выбрать очиститель воздуха для комнаты 45 м²">Очиститель на 45 м²</button>
+              </div>
+
+              <form class="chat-input-bar" id="chatForm">
+                <label for="chatInput" class="sr-only">Введите вопрос консультанту</label>
+                <input
+                  type="text"
+                  id="chatInput"
+                  class="chat-input"
+                  placeholder="Спросите про товары, цены, наличие или доставку..."
+                  autocomplete="off"
+                >
+                <button type="submit" class="send-btn" aria-label="Отправить сообщение">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BENTO CAPABILITIES & UPDATABLE KNOWLEDGE BASE -->
+    <section class="section section-light" id="knowledge">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono-label">[ 02 ] БАЗА ЗНАНИЙ И ЖИВОЙ ФИД</span>
+          <h2 class="section-title">Ответы синхронизированы с вашим каталогом и регламентами</h2>
+          <p class="section-desc">
+            Переключайте источники базы знаний ниже — виджет консультанта выше мгновенно перестраивает ответы, наличие товаров, скидки и ссылки на регламент.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- LEFT LARGE TILE: KNOWLEDGE BASE SWITCHER -->
+          <div class="bento-card bento-kb">
+            <div class="bento-card-top">
+              <div>
+                <h3 class="card-heading">Источники RAG-базы знаний</h3>
+                <p class="card-sub">Включайте и отключайте контуры — изменения сразу влияют на ответы Анны.</p>
+              </div>
+              <button type="button" class="btn btn-dark-sm" id="syncKbBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 12A8 8 0 0 1 6.3 17.7M4 12A8 8 0 0 1 17.7 6.3M17.7 6.3V2.5M17.7 6.3H14M6.3 17.7V21.5M6.3 17.7H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span id="syncKbLabel">Синхронизировать фид</span>
+              </button>
+            </div>
+
+            <div class="kb-source-list" id="kbSourceList">
+              <!-- Rendered by app.js -->
+            </div>
+
+            <!-- Add custom live rule -->
+            <form class="kb-custom-form" id="kbCustomForm">
+              <div class="kb-custom-head">
+                <label for="kbCustomInput" class="mono-label">ДОБАВИТЬ ПРАВИЛО ИЛИ АКЦИЮ В БАЗУ НА ЛЕТУ</label>
+                <span class="kb-sync-meta tabular" id="kbSyncTimestamp">Индекс актуален · 248 чанков</span>
+              </div>
+              <div class="kb-custom-row">
+                <input
+                  type="text"
+                  id="kbCustomInput"
+                  class="kb-input"
+                  placeholder="Например: При заказе от 70 000 ₽ дарим 1 кг кофе и бесплатный запуск"
+                  maxlength="140"
+                >
+                <button type="submit" class="btn btn-secondary btn-sm">Добавить в БЗ</button>
+              </div>
+              <div class="kb-custom-tags" id="kbCustomTags" aria-label="Пользовательские правила в базе знаний"></div>
+            </form>
+          </div>
+
+          <!-- RIGHT COLUMN: TWO BENTO TILES -->
+          <div class="bento-stack">
+            <div class="bento-card bento-feed">
+              <div class="tile-eyebrow mono-label">YML / JSON / 1С-БИТРИКС</div>
+              <h3 class="card-heading">Живое сравнение SKU прямо в чате</h3>
+              <p class="card-sub">
+                Консультант парсит остатки, цены, шумность и габариты, собирая тёмную карточку сравнения без переходов по 10 вкладкам.
+              </p>
+              <div class="feed-stats-row">
+                <div class="mini-stat">
+                  <span class="mini-stat-val tabular" id="activeSkuStat">1 420</span>
+                  <span class="mini-stat-label">SKU в индексе</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-val tabular" id="activeChunksStat">248</span>
+                  <span class="mini-stat-label">векторных чанков</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-val tabular">15 мин</span>
+                  <span class="mini-stat-label">авто-синк фида</span>
+                </div>
+              </div>
+              <button type="button" class="link-pill-btn" id="testKbInWidgetBtn">
+                <span>Проверить текущую БЗ в виджете</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="bento-card bento-embed">
+              <div class="tile-eyebrow mono-label">ИНТЕГРАЦИЯ НА САЙТ</div>
+              <h3 class="card-heading">Подключение одной строкой</h3>
+              <p class="card-sub">Работает на Битрикс, Tilda, Next.js, WooCommerce и самописных витринах. Не блокирует LCP.</p>
+              <div class="code-box">
+                <code id="embedCodeSnippet">&lt;script src="https://cdn.vizavi.ru/w.js" data-bot="shop-ru-01" async&gt;&lt;/script&gt;</code>
+                <button type="button" class="copy-code-btn" id="copyEmbedBtn" aria-label="Скопировать код подключения">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                  <span id="copyEmbedLabel">Копировать</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MANAGER CALL-AUDIO ANALYSIS -->
+    <section class="section section-calls" id="calls">
+      <div class="container">
+        <div class="calls-deck">
+          <div class="calls-top">
+            <div>
+              <span class="section-index mono-label index-dark">[ 03 ] АНАЛИЗ АУДИО-ЗВОНКОВ МЕНЕДЖЕРОВ</span>
+              <h2 class="section-title title-on-dark">Контроль качества продаж и пополнение базы знаний из звонков</h2>
+            </div>
+            <div class="call-tabs" id="callTabs" role="tablist" aria-label="Записи звонков менеджеров">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- WAVEFORM + PLAYER -->
+          <div class="waveform-panel">
+            <div class="player-bar">
+              <button type="button" class="play-circle-btn" id="callPlayBtn" aria-label="Воспроизвести запись звонка">
+                <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 5.5L19 12L7 18.5V5.5Z" fill="currentColor"/>
+                </svg>
+                <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/>
+                  <rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/>
+                </svg>
+              </button>
+
+              <div class="call-meta-info">
+                <div class="call-meta-title" id="callMetaTitle">Звонок #418 · Подбор кофемашины для офиса B2B</div>
+                <div class="call-meta-sub" id="callMetaSub">Менеджер: Дмитрий Орлов · Клиент: ООО «Вектор» · Сделка: 89 900 ₽</div>
+              </div>
+
+              <div class="player-controls-right">
+                <button type="button" class="speed-pill" id="callSpeedBtn">1.0x</button>
+                <span class="timecode tabular" id="callTimecode">00:00 / 03:42</span>
+              </div>
+            </div>
+
+            <div class="waveform-canvas-wrap">
+              <canvas id="callWaveformCanvas" class="waveform-canvas" width="1080" height="118" role="img" aria-label="Аудиодорожка звонка менеджера и клиента с отметками ИИ"></canvas>
+              <div class="waveform-legend">
+                <span class="legend-item"><i class="legend-dot legend-mgr"></i>Менеджер</span>
+                <span class="legend-item"><i class="legend-dot legend-cli"></i>Клиент</span>
+                <span class="legend-item"><i class="legend-dot legend-warn"></i>Точка роста</span>
+                <span class="legend-item"><i class="legend-dot legend-win"></i>Сильный аргумент</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRANSCRIPT + SCORE BREAKDOWN -->
+          <div class="calls-split">
+            <div class="transcript-card">
+              <div class="card-subhead">
+                <span>Стенограмма с диаризацией (Whisper RU · 152-ФЗ)</span>
+                <span class="mono-label">КЛИКНИТЕ ПО РЕПЛИКЕ ДЛЯ ПЕРЕХОДА</span>
+              </div>
+              <div class="transcript-list" id="transcriptList">
+                <!-- Rendered by app.js -->
+              </div>
+            </div>
+
+            <div class="score-card">
+              <div class="score-header">
+                <div>
+                  <span class="mono-label">ИНДЕКС КАЧЕСТВА ЗВОНКА</span>
+                  <div class="score-verdict" id="callScoreVerdict">Хороший контакт, упущен допродажный комплект</div>
+                </div>
+                <div class="score-badge-ring" id="callScoreBadge">
+                  <span class="score-number tabular" id="callScoreValue">84</span>
+                  <span class="score-max">/100</span>
+                </div>
+              </div>
+
+              <div class="criteria-list" id="criteriaList">
+                <!-- Rendered by app.js -->
+              </div>
+
+              <div class="coaching-box">
+                <div class="mono-label coaching-label">РЕКОМЕНДАЦИЯ ИИ-АУДИТОРА</div>
+                <p class="coaching-text" id="coachingText"></p>
+                <button type="button" class="btn btn-emerald-outline" id="pushInsightToKbBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                  <span id="pushInsightLabel">Перенести лучший аргумент в Базу знаний</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 152-FZ & MONTHLY OPEX CALCULATOR -->
+    <section class="section section-light" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono-label">[ 04 ] 152-ФЗ И КАЛЬКУЛЯТОР OPEX</span>
+          <h2 class="section-title">Прозрачная экономика внедрения и ежемесячного владения</h2>
+          <p class="section-desc">
+            Рассчитайте бюджет запуска и себестоимость одного диалога с учётом трафика сайта, режима аватара, анализа звонков и требований 152-ФЗ.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <!-- CONTROLS -->
+          <div class="calc-controls-card">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="dialogsSlider" class="control-label">Диалогов на сайте в месяц</label>
+                <span class="control-value tabular" id="dialogsValue">3 500</span>
+              </div>
+              <input type="range" id="dialogsSlider" class="range-input" min="500" max="20000" step="500" value="3500">
+              <div class="range-scale tabular"><span>500</span><span>5 000</span><span>12 000</span><span>20 000</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="durationSlider" class="control-label">Средняя длительность сессии (мин)</label>
+                <span class="control-value tabular" id="durationValue">2.5 мин</span>
+              </div>
+              <input type="range" id="durationSlider" class="range-input" min="1" max="7" step="0.5" value="2.5">
+              <div class="range-scale tabular"><span>1 мин</span><span>3 мин</span><span>5 мин</span><span>7 мин</span></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="callMinsSlider" class="control-label">Анализ звонков менеджеров (мин / мес)</label>
+                <span class="control-value tabular" id="callMinsValue">1 200 мин</span>
+              </div>
+              <input type="range" id="callMinsSlider" class="range-input" min="0" max="6000" step="200" value="1200">
+              <div class="range-scale tabular"><span>0 (выкл)</span><span>2 000</span><span>4 000</span><span>6 000</span></div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Режим видео-консультанта</span>
+              <div class="segmented-grid" id="avatarModeGroup" role="radiogroup" aria-label="Режим видео-консультанта">
+                <button type="button" class="seg-option" data-value="text" aria-checked="false" role="radio">
+                  <span class="seg-title">Текст + SKU</span>
+                  <span class="seg-sub">Чат, RAG, карточки</span>
+                </button>
+                <button type="button" class="seg-option is-active" data-value="lipsync" aria-checked="true" role="radio">
+                  <span class="seg-title">Голос + Lip-Sync</span>
+                  <span class="seg-sub">STT/TTS + 2D-аватар</span>
+                </button>
+                <button type="button" class="seg-option" data-value="hd" aria-checked="false" role="radio">
+                  <span class="seg-title">HD Видео-стрим</span>
+                  <span class="seg-sub">WebRTC 30 fps GPU</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Инфраструктура LLM и 152-ФЗ</span>
+              <div class="segmented-grid" id="llmTierGroup" role="radiogroup" aria-label="Инфраструктура LLM и 152-ФЗ">
+                <button type="button" class="seg-option is-active" data-value="ru-cloud" aria-checked="true" role="radio">
+                  <span class="seg-title">Облако РФ</span>
+                  <span class="seg-sub">YandexGPT / GigaChat</span>
+                </button>
+                <button type="button" class="seg-option" data-value="self-gpu" aria-checked="false" role="radio">
+                  <span class="seg-title">Свой GPU в РФ</span>
+                  <span class="seg-sub">Selectel · Qwen/Llama</span>
+                </button>
+                <button type="button" class="seg-option" data-value="hybrid" aria-checked="false" role="radio">
+                  <span class="seg-title">Гибрид + PII</span>
+                  <span class="seg-sub">Маскирование ПДн в РФ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUMMARY & 152-FZ CARD -->
+          <div class="calc-summary-card">
+            <div class="summary-top-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="mono-label" id="fzTierBadge">152-ФЗ · УРОВЕНЬ УЗ-3 · ЦОД РФ</span>
+            </div>
+
+            <div class="totals-pair">
+              <div class="total-block">
+                <span class="total-label">Внедрение под ключ (разово)</span>
+                <div class="total-figure tabular" id="setupCostVal">185 000 ₽</div>
+              </div>
+              <div class="total-block">
+                <span class="total-label">Ежемесячный OPEX</span>
+                <div class="total-figure total-accent tabular" id="opexCostVal">41 400 ₽/мес</div>
+              </div>
+            </div>
+
+            <div class="unit-econ-strip">
+              <div class="econ-cell">
+                <span class="econ-label">1 диалог</span>
+                <strong class="econ-val tabular" id="costPerDialogVal">11.8 ₽</strong>
+              </div>
+              <div class="econ-cell">
+                <span class="econ-label">Экономия vs ФОТ</span>
+                <strong class="econ-val tabular" id="fotSavingsVal">~138 600 ₽/мес</strong>
+              </div>
+              <div class="econ-cell">
+                <span class="econ-label">Окупаемость</span>
+                <strong class="econ-val tabular" id="paybackVal">1.4 мес</strong>
+              </div>
+            </div>
+
+            <div class="opex-breakdown">
+              <div class="mono-label breakdown-title">СТРУКТУРА ЕЖЕМЕСЯЧНОГО OPEX</div>
+              <div class="breakdown-list" id="opexBreakdownList">
+                <!-- Rendered by app.js -->
+              </div>
+            </div>
+
+            <div class="fz-checklist">
+              <div class="mono-label breakdown-title">АРХИТЕКТУРА СООТВЕТСТВИЯ 152-ФЗ</div>
+              <ul class="fz-items" id="fzChecklist">
+                <!-- Rendered by app.js -->
+              </ul>
+            </div>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-light-solid" id="copyEstimateBtn">
+                <span id="copyEstimateLabel">Скопировать смету и спецификацию</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </button>
+              <p class="estimate-hint" id="estimateStatusHint">Расчёт обновляется мгновенно. Подробный стек описан в README.md.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word">Визави<sup>AI</sup></span>
+        <span class="footer-note">Интерактивный прототип ИИ видео-консультанта · 152-ФЗ РФ</span>
+      </div>
+      <div class="footer-links">
+        <a href="#widget">Виджет</a>
+        <a href="#knowledge">База знаний</a>
+        <a href="#calls">Анализ звонков</a>
+        <a href="#calculator">Калькулятор</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js?v=20261206-1" defer></script>
+</body>
+</html>

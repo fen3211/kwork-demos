@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KONTUR.ops — D2C Автоматизация: Мини-лендинг, CRM, Telegram-бот и 3PL</title>
+  <meta name="description" content="Единый контур автоматизации прямых продаж: мини-лендинг с промокодами креаторов, CRM со статусами сборки, Telegram-бот отзывов и вебхуки 3PL-склада.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Cpath d='M8 12h8M12 8v8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261206-1">
+</head>
+<body style="background:#0E1014;color:#F2F4F8">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient-sheen" aria-hidden="true"></div>
+
+  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="KONTUR.ops — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M6.5 14v3.5a3 3 0 0 0 3 3H14"/>
+          </svg>
+        </span>
+        <span>KONTUR<span class="brand-suffix">.ops</span></span>
+      </a>
+
+      <nav class="nav-pills" id="site-nav" aria-label="Модули системы">
+        <a class="nav-pill is-active" href="#module-checkout" data-nav="module-checkout">
+          <span class="nav-pill-idx">01</span>
+          <span>Мини-лендинг</span>
+        </a>
+        <a class="nav-pill" href="#module-crm" data-nav="module-crm">
+          <span class="nav-pill-idx">02</span>
+          <span>CRM и креаторы</span>
+        </a>
+        <a class="nav-pill" href="#module-bot" data-nav="module-bot">
+          <span class="nav-pill-idx">03</span>
+          <span>Бот отзывов</span>
+        </a>
+        <a class="nav-pill" href="#module-3pl" data-nav="module-3pl">
+          <span class="nav-pill-idx">04</span>
+          <span>3PL и Webhook</span>
+        </a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-open-drawer" aria-controls="rules-drawer" aria-expanded="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h10M4 18h14"/>
+            <circle cx="18" cy="12" r="2"/>
+          </svg>
+          <span class="btn-rules-label">RULES / LOG</span>
+          <span class="log-counter" id="header-log-count">0</span>
+        </button>
+
+        <button type="button" class="burger" id="btn-burger" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+          <span class="burger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell" id="top">
+    <!-- Hero Command Header -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-copy appear" style="--d:0.04s">
+          <div class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIVE E-COMMERCE CONTOUR · 4 СВЯЗАННЫХ МОДУЛЯ</span>
+          </div>
+          <h1>Прямые продажи, атрибуция креаторов <span class="muted-span">и автоотгрузка в 3PL из одного окна</span></h1>
+          <p class="hero-sub">Интерактивный контур заказа: оформите покупку с промокодом креатора, проведите её по цепочке сборки 3PL в CRM, соберите оценку в Telegram-боте и проверьте реальные JSON-вебхуки.</p>
+        </div>
+
+        <div class="hero-actions appear" style="--d:0.12s">
+          <a href="#module-checkout" class="btn btn-solid">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>Создать заказ</span>
+          </a>
+          <button type="button" class="btn btn-ghost" id="btn-hero-drawer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <span>Журнал автоматизации</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live KPI Matrix -->
+      <div class="kpi-grid appear" style="--d:0.18s" aria-label="Ключевые операционные показатели">
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Оборот сегодня</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <div class="kpi-val" id="kpi-revenue">0 ₽</div>
+          <div class="kpi-meta is-up" id="kpi-orders-count">0 активных заказов</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>В обработке 3PL</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <div class="kpi-val" id="kpi-3pl-active">0</div>
+          <div class="kpi-meta" id="kpi-3pl-webhooks">0 вебхуков доставлено</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>К выплате креаторам</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="kpi-val" id="kpi-creator-payout">0 ₽</div>
+          <div class="kpi-meta is-up" id="kpi-creator-share">Атрибуция по промокодам</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Оценка / Эскалации</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div class="kpi-val" id="kpi-csat">4.9 / 5</div>
+          <div class="kpi-meta" id="kpi-escalations">0 открытых эскалаций</div>
+        </div>
+      </div>
+
+      <!-- Live Event Pipeline Strip -->
+      <div class="pipeline-strip appear" style="--d:0.24s" aria-label="Поток данных между модулями">
+        <div class="pipeline-steps">
+          <span class="pipe-node" data-pipe="checkout">01 Checkout</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-node" data-pipe="crm">02 CRM &amp; Creators</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-node" data-pipe="3pl">04 3PL Webhook</span>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <span class="pipe-node" data-pipe="bot">03 Review Bot</span>
+        </div>
+        <div class="pipeline-last">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="pipeline-last-event">Контур готов к обработке заказов</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="modules-stack">
+      <!-- MODULE 01: MINI-LANDING & CHECKOUT -->
+      <section class="module-section" id="module-checkout" aria-labelledby="title-checkout">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-index">[ 01 ] МИНИ-ЛЕНДИНГ И ОПЛАТА</span>
+            <h2 class="module-title" id="title-checkout">Прямой чекаут с атрибуцией промокодов креаторов</h2>
+            <p class="module-desc">Выбор SKU, живой расчёт скидки и комиссии креатора. Оплата мгновенно создаёт заказ в CRM и отправляет POST-вебхук на 3PL-склад.</p>
+          </div>
+          <span class="mono-tag">POST /v1/checkout/pay</span>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3 class="card-title">1. Выберите товар D2C-витрины</h3>
+              <span class="mono-tag">Склад: Москва-Юг 3PL</span>
+            </div>
+
+            <div class="product-grid" id="product-grid" role="radiogroup" aria-label="Каталог товаров">
+              <!-- Rendered by app.js -->
+            </div>
+
+            <div class="card-title-row" style="margin-top: 6px;">
+              <h3 class="card-title">2. Данные получателя и доставка</h3>
+            </div>
+
+            <form id="checkout-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="cust-name">Имя и фамилия</label>
+                  <input class="input" id="cust-name" name="name" type="text" value="Анна Морозова" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="cust-phone">Телефон</label>
+                  <input class="input" id="cust-phone" name="phone" type="tel" value="+7 (916) 482-19-30" required autocomplete="tel">
+                </div>
+                <div class="field">
+                  <label for="cust-tg">Telegram (для бота отзывов)</label>
+                  <input class="input" id="cust-tg" name="telegram" type="text" value="@anna_morozova" required>
+                </div>
+                <div class="field">
+                  <label for="cust-delivery">Служба доставки</label>
+                  <select class="select" id="cust-delivery" name="delivery">
+                    <option value="СДЭК Курьер">СДЭК Курьер (1–2 дня)</option>
+                    <option value="СДЭК ПВЗ">СДЭК Пункт выдачи (2 дня)</option>
+                    <option value="Яндекс Доставка">Яндекс Доставка (экспресс)</option>
+                  </select>
+                </div>
+                <div class="field field-full">
+                  <label for="cust-address">Адрес доставки</label>
+                  <input class="input" id="cust-address" name="address" type="text" value="г. Москва, ул. Покровка, д. 24, кв. 12" required autocomplete="street-address">
+                </div>
+                <div class="field field-full">
+                  <label for="promo-input">Промокод креатора (атрибуция комиссии)</label>
+                  <div class="promo-row">
+                    <input class="input input-mono" id="promo-input" name="promo" type="text" value="KIRA10" placeholder="Введите код, например KIRA10">
+                    <button type="button" class="btn btn-ghost" id="btn-apply-promo">Применить</button>
+                  </div>
+                  <div class="promo-chips" id="promo-chips" aria-label="Быстрый выбор промокода">
+                    <!-- Rendered by app.js -->
+                  </div>
+                  <div class="promo-feedback" id="promo-feedback" aria-live="polite"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3 class="card-title">3. Итог и оплата</h3>
+              <span class="mono-tag" id="checkout-sku-badge">SKU-DRP-02</span>
+            </div>
+
+            <div class="card-subtle" id="checkout-selected-summary">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>Стоимость товара</span>
+                <span id="sum-subtotal">0 ₽</span>
+              </div>
+              <div class="summary-line is-discount" id="sum-discount-row">
+                <span id="sum-discount-label">Скидка по промокоду</span>
+                <span id="sum-discount-val">0 ₽</span>
+              </div>
+              <div class="summary-line">
+                <span>Доставка 3PL (от 5 000 ₽ — 0 ₽)</span>
+                <span id="sum-shipping">0 ₽</span>
+              </div>
+            </div>
+
+            <div class="summary-total">
+              <span class="summary-total-label">К оплате</span>
+              <span class="summary-total-val" id="sum-total">0 ₽</span>
+            </div>
+
+            <div class="attribution-box" id="attribution-box">
+              <div class="attribution-head">
+                <span>CREATOR ATTRIBUTION</span>
+                <span id="attr-rate">12% комиссия</span>
+              </div>
+              <div class="attribution-creator">
+                <span id="attr-creator-name">Кира Соколова (@kira.brew)</span>
+                <strong style="color:var(--accent);font-variant-numeric:tabular-nums" id="attr-payout">+0 ₽</strong>
+              </div>
+            </div>
+
+            <div class="pay-methods" id="pay-methods" role="radiogroup" aria-label="Способ оплаты">
+              <button type="button" class="pay-method is-active" data-pay="СБП (QR)">СБП (QR)</button>
+              <button type="button" class="pay-method" data-pay="Карта РФ">Карта РФ</button>
+              <button type="button" class="pay-method" data-pay="ЮKassa Pay">ЮKassa Pay</button>
+            </div>
+
+            <div class="form-error" id="checkout-error" role="alert"></div>
+
+            <button type="button" class="btn btn-solid btn-lg" id="btn-pay-order" style="width:100%;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+              <span id="btn-pay-label">Оплатить заказ</span>
+            </button>
+
+            <div class="checkout-result" id="checkout-result" aria-live="polite">
+              <div style="font-size:13px;font-weight:500;color:#fff;" id="checkout-result-title">Заказ создан и передан на 3PL-склад</div>
+              <div style="font-size:12px;color:var(--fg-80);" id="checkout-result-sub"></div>
+              <div class="checkout-result-actions">
+                <a href="#module-crm" class="btn btn-ghost btn-sm">Открыть в CRM</a>
+                <a href="#module-3pl" class="btn btn-ghost btn-sm">Проверить JSON 3PL</a>
+                <button type="button" class="btn btn-accent btn-sm" id="btn-fast-deliver">Доставить и открыть бота</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 02: CRM & CREATOR ATTRIBUTION -->
+      <section class="module-section" id="module-crm" aria-labelledby="title-crm">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-index">[ 02 ] CRM И АТРИБУЦИЯ КРЕАТОРОВ</span>
+            <h2 class="module-title" id="title-crm">Реестр заказов, вертикальный фулфилмент и выплаты блогерам</h2>
+            <p class="module-desc">Управляйте жизненным циклом заказа от оплаты до вручения. Переход в «Доставлен» автоматически запускает Telegram-бот отзывов.</p>
+          </div>
+          <span class="mono-tag" id="crm-total-badge">Заказов: 0</span>
+        </div>
+
+        <div class="crm-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3 class="card-title">Живой список заказов</h3>
+              <span class="mono-tag">Синхронизация 3PL</span>
+            </div>
+
+            <div class="filter-bar" id="crm-filters" role="tablist" aria-label="Фильтр статусов заказа">
+              <!-- Rendered by app.js -->
+            </div>
+
+            <div class="orders-list" id="crm-orders-list">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <div class="card" id="crm-order-detail">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Creator Attribution KPI Matrix -->
+        <div class="card">
+          <div class="card-title-row">
+            <div>
+              <h3 class="card-title">Матрица атрибуции и выплат креаторам</h3>
+              <p style="font-size:12.5px;color:var(--fg-60);margin-top:3px;">Каждый оплаченный заказ с промокодом мгновенно увеличивает оборот и начисленную комиссию. Выплаты фиксируются в журнале вебхуков.</p>
+            </div>
+            <span class="mono-tag" id="creators-total-settled">Выплачено: 0 ₽</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Таблица продаж и выплат креаторам">
+              <thead>
+                <tr>
+                  <th>Креатор</th>
+                  <th>Промокод</th>
+                  <th>Скидка / Комиссия</th>
+                  <th>Заказы</th>
+                  <th>Конверсия</th>
+                  <th>Атриб. оборот</th>
+                  <th>К выплате</th>
+                  <th>Действие</th>
+                </tr>
+              </thead>
+              <tbody id="creators-table-body">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 03: TELEGRAM REVIEW BOT SIMULATOR -->
+      <section class="module-section" id="module-bot" aria-labelledby="title-bot">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-index">[ 03 ] TELEGRAM-БОТ ОТЗЫВОВ</span>
+            <h2 class="module-title" id="title-bot">Постпродажный опрос и перехват негатива</h2>
+            <p class="module-desc">Симулятор реального диалога после доставки: оценки 4–5 ведут на публичный отзыв с бонусом, а 1–3 открывают тикет эскалации в CRM.</p>
+          </div>
+          <span class="mono-tag">@KonturCareBot · Webhook API</span>
+        </div>
+
+        <div class="bot-grid">
+          <div class="card bot-rules-card">
+            <div class="card-title-row" style="margin-bottom:0;">
+              <h3 class="card-title">Сценарий маршрутизации отзывов</h3>
+            </div>
+
+            <div class="field">
+              <label for="bot-order-select">Заказ для симуляции бота</label>
+              <select class="select" id="bot-order-select">
+                <!-- Rendered by app.js -->
+              </select>
+            </div>
+
+            <div class="branch-box is-positive">
+              <div class="branch-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Оценка 4–5 звёзд &rarr; Рост рейтинга</span>
+              </div>
+              <p class="branch-desc">Бот благодарит клиента, генерирует персональный купон 500 ₽ на повторную покупку и отправляет прямую кнопку на публикацию отзыва.</p>
+            </div>
+
+            <div class="branch-box is-negative">
+              <div class="branch-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>Оценка 1–3 звезды &rarr; Эскалация в CRM</span>
+              </div>
+              <p class="branch-desc">Ссылки на публичные площадки скрываются. Бот фиксирует причину проблемы, вешает на заказ статус «Эскалация» в CRM и шлёт алерт менеджеру.</p>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-bot-reset">Сбросить диалог</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-bot-jump-crm">Смотреть заказ в CRM</button>
+            </div>
+          </div>
+
+          <div class="tg-frame" aria-label="Симулятор чата Telegram-бота">
+            <div class="tg-header">
+              <div class="tg-bot-id">
+                <div class="tg-avatar" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="tg-bot-name">@KonturCareBot</div>
+                  <div class="tg-bot-sub" id="tg-context-label">bot · активен</div>
+                </div>
+              </div>
+              <span class="mono-tag" id="tg-order-pill">ORD-4821</span>
+            </div>
+
+            <div class="tg-messages" id="tg-messages" aria-live="polite">
+              <!-- Rendered by app.js -->
+            </div>
+
+            <form class="tg-input-bar" id="tg-chat-form">
+              <input class="input" id="tg-chat-input" type="text" placeholder="Напишите комментарий или выберите кнопку выше..." autocomplete="off">
+              <button type="submit" class="btn btn-solid btn-sm" aria-label="Отправить сообщение">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+                <span>Отправить</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 04: 3PL WAREHOUSE & WEBHOOK LOG -->
+      <section class="module-section" id="module-3pl" aria-labelledby="title-3pl">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-index">[ 04 ] 3PL-СКЛАД И WEBHOOK LOG</span>
+            <h2 class="module-title" id="title-3pl">Очередь вебхуков, JSON-нагрузки и правила автоматизации</h2>
+            <p class="module-desc">Полная прозрачность интеграции: исходящие задания на 3PL-склад, входящие трек-статусы, HMAC-подписи и идемпотентные повторы.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-sim-inbound-3pl">Симулировать входящий 3PL-callback</button>
+            <button type="button" class="btn btn-accent btn-sm" id="btn-open-drawer-inline">Открыть RULES / LOG</button>
+          </div>
+        </div>
+
+        <div class="webhook-grid">
+          <div class="card">
+            <div class="card-title-row">
+              <h3 class="card-title">Поток Webhook-событий</h3>
+              <span class="mono-tag" id="wh-count-badge">0 событий</span>
+            </div>
+
+            <div class="filter-bar" id="wh-filters">
+              <!-- Rendered by app.js -->
+            </div>
+
+            <div class="webhook-list" id="webhook-list">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3 class="card-title">Инспектор JSON-нагрузки</h3>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-retry-webhook">Retry (Idempotent)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-json">Копировать JSON</button>
+              </div>
+            </div>
+
+            <div class="json-viewer">
+              <div class="json-viewer-head">
+                <span class="json-endpoint" id="json-endpoint">POST https://3pl.kontur-ops.ru/v1/dispatch</span>
+                <span class="mono-tag" id="json-latency">38 ms · 200 OK</span>
+              </div>
+              <pre class="json-pre" id="json-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>KONTUR.ops · Прототип контура e-commerce автоматизации (#3277612)</span>
+      <span>Checkout &rarr; CRM &rarr; Creator Attribution &rarr; Telegram Bot &rarr; 3PL Webhooks</span>
+    </footer>
+  </div>
+
+  <!-- Slide-over Automation RULES / LOG Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="rules-drawer" aria-label="Панель правил автоматизации и журнала событий" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div style="font-size:15px;font-weight:600;color:#fff;">Automation RULES / LOG</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--fg-45);">Управление триггерами и поток событий</div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-close-drawer" aria-label="Закрыть панель">Закрыть</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab is-active" data-drawer-tab="rules" role="tab" aria-selected="true">ПРАВИЛА (5)</button>
+      <button type="button" class="drawer-tab" data-drawer-tab="log" role="tab" aria-selected="false" id="drawer-tab-log">LIVE LOG (0)</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- Rendered by app.js -->
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toast-text">Готово</span>
+  </div>
+
+  <script src="app.js?v=20261206-1"></script>
+</body>
+</html>

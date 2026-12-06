@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>STRATA — 2D Vertical Slice &amp; Production GDD (Unity Mobile)</title>
+  <meta name="description" content="Играбельный 2D-прототип и продуктовый GDD для мобильной игры под Unity (Android, iOS): физическая кирка, слои породы, биомы, персонажи и экономика." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261206-1" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#prototype" data-view-link="prototype">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 5.5 18.5 9.5" />
+            <path d="M4 20 15 9" />
+            <path d="M11 4c3.6 0 7 2 9 5-2 1-4.5 1.5-6.5 1" />
+            <path d="M20 9c.5 2 0 4.5-1 6.5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">STRATA</span>
+          <span class="brand-tag">Unity 2D Vertical Slice</span>
+        </span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Разделы проекта">
+        <button type="button" class="nav-pill is-active" data-view-btn="prototype">Прототип</button>
+        <button type="button" class="nav-pill" data-view-btn="gdd">GDD-документ</button>
+        <button type="button" class="nav-pill" data-view-btn="gdd" data-gdd-jump="unity">Unity 2D C#</button>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="meta-chip">
+          <span class="meta-dot" aria-hidden="true"></span>
+          <span>Android / iOS · 60 FPS</span>
+        </span>
+        <button type="button" id="btnReduceMotion" class="icon-btn" title="Снизить тряску и вспышки" aria-label="Снизить тряску и вспышки" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 12h8" />
+          </svg>
+        </button>
+        <button type="button" id="btnSound" class="icon-btn is-on" title="Звук ударов (Web Audio)" aria-label="Переключить звук" aria-pressed="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- =====================================================
+         VIEW 1: PLAYABLE VERTICAL-SLICE STUDIO
+         ===================================================== -->
+    <section id="view-prototype" class="view-panel is-active" aria-label="Играбельный прототип">
+      <div class="proto-grid">
+        <!-- LEFT COLUMN: BRIEF + BIOMES + CHARACTERS -->
+        <aside class="studio-col">
+          <div>
+            <div class="eyebrow">Vertical Slice · 01</div>
+            <h1 class="hero-title">
+              Физика падения.
+              <span>Вес каждого удара.</span>
+            </h1>
+            <p class="hero-lede">
+              Играбельный срез мобильной аркады-шахтёра для Unity 2D: кирка пробивает слоистую породу за счёт инерции, комбо-резонанса и пассивок персонажей.
+            </p>
+          </div>
+
+          <div class="surface">
+            <div class="surface-head">
+              <span class="surface-label">01 / Биом спуска</span>
+              <span class="surface-sub" id="biomeMetaLabel">x1.0 руда</span>
+            </div>
+            <div class="option-list" id="biomeList" role="radiogroup" aria-label="Выбор биома"></div>
+          </div>
+
+          <div class="surface">
+            <div class="surface-head">
+              <span class="surface-label">02 / Персонаж</span>
+              <span class="surface-sub" id="charMetaLabel">Пробитие</span>
+            </div>
+            <div class="option-list" id="characterList" role="radiogroup" aria-label="Выбор персонажа"></div>
+          </div>
+        </aside>
+
+        <!-- CENTER COLUMN: MOBILE DEVICE CANVAS STAGE -->
+        <div class="stage-col">
+          <div class="device-frame">
+            <div class="device-notch" aria-hidden="true">
+              <span class="notch-speaker"></span>
+              <span class="notch-cam"></span>
+            </div>
+
+            <div class="screen-wrap" id="screenWrap">
+              <canvas id="gameCanvas" width="360" height="608"></canvas>
+
+              <!-- Top HUD -->
+              <div class="hud-top">
+                <div class="hud-pill">
+                  <span class="hud-k">Глубина</span>
+                  <span class="hud-v tabular" id="hudDepth">0 м</span>
+                </div>
+                <div class="hud-pill">
+                  <span class="hud-k">Руда / Спуск</span>
+                  <span class="hud-v accent tabular" id="hudRunOre">+0</span>
+                </div>
+                <div class="hud-pill">
+                  <span class="hud-k">Рекорд</span>
+                  <span class="hud-v tabular" id="hudBestDepth">0 м</span>
+                </div>
+              </div>
+
+              <!-- Durability & Turbo Meters -->
+              <div class="hud-meters">
+                <div class="meter">
+                  <div class="meter-row">
+                    <span class="hud-k">Прочность</span>
+                    <span class="hud-k tabular" id="hudDurabilityVal">100%</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill durability" id="hudDurabilityBar"></div>
+                  </div>
+                </div>
+                <div class="meter">
+                  <div class="meter-row">
+                    <span class="hud-k">Турбо-резонанс</span>
+                    <span class="hud-k tabular" id="hudTurboVal">0%</span>
+                  </div>
+                  <div class="meter-track">
+                    <div class="meter-fill turbo" id="hudTurboBar" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dynamic Combo Pill -->
+              <div class="hud-combo tabular" id="hudCombo">COMBO x1.0</div>
+
+              <!-- Bottom Touch Controls -->
+              <div class="hud-controls">
+                <button type="button" class="ctrl-btn" id="btnLeft" aria-label="Сдвиг влево">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button type="button" class="ctrl-btn is-primary" id="btnSlam">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v14" />
+                    <path d="m6 13 6 6 6-6" />
+                  </svg>
+                  <span id="btnSlamLabel">ТУРБО-УДАР</span>
+                </button>
+                <button type="button" class="ctrl-btn" id="btnRight" aria-label="Сдвиг вправо">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Start Overlay -->
+              <div class="screen-overlay" id="overlayStart">
+                <span class="overlay-kicker">Шахта готова к спуску</span>
+                <h2 class="overlay-title" id="startBiomeTitle">Карьер Известняка</h2>
+                <p class="overlay-desc" id="startCharDesc">
+                  Управление: клик/тап по левой или правой части экрана, клавиши A/D или стрелки. Пробел или кнопка снизу — силовой удар вниз.
+                </p>
+                <div class="summary-grid">
+                  <div class="summary-cell">
+                    <span class="hud-k">Базовый урон</span>
+                    <span class="hud-v tabular" id="startStatDmg">18</span>
+                  </div>
+                  <div class="summary-cell">
+                    <span class="hud-k">Шанс крита</span>
+                    <span class="hud-v accent tabular" id="startStatCrit">12%</span>
+                  </div>
+                </div>
+                <div class="overlay-actions">
+                  <button type="button" class="btn-solid accent" id="btnStartRun">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                    <span>Начать спуск</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Run Summary Overlay -->
+              <div class="screen-overlay is-hidden" id="overlaySummary">
+                <span class="overlay-kicker" id="summaryReason">Кирка изношена · Извлечение</span>
+                <h2 class="overlay-title">Спуск завершён</h2>
+                <div class="summary-grid">
+                  <div class="summary-cell">
+                    <span class="hud-k">Глубина</span>
+                    <span class="hud-v tabular" id="sumDepth">0 м</span>
+                  </div>
+                  <div class="summary-cell">
+                    <span class="hud-k">Добыто руды</span>
+                    <span class="hud-v accent tabular" id="sumOre">+0</span>
+                  </div>
+                  <div class="summary-cell">
+                    <span class="hud-k">Разбито блоков</span>
+                    <span class="hud-v tabular" id="sumBlocks">0</span>
+                  </div>
+                  <div class="summary-cell">
+                    <span class="hud-k">Макс. комбо</span>
+                    <span class="hud-v tabular" id="sumCombo">x1.0</span>
+                  </div>
+                </div>
+                <div class="overlay-actions">
+                  <button type="button" class="btn-solid accent" id="btnRetryRun">Новый спуск</button>
+                  <button type="button" class="btn-ghost" id="btnOpenGddFromSummary">Открыть баланс в GDD</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="device-footer">
+              <span>A/D · Стрелки · Space</span>
+              <div class="device-footer-actions">
+                <button type="button" class="text-action" id="btnExtractEarly">Завершить</button>
+                <button type="button" class="text-action" id="btnResetSave">Сброс</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: FORGE SHOP + BLOCK LEGEND + LIVE TELEMETRY -->
+        <aside class="forge-col">
+          <div class="surface">
+            <div class="surface-head">
+              <span class="surface-label">03 / Кузня и апгрейды</span>
+              <span class="surface-sub">Реальное влияние на физику</span>
+            </div>
+
+            <div class="wallet-strip">
+              <div class="wallet-box">
+                <span class="wallet-k">Руда</span>
+                <span class="wallet-v accent tabular" id="walletOre">120</span>
+              </div>
+              <div class="wallet-box">
+                <span class="wallet-k">Осколки</span>
+                <span class="wallet-v tabular" id="walletShards">0</span>
+              </div>
+              <div class="wallet-box">
+                <span class="wallet-k">Спусков</span>
+                <span class="wallet-v tabular" id="walletRuns">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="surface-head">
+              <span class="surface-label">Улучшения кирки</span>
+              <span class="surface-sub">Применяются сразу</span>
+            </div>
+            <div class="upgrade-list" id="upgradeList"></div>
+          </div>
+
+          <div class="surface">
+            <div class="surface-head">
+              <span class="surface-label">Породы в слоях</span>
+              <span class="surface-sub">Базовая прочность</span>
+            </div>
+            <div class="strata-legend">
+              <div class="strata-item">
+                <div class="strata-chip" style="background:#6d513b"></div>
+                <span class="strata-name">Грунт</span>
+                <span class="strata-hp">14 HP</span>
+              </div>
+              <div class="strata-item">
+                <div class="strata-chip" style="background:#797d85"></div>
+                <span class="strata-name">Известняк</span>
+                <span class="strata-hp">34 HP</span>
+              </div>
+              <div class="strata-item">
+                <div class="strata-chip" style="background:#b96838"></div>
+                <span class="strata-name">Медь</span>
+                <span class="strata-hp">46 HP</span>
+              </div>
+              <div class="strata-item">
+                <div class="strata-chip" style="background:#46a2b8"></div>
+                <span class="strata-name">Кристалл</span>
+                <span class="strata-hp">58 HP</span>
+              </div>
+              <div class="strata-item">
+                <div class="strata-chip" style="background:#a33728"></div>
+                <span class="strata-name">Магма</span>
+                <span class="strata-hp">96 HP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface">
+            <div class="surface-head">
+              <span class="surface-label">Телеметрия Game Feel</span>
+              <span class="surface-sub tabular" id="telemetryMetrics">Trauma 0.00</span>
+            </div>
+            <div class="telemetry-feed" id="telemetryFeed" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 2: INTERACTIVE GDD DOCUMENT
+         ===================================================== -->
+    <section id="view-gdd" class="view-panel" aria-label="Документ геймдизайна">
+      <div class="gdd-layout">
+        <aside class="gdd-sidebar" aria-label="Разделы GDD">
+          <div class="gdd-side-title">GDD · STRATA v1.0</div>
+          <button type="button" class="gdd-tab is-active" data-gdd-tab="core">
+            <span>Core Loop и Game Feel</span>
+            <span class="gdd-tab-num">01</span>
+          </button>
+          <button type="button" class="gdd-tab" data-gdd-tab="content">
+            <span>Биомы, блоки и герои</span>
+            <span class="gdd-tab-num">02</span>
+          </button>
+          <button type="button" class="gdd-tab" data-gdd-tab="economy">
+            <span>Экономика и баланс</span>
+            <span class="gdd-tab-num">03</span>
+          </button>
+          <button type="button" class="gdd-tab" data-gdd-tab="meta">
+            <span>Мета и монетизация</span>
+            <span class="gdd-tab-num">04</span>
+          </button>
+          <button type="button" class="gdd-tab" data-gdd-tab="unity">
+            <span>Архитектура Unity 2D</span>
+            <span class="gdd-tab-num">05</span>
+          </button>
+        </aside>
+
+        <div class="gdd-main">
+          <!-- TAB 1: CORE LOOP & GAME FEEL -->
+          <article class="gdd-section is-active" data-gdd-panel="core">
+            <div class="gdd-header">
+              <div class="eyebrow">Раздел 01 · Игровой цикл</div>
+              <h2 class="gdd-h1">Core Loop и тактильная физика удара</h2>
+              <p class="gdd-lead">
+                STRATA — вертикальная гибрид-казуальная аркада для Android и iOS с управлением одной рукой. Вместо бесконечного кликера игрок управляет инерцией тяжёлой кирки: выбирает траекторию падения, ловит серии пробитий и решает, когда продавить магматический слой силовым ударом.
+              </p>
+            </div>
+
+            <div class="doc-card">
+              <h3>Микро-цикл спуска (35–90 секунд)</h3>
+              <div class="loop-steps">
+                <div class="loop-step">
+                  <span class="loop-step-idx">ШАГ 01</span>
+                  <div class="loop-step-title">Выбор линии падения</div>
+                  <div class="loop-step-copy">Свайп или тап по половине экрана направляет кирку в мягкий грунт или прямо на жилу меди.</div>
+                </div>
+                <div class="loop-step">
+                  <span class="loop-step-idx">ШАГ 02</span>
+                  <div class="loop-step-title">Удар и пробитие</div>
+                  <div class="loop-step-copy">Если урона хватает — блок колется, а кирка сохраняет часть скорости (Cleave), разгоняя серию комбо.</div>
+                </div>
+                <div class="loop-step">
+                  <span class="loop-step-idx">ШАГ 03</span>
+                  <div class="loop-step-title">Турбо-резонанс</div>
+                  <div class="loop-step-copy">Серия разрушений и кристаллы заряжают шкалу. Активация включает режим расплавленной кромки (+80% урона).</div>
+                </div>
+                <div class="loop-step">
+                  <span class="loop-step-idx">ШАГ 04</span>
+                  <div class="loop-step-title">Извлечение и кузня</div>
+                  <div class="loop-step-copy">При обнулении прочности добытая руда переносится в кузню — игрок качает 4 параметра и пробивает следующий горизонт.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-grid-2">
+              <div class="doc-card">
+                <h3>Три уровня Game Feel (единый диспетчер)</h3>
+                <p>Вся обратная связь проходит через один метод <code>FeedbackRouter.Trigger(tier, pos)</code>, чтобы удары оставались пропорциональными и не превращали экран в визуальный шум:</p>
+                <ul class="doc-list">
+                  <li><strong>Small (рикошет / скол):</strong> trauma 0.14, без hit-stop, 3–4 осколка, сухой тик камня.</li>
+                  <li><strong>Medium (разлом породы):</strong> trauma 0.36, hit-stop 45 мс в реальном времени, 8–12 осколков, короткий squash-and-stretch кирки.</li>
+                  <li><strong>Large (крит / кристалл / магма):</strong> trauma 0.78, hit-stop 100 мс, 24–32 осколка, ударное кольцо, микро-зум камеры 1.04 и всплывающая цифра с overshoot.</li>
+                </ul>
+              </div>
+
+              <div class="doc-card">
+                <h3>Технические ограничения читаемости</h3>
+                <ul class="doc-list">
+                  <li><strong>Квадратичная тряска:</strong> смещение считается как <code>trauma² · maxOffset · sin(t)</code> — слабые касания едва заметны, криты бьют ощутимо.</li>
+                  <li><strong>Защита перекрытых hit-stop:</strong> каждый freeze получает инкрементный <code>hitStopId</code>; восстанавливает <code>Time.timeScale = 1f</code> только последний таймер.</li>
+                  <li><strong>Тряска не замирает на паузе:</strong> затухание trauma идёт по <code>unscaledDeltaTime</code>, чтобы камера не зависала со сдвигом.</li>
+                  <li><strong>WCAG 2.3.1 и комфорт:</strong> не более 3 ярких вспышек/сек + встроенный режим снижения тряски и поддержка <code>prefers-reduced-motion</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAB 2: BIOMES, BLOCKS & CHARACTERS -->
+          <article class="gdd-section" data-gdd-panel="content">
+            <div class="gdd-header">
+              <div class="eyebrow">Раздел 02 · Контентная матрица</div>
+              <h2 class="gdd-h1">Слои пород, биомы и архетипы персонажей</h2>
+              <p class="gdd-lead">
+                Каждый биом меняет не только палитру, но и физику спуска: соотношение мягких и бронированных блоков, риск износа кирки и ритм накопления Турбо-резонанса.
+              </p>
+            </div>
+
+            <div class="doc-card">
+              <h3>Матрица разрушаемых блоков</h3>
+              <div class="table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      <th>Порода</th>
+                      <th>Баз. HP</th>
+                      <th>Руда</th>
+                      <th>Износ кирки</th>
+                      <th>Особая механика</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Грунт</strong></td>
+                      <td class="tabular">14</td>
+                      <td class="tabular">4</td>
+                      <td class="tabular">1.2</td>
+                      <td>Разрушается «насквозь» при достаточном весе, служит разгоном для комбо.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Известняк</strong></td>
+                      <td class="tabular">34</td>
+                      <td class="tabular">10</td>
+                      <td class="tabular">3.4</td>
+                      <td>Основной строительный слой шахты; при сколе даёт стабильный контролируемый отскок.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Медная жила</strong></td>
+                      <td class="tabular">46</td>
+                      <td class="tabular">28</td>
+                      <td class="tabular">4.0</td>
+                      <td>Ключевой источник софт-валюты; провоцирует смещаться с прямой траектории.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Кварц-кристалл</strong></td>
+                      <td class="tabular">58</td>
+                      <td class="tabular">42 + 1 осколок</td>
+                      <td class="tabular">-4.0 (ремонт)</td>
+                      <td>Восстанавливает прочность кирки и даёт +25% к шкале Турбо-резонанса.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Магма-базальт</strong></td>
+                      <td class="tabular">96</td>
+                      <td class="tabular">68 + 2 осколка</td>
+                      <td class="tabular">10.5 (жар)</td>
+                      <td>Тяжёлая пробка: сильно отбрасывает и греет кромку без заточки, крита или Турбо.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="doc-grid-3">
+              <div class="doc-card">
+                <h3>Биом 01 · Карьер Известняка</h3>
+                <p><strong>Глубина старта:</strong> 0 м · <strong>Множитель руды:</strong> x1.0</p>
+                <p>Мягкий вход для первых 5 спусков. Много грунта и медных прожилок, редкая магма глубже 60 м. Учит игрока держать комбо и вовремя нажимать Турбо-удар.</p>
+              </div>
+              <div class="doc-card">
+                <h3>Биом 02 · Кристальный Разлом</h3>
+                <p><strong>Рекомендуемая заточка:</strong> Ур. 3+ · <strong>Множитель:</strong> x1.45</p>
+                <p>Плотные каскады известняка и кварца. Высокая отдача рикошета позволяет «перепрыгивать» между кристальными карманами и держать почти непрерывный Overdrive.</p>
+              </div>
+              <div class="doc-card">
+                <h3>Биом 03 · Базальтовая Кальдера</h3>
+                <p><strong>Рекомендуемая заточка:</strong> Ур. 5+ · <strong>Множитель:</strong> x2.1</p>
+                <p>Вулканические пласты с частой магмой и богатыми жилами. Высокий риск потерять прочность на раннем отскоке, но максимальный фарм редких Осколков ядра.</p>
+              </div>
+            </div>
+
+            <div class="doc-card">
+              <h3>Архетипы играбельных персонажей</h3>
+              <div class="table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      <th>Персонаж</th>
+                      <th>Роль</th>
+                      <th>Пассивный бонус (активен в прототипе)</th>
+                      <th>Синергия билда</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Корней «Кувалда»</strong></td>
+                      <td>Тяжёлый проходчик</td>
+                      <td>+28% к силе пробития и весу (сохраняет 75% скорости после раскола), -10% отскок</td>
+                      <td>Вес + Заточка: скоростные «свечи» сквозь Карьер</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Лира «Искра»</strong></td>
+                      <td>Геолог-резонатор</td>
+                      <td>+18% шанс крита, +35% скорость набора шкалы Турбо-резонанса</td>
+                      <td>Крит + Упругость: цепные взрывы в Кристальном Разломе</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Тимур «Рикошет»</strong></td>
+                      <td>Сейсмо-инженер</td>
+                      <td>+25% прочность кирки, каждый отскок копит +24% урона к следующему удару</td>
+                      <td>Упругость + Заточка: выживание и фарм в Кальдере</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAB 3: ECONOMY & BALANCE MATH + LIVE CALCULATOR -->
+          <article class="gdd-section" data-gdd-panel="economy">
+            <div class="gdd-header">
+              <div class="eyebrow">Раздел 03 · Математика экономики</div>
+              <h2 class="gdd-h1">Кривые роста, TTK породы и симулятор баланса</h2>
+              <p class="gdd-lead">
+                Баланс строится вокруг ощущения «лестницы мощности»: за 2–3 спуска игрок стабильно покупает следующий грейд, ощущает сокращение числа ударов по известняку на 1–2 и открывает новый слой с резким ростом добычи.
+              </p>
+            </div>
+
+            <div class="doc-grid-2">
+              <div class="doc-card">
+                <h3>Формула прочности породы по глубине</h3>
+                <div class="formula-box">HP(d) = HP_base · (1 + 0.016 · d)^1.12
+DMG(L) = (18 + 9 · (L_sharp - 1)) · (1 + 0.08 · (L_weight - 1))
+Cost(n) = round(C_0 · 1.52^(n - 1))</div>
+                <p style="margin-top:10px">
+                  Показатель <code>1.12</code> даёт плавную кривую без «стены» на первых 80 метрах, но гарантирует, что без прокачки заточки кирка естественно упрётся в потолок прочности и вернёт игрока в кузню.
+                </p>
+              </div>
+              <div class="doc-card">
+                <h3>Двухвалютная модель</h3>
+                <ul class="doc-list">
+                  <li><strong>Руда (Soft Currency):</strong> добывается с каждого блока. Тратится на 4 линейных апгрейда кирки (Вес, Заточка, Упругость, Крит) с быстрой окупаемостью 1–3 спуска.</li>
+                  <li><strong>Осколки ядра (Mid/Rare Currency):</strong> выпадают только из кристаллов, магмы и контрактов. Нужны для разблокировки персонажей, эволюции тира кирки и крафта реликвий.</li>
+                  <li><strong>Анти-инфляционный слив:</strong> переход в новый биом поднимает базовый доход в x1.45–x2.1 раза, синхронно с ростом цен тиров 5–10.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="doc-card">
+              <h3>Интерактивный калькулятор баланса (синхронизирован с формулами прототипа)</h3>
+              <p>Подвигайте параметры, чтобы проверить число ударов до раскола и ожидаемую добычу за 60 секунд спуска:</p>
+              <div class="calc-grid">
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <span>Глубина слоя</span>
+                    <span id="calcDepthOut" class="tabular">60 м</span>
+                  </div>
+                  <input type="range" id="calcDepth" min="0" max="300" step="10" value="60" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <span>Уровень Заточки</span>
+                    <span id="calcSharpOut" class="tabular">Ур. 3</span>
+                  </div>
+                  <input type="range" id="calcSharp" min="1" max="10" step="1" value="3" />
+                </div>
+                <div class="slider-field">
+                  <div class="slider-head">
+                    <span>Уровень Крита</span>
+                    <span id="calcCritOut" class="tabular">Ур. 2</span>
+                  </div>
+                  <input type="range" id="calcCrit" min="1" max="10" step="1" value="2" />
+                </div>
+              </div>
+              <div class="calc-outputs">
+                <div class="calc-stat">
+                  <span class="hud-k">Средний урон / удар</span>
+                  <div class="calc-stat-val accent tabular" id="outAvgDmg">0</div>
+                </div>
+                <div class="calc-stat">
+                  <span class="hud-k">Ударов на Известняк</span>
+                  <div class="calc-stat-val tabular" id="outHitsLime">0</div>
+                </div>
+                <div class="calc-stat">
+                  <span class="hud-k">Ударов на Магму</span>
+                  <div class="calc-stat-val tabular" id="outHitsMagma">0</div>
+                </div>
+                <div class="calc-stat">
+                  <span class="hud-k">Цена след. грейда</span>
+                  <div class="calc-stat-val tabular" id="outNextCost">0</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAB 4: META-PROGRESSION & MONETIZATION -->
+          <article class="gdd-section" data-gdd-panel="meta">
+            <div class="gdd-header">
+              <div class="eyebrow">Раздел 04 · Долгосрочное удержание</div>
+              <h2 class="gdd-h1">Мета-прогрессия и этичная мобильная монетизация</h2>
+              <p class="gdd-lead">
+                Чтобы удержание D7/D30 не держалось только на росте цифр, поверх базовой кузни накладываются сборочные слоты реликвий, контракты шахты и система глубокого престижа.
+              </p>
+            </div>
+
+            <div class="doc-grid-2">
+              <div class="doc-card">
+                <h3>Слои мета-прогрессии (D1 → D30)</h3>
+                <ul class="doc-list">
+                  <li><strong>День 1 (Кузня + 3 биома):</strong> прокачка 4 параметров кирки, разблокировка Кристального Разлома на отметке 120 м и знакомство с первыми контрактами.</li>
+                  <li><strong>День 3–7 (Персонажи и Реликвии):</strong> 2 слота под модули в кирку (например, «Магнит осколков», «Крио-кромка против магмы», «Взрыв на каждый 5-й отскок»).</li>
+                  <li><strong>День 14+ (Престиж «Бурение ядра»):</strong> сброс уровней кузни за постоянные геологические чертежи (+15% к базовой скорости, новые модификаторы шахты с аномальной гравитацией).</li>
+                  <li><strong>Ежедневные контракты:</strong> 3 коротких цели («Разбей 18 медных жил», «Сделай комбо x2.5 без урона от магмы»), дающих Осколки ядра.</li>
+                </ul>
+              </div>
+
+              <div class="doc-card">
+                <h3>Гибридная монетизация (без paywall)</h3>
+                <ul class="doc-list">
+                  <li><strong>Rewarded Video (опционально):</strong> 1) удвоение добытой руды на экране извлечения (x2 Ore); 2) полевой ремонт кирки (+50% прочности, 1 раз за спуск); 3) бесплатный реролл дневного контракта.</li>
+                  <li><strong>No-Ads Pass ($4.99):</strong> отключает принудительную межстраничную рекламу и даёт 3 мгновенных купона на x2-извлечение ежедневно.</li>
+                  <li><strong>Стартовый набор инженера ($2.99):</strong> скин кирки, 40 Осколков и ранний доступ к Лире «Искре» (не ломает баланс, экономит ~2 дня фарма).</li>
+                  <li><strong>Косметическая кузня:</strong> трейлы удара, формы обуха и звуковые паки (кованная сталь, плазменный резак, титановый бур).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- TAB 5: UNITY 2D C# ARCHITECTURE -->
+          <article class="gdd-section" data-gdd-panel="unity">
+            <div class="gdd-header">
+              <div class="eyebrow">Раздел 05 · Техническая спецификация</div>
+              <h2 class="gdd-h1">Архитектура Unity 2D (C# · Android / iOS)</h2>
+              <p class="gdd-lead">
+                Прототип спроектирован 1-в-1 под перенос в Unity 6 / Unity 2022 LTS (URP 2D). Конфиги вынесены в ScriptableObject, физика работает в FixedUpdate без GC-аллокаций, а генератор шахты стримит чанки через пул объектов.
+              </p>
+            </div>
+
+            <div class="doc-grid-2">
+              <div class="doc-card">
+                <h3>Ключевые модули проекта</h3>
+                <ul class="doc-list">
+                  <li><strong>Data-Driven конфиги (SO):</strong> <code>BiomeConfigSO</code>, <code>BlockArchetypeSO</code>, <code>CharacterPerkSO</code>, <code>UpgradeCurveSO</code> — геймдизайнер правит баланс в инспекторе без пересборки кода.</li>
+                  <li><strong>Chunked Shaft Streamer:</strong> шахта разбита на чанки по 8 строк × 6 колонок. Активны только 3 чанка вокруг камеры (текущий, нижний, буфер); пройденные строки возвращаются в <code>ObjectPool&lt;MineBlock&gt;</code>.</li>
+                  <li><strong>Управляемый Rigidbody2D:</strong> стандартный `BoxCollider2D` для детекта, но после раскола блока скорость пересчитывается вручную (Cleave-вектор), чтобы кирка не теряла импульс от «мусорных» угловых коллизий.</li>
+                  <li><strong>Бюджет кадра 60 FPS (Android mid-tier):</strong> 1 текстурный атлас для всех блоков и трещин (SpriteAtlas), GPU-инстансинг частиц осколков, ноль `Instantiate`/`Destroy` в рантайме, ноль `Linq` в `Update`.</li>
+                </ul>
+              </div>
+
+              <div class="doc-card">
+                <h3>Структура C# (референс-фрагмент)</h3>
+<pre class="code-block"><code>// PickaxeImpactResolver.cs — детерминированный расчёт пробития
+public readonly struct ImpactResult {
+    public readonly float Damage;
+    public readonly bool IsCrit;
+    public readonly bool Cleaved;
+    public readonly FeedbackTier Tier;
+}
+
+public ImpactResult ResolveHit(MineBlock block, in PickaxeStats stats,
+                               float speedY, int comboCount) {
+    float critRoll = Random.value;
+    bool isCrit = critRoll &lt; stats.CritChance;
+    float comboMult = 1f + Mathf.Min(comboCount * 0.08f, 1.5f);
+    float velBonus = Mathf.Clamp(speedY / 14f, 0.75f, 1.65f);
+
+    float dmg = stats.Sharpness * velBonus * comboMult
+                * (isCrit ? stats.CritMultiplier : 1f);
+
+    bool broken = block.ApplyDamage(dmg);
+    bool cleaved = broken &amp;&amp; stats.WeightCleaveRatio &gt; block.Hardness;
+
+    var tier = isCrit || block.IsVolatile ? FeedbackTier.Large
+             : broken ? FeedbackTier.Medium : FeedbackTier.Small;
+
+    return new ImpactResult(dmg, isCrit, cleaved, tier);
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="doc-card">
+              <h3>Чек-лист продакшн-переноса в Unity</h3>
+              <div class="table-wrap">
+                <table class="spec-table">
+                  <thead>
+                    <tr>
+                      <th>Подсистема</th>
+                      <th>Решение в Unity 2D</th>
+                      <th>Целевая метрика</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Камера и тряска</strong></td>
+                      <td>Cinemachine 3.1 + <code>CinemachineBasicMultiChannelPerlin</code> с затуханием по <code>Time.unscaledDeltaTime</code></td>
+                      <td>0 ms GC / кадр</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Hit-stop</strong></td>
+                      <td>Корутина с <code>WaitForSecondsRealtime</code> + токен <code>_hitStopId</code>, UI-анимации в <code>UpdateMode.UnscaledTime</code></td>
+                      <td>45–100 мс без залипаний</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Ввод на мобильных</strong></td>
+                      <td>New Input System (EnhancedTouch): буферизация тапа на время hit-stop (120 мс) + тактильный отклик Haptics</td>
+                      <td>Отклик &lt; 1 кадра</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Сейвы и аналитика</strong></td>
+                      <td>JSON + XOR-подпись в <code>Application.persistentDataPath</code>, события воронки: <code>run_start</code>, <code>depth_milestone</code>, <code>upgrade_buy</code></td>
+                      <td>Готово к Firebase / AppMetrica</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=20261206-1" defer></script>
+</body>
+</html>

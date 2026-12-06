@@ -1,0 +1,125 @@
+{
+  "orderId": "3277619",
+  "projectCode": "АРМ-30 / КС-5060",
+  "title": "Модульный павильон: кофейня со складом",
+  "dimensionsMm": {
+    "width": 5000,
+    "depth": 6000,
+    "heightFront": 3450,
+    "heightRearAt25Pct": 3300,
+    "roofSlopePctDefault": 2.5,
+    "roofSlopePctRange": [1.0, 3.0],
+    "wallPanelThickness": 80,
+    "roofPanelThickness": 100,
+    "steelTubeSection": "80x80x3"
+  },
+  "areasSqm": {
+    "total": 30.0,
+    "coffeeShop": 10.0,
+    "warehouse": 20.0,
+    "coffeeShopDimensionsMm": [5000, 2000],
+    "warehouseDimensionsMm": [5000, 4000]
+  },
+  "openingsMm": {
+    "storefrontGlazing": {
+      "width": 4000,
+      "height": 2300,
+      "facade": "front",
+      "system": "Тёплый алюминий + 2-камерный стеклопакет 44 мм"
+    },
+    "warehouseGate": {
+      "width": 2000,
+      "height": 2000,
+      "facade": "right",
+      "system": "Секционные утеплённые ворота 45 мм"
+    },
+    "internalServiceDoor": {
+      "width": 900,
+      "height": 2100,
+      "location": "partition",
+      "system": "Техническая утеплённая дверь EI-30"
+    }
+  },
+  "envelope": {
+    "wallCladding": "Сэндвич-панели PIR 80 мм, горизонтальная раскладка",
+    "defaultRal": "RAL 7024",
+    "defaultRalName": "Графитовый серый",
+    "defaultRalHex": "#383E42",
+    "drainage": "Наружный организованный водосток по тыльному свесу (желоб 5200 мм + стояк Ø100)",
+    "trim": "Доборные фасонные планки 0.5 мм с полимерным покрытием в цвет RAL"
+  },
+  "ralPalette": [
+    { "code": "RAL 7024", "name": "Графитовый серый", "hex": "#383E42", "trimHex": "#2C3135" },
+    { "code": "RAL 7016", "name": "Антрацитово-серый", "hex": "#2F353B", "trimHex": "#23282D" },
+    { "code": "RAL 9005", "name": "Глубокий чёрный", "hex": "#1E2022", "trimHex": "#151719" },
+    { "code": "RAL 8017", "name": "Шоколадно-коричневый", "hex": "#45322E", "trimHex": "#352522" },
+    { "code": "RAL 6005", "name": "Зелёный мох", "hex": "#213B30", "trimHex": "#182C23" },
+    { "code": "RAL 9003", "name": "Сигнальный белый", "hex": "#E3E4DF", "trimHex": "#C8C9C3" }
+  ],
+  "bomBase": [
+    {
+      "id": "frame",
+      "category": "Металлокаркас",
+      "name": "Труба профильная 80×80×3 мм (стойки, обвязка) + прогоны 80×40×3 мм, антикоррозийный грунт-эмаль",
+      "unit": "кг",
+      "qty": 985,
+      "unitPriceRub": 168
+    },
+    {
+      "id": "wall-pir",
+      "category": "Ограждающие конструкции",
+      "name": "Стеновые сэндвич-панели PIR 80 мм (горизонтальный монтаж, замок Z-Lock) + перегородка",
+      "unit": "м²",
+      "qty": 80.5,
+      "unitPriceRub": 3850
+    },
+    {
+      "id": "roof-pir",
+      "category": "Кровля",
+      "name": "Кровельные сэндвич-панели PIR 100 мм, односкатная кровля с уклоном 1–3%",
+      "unit": "м²",
+      "qty": 34.5,
+      "unitPriceRub": 4420
+    },
+    {
+      "id": "storefront",
+      "category": "Светопрозрачные конструкции",
+      "name": "Панорамная витрина 4000×2300 мм (тёплый алюминий, дверь 900 мм, доводчик, 2-кам. стеклопакет)",
+      "unit": "м²",
+      "qty": 9.2,
+      "unitPriceRub": 24500
+    },
+    {
+      "id": "gate",
+      "category": "Ворота и двери",
+      "name": "Ворота склада 2000×2000 мм (утеплённые секционные) + техническая дверь 900×2100 мм",
+      "unit": "компл.",
+      "qty": 1,
+      "unitPriceRub": 118000
+    },
+    {
+      "id": "trim",
+      "category": "Доборные элементы",
+      "name": "Фасонные планки (угловые, парапетные, нащельники, отливы) + метизы + герметизация швов",
+      "unit": "п.м.",
+      "qty": 68,
+      "unitPriceRub": 790
+    },
+    {
+      "id": "gutter",
+      "category": "Водосток",
+      "name": "Наружная водосточная система (желоб 5,2 м, воронка, труба Ø100, кронштейны, крепёж)",
+      "unit": "компл.",
+      "qty": 1,
+      "unitPriceRub": 24800
+    },
+    {
+      "id": "floor",
+      "category": "Основание и полы",
+      "name": "Утеплённое перекрытие 100 мм, ЦСП 20 мм, керамогранит (кофейня 10 м²) + промпол (склад 20 м²)",
+      "unit": "м²",
+      "qty": 30.0,
+      "unitPriceRub": 5400
+    }
+  ]
+}
