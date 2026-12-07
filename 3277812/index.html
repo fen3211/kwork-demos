@@ -3,69 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Громов Сервис — Ремонт и настройка швейного оборудования с выездом</title>
-  <meta name="description" content="Частный мастер по ремонту бытовых, промышленных, вышивальных швейных машин и оверлоков. 18 лет стажа, выезд за 90 минут, бесплатная диагностика при ремонте и гарантия 12 месяцев.">
+  <title>громов. — Ремонт и настройка швейного оборудования в Москве</title>
+  <meta name="description" content="Частный инженер-механик по ремонту бытовых, промышленных, вышивальных швейных машин и оверлоков. Стаж 18 лет, выезд за 90 минут, бесплатная диагностика при ремонте, гарантия 12 месяцев.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261207-1">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261207-2">
 </head>
 <body>
 
+  <!-- Workshop perimeter markings: left calibration ruler & right scroll rail -->
+  <div class="bench-ruler" id="benchRuler" aria-hidden="true"></div>
+  <div class="bench-rail" aria-hidden="true">
+    <div class="bench-rail-track">
+      <div class="bench-rail-thumb" id="railThumb"></div>
+    </div>
+    <span class="bench-rail-readout" id="railReadout">00%</span>
+  </div>
+
   <!-- wp:template-part {"slug":"header"} -->
-  <header class="site-header" data-wp-block="workshop/header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Громов Сервис — на главную">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
-            <path d="M4 5l8 7 8-7"/>
-            <path d="M4 12l8 7 8-7"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Громов Сервис</span>
-          <span class="brand-sub">Механика швейных машин</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Основная навигация">
-        <a href="#advantages">Преимущества</a>
-        <a href="#master">О мастере</a>
-        <a href="#equipment">Оборудование</a>
-        <a href="#diagnostics">Неисправности</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#order">Заявка</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="header-phone">
-          <a href="tel:+74956421874" class="header-phone-num">+7 (495) 642-18-74</a>
-          <span class="header-phone-meta">Ежедневно 08:00–22:00</span>
+  <header class="masthead" id="masthead" data-wp-block="workshop/header">
+    <div class="shell masthead-inner">
+      <div class="masthead-left">
+        <a href="#top" class="wordmark" aria-label="Громов Сервис — на главную">
+          громов<span class="signal-dot" aria-hidden="true">.</span>
+        </a>
+        <div class="masthead-pulse" aria-label="Мастер на связи ежедневно с 08:00 до 22:00">
+          <span class="pulse-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="mono-meta">08:00–22:00 · МСК</span>
         </div>
-        <button type="button" class="header-cta" data-open-modal="call">Вызвать мастера</button>
       </div>
 
-      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <line x1="4" y1="7" x2="20" y2="7"/>
-          <line x1="4" y1="12" x2="20" y2="12"/>
-          <line x1="4" y1="17" x2="20" y2="17"/>
-        </svg>
-      </button>
+      <nav class="masthead-nav" aria-label="Основная навигация">
+        <a href="#advantages">Принципы</a>
+        <a href="#master">Мастер</a>
+        <a href="#equipment">Оборудование</a>
+        <a href="#diagnostics">Калькулятор</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+
+      <div class="masthead-right">
+        <a href="tel:+74956421874" class="masthead-phone mono-meta">+7 (495) 642-18-74</a>
+        <button type="button" class="masthead-action" data-open-modal="call">Вызвать мастера</button>
+        <button
+          type="button"
+          class="menu-circle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+          aria-label="Открыть меню навигации"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </span>
+        </button>
+      </div>
     </div>
 
-    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-      <nav class="mobile-drawer-nav" aria-label="Мобильная навигация">
-        <a href="#advantages">Преимущества</a>
-        <a href="#master">О мастере</a>
-        <a href="#equipment">Оборудование</a>
-        <a href="#diagnostics">Диагностика поломок</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#order">Заявка в Telegram</a>
-      </nav>
-      <div class="mobile-drawer-contacts">
-        <a href="tel:+74956421874" class="header-phone-num">+7 (495) 642-18-74</a>
-        <button type="button" class="btn btn-primary" data-open-modal="call">Вызвать мастера</button>
+    <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+      <div class="shell nav-drawer-inner">
+        <div class="nav-drawer-grid">
+          <nav class="nav-drawer-links" aria-label="Меню разделов">
+            <a href="#advantages"><span class="mono-meta">01</span><span>Преимущества</span></a>
+            <a href="#master"><span class="mono-meta">02</span><span>О мастере</span></a>
+            <a href="#equipment"><span class="mono-meta">03</span><span>Типы оборудования</span></a>
+            <a href="#diagnostics"><span class="mono-meta">04</span><span>Калькулятор поломок</span></a>
+            <a href="#reviews"><span class="mono-meta">05</span><span>Отзывы клиентов</span></a>
+            <a href="#order"><span class="mono-meta">06</span><span>Заявка в Telegram</span></a>
+          </nav>
+          <div class="nav-drawer-info">
+            <span class="mono-label">ПРЯМОЙ КОНТАКТ МЕХАНИКА</span>
+            <a href="tel:+74956421874" class="drawer-phone">+7 (495) 642-18-74</a>
+            <p class="drawer-meta">Стационарная мастерская: Москва, ул. Бауманская, 42.<br>Выезд по Москве и области за 90 минут, без выходных.</p>
+            <button type="button" class="pill pill-primary" data-open-modal="call">
+              <span>Вызвать мастера</span>
+              <span class="pill-seat" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -75,327 +97,282 @@
 
     <!-- wp:group {"className":"hero"} -->
     <section class="hero" data-wp-block="workshop/hero" aria-labelledby="hero-heading">
-      <div class="hero-stage">
-        <div class="hero-media-frame">
-          <img
-            src="./img/hero.jpg"
-            alt="Плотный деним и трикотаж — настройка швейных машин под любые ткани в мастерской"
-            width="1400"
-            height="900"
-            class="hero-photo"
-          >
-          <div class="hero-media-scrim" aria-hidden="true"></div>
-          <div class="hero-photo-caption">
-            <strong>Тест-прошивка после ремонта</strong>
-            <span>Настраиваем натяжение и челнок на шёлке, трикотаже, плотном дениме и коже до идеальной строчки.</span>
+      <div class="shell hero-stage">
+        <div class="hero-top-meta">
+          <span class="mono-meta">ГРОМОВ СЕРВИС · ЧАСТНЫЙ МЕХАНИК · МОСКВА И МО</span>
+          <span class="mono-meta">ЗАЗОР ЧЕЛНОКА 0.05 ММ · ТЕСТ-ПРОШИВКА</span>
+        </div>
+
+        <!-- Calibrated hero object: photoreal inspection loupe over textile seam specimen -->
+        <div class="hero-object-stage" aria-label="Калиброванная лупа контроля строчки на дениме и трикотаже">
+          <div class="loupe-annotations" aria-hidden="true">
+            <span class="anno-tag anno-tl">ОБЪЕКТ 01 · ДЕНИМ / ТРИКОТАЖ</span>
+            <span class="anno-tag anno-bl">ДОПУСК ±0.05 ММ</span>
           </div>
-          <div class="hero-vertical-note" aria-hidden="true">
-            <span>Москва и область</span>
-            <span>Выезд за 90 мин</span>
+
+          <div class="loupe-assembly" id="heroLoupe">
+            <div class="loupe-shadow" aria-hidden="true"></div>
+            <div class="loupe-handle" aria-hidden="true">
+              <span class="loupe-collar"></span>
+              <span class="loupe-grip"></span>
+            </div>
+            <div class="loupe-rim">
+              <div class="loupe-dial" aria-hidden="true"></div>
+              <div class="loupe-red-ring" aria-hidden="true"></div>
+              <div class="loupe-glass">
+                <img
+                  src="./img/hero.jpg"
+                  alt="Плотный деним и трикотаж под контрольной лупой — тест-прошивка после настройки швейной машины"
+                  width="1400"
+                  height="900"
+                  class="loupe-photo"
+                >
+                <div class="loupe-glass-tint" aria-hidden="true"></div>
+                <div class="loupe-crosshair" aria-hidden="true">
+                  <span class="ch-h"></span>
+                  <span class="ch-v"></span>
+                  <span class="ch-dot"></span>
+                </div>
+                <div class="loupe-caption" aria-hidden="true">
+                  <span>0.05 мм · контроль</span>
+                  <span>натяжения строчки</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="container">
-          <div class="hero-content">
-            <div class="hero-script-row">
-              <span class="hero-chevrons" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="15 18 9 12 15 6"/></svg>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 18 15 12 9 6"/></svg>
-              </span>
-              <span class="hero-script">Частный механик · Москва и МО</span>
-            </div>
-
-            <h1 id="hero-heading" class="hero-title">
-              Ремонт швейного
-              <span class="hero-title-accent">оборудования</span>
+        <!-- Bottom-anchored 8 / 4 editorial split -->
+        <div class="hero-grid">
+          <div class="hero-headline-col">
+            <h1 id="hero-heading" class="type-display">
+              Ремонт швейных<br>машин на дому.
             </h1>
+          </div>
 
-            <p class="hero-subtitle">
-              Восстанавливаю бытовые, промышленные, вышивальные машины и оверлоки на дому или в ателье. Привожу оригинальные челноки, ремни, ножи и педали с собой — 9 из 10 неисправностей устраняю за один визит.
+          <div class="hero-lead-col">
+            <p class="type-lead">
+              Восстанавливаю бытовые, промышленные, вышивальные машины и оверлоки на дому или в ателье. Привожу оригинальные челноки, ремни и ножи с собой — 9 из 10 неисправностей устраняю за один визит.
             </p>
 
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary" data-open-modal="call">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                </svg>
+              <button type="button" class="pill pill-primary" data-open-modal="call">
                 <span>Вызвать мастера</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </button>
-              <a href="#diagnostics" class="btn-link-underline">
+
+              <a href="#diagnostics" class="pill pill-outline">
                 <span>Рассчитать поломку</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                  <polyline points="12 5 19 12 12 19"/>
-                </svg>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </a>
-            </div>
-
-            <div class="hero-contacts-strip">
-              <div class="hero-contact-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-                </svg>
-                <a href="tel:+74956421874">+7 (495) 642-18-74</a>
-              </div>
-
-              <div class="hero-contact-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <line x1="22" y1="2" x2="11" y2="13"/>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-                <a href="#order">Telegram @master_shveymash</a>
-              </div>
-
-              <div class="hero-contact-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-                <span>Без выходных, 08:00–22:00</span>
-              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="hero-trust-bar">
-        <div class="container hero-trust-inner">
-          <div class="trust-metric">
-            <span class="trust-metric-title">18 лет практики</span>
-            <span class="trust-metric-sub">бытовые и промышленные цеха</span>
+        <!-- Quiet ruled strip of verifiable facts -->
+        <div class="hero-metrics" aria-label="Ключевые показатели мастерской">
+          <div class="hero-metric">
+            <span class="mono-label">ПРАКТИКА</span>
+            <strong>18 лет</strong>
+            <span>бытовые и промышленные цеха</span>
           </div>
-          <div class="trust-metric">
-            <span class="trust-metric-title">4 200+ машин в строю</span>
-            <span class="trust-metric-sub">ремонт на дому и в ателье</span>
+          <div class="hero-metric">
+            <span class="mono-label">В СТРОЮ</span>
+            <strong>4 200+ машин</strong>
+            <span>на дому и в швейных ателье</span>
           </div>
-          <div class="trust-metric">
-            <span class="trust-metric-title">Гарантия 12 месяцев</span>
-            <span class="trust-metric-sub">на выполненные работы и узлы</span>
+          <div class="hero-metric">
+            <span class="mono-label">ГАРАНТИЯ</span>
+            <strong>12 месяцев</strong>
+            <span>по квитанции на узлы и настройку</span>
           </div>
-          <a href="#advantages" class="hero-scroll-btn" aria-label="Перейти к преимуществам">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </a>
+          <div class="hero-metric">
+            <span class="mono-label">СРОЧНЫЙ ВЫЕЗД</span>
+            <strong>За 90 минут</strong>
+            <span>Москва и ближнее Подмосковье</span>
+          </div>
         </div>
       </div>
     </section>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"section section-bordered"} -->
-    <section id="advantages" class="section section-bordered" data-wp-block="workshop/advantages" aria-labelledby="advantages-heading">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Принципы мастерской</span>
-            <h2 id="advantages-heading" class="section-title">Почему вызывают напрямую</h2>
-          </div>
-          <p class="section-lead">
-            Никаких диспетчерских колл-центров и накруток за «разборку корпуса». Вы разговариваете сразу с механиком, который приедет с инструментом и запчастями.
+    <!-- wp:group {"className":"chapter"} -->
+    <section id="advantages" class="chapter" data-wp-block="workshop/advantages" aria-labelledby="advantages-heading">
+      <div class="shell">
+        <div class="statement-header">
+          <span class="mono-label"><span class="label-dot" aria-hidden="true"></span>01 / ПРИНЦИПЫ МАСТЕРСКОЙ</span>
+          <h2 id="advantages-heading" class="type-chapter statement-title">
+            Никаких колл-центров и накруток за разборку корпуса. Вы говорите сразу с механиком.
+          </h2>
+          <p class="type-lead statement-lead">
+            Точная диагностика с микрометром, честная смета до начала работы и обязательная проверка строчки на ваших тканях.
           </p>
         </div>
 
-        <div class="advantages-grid">
-          <article class="adv-card">
-            <div class="adv-top">
-              <span class="adv-num">01</span>
-              <span class="adv-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="adv-title">Выезд за 90 минут</h3>
-            <p class="adv-desc">Приезжаю в день обращения по Москве и ближнему Подмосковью. Если горит заказ в ателье — выезжаю вне очереди.</p>
+        <div class="benefit-grid">
+          <article class="ruled-benefit">
+            <span class="mono-meta benefit-idx">01</span>
+            <h3 class="type-small-title">Выезд за 90 минут</h3>
+            <p class="type-body">Приезжаю в день обращения по Москве и ближнему Подмосковью. Если горит заказ в ателье — выезжаю вне очереди.</p>
           </article>
 
-          <article class="adv-card">
-            <div class="adv-top">
-              <span class="adv-num">02</span>
-              <span class="adv-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <circle cx="11" cy="11" r="8"/>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="adv-title">Бесплатная диагностика</h3>
-            <p class="adv-desc">Точно нахожу причину поломки, показываю изношенный узел и называю полную стоимость до начала работ. При ремонте диагностика — 0 ₽.</p>
+          <article class="ruled-benefit">
+            <span class="mono-meta benefit-idx">02</span>
+            <h3 class="type-small-title">Бесплатная диагностика</h3>
+            <p class="type-body">Нахожу реальную причину поломки, показываю изношенный узел и называю полную стоимость до начала работ. При ремонте — 0 ₽.</p>
           </article>
 
-          <article class="adv-card">
-            <div class="adv-top">
-              <span class="adv-num">03</span>
-              <span class="adv-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="3" y="7" width="18" height="13" rx="1"/>
-                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                  <line x1="12" y1="12" x2="12" y2="16"/>
-                  <line x1="10" y1="14" x2="14" y2="14"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="adv-title">Запчасти с собой</h3>
-            <p class="adv-desc">В чемодане — шпульные колпачки, челноки, зубчатые ремни, угольные щётки, ножи для оверлоков и универсальные педали под популярные марки.</p>
+          <article class="ruled-benefit">
+            <span class="mono-meta benefit-idx">03</span>
+            <h3 class="type-small-title">Запчасти с собой</h3>
+            <p class="type-body">В рабочем чемодане — шпульные колпачки, челноки, зубчатые ремни, угольные щётки, ножи для оверлоков и педали.</p>
           </article>
 
-          <article class="adv-card">
-            <div class="adv-top">
-              <span class="adv-num">04</span>
-              <span class="adv-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                  <line x1="9" y1="8" x2="16" y2="8"/>
-                  <line x1="9" y1="12" x2="14" y2="12"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="adv-title">Твёрдая смета без сюрпризов</h3>
-            <p class="adv-desc">Цена не вырастает в процессе разборки. По окончании выдаю официальную квитанцию с перечнем работ и печатью мастера.</p>
+          <article class="ruled-benefit">
+            <span class="mono-meta benefit-idx">04</span>
+            <h3 class="type-small-title">Твёрдая смета</h3>
+            <p class="type-body">Цена фиксируется после осмотра и не растёт в процессе разборки. По окончании выдаю квитанцию с перечнем работ и печатью.</p>
           </article>
 
-          <article class="adv-card">
-            <div class="adv-top">
-              <span class="adv-num">05</span>
-              <span class="adv-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="adv-title">Настройка на ваших тканях</h3>
-            <p class="adv-desc">Не ограничиваюсь тестовым лоскутом: проверяю ровность строчки на трикотаже, шифоне, джинсе в 6 слоёв и ваших рабочих нитках.</p>
+          <article class="ruled-benefit">
+            <span class="mono-meta benefit-idx">05</span>
+            <h3 class="type-small-title">Настройка на ваших тканях</h3>
+            <p class="type-body">Не ограничиваюсь тестовым лоскутом: проверяю ровность строчки на трикотаже, шифоне, джинсе в 6 слоёв и ваших нитках.</p>
           </article>
 
-          <article class="adv-card">
-            <div class="adv-top">
-              <span class="adv-num">06</span>
-              <span class="adv-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <polyline points="9 12 11 14 15 10"/>
-                </svg>
-              </span>
-            </div>
-            <h3 class="adv-title">Гарантия 12 месяцев</h3>
-            <p class="adv-desc">Если в течение года настройка собьётся или деталь даст сбой — приеду повторно и устраню проблему за свой счёт.</p>
+          <article class="ruled-benefit">
+            <span class="mono-meta benefit-idx">06</span>
+            <h3 class="type-small-title">Гарантия 12 месяцев</h3>
+            <p class="type-body">Если в течение года настройка собьётся или заменённая деталь даст сбой — приеду повторно и устраню проблему за свой счёт.</p>
           </article>
         </div>
       </div>
     </section>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"section section-bordered section-deep"} -->
-    <section id="master" class="section section-bordered section-deep" data-wp-block="workshop/about-master" aria-labelledby="master-heading">
-      <div class="container">
-        <div class="section-head">
+    <!-- wp:group {"className":"chapter"} -->
+    <section id="master" class="chapter" data-wp-block="workshop/about-master" aria-labelledby="master-heading">
+      <div class="shell">
+        <div class="chapter-head">
           <div>
-            <span class="section-kicker">Личная ответственность</span>
-            <h2 id="master-heading" class="section-title">О мастере</h2>
+            <span class="mono-label"><span class="label-dot" aria-hidden="true"></span>02 / ЛИЧНАЯ ОТВЕТСТВЕННОСТЬ</span>
+            <h2 id="master-heading" class="type-chapter">О мастере.</h2>
           </div>
-          <p class="section-lead">
+          <p class="type-lead chapter-head-lead">
             За каждой спасённой машиной стоит точность до сотых миллиметра — зазор носика челнока, фаза подъёма игловодителя и чистота смазочных каналов.
           </p>
         </div>
 
-        <div class="master-grid">
-          <div class="master-media-col">
-            <div class="master-photo-wrap">
-              <img
-                src="./img/detail.jpg"
-                alt="Фасад швейной мастерской Алексея Громова на улице Бауманская"
-                width="1000"
-                height="700"
-                class="master-photo"
-              >
-              <div class="master-photo-overlay" aria-hidden="true"></div>
-              <div class="master-photo-plate">
-                <div>
-                  <span class="master-plate-title">Стационарная мастерская</span>
-                  <span class="master-plate-addr">Москва, ул. Бауманская, 42 · выезд по всему городу</span>
-                </div>
-                <span class="master-plate-year">с 2008 года</span>
-              </div>
+        <!-- Selected case card (5/7 split, edge-to-edge media in right 7 columns) -->
+        <article class="selected-card">
+          <div class="selected-card-body">
+            <div class="selected-card-top">
+              <span class="mono-meta">ИНЖЕНЕР-МЕХАНИК · СТАЖ 18 ЛЕТ · С 2008 ГОДА</span>
+              <h3 class="type-title">Алексей Николаевич Громов</h3>
+              <p class="type-body">
+                Начинал в 2008 году наладчиком промышленного парка на трикотажной фабрике в Москве, затем 7 лет работал ведущим сервис-инженером по гарантийному ремонту Bernina, Juki и Janome. С 2016 года веду частную практику и мастерскую на Бауманской — обслуживаю домашние машины и цеха на 20–40 рабочих мест.
+              </p>
+              <blockquote class="master-quote">
+                «Хорошую швейную машину почти никогда не нужно выбрасывать. В 90% случаев достаточно выставить синхронизацию валов, отполировать заусенец на челноке и убрать старую смазку.»
+              </blockquote>
             </div>
 
-            <div class="master-toolkit">
-              <div class="toolkit-item">
-                <strong>Прецизионный инструмент</strong>
-                <span>Микрометры зазора челнока, динамометр натяжения нити, часовые индикаторы биения вала.</span>
+            <div class="selected-card-foot">
+              <div class="tag-row" aria-label="Обслуживаемые марки оборудования">
+                <span class="outline-tag">Juki</span>
+                <span class="outline-tag">Janome</span>
+                <span class="outline-tag">Brother</span>
+                <span class="outline-tag">Bernina</span>
+                <span class="outline-tag">Pfaff</span>
+                <span class="outline-tag">Jack</span>
+                <span class="outline-tag">Typical</span>
+                <span class="outline-tag">Singer</span>
+                <span class="outline-tag">Husqvarna</span>
+                <span class="outline-tag">Siruba</span>
               </div>
-              <div class="toolkit-item">
-                <strong>Чистая химия</strong>
-                <span>Синтетические масла без пожелтения ткани (Juki New Defrix, Spirit) и ультразвуковая мойка узлов.</span>
-              </div>
+
+              <button type="button" class="pill pill-primary" data-open-modal="call">
+                <span>Задать вопрос мастеру</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
+              </button>
             </div>
           </div>
 
-          <div class="master-info-col">
-            <div class="master-name-block">
-              <h3 class="master-name">Алексей Николаевич Громов</h3>
-              <p class="master-role">Инженер-механик швейного оборудования · стаж 18 лет</p>
+          <div class="selected-card-media">
+            <img
+              src="./img/detail.jpg"
+              alt="Стационарная швейная мастерская Алексея Громова на улице Бауманская, 42"
+              width="1000"
+              height="700"
+              class="selected-card-photo"
+            >
+            <div class="media-plate">
+              <span class="mono-meta">МАСТЕРСКАЯ · МОСКВА, УЛ. БАУМАНСКАЯ, 42</span>
+              <span class="mono-meta">С 2008 ГОДА</span>
             </div>
+          </div>
+        </article>
 
-            <p class="master-bio">
-              Начинал в 2008 году наладчиком промышленного парка на трикотажной фабрике в Москве, затем 7 лет работал ведущим сервис-инженером по гарантийному ремонту Bernina, Juki и Janome. С 2016 года веду частную практику и собственную мастерскую на Бауманской — обслуживаю как домашние машины с историей, так и коммерческие швейные цеха на 20–40 рабочих мест.
-            </p>
-
-            <blockquote class="master-quote">
-              «Хорошую швейную машину почти никогда не нужно выбрасывать. В 90% случаев достаточно выставить синхронизацию валов, отполировать заусенец на челноке и убрать старую закоксовавшуюся смазку.»
-            </blockquote>
-
-            <div class="master-facts">
-              <div>
-                <span class="master-fact-val">18 лет</span>
-                <span class="master-fact-lbl">непрерывного стажа</span>
-              </div>
-              <div>
-                <span class="master-fact-val">4 200+</span>
-                <span class="master-fact-lbl">машин настроено</span>
-              </div>
-              <div>
-                <span class="master-fact-val">94%</span>
-                <span class="master-fact-lbl">ремонтов за 1 визит</span>
-              </div>
+        <!-- Quantified proof & precision instrumentation strip -->
+        <div class="master-spec-strip">
+          <div class="master-stats">
+            <div class="master-stat">
+              <span class="mono-label">НЕПРЕРЫВНЫЙ СТАЖ</span>
+              <span class="type-proof-num">18 лет</span>
             </div>
+            <div class="master-stat">
+              <span class="mono-label">НАСТРОЕНО МАШИН</span>
+              <span class="type-proof-num">4 200+</span>
+            </div>
+            <div class="master-stat">
+              <span class="mono-label">РЕМОНТ ЗА 1 ВИЗИТ</span>
+              <span class="type-proof-num">94%</span>
+            </div>
+          </div>
 
-            <div class="master-brands">
-              <span class="master-brands-label">Опыт обслуживания и сертификация по маркам</span>
-              <div class="brand-list">
-                <span>Juki</span>
-                <span>Janome</span>
-                <span>Brother</span>
-                <span>Bernina</span>
-                <span>Pfaff</span>
-                <span>Jack</span>
-                <span>Typical</span>
-                <span>Singer</span>
-                <span>Husqvarna</span>
-                <span>Siruba</span>
+          <div class="master-tools">
+            <div class="master-tool-row">
+              <span class="mono-meta">ИНСТРУМЕНТ</span>
+              <div>
+                <h4 class="type-small-title">Прецизионная юстировка</h4>
+                <p class="type-compact">Микрометры зазора челнока, динамометр натяжения нити и часовые индикаторы биения главного вала.</p>
               </div>
             </div>
-
-            <button type="button" class="btn btn-primary" data-open-modal="call">
-              <span>Задать вопрос мастеру</span>
-            </button>
+            <div class="master-tool-row">
+              <span class="mono-meta">ХИМИЯ</span>
+              <div>
+                <h4 class="type-small-title">Чистая смазка без следов</h4>
+                <p class="type-compact">Синтетические масла без пожелтения ткани (Juki New Defrix, Spirit) и ультразвуковая мойка узлов.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"section section-bordered"} -->
-    <section id="equipment" class="section section-bordered" data-wp-block="workshop/equipment-tabs" aria-labelledby="equipment-heading">
-      <div class="container">
-        <div class="section-head">
+    <!-- wp:group {"className":"chapter"} -->
+    <section id="equipment" class="chapter" data-wp-block="workshop/equipment-tabs" aria-labelledby="equipment-heading">
+      <div class="shell">
+        <div class="chapter-head">
           <div>
-            <span class="section-kicker">Специализация и тарифы</span>
-            <h2 id="equipment-heading" class="section-title">Типы швейного оборудования</h2>
+            <span class="mono-label"><span class="label-dot" aria-hidden="true"></span>03 / СПЕЦИАЛИЗАЦИЯ И ТАРИФЫ</span>
+            <h2 id="equipment-heading" class="type-chapter">Типы швейного оборудования.</h2>
           </div>
-          <p class="section-lead">
-            Выберите категорию вашей техники — посмотрите перечень типовых работ, обслуживаемые бренды и прозрачные стартовые расценки.
+          <p class="type-lead chapter-head-lead">
+            Выберите категорию вашей техники — перечень типовых работ, обслуживаемые марки и прозрачные стартовые расценки.
           </p>
         </div>
 
@@ -407,10 +384,14 @@
             id="tab-domestic"
             aria-selected="true"
             aria-controls="panel-domestic"
+            tabindex="0"
             data-equip-tab="domestic"
           >
-            <span class="equip-tab-num">01</span>
-            <span class="equip-tab-label">Бытовые</span>
+            <span class="equip-tab-top">
+              <span class="mono-meta">01</span>
+              <span class="equip-tab-dot" aria-hidden="true"></span>
+            </span>
+            <span class="equip-tab-name">Бытовые</span>
             <span class="equip-tab-sub">Механика и электроника</span>
           </button>
 
@@ -421,10 +402,14 @@
             id="tab-industrial"
             aria-selected="false"
             aria-controls="panel-industrial"
+            tabindex="-1"
             data-equip-tab="industrial"
           >
-            <span class="equip-tab-num">02</span>
-            <span class="equip-tab-label">Промышленные</span>
+            <span class="equip-tab-top">
+              <span class="mono-meta">02</span>
+              <span class="equip-tab-dot" aria-hidden="true"></span>
+            </span>
+            <span class="equip-tab-name">Промышленные</span>
             <span class="equip-tab-sub">Ателье и производства</span>
           </button>
 
@@ -435,10 +420,14 @@
             id="tab-overlock"
             aria-selected="false"
             aria-controls="panel-overlock"
+            tabindex="-1"
             data-equip-tab="overlock"
           >
-            <span class="equip-tab-num">03</span>
-            <span class="equip-tab-label">Оверлоки и коверлоки</span>
+            <span class="equip-tab-top">
+              <span class="mono-meta">03</span>
+              <span class="equip-tab-dot" aria-hidden="true"></span>
+            </span>
+            <span class="equip-tab-name">Оверлоки и коверлоки</span>
             <span class="equip-tab-sub">3–5-ниточные, распошивальные</span>
           </button>
 
@@ -449,10 +438,14 @@
             id="tab-embroidery"
             aria-selected="false"
             aria-controls="panel-embroidery"
+            tabindex="-1"
             data-equip-tab="embroidery"
           >
-            <span class="equip-tab-num">04</span>
-            <span class="equip-tab-label">Вышивальные</span>
+            <span class="equip-tab-top">
+              <span class="mono-meta">04</span>
+              <span class="equip-tab-dot" aria-hidden="true"></span>
+            </span>
+            <span class="equip-tab-name">Вышивальные</span>
             <span class="equip-tab-sub">Бытовые и многоигольные</span>
           </button>
         </div>
@@ -460,38 +453,53 @@
         <!-- Panel 1: Domestic -->
         <div class="equip-panel" role="tabpanel" id="panel-domestic" aria-labelledby="tab-domestic">
           <div class="equip-panel-grid">
-            <div>
-              <h3 class="equip-panel-title">Бытовые швейные машины</h3>
-              <p class="equip-panel-desc">
+            <div class="equip-summary">
+              <span class="mono-meta">КАТЕГОРИЯ 01 / БЫТОВОЙ ПАРК</span>
+              <h3 class="type-title">Бытовые швейные машины</h3>
+              <p class="type-body">
                 Ремонтирую электромеханические и компьютерные машины с вертикальным и горизонтальным челноком, включая винтажные «Чайка», «Подольск» и «Veritas». Восстанавливаю плавный ход, тихую работу и чистую петлю-автомат.
               </p>
-              <div class="equip-meta-row">
-                <div class="equip-meta-box">
-                  <span>Среднее время ремонта</span>
+
+              <div class="equip-meta-pair">
+                <div class="equip-meta-item">
+                  <span class="mono-label">СРЕДНЕЕ ВРЕМЯ</span>
                   <strong>45–75 минут на дому</strong>
                 </div>
-                <div class="equip-meta-box">
-                  <span>Выезд по Москве</span>
+                <div class="equip-meta-item">
+                  <span class="mono-label">ВЫЕЗД ПО МОСКВЕ</span>
                   <strong>0 ₽ при ремонте</strong>
                 </div>
               </div>
-              <p class="equip-brands-row">
-                <strong>Марки:</strong> Janome, Brother, Singer, Bernina, Bernette, Pfaff, Husqvarna, Jaguar, Elna, AstraLux, Чайка, Подольск.
-              </p>
-              <button type="button" class="btn btn-primary" data-order-machine="Бытовая швейная машина">
+
+              <div class="equip-brands">
+                <span class="mono-label">МАРКИ В РАБОТЕ</span>
+                <p class="type-compact">Janome, Brother, Singer, Bernina, Bernette, Pfaff, Husqvarna, Jaguar, Elna, AstraLux, Чайка, Подольск.</p>
+              </div>
+
+              <button type="button" class="pill pill-primary" data-order-machine="Бытовая швейная машина">
                 <span>Вызвать для бытовой машины</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </button>
             </div>
-            <div>
+
+            <div class="equip-catalog">
+              <div class="equip-catalog-head">
+                <span class="mono-label">ОПЕРАЦИЯ</span>
+                <span class="mono-label">СТОИМОСТЬ</span>
+              </div>
               <ul class="price-list">
-                <li><span class="price-work">Полное ТО: чистка, смазка, регулировка натяжения</span><span class="price-cost">от 1 400 ₽</span></li>
-                <li><span class="price-work">Выставление зазора и синхронизации челнока</span><span class="price-cost">от 1 800 ₽</span></li>
-                <li><span class="price-work">Полировка игольной пластины и носика челнока</span><span class="price-cost">от 1 300 ₽</span></li>
-                <li><span class="price-work">Замена приводного ремня / угольных щёток мотора</span><span class="price-cost">от 1 600 ₽</span></li>
-                <li><span class="price-work">Ремонт или замена педали, разъёма, электроблока</span><span class="price-cost">от 1 500 ₽</span></li>
-                <li><span class="price-work">Настройка петли-автомат и механизма зигзага</span><span class="price-cost">от 1 700 ₽</span></li>
+                <li><span>Полное ТО: чистка, смазка, регулировка натяжения</span><strong class="price-val">от 1 400 ₽</strong></li>
+                <li><span>Выставление зазора и синхронизации челнока</span><strong class="price-val">от 1 800 ₽</strong></li>
+                <li><span>Полировка игольной пластины и носика челнока</span><strong class="price-val">от 1 300 ₽</strong></li>
+                <li><span>Замена приводного ремня / угольных щёток мотора</span><strong class="price-val">от 1 600 ₽</strong></li>
+                <li><span>Ремонт или замена педали, разъёма, электроблока</span><strong class="price-val">от 1 500 ₽</strong></li>
+                <li><span>Настройка петли-автомат и механизма зигзага</span><strong class="price-val">от 1 700 ₽</strong></li>
               </ul>
-              <p class="equip-note">Точная стоимость фиксируется после осмотра и не меняется до окончания работ.</p>
+              <p class="mono-meta equip-footnote">Точная стоимость фиксируется после осмотра и не меняется до окончания работ.</p>
             </div>
           </div>
         </div>
@@ -499,38 +507,53 @@
         <!-- Panel 2: Industrial -->
         <div class="equip-panel" role="tabpanel" id="panel-industrial" aria-labelledby="tab-industrial" hidden>
           <div class="equip-panel-grid">
-            <div>
-              <h3 class="equip-panel-title">Промышленное оборудование</h3>
-              <p class="equip-panel-desc">
-                Обслуживаю прямострочные машины челночного стежка, машины с двойным и тройным продвижением (кожа, мебельная ткань), колонковые, петельные, пуговичные и закрепочные автоматы. Работаю с ателье и цехами по договору и разово.
+            <div class="equip-summary">
+              <span class="mono-meta">КАТЕГОРИЯ 02 / АТЕЛЬЕ И ЦЕХА</span>
+              <h3 class="type-title">Промышленное оборудование</h3>
+              <p class="type-body">
+                Обслуживаю прямострочные машины челночного стежка, машины с двойным и тройным продвижением (кожа, мебельная ткань), колонковые, петельные, пуговичные и закрепочные автоматы. Работаю с ателье и цехами разово и по договору.
               </p>
-              <div class="equip-meta-row">
-                <div class="equip-meta-box">
-                  <span>Срочный выезд в цех</span>
-                  <strong>в день заявки</strong>
+
+              <div class="equip-meta-pair">
+                <div class="equip-meta-item">
+                  <span class="mono-label">СРОЧНЫЙ ВЫЕЗД В ЦЕХ</span>
+                  <strong>В день заявки</strong>
                 </div>
-                <div class="equip-meta-box">
-                  <span>Обслуживание парка</span>
-                  <strong>скидка от 3 машин</strong>
+                <div class="equip-meta-item">
+                  <span class="mono-label">ОБСЛУЖИВАНИЕ ПАРКА</span>
+                  <strong>Скидка от 3 машин</strong>
                 </div>
               </div>
-              <p class="equip-brands-row">
-                <strong>Марки:</strong> Juki, Jack, Typical, Aurora, Zoje, Siruba, Gemsy, Bruce, Kansai Special, Durkopp Adler, Pfaff Industrial.
-              </p>
-              <button type="button" class="btn btn-primary" data-order-machine="Промышленная машина">
+
+              <div class="equip-brands">
+                <span class="mono-label">МАРКИ В РАБОТЕ</span>
+                <p class="type-compact">Juki, Jack, Typical, Aurora, Zoje, Siruba, Gemsy, Bruce, Kansai Special, Durkopp Adler, Pfaff Industrial.</p>
+              </div>
+
+              <button type="button" class="pill pill-primary" data-order-machine="Промышленная машина">
                 <span>Вызвать в ателье или цех</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </button>
             </div>
-            <div>
+
+            <div class="equip-catalog">
+              <div class="equip-catalog-head">
+                <span class="mono-label">ОПЕРАЦИЯ</span>
+                <span class="mono-label">СТОИМОСТЬ</span>
+              </div>
               <ul class="price-list">
-                <li><span class="price-work">Настройка челночного комплекта и синхронизации валов</span><span class="price-cost">от 2 400 ₽</span></li>
-                <li><span class="price-work">Перенастройка с лёгких тканей на тяжёлые / кожу</span><span class="price-cost">от 2 200 ₽</span></li>
-                <li><span class="price-work">Ремонт и калибровка серводвигателя, позиционера иглы</span><span class="price-cost">от 2 600 ₽</span></li>
-                <li><span class="price-work">Настройка автоматической обрезки нити и закрепки</span><span class="price-cost">от 2 800 ₽</span></li>
-                <li><span class="price-work">Замена маслонасоса, фитилей, прокладок картера</span><span class="price-cost">от 2 100 ₽</span></li>
-                <li><span class="price-work">Плановое ТО парка оборудования (за 1 единицу)</span><span class="price-cost">от 1 800 ₽</span></li>
+                <li><span>Настройка челночного комплекта и синхронизации валов</span><strong class="price-val">от 2 400 ₽</strong></li>
+                <li><span>Перенастройка с лёгких тканей на тяжёлые / кожу</span><strong class="price-val">от 2 200 ₽</strong></li>
+                <li><span>Ремонт и калибровка серводвигателя, позиционера иглы</span><strong class="price-val">от 2 600 ₽</strong></li>
+                <li><span>Настройка автоматической обрезки нити и закрепки</span><strong class="price-val">от 2 800 ₽</strong></li>
+                <li><span>Замена маслонасоса, фитилей, прокладок картера</span><strong class="price-val">от 2 100 ₽</strong></li>
+                <li><span>Плановое ТО парка оборудования (за 1 единицу)</span><strong class="price-val">от 1 800 ₽</strong></li>
               </ul>
-              <p class="equip-note">Возможна оплата по безналичному расчёту с закрывающими документами для ИП и ООО.</p>
+              <p class="mono-meta equip-footnote">Возможна оплата по безналичному расчёту с закрывающими документами для ИП и ООО.</p>
             </div>
           </div>
         </div>
@@ -538,38 +561,53 @@
         <!-- Panel 3: Overlock -->
         <div class="equip-panel" role="tabpanel" id="panel-overlock" aria-labelledby="tab-overlock" hidden>
           <div class="equip-panel-grid">
-            <div>
-              <h3 class="equip-panel-title">Оверлоки, коверлоки и распошивальные</h3>
-              <p class="equip-panel-desc">
+            <div class="equip-summary">
+              <span class="mono-meta">КАТЕГОРИЯ 03 / ТРИКОТАЖ И КРАЙ</span>
+              <h3 class="type-title">Оверлоки, коверлоки и распошивальные</h3>
+              <p class="type-body">
                 Тонкая юстировка верхнего и нижнего петлителей с точностью 0,05 мм, настройка дифференциальной подачи на эластичный трикотаж, устранение пропусков на утолщениях швов и замена пары ножей обрезки.
               </p>
-              <div class="equip-meta-row">
-                <div class="equip-meta-box">
-                  <span>Среднее время ремонта</span>
+
+              <div class="equip-meta-pair">
+                <div class="equip-meta-item">
+                  <span class="mono-label">СРЕДНЕЕ ВРЕМЯ</span>
                   <strong>60–90 минут на месте</strong>
                 </div>
-                <div class="equip-meta-box">
-                  <span>Ножи в наличии</span>
-                  <strong>верхние и нижние</strong>
+                <div class="equip-meta-item">
+                  <span class="mono-label">НОЖИ В НАЛИЧИИ</span>
+                  <strong>Верхние и нижние</strong>
                 </div>
               </div>
-              <p class="equip-brands-row">
-                <strong>Марки:</strong> Juki MO-серия, Brother, Janome MyLock, Bernette, Baby Lock, Merrylock, Aurora, Elna, промышленные Siruba / Jack.
-              </p>
-              <button type="button" class="btn btn-primary" data-order-machine="Оверлок / коверлок">
+
+              <div class="equip-brands">
+                <span class="mono-label">МАРКИ В РАБОТЕ</span>
+                <p class="type-compact">Juki MO-серия, Brother, Janome MyLock, Bernette, Baby Lock, Merrylock, Aurora, Elna, промышленные Siruba / Jack.</p>
+              </div>
+
+              <button type="button" class="pill pill-primary" data-order-machine="Оверлок / коверлок">
                 <span>Вызвать для оверлока</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </button>
             </div>
-            <div>
+
+            <div class="equip-catalog">
+              <div class="equip-catalog-head">
+                <span class="mono-label">ОПЕРАЦИЯ</span>
+                <span class="mono-label">СТОИМОСТЬ</span>
+              </div>
               <ul class="price-list">
-                <li><span class="price-work">Выставление зазоров верхнего и нижнего петлителей</span><span class="price-cost">от 2 200 ₽</span></li>
-                <li><span class="price-work">Замена и притирка ножей обрезки края</span><span class="price-cost">от 1 700 ₽</span></li>
-                <li><span class="price-work">Настройка ролевого и 4-ниточного трикотажного шва</span><span class="price-cost">от 1 900 ₽</span></li>
-                <li><span class="price-work">Устранение пропуска стежков на распошивальном шве</span><span class="price-cost">от 2 300 ₽</span></li>
-                <li><span class="price-work">Чистка пухового налёта и смазка механизмов подачи</span><span class="price-cost">от 1 600 ₽</span></li>
-                <li><span class="price-work">Замена погнутого петлителя после удара иглы</span><span class="price-cost">от 2 800 ₽</span></li>
+                <li><span>Выставление зазоров верхнего и нижнего петлителей</span><strong class="price-val">от 2 200 ₽</strong></li>
+                <li><span>Замена и притирка ножей обрезки края</span><strong class="price-val">от 1 700 ₽</strong></li>
+                <li><span>Настройка ролевого и 4-ниточного трикотажного шва</span><strong class="price-val">от 1 900 ₽</strong></li>
+                <li><span>Устранение пропуска стежков на распошивальном шве</span><strong class="price-val">от 2 300 ₽</strong></li>
+                <li><span>Чистка пухового налёта и смазка механизмов подачи</span><strong class="price-val">от 1 600 ₽</strong></li>
+                <li><span>Замена погнутого петлителя после удара иглы</span><strong class="price-val">от 2 800 ₽</strong></li>
               </ul>
-              <p class="equip-note">После настройки покажу, как быстро заправлять петлители без спутывания нитей.</p>
+              <p class="mono-meta equip-footnote">После настройки покажу, как быстро заправлять петлители без спутывания нитей.</p>
             </div>
           </div>
         </div>
@@ -577,38 +615,53 @@
         <!-- Panel 4: Embroidery -->
         <div class="equip-panel" role="tabpanel" id="panel-embroidery" aria-labelledby="tab-embroidery" hidden>
           <div class="equip-panel-grid">
-            <div>
-              <h3 class="equip-panel-title">Вышивальные и швейно-вышивальные</h3>
-              <p class="equip-panel-desc">
-                Точная калибровка каретки пялец по осям X/Y, устранение смещения контуров вышивки, ремонт оптических датчиков обрыва нити, чистка механизма автоматической обрезки и диагностика электронных плат управления.
+            <div class="equip-summary">
+              <span class="mono-meta">КАТЕГОРИЯ 04 / ОСИ X–Y И ЭЛЕКТРОНИКА</span>
+              <h3 class="type-title">Вышивальные и швейно-вышивальные</h3>
+              <p class="type-body">
+                Точная калибровка каретки пялец по осям X/Y, устранение смещения контуров вышивки, ремонт оптических датчиков обрыва нити, чистка механизма автоматической обрезки и диагностика плат управления.
               </p>
-              <div class="equip-meta-row">
-                <div class="equip-meta-box">
-                  <span>Калибровка осей</span>
-                  <strong>тест-дизайн на месте</strong>
+
+              <div class="equip-meta-pair">
+                <div class="equip-meta-item">
+                  <span class="mono-label">КАЛИБРОВКА ОСЕЙ</span>
+                  <strong>Тест-дизайн на месте</strong>
                 </div>
-                <div class="equip-meta-box">
-                  <span>Сложная электроника</span>
-                  <strong>стенд в мастерской</strong>
+                <div class="equip-meta-item">
+                  <span class="mono-label">СЛОЖНАЯ ЭЛЕКТРОНИКА</span>
+                  <strong>Стенд в мастерской</strong>
                 </div>
               </div>
-              <p class="equip-brands-row">
-                <strong>Марки:</strong> Brother Innov-is / PR-серия, Janome Memory Craft, Bernina, Husqvarna Designer, Pfaff Creative, Tajima, Ricoma.
-              </p>
-              <button type="button" class="btn btn-primary" data-order-machine="Вышивальная машина">
+
+              <div class="equip-brands">
+                <span class="mono-label">МАРКИ В РАБОТЕ</span>
+                <p class="type-compact">Brother Innov-is / PR-серия, Janome Memory Craft, Bernina, Husqvarna Designer, Pfaff Creative, Tajima, Ricoma.</p>
+              </div>
+
+              <button type="button" class="pill pill-primary" data-order-machine="Вышивальная машина">
                 <span>Вызвать для вышивальной</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </button>
             </div>
-            <div>
+
+            <div class="equip-catalog">
+              <div class="equip-catalog-head">
+                <span class="mono-label">ОПЕРАЦИЯ</span>
+                <span class="mono-label">СТОИМОСТЬ</span>
+              </div>
               <ul class="price-list">
-                <li><span class="price-work">ТО вышивального модуля, чистка направляющих и ремней</span><span class="price-cost">от 2 600 ₽</span></li>
-                <li><span class="price-work">Устранение смещения контура и люфта каретки пялец</span><span class="price-cost">от 2 900 ₽</span></li>
-                <li><span class="price-work">Ремонт датчиков обрыва верхней и нижней нити</span><span class="price-cost">от 2 200 ₽</span></li>
-                <li><span class="price-work">Настройка челнока под вышивальную нить и стабилизатор</span><span class="price-cost">от 2 400 ₽</span></li>
-                <li><span class="price-work">Ремонт механизма автообрезки и нитевдевателя</span><span class="price-cost">от 2 500 ₽</span></li>
-                <li><span class="price-work">Диагностика шаговых двигателей и блока питания</span><span class="price-cost">от 2 700 ₽</span></li>
+                <li><span>ТО вышивального модуля, чистка направляющих и ремней</span><strong class="price-val">от 2 600 ₽</strong></li>
+                <li><span>Устранение смещения контура и люфта каретки пялец</span><strong class="price-val">от 2 900 ₽</strong></li>
+                <li><span>Ремонт датчиков обрыва верхней и нижней нити</span><strong class="price-val">от 2 200 ₽</strong></li>
+                <li><span>Настройка челнока под вышивальную нить и стабилизатор</span><strong class="price-val">от 2 400 ₽</strong></li>
+                <li><span>Ремонт механизма автообрезки и нитевдевателя</span><strong class="price-val">от 2 500 ₽</strong></li>
+                <li><span>Диагностика шаговых двигателей и блока питания</span><strong class="price-val">от 2 700 ₽</strong></li>
               </ul>
-              <p class="equip-note">Выполняю контрольную вышивку тестового макета с проверкой совмещения контура.</p>
+              <p class="mono-meta equip-footnote">Выполняю контрольную вышивку тестового макета с проверкой совмещения контура.</p>
             </div>
           </div>
         </div>
@@ -616,126 +669,115 @@
     </section>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"section section-bordered section-deep"} -->
-    <section id="diagnostics" class="section section-bordered section-deep" data-wp-block="workshop/diagnostic-calculator" aria-labelledby="diag-heading">
-      <div class="container">
-        <div class="section-head">
+    <!-- wp:group {"className":"chapter"} -->
+    <section id="diagnostics" class="chapter" data-wp-block="workshop/diagnostic-calculator" aria-labelledby="diag-heading">
+      <div class="shell">
+        <div class="chapter-head">
           <div>
-            <span class="section-kicker">Экспресс-диагностика до выезда</span>
-            <h2 id="diag-heading" class="section-title">Частые неисправности</h2>
+            <span class="mono-label"><span class="label-dot" aria-hidden="true"></span>04 / ЭКСПРЕСС-ДИАГНОСТИКА ДО ВЫЕЗДА</span>
+            <h2 id="diag-heading" class="type-chapter">Частые неисправности.</h2>
           </div>
-          <p class="section-lead">
+          <p class="type-lead chapter-head-lead">
             Выберите класс оборудования и симптом — калькулятор сразу покажет вероятную инженерную причину, перечень операций, ориентировочную цену и срок ремонта.
           </p>
         </div>
 
         <div class="diag-layout">
-          <div>
-            <span class="diag-controls-label">Шаг 1 · Класс оборудования</span>
-            <div class="diag-machine-switch" role="group" aria-label="Класс оборудования для расчёта">
-              <button type="button" class="machine-chip is-active" data-diag-machine="domestic">Бытовая</button>
-              <button type="button" class="machine-chip" data-diag-machine="industrial">Промышленная</button>
-              <button type="button" class="machine-chip" data-diag-machine="overlock">Оверлок</button>
-              <button type="button" class="machine-chip" data-diag-machine="embroidery">Вышивальная</button>
+          <div class="diag-controls">
+            <div class="diag-step-group">
+              <span class="mono-label">ШАГ 01 · КЛАСС ОБОРУДОВАНИЯ</span>
+              <div class="diag-machine-switch" role="group" aria-label="Класс оборудования для расчёта">
+                <button type="button" class="machine-chip is-active" data-diag-machine="domestic" aria-pressed="true">Бытовая</button>
+                <button type="button" class="machine-chip" data-diag-machine="industrial" aria-pressed="false">Промышленная</button>
+                <button type="button" class="machine-chip" data-diag-machine="overlock" aria-pressed="false">Оверлок</button>
+                <button type="button" class="machine-chip" data-diag-machine="embroidery" aria-pressed="false">Вышивальная</button>
+              </div>
             </div>
 
-            <span class="diag-controls-label">Шаг 2 · Что происходит с машиной</span>
-            <div class="symptom-grid" id="symptomGrid">
-              <button type="button" class="symptom-btn is-active" data-symptom="thread-break">
-                <span class="symptom-btn-head">
-                  <span class="symptom-code">СМП-01</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M4 20L10 14"/>
-                    <path d="M14 10L20 4"/>
-                    <line x1="9" y1="9" x2="15" y2="15"/>
-                  </svg>
-                </span>
-                <span class="symptom-name">Рвёт нить</span>
-                <span class="symptom-hint">Обрыв верхней или нижней нити на старте или при наборе скорости</span>
-              </button>
+            <div class="diag-step-group">
+              <span class="mono-label">ШАГ 02 · ЧТО ПРОИСХОДИТ С МАШИНОЙ</span>
+              <div class="symptom-grid" id="symptomGrid">
+                <button type="button" class="symptom-btn is-active" data-symptom="thread-break" aria-pressed="true">
+                  <span class="symptom-head">
+                    <span class="mono-meta symptom-code">СМП-01</span>
+                    <span class="symptom-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="symptom-name">Рвёт нить</span>
+                  <span class="symptom-hint">Обрыв верхней или нижней нити на старте или при наборе скорости</span>
+                </button>
 
-              <button type="button" class="symptom-btn" data-symptom="skip-stitch">
-                <span class="symptom-btn-head">
-                  <span class="symptom-code">СМП-02</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <line x1="3" y1="12" x2="7" y2="12"/>
-                    <line x1="17" y1="12" x2="21" y2="12"/>
-                    <circle cx="12" cy="12" r="2"/>
-                  </svg>
-                </span>
-                <span class="symptom-name">Пропускает стежки</span>
-                <span class="symptom-hint">Пустые участки на трикотаже, утолщениях или зигзаге</span>
-              </button>
+                <button type="button" class="symptom-btn" data-symptom="skip-stitch" aria-pressed="false">
+                  <span class="symptom-head">
+                    <span class="mono-meta symptom-code">СМП-02</span>
+                    <span class="symptom-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="symptom-name">Пропускает стежки</span>
+                  <span class="symptom-hint">Пустые участки на трикотаже, утолщениях или зигзаге</span>
+                </button>
 
-              <button type="button" class="symptom-btn" data-symptom="hook-knock">
-                <span class="symptom-btn-head">
-                  <span class="symptom-code">СМП-03</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                  </svg>
-                </span>
-                <span class="symptom-name">Стучит челнок</span>
-                <span class="symptom-hint">Металлический стук, удар иглы, подклинивание маховика</span>
-              </button>
+                <button type="button" class="symptom-btn" data-symptom="hook-knock" aria-pressed="false">
+                  <span class="symptom-head">
+                    <span class="mono-meta symptom-code">СМП-03</span>
+                    <span class="symptom-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="symptom-name">Стучит челнок</span>
+                  <span class="symptom-hint">Металлический стук, удар иглы, подклинивание маховика</span>
+                </button>
 
-              <button type="button" class="symptom-btn" data-symptom="no-feed">
-                <span class="symptom-btn-head">
-                  <span class="symptom-code">СМП-04</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                    <polyline points="14 7 19 12 14 17"/>
-                    <line x1="5" y1="7" x2="5" y2="17"/>
-                  </svg>
-                </span>
-                <span class="symptom-name">Не тянет ткань</span>
-                <span class="symptom-hint">Материал стоит на месте, мелкий стежок или жуёт в пластину</span>
-              </button>
+                <button type="button" class="symptom-btn" data-symptom="no-feed" aria-pressed="false">
+                  <span class="symptom-head">
+                    <span class="mono-meta symptom-code">СМП-04</span>
+                    <span class="symptom-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="symptom-name">Не тянет ткань</span>
+                  <span class="symptom-hint">Материал стоит на месте, мелкий стежок или жуёт в пластину</span>
+                </button>
 
-              <button type="button" class="symptom-btn" data-symptom="loops-bottom">
-                <span class="symptom-btn-head">
-                  <span class="symptom-code">СМП-05</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <path d="M3 10h18"/>
-                    <path d="M6 10c0 6 4 6 4 0s4 6 4 0 4 6 4 0"/>
-                  </svg>
-                </span>
-                <span class="symptom-name">Петляет строчка</span>
-                <span class="symptom-hint">«Борода» из ниток снизу, слабая перетяжка шва</span>
-              </button>
+                <button type="button" class="symptom-btn" data-symptom="loops-bottom" aria-pressed="false">
+                  <span class="symptom-head">
+                    <span class="mono-meta symptom-code">СМП-05</span>
+                    <span class="symptom-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="symptom-name">Петляет строчка</span>
+                  <span class="symptom-hint">«Борода» из ниток снизу, слабая перетяжка шва</span>
+                </button>
 
-              <button type="button" class="symptom-btn" data-symptom="pedal-motor">
-                <span class="symptom-btn-head">
-                  <span class="symptom-code">СМП-06</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                    <rect x="4" y="6" width="16" height="12" rx="1"/>
-                    <line x1="9" y1="12" x2="15" y2="12"/>
-                    <line x1="12" y1="9" x2="12" y2="15"/>
-                  </svg>
-                </span>
-                <span class="symptom-name">Педаль или мотор</span>
-                <span class="symptom-hint">Гудит, стартует рывками, греется или не набирает обороты</span>
-              </button>
+                <button type="button" class="symptom-btn" data-symptom="pedal-motor" aria-pressed="false">
+                  <span class="symptom-head">
+                    <span class="mono-meta symptom-code">СМП-06</span>
+                    <span class="symptom-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="symptom-name">Педаль или мотор</span>
+                  <span class="symptom-hint">Гудит, стартует рывками, греется или не набирает обороты</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <aside class="diag-result" aria-live="polite" aria-atomic="true">
-            <div class="diag-result-top">
+          <aside class="diag-passport" aria-live="polite" aria-atomic="true">
+            <div class="passport-corner passport-tl" aria-hidden="true"></div>
+            <div class="passport-corner passport-tr" aria-hidden="true"></div>
+
+            <div class="diag-passport-top">
               <div>
-                <span class="diag-result-code" id="diagCode">КАРТА ДИАГНОСТИКИ · СМП-01 · БЫТОВАЯ</span>
-                <h3 class="diag-result-title" id="diagTitle">Рвёт верхнюю или нижнюю нить</h3>
+                <span class="mono-meta diag-code" id="diagCode">КАРТА ДИАГНОСТИКИ · СМП-01 · БЫТОВАЯ</span>
+                <h3 class="type-title diag-title" id="diagTitle">Рвёт верхнюю или нижнюю нить</h3>
               </div>
-              <span class="diag-severity" id="diagVisitRate">96% за 1 визит</span>
+              <span class="outline-tag diag-rate-tag">
+                <span class="label-dot" aria-hidden="true"></span>
+                <span id="diagVisitRate">96% за 1 визит</span>
+              </span>
             </div>
 
-            <div class="diag-block">
-              <span class="diag-block-label">Вероятная причина</span>
-              <p class="diag-cause-text" id="diagCause">
+            <div class="diag-section">
+              <span class="mono-label">ВЕРОЯТНАЯ ПРИЧИНА</span>
+              <p class="type-body" id="diagCause">
                 Микрозаусенец на носике челнока или отверстии игольной пластины после удара иглы, забитый пылью регулятор верхнего натяжения либо смещение фазы нитепритягивателя.
               </p>
             </div>
 
-            <div class="diag-block">
-              <span class="diag-block-label">Что сделает мастер</span>
+            <div class="diag-section">
+              <span class="mono-label">ЧТО СДЕЛАЕТ МАСТЕР</span>
               <ul class="diag-steps" id="diagSteps">
                 <li>Разборка и очистка челночного отсека и тарелочек натяжителя</li>
                 <li>Шлифовка и полировка заусенцев на носике челнока и игольной пластине</li>
@@ -744,179 +786,182 @@
             </div>
 
             <div class="diag-metrics">
-              <div>
-                <span class="diag-metric-label">Ориентировочная цена</span>
-                <span class="diag-metric-val is-price" id="diagPrice">1 400 – 2 200 ₽</span>
+              <div class="diag-metric">
+                <span class="mono-label">ОРИЕНТИРОВОЧНАЯ ЦЕНА</span>
+                <strong class="diag-price" id="diagPrice">1 400 – 2 200 ₽</strong>
               </div>
-              <div>
-                <span class="diag-metric-label">Срок ремонта</span>
-                <span class="diag-metric-val" id="diagTime">45–60 мин</span>
+              <div class="diag-metric">
+                <span class="mono-label">СРОК РЕМОНТА</span>
+                <strong class="diag-val" id="diagTime">45–60 мин</strong>
               </div>
-              <div>
-                <span class="diag-metric-label">Гарантия</span>
-                <span class="diag-metric-val">12 месяцев</span>
+              <div class="diag-metric">
+                <span class="mono-label">ГАРАНТИЯ</span>
+                <strong class="diag-val">12 месяцев</strong>
               </div>
             </div>
 
-            <div class="diag-result-actions">
-              <button type="button" class="btn btn-primary" id="applyDiagBtn">
+            <div class="diag-actions">
+              <button type="button" class="pill pill-primary" id="applyDiagBtn">
                 <span>Передать расчёт в заявку</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </button>
-              <button type="button" class="btn-link-underline" id="openDiagModalBtn">
+
+              <button type="button" class="pill pill-outline" id="openDiagModalBtn">
                 <span>Быстрый вызов</span>
+                <span class="pill-seat" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                  </svg>
+                </span>
               </button>
             </div>
-            <p class="diag-disclaimer">Расчёт предварительный: окончательная сумма согласуется после осмотра машины.</p>
+
+            <p class="mono-meta diag-disclaimer">
+              Расчёт предварительный: окончательная сумма фиксируется после осмотра машины.
+            </p>
           </aside>
         </div>
       </div>
     </section>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"section section-bordered"} -->
-    <section id="reviews" class="section section-bordered" data-wp-block="workshop/reviews" aria-labelledby="reviews-heading">
-      <div class="container">
-        <div class="section-head">
+    <!-- wp:group {"className":"chapter"} -->
+    <section id="reviews" class="chapter" data-wp-block="workshop/reviews" aria-labelledby="reviews-heading">
+      <div class="shell">
+        <div class="chapter-head chapter-head-baseline">
           <div>
-            <span class="section-kicker">Репутация в деле</span>
-            <h2 id="reviews-heading" class="section-title">Отзывы клиентов и ателье</h2>
+            <span class="mono-label"><span class="label-dot" aria-hidden="true"></span>05 / РЕПУТАЦИЯ В ДЕЛЕ</span>
+            <h2 id="reviews-heading" class="type-chapter">Отзывы клиентов и ателье.</h2>
           </div>
-          <p class="section-lead">
-            Большинство обращений приходят по рекомендациям швей, дизайнеров одежды и владельцев локальных мастерских.
-          </p>
+          <a href="#order" class="index-link">
+            <span>Оставить заявку мастеру</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
         </div>
 
-        <div class="reviews-summary">
-          <div class="rating-score">
-            <span class="rating-big">4.98</span>
-            <div>
-              <div class="rating-stars" aria-label="Рейтинг 5 из 5">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              <div class="rating-meta">186 подтверждённых отзывов на Профи, Яндекс Картах и Авито</div>
-            </div>
+        <div class="reviews-proof-bar">
+          <div class="proof-score">
+            <span class="type-proof-total">4.98</span>
+            <span class="mono-meta proof-denom">/ 5.0</span>
           </div>
-          <a href="#order" class="btn-link-underline">
-            <span>Оставить заявку мастеру</span>
-          </a>
+          <div class="proof-detail">
+            <div class="proof-dots" aria-label="Средняя оценка 4.98 из 5">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <p class="type-body">186 подтверждённых отзывов на Профи, Яндекс Картах и Авито. Большинство клиентов обращаются по рекомендациям швей и владельцев ателье.</p>
+          </div>
+          <div class="proof-meta-right">
+            <span class="mono-label">ОБНОВЛЕНО</span>
+            <span class="mono-meta">НОЯБРЬ 2026</span>
+          </div>
         </div>
 
         <div class="reviews-grid">
           <article class="review-card">
-            <div>
-              <div class="review-top">
-                <span class="review-machine">Janome 7524E · Пропуск стежков</span>
-                <span class="review-date">14.11.2026</span>
-              </div>
-              <p class="review-text">
-                «Машина перестала брать трикотаж — пропускала каждый второй стежок и стучала. Алексей приехал через час, выставил зазор челнока, отполировал игольную пластину и проверил шов на моём футере с начёсом. Работает тише, чем новая из магазина.»
-              </p>
+            <div class="review-top">
+              <span class="mono-meta review-machine">Janome 7524E · Пропуск стежков</span>
+              <span class="mono-meta review-date">14.11.2026</span>
             </div>
-            <div class="review-author">
+            <p class="review-text">
+              «Машина перестала брать трикотаж — пропускала каждый второй стежок и стучала. Алексей приехал через час, выставил зазор челнока, отполировал игольную пластину и проверил шов на моём футере с начёсом. Работает тише, чем новая из магазина.»
+            </p>
+            <div class="review-foot">
               <div>
-                <strong>Марина Соколова</strong>
-                <span>м. Сокол · домашняя мастерская</span>
+                <strong class="review-author">Марина Соколова</strong>
+                <span class="review-loc">м. Сокол · домашняя мастерская</span>
               </div>
-              <span class="review-cost">2 100 ₽ · 55 мин</span>
+              <span class="outline-tag review-cost">2 100 ₽ · 55 мин</span>
             </div>
           </article>
 
           <article class="review-card">
-            <div>
-              <div class="review-top">
-                <span class="review-machine">Juki DDL-8700 (3 шт.) · ТО цеха</span>
-                <span class="review-date">02.11.2026</span>
-              </div>
-              <p class="review-text">
-                «За день до сдачи партии пальто на двух прямострочках сбилась обрезка и потекло масло. Мастер приехал в 8 утра, заменил прокладки, перенастроил челноки под драп и параллельно обслужил оверлок Siruba. Чётко, без лишних разговоров и с квитанцией.»
-              </p>
+            <div class="review-top">
+              <span class="mono-meta review-machine">Juki DDL-8700 (3 шт.) · ТО цеха</span>
+              <span class="mono-meta review-date">02.11.2026</span>
             </div>
-            <div class="review-author">
+            <p class="review-text">
+              «За день до сдачи партии пальто на двух прямострочках сбилась обрезка и потекло масло. Мастер приехал в 8 утра, заменил прокладки, перенастроил челноки под драп и параллельно обслужил оверлок Siruba. Чётко, без лишних разговоров и с квитанцией.»
+            </p>
+            <div class="review-foot">
               <div>
-                <strong>Дмитрий Волков</strong>
-                <span>Руководитель мини-цеха, м. Электрозаводская</span>
+                <strong class="review-author">Дмитрий Волков</strong>
+                <span class="review-loc">Руководитель мини-цеха, м. Электрозаводская</span>
               </div>
-              <span class="review-cost">7 400 ₽ · 3 часа</span>
+              <span class="outline-tag review-cost">7 400 ₽ · 3 часа</span>
             </div>
           </article>
 
           <article class="review-card">
-            <div>
-              <div class="review-top">
-                <span class="review-machine">Juki MO-654DE · Погнут петлитель</span>
-                <span class="review-date">24.10.2026</span>
-              </div>
-              <p class="review-text">
-                «Случайно попала булавкой под нож оверлока — всё заклинило. Боялась, что придётся покупать новый. Алексей привёз запасной верхний нож и петлитель, аккуратно всё выставил и показал, как проверять заправку. Гарантию выписал на год.»
-              </p>
+            <div class="review-top">
+              <span class="mono-meta review-machine">Juki MO-654DE · Погнут петлитель</span>
+              <span class="mono-meta review-date">24.10.2026</span>
             </div>
-            <div class="review-author">
+            <p class="review-text">
+              «Случайно попала булавкой под нож оверлока — всё заклинило. Боялась, что придётся покупать новый. Алексей привёз запасной верхний нож и петлитель, аккуратно всё выставил и показал, как проверять заправку. Гарантию выписал на год.»
+            </p>
+            <div class="review-foot">
               <div>
-                <strong>Елена Тихонова</strong>
-                <span>м. Чертановская · ателье ремонта одежды</span>
+                <strong class="review-author">Елена Тихонова</strong>
+                <span class="review-loc">м. Чертановская · ателье ремонта одежды</span>
               </div>
-              <span class="review-cost">3 400 ₽ · 1 ч 20 м</span>
+              <span class="outline-tag review-cost">3 400 ₽ · 1 ч 20 м</span>
             </div>
           </article>
 
           <article class="review-card">
-            <div>
-              <div class="review-top">
-                <span class="review-machine">Brother Innov-is V3 · Смещение контура</span>
-                <span class="review-date">11.10.2026</span>
-              </div>
-              <p class="review-text">
-                «На вышивальной машине поплыл контур шевронов на 2 мм. В официальном сервисе просили везти аппарат и ждать три недели. Алексей приехал домой, почистил направляющие каретки, подтянул ремень оси X и прогнал контрольный дизайн — стык в миллиметр.»
-              </p>
+            <div class="review-top">
+              <span class="mono-meta review-machine">Brother Innov-is V3 · Контур</span>
+              <span class="mono-meta review-date">11.10.2026</span>
             </div>
-            <div class="review-author">
+            <p class="review-text">
+              «На вышивальной машине поплыл контур шевронов на 2 мм. В официальном сервисе просили везти аппарат и ждать три недели. Алексей приехал домой, почистил направляющие каретки, подтянул ремень оси X и прогнал контрольный дизайн — стык в миллиметр.»
+            </p>
+            <div class="review-foot">
               <div>
-                <strong>Анна Ковалёва</strong>
-                <span>Химки · студия машинной вышивки</span>
+                <strong class="review-author">Анна Ковалёва</strong>
+                <span class="review-loc">Химки · студия машинной вышивки</span>
               </div>
-              <span class="review-cost">3 600 ₽ · 1 ч 30 м</span>
+              <span class="outline-tag review-cost">3 600 ₽ · 1 ч 30 м</span>
             </div>
           </article>
 
           <article class="review-card">
-            <div>
-              <div class="review-top">
-                <span class="review-machine">Bernina 335 · Рвала верхнюю нить</span>
-                <span class="review-date">29.09.2026</span>
-              </div>
-              <p class="review-text">
-                «Три месяца мучилась с обрывом нити на шёлке, меняла иголки и нитки — не помогало. Оказалось, в тарелочках натяжителя застрял кусочек металлизированной нити и была микроцарапина на шпульном колпачке. Устранил за 40 минут, цену взял ровно как договорились.»
-              </p>
+            <div class="review-top">
+              <span class="mono-meta review-machine">Bernina 335 · Обрыв нити</span>
+              <span class="mono-meta review-date">29.09.2026</span>
             </div>
-            <div class="review-author">
+            <p class="review-text">
+              «Три месяца мучилась с обрывом нити на шёлке, меняла иголки и нитки — не помогало. Оказалось, в тарелочках натяжителя застрял кусочек металлизированной нити и была микроцарапина на шпульном колпачке. Устранил за 40 минут, цену взял ровно как договорились.»
+            </p>
+            <div class="review-foot">
               <div>
-                <strong>Ольга Белова</strong>
-                <span>м. Профсоюзная · дизайнер платьев</span>
+                <strong class="review-author">Ольга Белова</strong>
+                <span class="review-loc">м. Профсоюзная · дизайнер платьев</span>
               </div>
-              <span class="review-cost">1 800 ₽ · 40 мин</span>
+              <span class="outline-tag review-cost">1 800 ₽ · 40 мин</span>
             </div>
           </article>
 
           <article class="review-card">
-            <div>
-              <div class="review-top">
-                <span class="review-machine">Подольск 142 · Заклинил вал</span>
-                <span class="review-date">15.09.2026</span>
-              </div>
-              <p class="review-text">
-                «Машина досталась от мамы, простояла на балконе десять лет — маховик вообще не крутился. Думала, только в утиль. Мастер разобрал, вымыл старую смазку, заменил ремень и педаль. Шьёт кожу и брезент как танк, спасибо огромное.»
-              </p>
+            <div class="review-top">
+              <span class="mono-meta review-machine">Подольск 142 · Заклинил вал</span>
+              <span class="mono-meta review-date">15.09.2026</span>
             </div>
-            <div class="review-author">
+            <p class="review-text">
+              «Машина досталась от мамы, простояла на балконе десять лет — маховик вообще не крутился. Думала, только в утиль. Мастер разобрал, вымыл старую смазку, заменил ремень и педаль. Шьёт кожу и брезент как танк, спасибо огромное.»
+            </p>
+            <div class="review-foot">
               <div>
-                <strong>Светлана Грошева</strong>
-                <span>м. Перово · частный клиент</span>
+                <strong class="review-author">Светлана Грошева</strong>
+                <span class="review-loc">м. Перово · частный клиент</span>
               </div>
-              <span class="review-cost">2 300 ₽ · 1 ч 10 м</span>
+              <span class="outline-tag review-cost">2 300 ₽ · 1 ч 10 м</span>
             </div>
           </article>
         </div>
@@ -924,21 +969,21 @@
     </section>
     <!-- /wp:group -->
 
-    <!-- wp:group {"className":"section section-bordered section-deep"} -->
-    <section id="order" class="section section-bordered section-deep" data-wp-block="workshop/telegram-order" aria-labelledby="order-heading">
-      <div class="container">
-        <div class="section-head">
+    <!-- wp:group {"className":"chapter"} -->
+    <section id="order" class="chapter" data-wp-block="workshop/telegram-order" aria-labelledby="order-heading">
+      <div class="shell">
+        <div class="chapter-head">
           <div>
-            <span class="section-kicker">Прямая связь без диспетчеров</span>
-            <h2 id="order-heading" class="section-title">Заявка на вызов мастера</h2>
+            <span class="mono-label"><span class="label-dot" aria-hidden="true"></span>06 / ПРЯМАЯ СВЯЗЬ БЕЗ ДИСПЕТЧЕРОВ</span>
+            <h2 id="order-heading" class="type-chapter">Заявка на вызов мастера.</h2>
           </div>
-          <p class="section-lead">
+          <p class="type-lead chapter-head-lead">
             Заполните форму — карточка заказа мгновенно уйдёт в Telegram лично Алексею Громову. Справа видно точное сообщение, которое получит мастер.
           </p>
         </div>
 
         <div class="order-grid">
-          <div class="order-form-card">
+          <div class="order-form-panel">
             <form id="orderForm" novalidate>
               <div class="form-grid">
                 <div class="field">
@@ -982,7 +1027,7 @@
                 </div>
 
                 <div class="field field-full">
-                  <label>Когда нужен мастер</label>
+                  <span class="field-label">Когда нужен мастер</span>
                   <div class="urgency-group">
                     <label class="urgency-option">
                       <input type="radio" name="urgency" value="Срочно сегодня (за 90 мин)" checked>
@@ -1001,17 +1046,18 @@
 
                 <div class="field field-full">
                   <label for="orderComment">Район, адрес или детали поломки</label>
-                  <textarea id="orderComment" name="comment" placeholder="Например: м. Бауманская, машина стучит после удара иглой о молнию, есть плотный деним для теста."></textarea>
+                  <textarea id="orderComment" name="comment" rows="3" placeholder="Например: м. Бауманская, машина стучит после удара иглой о молнию, есть плотный деним для теста."></textarea>
                 </div>
               </div>
 
               <div class="form-footer">
-                <button type="submit" class="btn btn-primary" id="orderSubmitBtn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <line x1="22" y1="2" x2="11" y2="13"/>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                  </svg>
+                <button type="submit" class="pill pill-primary" id="orderSubmitBtn">
                   <span>Отправить заявку в Telegram</span>
+                  <span class="pill-seat" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                    </svg>
+                  </span>
                 </button>
                 <span class="form-consent">Перезваниваю за 5–10 минут. Данные используются только для связи по ремонту.</span>
               </div>
@@ -1023,73 +1069,72 @@
             </form>
           </div>
 
-          <!-- Live Telegram Notification Preview -->
+          <!-- Live Telegram Notification Preview styled with metic. browser chrome -->
           <div class="tg-panel" aria-label="Предпросмотр уведомления мастеру в Telegram">
-            <div class="tg-topbar">
-              <div class="tg-bot-id">
-                <span class="tg-avatar" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="22" y1="2" x2="11" y2="13"/>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                  </svg>
-                </span>
-                <div>
-                  <span class="tg-bot-name">Громов Сервис · Бот заявок</span>
-                  <span class="tg-bot-sub">@ShveyMasterBot · уведомление мастеру</span>
-                </div>
+            <div class="tg-chrome">
+              <div class="tg-pins" aria-hidden="true">
+                <i></i><i></i><i></i>
               </div>
-              <span class="tg-tag">Live Preview</span>
+              <div class="tg-url-pill">
+                <span class="label-dot" aria-hidden="true"></span>
+                <span class="mono-meta">@ShveyMasterBot · live preview</span>
+              </div>
+              <span class="mono-meta tg-date-chip" id="tgDateLabel">Сегодня</span>
             </div>
 
-            <div class="tg-chat-body">
-              <span class="tg-date-chip" id="tgDateLabel">Сегодня</span>
+            <div class="tg-body">
+              <div class="tg-bot-strip">
+                <div>
+                  <strong class="tg-bot-name">Громов Сервис · Бот заявок</strong>
+                  <span class="mono-meta">уведомление лично мастеру</span>
+                </div>
+                <span class="outline-tag">Telegram API</span>
+              </div>
 
-              <div class="tg-bubble">
-                <div class="tg-msg-header">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                  </svg>
-                  <span id="tgTicketHeader">Новая заявка · Черновик</span>
+              <div class="tg-message">
+                <div class="tg-msg-head">
+                  <span class="label-dot" aria-hidden="true"></span>
+                  <span class="mono-meta" id="tgTicketHeader">Новая заявка · Черновик</span>
                 </div>
 
                 <dl class="tg-kv-list">
                   <div class="tg-kv-row">
-                    <dt>Клиент:</dt>
+                    <dt>Клиент</dt>
                     <dd id="tgName" class="is-placeholder">Не указано</dd>
                   </div>
                   <div class="tg-kv-row">
-                    <dt>Телефон:</dt>
+                    <dt>Телефон</dt>
                     <dd id="tgPhone" class="is-placeholder">+7 (___) ___-__-__</dd>
                   </div>
                   <div class="tg-kv-row">
-                    <dt>Техника:</dt>
+                    <dt>Техника</dt>
                     <dd id="tgMachine">Бытовая швейная машина</dd>
                   </div>
                   <div class="tg-kv-row">
-                    <dt>Модель:</dt>
+                    <dt>Модель</dt>
                     <dd id="tgModel" class="is-placeholder">Уточнит при звонке</dd>
                   </div>
                   <div class="tg-kv-row">
-                    <dt>Симптом:</dt>
+                    <dt>Симптом</dt>
                     <dd id="tgSymptom">Рвёт верхнюю или нижнюю нить</dd>
                   </div>
                   <div class="tg-kv-row">
-                    <dt>Ориентир:</dt>
+                    <dt>Ориентир</dt>
                     <dd id="tgEstimate" class="is-accent">1 400 – 2 200 ₽ · 45–60 мин</dd>
                   </div>
                   <div class="tg-kv-row">
-                    <dt>Срочность:</dt>
+                    <dt>Срочность</dt>
                     <dd id="tgUrgency">Срочно сегодня (за 90 мин)</dd>
                   </div>
                   <div class="tg-kv-row">
-                    <dt>Комментарий:</dt>
+                    <dt>Комментарий</dt>
                     <dd id="tgComment" class="is-placeholder">Без комментария</dd>
                   </div>
                 </dl>
 
-                <div class="tg-msg-footer">
-                  <span id="tgTime">12:00</span>
-                  <span class="tg-delivery" id="tgDeliveryState">
+                <div class="tg-msg-foot">
+                  <span class="mono-meta" id="tgTime">12:00</span>
+                  <span class="tg-delivery mono-meta" id="tgDeliveryState">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <polyline points="20 6 9 17 4 12"/>
                     </svg>
@@ -1098,16 +1143,16 @@
                 </div>
               </div>
 
-              <div class="tg-reply-bubble" id="tgMasterReply" hidden>
-                <span>Принял заявку в работу. Сверяю запчасти в чемодане и перезваниваю вам в ближайшие 5 минут.</span>
-                <span class="tg-reply-meta">Алексей Громов · только что</span>
+              <div class="tg-reply" id="tgMasterReply" hidden>
+                <p>Принял заявку в работу. Сверяю запчасти в чемодане и перезваниваю вам в ближайшие 5 минут.</p>
+                <span class="mono-meta">Алексей Громов · только что</span>
               </div>
             </div>
 
             <div class="tg-panel-foot">
-              <span>Интеграция: WP Contact Form 7 / Bot API</span>
+              <span class="mono-meta">WP Contact Form 7 / Bot API</span>
               <button type="button" class="tg-copy-btn" id="copyTgBtn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="1"/>
                   <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
                 </svg>
@@ -1120,44 +1165,70 @@
     </section>
     <!-- /wp:group -->
 
+    <!-- wp:group {"className":"closing-section"} -->
+    <section class="closing-section" data-wp-block="workshop/closing-cta" aria-labelledby="closing-heading">
+      <div class="shell">
+        <div class="carbon-close">
+          <div class="signal-disk" aria-hidden="true"></div>
+          <div class="carbon-close-content">
+            <span class="mono-label carbon-eyebrow">СРОЧНЫЙ ВЫЕЗД · МОСКВА И МО</span>
+            <h2 id="closing-heading" class="type-chapter carbon-title">
+              Машина встала перед сдачей?
+            </h2>
+            <p class="type-lead carbon-lead">
+              Один разговор, честный осмотр и фиксированная цена до начала ремонта. Затем вы принимаете решение.
+            </p>
+            <button type="button" class="pill pill-reversed" data-open-modal="call">
+              <span>Вызвать мастера</span>
+              <span class="pill-seat" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- /wp:group -->
+
   </main>
 
   <!-- wp:template-part {"slug":"footer"} -->
-  <footer class="site-footer" data-wp-block="workshop/footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#top" class="brand">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
-                <path d="M4 5l8 7 8-7"/>
-                <path d="M4 12l8 7 8-7"/>
-              </svg>
-            </span>
-            <span class="brand-text">
-              <span class="brand-name">Громов Сервис</span>
-              <span class="brand-sub">Ремонт швейных машин</span>
-            </span>
+  <footer class="signature-footer" data-wp-block="workshop/footer">
+    <div class="shell">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a href="#top" class="footer-mark" aria-label="Громов Сервис — наверх">
+            громов<span class="signal-dot" aria-hidden="true">.</span>
           </a>
-          <p class="footer-desc">
-            Частная мастерская и выездной ремонт бытового, промышленного, вышивального и оверлочного оборудования с гарантией 12 месяцев.
+          <p class="type-compact footer-desc">
+            Частная мастерская и выездной ремонт бытового, промышленного, вышивального и оверлочного оборудования в Москве и области.
           </p>
+          <span class="mono-meta footer-sig">ИП ГРОМОВ А. Н. · УЛ. БАУМАНСКАЯ, 42 · С 2008 ГОДА</span>
+
+          <div class="footer-seals" aria-label="Гарантии мастерской">
+            <span class="seal" title="18 лет практики">18<small>лет</small></span>
+            <span class="seal" title="Гарантия 12 месяцев">12<small>мес</small></span>
+            <span class="seal" title="Допуск юстировки 0.05 мм">0.05<small>мм</small></span>
+          </div>
         </div>
 
-        <div>
-          <h3 class="footer-heading">Разделы</h3>
+        <div class="footer-col">
+          <span class="mono-label">РАЗДЕЛЫ</span>
           <ul class="footer-links">
             <li><a href="#advantages">Преимущества</a></li>
             <li><a href="#master">О мастере</a></li>
             <li><a href="#equipment">Типы оборудования</a></li>
             <li><a href="#diagnostics">Диагностика поломок</a></li>
             <li><a href="#reviews">Отзывы клиентов</a></li>
+            <li><a href="#order">Заявка в Telegram</a></li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="footer-heading">Контакты</h3>
-          <ul class="footer-contacts">
+        <div class="footer-col">
+          <span class="mono-label">КОНТАКТЫ</span>
+          <ul class="footer-links">
             <li><a href="tel:+74956421874">+7 (495) 642-18-74</a></li>
             <li><a href="#order">Telegram: @master_shveymash</a></li>
             <li><span>Мастерская: ул. Бауманская, 42</span></li>
@@ -1165,20 +1236,20 @@
           </ul>
         </div>
 
-        <div>
-          <h3 class="footer-heading">Зона выезда</h3>
-          <ul class="footer-contacts">
+        <div class="footer-col">
+          <span class="mono-label">ЗОНА ВЫЕЗДА</span>
+          <ul class="footer-links">
             <li><span>Вся Москва в пределах МКАД</span></li>
             <li><span>Химки, Мытищи, Реутов, Одинцово</span></li>
             <li><span>Люберцы, Красногорск, Балашиха</span></li>
-            <li><button type="button" class="btn-link-underline" data-open-modal="call">Вызвать мастера</button></li>
+            <li><button type="button" class="footer-inline-btn" data-open-modal="call">Вызвать мастера ↗</button></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2008–2026 ИП Громов А. Н. · Ремонт и настройка швейного оборудования</span>
-        <span>Демонстрационная структура готова к посадке на WordPress (ACF / Gutenberg)</span>
+        <span class="tag-text">© 2008–2026 ИП Громов А. Н. · Ремонт и настройка швейного оборудования</span>
+        <span class="tag-text">Структура готова к посадке на WordPress (Gutenberg / ACF / Contact Form 7)</span>
       </div>
     </div>
   </footer>
@@ -1188,9 +1259,12 @@
   <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading" hidden>
     <div class="modal-dialog">
       <div class="modal-header">
-        <h2 class="modal-title" id="modalHeading">Вызвать мастера</h2>
+        <div>
+          <span class="mono-label"><span class="label-dot" aria-hidden="true"></span>БЫСТРЫЙ ВЫЗОВ · ОТВЕТ ЗА 5–10 МИН</span>
+          <h2 class="type-title modal-title" id="modalHeading">Вызвать мастера</h2>
+        </div>
         <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть окно">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"/>
             <line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -1206,7 +1280,7 @@
           </div>
 
           <div class="field">
-            <label for="modalPhone">Телефон *</label>
+            <label for="modalPhone">Телефон или Telegram *</label>
             <input type="tel" id="modalPhone" name="phone" placeholder="+7 (999) 123-45-67" required>
             <span class="field-error" id="errModalPhone" role="alert"></span>
           </div>
@@ -1234,8 +1308,13 @@
             </select>
           </div>
 
-          <button type="submit" class="btn btn-primary">
+          <button type="submit" class="pill pill-primary modal-submit">
             <span>Отправить в Telegram мастеру</span>
+            <span class="pill-seat" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+              </svg>
+            </span>
           </button>
 
           <div class="form-status" id="modalStatus" role="status" aria-live="polite" hidden>
@@ -1244,47 +1323,42 @@
           </div>
         </form>
 
-        <div class="tg-panel" aria-label="Превью уведомления в Telegram">
-          <div class="tg-topbar">
-            <div class="tg-bot-id">
-              <span class="tg-avatar" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="22" y1="2" x2="11" y2="13"/>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-              </span>
-              <div>
-                <span class="tg-bot-name">@ShveyMasterBot</span>
-                <span class="tg-bot-sub">Быстрый вызов</span>
-              </div>
+        <div class="tg-panel tg-panel-compact" aria-label="Превью уведомления в Telegram">
+          <div class="tg-chrome">
+            <div class="tg-pins" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="tg-url-pill">
+              <span class="label-dot" aria-hidden="true"></span>
+              <span class="mono-meta">@ShveyMasterBot</span>
             </div>
           </div>
-          <div class="tg-chat-body">
-            <div class="tg-bubble">
-              <div class="tg-msg-header">
-                <span id="modalTgTitle">Срочный вызов · Черновик</span>
+
+          <div class="tg-body">
+            <div class="tg-message">
+              <div class="tg-msg-head">
+                <span class="label-dot" aria-hidden="true"></span>
+                <span class="mono-meta" id="modalTgTitle">Срочный вызов · Черновик</span>
               </div>
               <dl class="tg-kv-list">
                 <div class="tg-kv-row">
-                  <dt>Клиент:</dt>
+                  <dt>Клиент</dt>
                   <dd id="modalTgName" class="is-placeholder">Не указано</dd>
                 </div>
                 <div class="tg-kv-row">
-                  <dt>Телефон:</dt>
+                  <dt>Телефон</dt>
                   <dd id="modalTgPhone" class="is-placeholder">+7 (___) ___-__-__</dd>
                 </div>
                 <div class="tg-kv-row">
-                  <dt>Техника:</dt>
+                  <dt>Техника</dt>
                   <dd id="modalTgMachine">Бытовая швейная машина</dd>
                 </div>
                 <div class="tg-kv-row">
-                  <dt>Симптом:</dt>
+                  <dt>Симптом</dt>
                   <dd id="modalTgSymptom">Рвёт верхнюю или нижнюю нить</dd>
                 </div>
               </dl>
-              <div class="tg-msg-footer">
-                <span id="modalTgTime">12:00</span>
-                <span class="tg-delivery" id="modalTgDelivery">
+              <div class="tg-msg-foot">
+                <span class="mono-meta" id="modalTgTime">12:00</span>
+                <span class="tg-delivery mono-meta" id="modalTgDelivery">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"/>
                   </svg>
@@ -1298,6 +1372,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261207-1"></script>
+  <script src="./app.js?v=20261207-2"></script>
 </body>
 </html>

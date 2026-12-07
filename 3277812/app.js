@@ -168,46 +168,118 @@
 
   function findMachineKeyBySelectValue(val) {
     for (const [key, meta] of Object.entries(MACHINE_META)) {
-      if (meta.selectValue === val) {
-        return key;
-      }
+      if (meta.selectValue === val) return key;
     }
     return 'domestic';
   }
 
   function findSymptomKeyBySelectValue(val) {
     for (const [key, item] of Object.entries(SYMPTOMS)) {
-      if (item.selectValue === val) {
-        return key;
-      }
+      if (item.selectValue === val) return key;
     }
     return null;
   }
 
-  // Mobile Menu
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
+  // ---------------------------------------------------------------------------
+  // Workshop Perimeter Markings: Left 64px Calibration Ruler & Scroll Rail
+  // ---------------------------------------------------------------------------
+  const benchRuler = document.getElementById('benchRuler');
+  const masthead = document.getElementById('masthead');
+  const railThumb = document.getElementById('railThumb');
+  const railReadout = document.getElementById('railReadout');
 
-  function closeMobileMenu() {
-    if (!menuToggle || !mobileDrawer) return;
-    mobileDrawer.classList.remove('is-open');
-    mobileDrawer.setAttribute('aria-hidden', 'true');
+  function buildBenchRuler() {
+    if (!benchRuler) return;
+    benchRuler.innerHTML = '';
+    const height = window.innerHeight || 900;
+    const step = 64;
+    let index = 0;
+    for (let y = 72; y < height - 16; y += step) {
+      const mark = document.createElement('div');
+      mark.className = index % 4 === 0 ? 'ruler-mark is-red' : 'ruler-mark';
+      mark.style.top = `${y}px`;
+      const label = document.createElement('span');
+      label.textContent = String(index * step).padStart(2, '0');
+      mark.appendChild(label);
+      benchRuler.appendChild(mark);
+      index += 1;
+    }
+  }
+
+  function updateScrollChrome() {
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    if (masthead) {
+      masthead.classList.toggle('is-scrolled', scrollY > 12);
+    }
+
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+
+    if (railThumb && railThumb.parentElement) {
+      const trackHeight = railThumb.parentElement.clientHeight || 0;
+      const travel = Math.max(0, trackHeight - 5);
+      railThumb.style.transform = `translate(-50%, ${Math.round(ratio * travel)}px)`;
+    }
+    if (railReadout) {
+      railReadout.textContent = `${String(Math.round(ratio * 100)).padStart(2, '0')}%`;
+    }
+  }
+
+  buildBenchRuler();
+  updateScrollChrome();
+  window.addEventListener('resize', buildBenchRuler, { passive: true });
+  window.addEventListener('scroll', updateScrollChrome, { passive: true });
+
+  // Subtle physical tilt on the hero calibration loupe (desktop fine pointer only)
+  const heroLoupe = document.getElementById('heroLoupe');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+  if (heroLoupe && !prefersReducedMotion && hasFinePointer) {
+    const heroSection = heroLoupe.closest('.hero');
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (event) => {
+        const rect = heroSection.getBoundingClientRect();
+        const nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        heroLoupe.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0)`;
+      }, { passive: true });
+
+      heroSection.addEventListener('mouseleave', () => {
+        heroLoupe.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Split Masthead Navigation Drawer
+  // ---------------------------------------------------------------------------
+  const menuToggle = document.getElementById('menuToggle');
+  const navDrawer = document.getElementById('navDrawer');
+
+  function closeNavDrawer() {
+    if (!menuToggle || !navDrawer) return;
+    navDrawer.classList.remove('is-open');
+    navDrawer.setAttribute('aria-hidden', 'true');
     menuToggle.setAttribute('aria-expanded', 'false');
   }
 
-  if (menuToggle && mobileDrawer) {
+  if (menuToggle && navDrawer) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('is-open');
-      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      const isOpen = navDrawer.classList.toggle('is-open');
+      navDrawer.setAttribute('aria-hidden', String(!isOpen));
       menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    mobileDrawer.querySelectorAll('a, button').forEach((el) => {
-      el.addEventListener('click', closeMobileMenu);
+    navDrawer.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('click', closeNavDrawer);
     });
   }
 
-  // Equipment Tabs
+  // ---------------------------------------------------------------------------
+  // Accessible Equipment Tabs (Keyboard ArrowLeft / ArrowRight / Home / End)
+  // ---------------------------------------------------------------------------
   const equipTabs = Array.from(document.querySelectorAll('[data-equip-tab]'));
   const equipPanels = Array.from(document.querySelectorAll('.equip-panel'));
 
@@ -242,7 +314,9 @@
     });
   });
 
-  // Diagnostic Calculator
+  // ---------------------------------------------------------------------------
+  // Interactive Diagnostic Calculator
+  // ---------------------------------------------------------------------------
   const machineChips = Array.from(document.querySelectorAll('[data-diag-machine]'));
   const symptomButtons = Array.from(document.querySelectorAll('[data-symptom]'));
   const diagCodeEl = document.getElementById('diagCode');
@@ -277,7 +351,11 @@
   machineChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       activeDiagMachine = chip.getAttribute('data-diag-machine') || 'domestic';
-      machineChips.forEach((btn) => btn.classList.toggle('is-active', btn === chip));
+      machineChips.forEach((btn) => {
+        const isCurrent = btn === chip;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      });
       renderDiagnostic();
     });
   });
@@ -285,12 +363,18 @@
   symptomButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeSymptomKey = btn.getAttribute('data-symptom') || 'thread-break';
-      symptomButtons.forEach((item) => item.classList.toggle('is-active', item === btn));
+      symptomButtons.forEach((item) => {
+        const isCurrent = item === btn;
+        item.classList.toggle('is-active', isCurrent);
+        item.setAttribute('aria-pressed', String(isCurrent));
+      });
       renderDiagnostic();
     });
   });
 
+  // ---------------------------------------------------------------------------
   // Main Order Form & Live Telegram Preview
+  // ---------------------------------------------------------------------------
   const orderForm = document.getElementById('orderForm');
   const orderName = document.getElementById('orderName');
   const orderPhone = document.getElementById('orderPhone');
@@ -523,7 +607,9 @@
     });
   }
 
+  // ---------------------------------------------------------------------------
   // Quick Call Modal & Mini Telegram Preview
+  // ---------------------------------------------------------------------------
   const callModal = document.getElementById('callModal');
   const closeModalBtn = document.getElementById('closeModalBtn');
   const modalOrderForm = document.getElementById('modalOrderForm');
@@ -573,6 +659,7 @@
 
   function openCallModal(prefill) {
     if (!callModal) return;
+    closeNavDrawer();
     lastTriggerEl = document.activeElement;
     if (prefill && prefill.machine && modalMachine) {
       modalMachine.value = prefill.machine;
@@ -625,8 +712,12 @@
   }
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && callModal && !callModal.hidden) {
-      closeCallModal();
+    if (event.key === 'Escape') {
+      if (callModal && !callModal.hidden) {
+        closeCallModal();
+      } else if (navDrawer && navDrawer.classList.contains('is-open')) {
+        closeNavDrawer();
+      }
     }
   });
 

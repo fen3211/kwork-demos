@@ -1,563 +1,930 @@
 (() => {
   'use strict';
 
-  const STAGE_DATA = {
-    labs: {
-      eyebrow: 'Этап диагностики',
-      title: 'Анализы и исходная картина',
-      text: 'Перед встречей вы заполняете подробную анкету, ведёте привычный дневник питания 5 дней и прикрепляете свежие бланки анализов, если они уже есть. Так мы не тратим время консультации на сбор базовых фактов и сразу переходим к причинам.',
-      artifact: 'Письменный разбор маркеров и приоритетов',
-      outcome: 'Убираем догадки и лишние покупки добавок'
-    },
-    diet: {
-      eyebrow: 'Этап системы питания',
-      title: 'Реалистичный рацион без подсчётов',
-      text: 'На основе ваших вкусов, графика и бюджета собираем конструктор тарелки. Вы видите конкретные пропорции белка, сложных углеводов, полезных жиров и клетчатки — и легко применяете их дома, в офисе или в кафе.',
-      artifact: 'Конструктор тарелки и корзина продуктов',
-      outcome: 'Ровная сытость на 3,5–4 часа без срывов'
-    },
-    habits: {
-      eyebrow: 'Этап образа жизни',
-      title: 'Привычки, сон и ритм дня',
-      text: 'Питание не работает отдельно от сна, стресса и пауз в течение дня. Мы вводим 2–3 посильных изменения за раз: утренний старт, водный режим, мягкую гигиену сна и понятную стратегию при эмоциональном переедании.',
-      artifact: 'Пошаговый план внедрения на 4–6 недель',
-      outcome: 'Изменения закрепляются без силы воли'
-    },
-    support: {
-      eyebrow: 'Этап закрепления',
-      title: 'Сопровождение и контроль динамики',
-      text: 'Во время внедрения возникают живые вопросы: что выбрать в поездке, как скорректировать ужин после тренировки, почему изменилось самочувствие. Регулярная обратная связь помогает спокойно докрутить систему под вашу реальность.',
-      artifact: 'Обратная связь по тарелкам и итоговая карта',
-      outcome: 'Устойчивый результат, который остаётся с вами'
-    }
-  };
+  /* ========================================================================
+     Domain Data
+     ======================================================================== */
 
-  const GOAL_LABELS = {
-    energy: 'усталость и спад сил днём',
-    cravings: 'тяга к сладкому и перекусы',
-    digestion: 'дискомфорт и тяжесть в ЖКТ',
-    labs: 'разбор свежих анализов и дефицитов',
-    weight: 'стабилизация веса без жёстких диет',
-    recovery: 'восстановление ресурса после нагрузок'
-  };
-
-  const FORMATS = {
+  const PROGRAMS = {
     labs: {
-      name: 'Разбор анализов и коррекция дефицитов',
+      code: '• ПРОТОКОЛ PR-01 · ТОЧЕЧНАЯ ДИАГНОСТИКА',
+      title: 'Разбор анализов и коррекция дефицитов',
+      drawerValue: 'Разбор анализов и коррекция дефицитов',
+      summary:
+        'Если у вас на руках есть свежие бланки и нужно понять, какие показатели действительно требуют внимания, а какие добавки можно спокойно отменить.',
       price: '7 500 ₽',
       duration: '60 минут онлайн',
+      artifact: 'Письменный разбор маркеров в PDF',
       deliverables: [
-        'Оценка ваших бланков анализов по оптимальным, а не только «крайним» значениям',
-        'Понятная приоритетная схема восполнения дефицитов без лишних банок',
-        'Письменное PDF-резюме встречи и перечень контрольных маркеров'
+        'Предварительная оценка анкеты и ваших лабораторных бланков',
+        'Разбор ключевых дефицитов (ферритин, витамин D, B12, белок) по оптимумам',
+        'Понятная схема питания и нутрицевтиков без перегрузки (1–3 позиции)',
+        'План контрольной пересдачи через 8–12 недель и письменное резюме'
+      ],
+      steps: [
+        'Присылаете бланки анализов и короткую анкету за 48 часов до созвона',
+        'На встрече 60 минут разбираем причины дефицитов и приоритеты',
+        'В течение 24 часов получаете PDF-протокол с формами и дозировками'
       ]
     },
     base: {
-      name: 'Базовая консультация и система питания',
+      code: '• ПРОТОКОЛ PR-02 · КОМПЛЕКСНЫЙ СТАРТ',
+      title: 'Базовая консультация и система питания',
+      drawerValue: 'Базовая консультация и система питания',
+      summary:
+        'Соединяем ваши анализы, пятидневный дневник питания и реальный рабочий график в ясную систему на ближайшие два месяца.',
       price: '12 900 ₽',
-      duration: '90 минут онлайн + 14 дней в чате',
+      duration: '90 минут онлайн + 14 дней в Telegram',
+      artifact: 'Персональный PDF-гайд (18–25 страниц)',
       deliverables: [
-        'Анализ дневника питания за 5 дней и поиск причин спадов энергии или тяги к сладкому',
-        'Персональный конструктор тарелки под ваш график, семью и вкусовые привычки',
-        'Подробный PDF-план и 2 недели ответов на вопросы по внедрению в Telegram'
+        'Глубокий аудит дневника питания за 5 дней и свежих бланков анализов',
+        'Персональный конструктор тарелки и примеры блюд из обычного магазина',
+        'Рекомендации по режиму сна, воды, клетчатки и поддержке ЖКТ',
+        'Адресный список нутрицевтиков только при подтверждённой задаче'
+      ],
+      steps: [
+        'Заполняете анкету и дневник за 3–5 дней до созвона',
+        'Разбираем причины симптомов и собираем систему на встрече',
+        'В течение 24 часов получаете PDF-план и 2 недели обратной связи'
       ]
     },
-    guided: {
-      name: 'Индивидуальное сопровождение (6 недель)',
+    mentoring: {
+      code: '• ПРОТОКОЛ PR-03 · ГЛУБОКАЯ ПЕРЕСТРОЙКА',
+      title: 'Индивидуальное сопровождение',
+      drawerValue: 'Индивидуальное сопровождение (6 недель)',
+      summary:
+        'Спокойная системная работа для тех, кому важна регулярная обратная связь по реальным тарелкам, адаптация рациона в поездках и закрепление привычек.',
       price: '28 000 ₽',
-      duration: '6 недель · 4 онлайн-встречи',
+      duration: '6 недель · 4 онлайн-созвона',
+      artifact: 'Итоговая карта поддержки и рацион',
       deliverables: [
-        'Стартовая диагностическая сессия 90 минут и 3 контрольных созвона раз в 2 недели',
-        'Спокойная обратная связь по реальным тарелкам, кафе и поездкам в чате',
-        'Корректировка схемы по самочувствию и итоговая карта для самостоятельной жизни'
+        'Стартовая сессия 90 минут и три контрольных созвона по 45 минут',
+        'Еженедельный разбор реальных тарелок, меню кафе и доставок в Telegram',
+        'Мягкая корректировка схемы питания и нутрицевтиков по самочувствию',
+        'Итоговый документ для уверенной самостоятельной жизни после программы'
+      ],
+      steps: [
+        'Проводим полную диагностику и фиксируем стартовую систему на 1-й неделе',
+        'Каждую неделю адаптируем рацион под нагрузку, поездки и самочувствие',
+        'На 6-й неделе оцениваем динамику и фиксируем долгосрочный план'
+      ]
+    },
+    checkin: {
+      code: '• ПРОТОКОЛ PR-04 · СВЕРКА ДИНАМИКИ',
+      title: 'Контроль динамики и корректировка',
+      drawerValue: 'Контроль динамики',
+      summary:
+        'Короткая повторная встреча через 6–8 недель после базовой консультации: сверяем контрольные анализы, обновляем схему и закрепляем результат.',
+      price: '4 900 ₽',
+      duration: '45 минут онлайн',
+      artifact: 'Обновлённая карта рекомендаций в PDF',
+      deliverables: [
+        'Сравнение контрольных лабораторных показателей со стартовыми',
+        'Оценка изменений по энергии, сну, пищеварению и сытости',
+        'Снятие временных позиций добавок и переход на поддерживающий режим',
+        'Актуализация конструктора тарелки под новый сезон и график'
+      ],
+      steps: [
+        'Передаёте контрольные бланки и короткий отчёт по самочувствию',
+        'За 45 минут оцениваем динамику и убираем лишние шаги',
+        'Получаете обновлённый одностраничный протокол поддержки'
       ]
     }
   };
 
-  const state = {
-    selectedGoals: ['energy'],
-    pace: 'plan',
-    recommendedFormat: FORMATS.base.name,
-    lastFocusedElement: null
+  const METHODOLOGY_STAGES = {
+    labs: {
+      eyebrow: '• ЭТАП 01 · ДИАГНОСТИКА',
+      title: 'Анализы и исходная картина',
+      text:
+        'Перед встречей вы заполняете подробную анкету, ведёте привычный дневник питания 5 дней и прикрепляете свежие бланки анализов, если они уже есть. Так мы не тратим время консультации на сбор базовых фактов и сразу переходим к причинам.',
+      checklist: [
+        'Анкета образа жизни, графика и симптомов',
+        'Оценка маркеров по функциональным оптимумам',
+        'Дневник реального питания за 5 дней без прикрас'
+      ],
+      artifact: 'Письменный разбор маркеров и приоритетов в PDF',
+      outcome: 'Убираем догадки и лишние покупки добавок'
+    },
+    diet: {
+      eyebrow: '• ЭТАП 02 · БАЗОВАЯ СИСТЕМА',
+      title: 'Рацион под реальный график',
+      text:
+        'Вместо жёсткого меню по граммам мы собираем гибкий конструктор тарелки из продуктов ближайшего магазина. Он работает и на домашней кухне за 15 минут, и при заказе в кафе или командировках.',
+      checklist: [
+        'Конструктор завтраков, обедов и ужинов без кухонных весов',
+        'Баланс полноценного белка, полезных жиров и 25–30 растительных волокон',
+        'Список базовых заготовок под ваш ритм рабочей недели'
+      ],
+      artifact: 'Персональный конструктор тарелки и продуктовая корзина',
+      outcome: 'Спокойная сытость на 4–5 часов без вечерних срывов'
+    },
+    habits: {
+      eyebrow: '• ЭТАП 03 · РИТМ И ВОССТАНОВЛЕНИЕ',
+      title: 'Мягкие бытовые привычки',
+      text:
+        'Даже идеальный рацион не даёт стабильного тонуса при хаотичных интервалах, нехватке сна и постоянных перекусах на бегу. Мы вводим изменения поэтапно — по одному-двум шагам в неделю.',
+      checklist: [
+        'Выравнивание циркадного ритма сна и утренней бодрости',
+        'Спокойный питьевой режим и комфортная работа ЖКТ',
+        'Бережный выход из заедания стресса без чувства вины'
+      ],
+      artifact: 'Пошаговый трекер внедрения на 4–6 недель',
+      outcome: 'Привычки закрепляются и не откатываются через месяц'
+    },
+    support: {
+      eyebrow: '• ЭТАП 04 · ЗАКРЕПЛЕНИЕ',
+      title: 'Обратная связь и контроль динамики',
+      text:
+        'На этапе внедрения возникают живые вопросы: чем заменить продукт, как собрать ужин в дороге, как реагировать на изменение самочувствия. Мы корректируем детали в реальном времени и сверяем результаты.',
+      checklist: [
+        'Обратная связь по реальным тарелкам и меню в Telegram',
+        'Адаптация схемы под самочувствие и уровень нагрузки',
+        'Контроль ключевых маркеров и энергии через 6–8 недель'
+      ],
+      artifact: 'Итоговая карта поддержки для самостоятельной жизни',
+      outcome: 'Устойчивое самочувствие без постоянной зависимости от специалиста'
+    }
   };
+
+  const MECHANISM_LAYERS = {
+    protein:
+      'Достаточная порция полноценного белка в завтрак и обед стабилизирует уровень глюкозы и естественно снимает вечернюю тягу к сладкому без силы воли.',
+    fiber:
+      'Разнообразная тёплая и свежая клетчатка (25–30 растительных позиций в неделю) питает полезный микробиом и постепенно убирает вечернюю тяжесть и вздутие.',
+    micro:
+      'Адресная коррекция подтверждённых дефицитов (ферритин, витамин D, B12, магний) возвращает базовый энергетический ресурс без десятков случайных банок.'
+  };
+
+  const GOAL_LABELS = {
+    energy: 'Усталость и спад сил днём',
+    cravings: 'Тяга к сладкому и перекусы',
+    digestion: 'Дискомфорт и тяжесть в ЖКТ',
+    labs: 'Разбор свежих анализов',
+    weight: 'Стабильный вес без диет',
+    recovery: 'Восстановление ресурса'
+  };
+
+  const GOAL_DELIVERABLES = {
+    energy: 'Аудит дневника питания и выявление «провалов» по белку, железу и сложным углеводам',
+    cravings: 'Выравнивание интервалов еды и сборка сытных завтраков против вечерней тяги к сладкому',
+    digestion: 'Мягкая схема клетчатки, ферментированных продуктов и режима для спокойного ЖКТ',
+    labs: 'Детальная интерпретация бланков по функциональным оптимумам и отмена лишних БАДов',
+    weight: 'Пересборка порций через принцип тарелки без подсчёта калорий и эффекта отката',
+    recovery: 'Бережный план восстановления белка, сна и микроэлементов после стресса или нагрузок'
+  };
+
+  /* ========================================================================
+     Shared Application State
+     ======================================================================== */
+
+  const state = {
+    activeProgram: 'base',
+    quizGoals: ['energy'],
+    quizPace: 'plan',
+    quizLabs: 'none',
+    recommendedFormat: PROGRAMS.base.drawerValue
+  };
+
+  /* ========================================================================
+     1. Adaptive Floating Navigation & Mobile Menu
+     ======================================================================== */
 
   function initHeader() {
     const header = document.getElementById('siteHeader');
-    const toggle = document.getElementById('menuToggle');
+    const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
-
-    if (header) {
-      const syncScroll = () => {
-        header.classList.toggle('is-scrolled', window.scrollY > 12);
-      };
-      syncScroll();
-      window.addEventListener('scroll', syncScroll, { passive: true });
-    }
-
-    if (toggle && mobileMenu) {
-      const closeMenu = () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        mobileMenu.hidden = true;
-      };
-
-      toggle.addEventListener('click', () => {
-        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!isOpen));
-        mobileMenu.hidden = isOpen;
-      });
-
-      mobileMenu.querySelectorAll('a, button').forEach((item) => {
-        item.addEventListener('click', closeMenu);
-      });
-
-      window.addEventListener('resize', () => {
-        if (window.innerWidth > 900) {
-          closeMenu();
-        }
-      });
-    }
-  }
-
-  function initReveal() {
-    const revealEls = document.querySelectorAll('[data-reveal]');
-    if (!revealEls.length) {
-      return;
-    }
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
-      return;
-    }
-
-    document.documentElement.classList.add('js-ready');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    const darkSections = Array.from(
+      document.querySelectorAll('.band-forest, .section-frosted-stage, .site-footer')
     );
 
-    revealEls.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
-        el.classList.add('is-visible');
-      } else {
-        observer.observe(el);
-      }
-    });
-  }
+    if (header && darkSections.length > 0) {
+      let ticking = false;
+      const updateNavTheme = () => {
+        ticking = false;
+        const probeY = 48;
+        const isOverDark = darkSections.some((section) => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= probeY && rect.bottom >= probeY;
+        });
+        header.classList.toggle('is-over-dark', isOverDark);
+      };
 
-  function initMethodology() {
-    const stageButtons = Array.from(document.querySelectorAll('.diagram-stage'));
-    const eyebrowEl = document.getElementById('stageEyebrow');
-    const titleEl = document.getElementById('stageTitle');
-    const textEl = document.getElementById('stageText');
-    const artifactEl = document.getElementById('stageArtifact');
-    const outcomeEl = document.getElementById('stageOutcome');
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateNavTheme);
+        }
+      };
 
-    if (!stageButtons.length || !eyebrowEl || !titleEl || !textEl || !artifactEl || !outcomeEl) {
-      return;
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateNavTheme();
     }
 
-    const selectStage = (btn) => {
-      const key = btn.dataset.stage;
-      const data = STAGE_DATA[key];
-      if (!data) {
-        return;
-      }
+    if (menuToggle && mobileMenu) {
+      const setMenuOpen = (isOpen) => {
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileMenu.hidden = !isOpen;
+      };
 
-      stageButtons.forEach((item) => {
-        const active = item === btn;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-selected', String(active));
+      menuToggle.addEventListener('click', () => {
+        const currentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!currentlyOpen);
       });
 
-      eyebrowEl.textContent = data.eyebrow;
-      titleEl.textContent = data.title;
-      textEl.textContent = data.text;
-      artifactEl.textContent = data.artifact;
-      outcomeEl.textContent = data.outcome;
-    };
+      mobileMenu.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('click', () => setMenuOpen(false));
+      });
 
-    stageButtons.forEach((btn, idx) => {
-      btn.addEventListener('click', () => selectStage(btn));
-      btn.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          event.preventDefault();
-          const next = stageButtons[(idx + 1) % stageButtons.length];
-          selectStage(next);
-          next.focus();
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          event.preventDefault();
-          const prev = stageButtons[(idx - 1 + stageButtons.length) % stageButtons.length];
-          selectStage(prev);
-          prev.focus();
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          menuToggle.focus();
         }
       });
+    }
+  }
+
+  /* ========================================================================
+     2. Interactive Program Shelf & Breakdown Inspector
+     ======================================================================== */
+
+  function renderProgramInspector(programKey) {
+    const data = PROGRAMS[programKey];
+    if (!data) return;
+
+    state.activeProgram = programKey;
+
+    document.querySelectorAll('[data-program-tile]').forEach((tile) => {
+      const isMatch = tile.getAttribute('data-program-tile') === programKey;
+      tile.classList.toggle('is-selected', isMatch);
     });
-  }
 
-  function buildRecommendation(goals, pace) {
-    const hasLabs = goals.includes('labs');
-    const hasComplex = goals.some((g) => ['weight', 'digestion', 'recovery', 'cravings'].includes(g));
+    document.querySelectorAll('[data-program-tab]').forEach((tab) => {
+      const isMatch = tab.getAttribute('data-program-tab') === programKey;
+      tab.classList.toggle('is-active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
 
-    let formatKey = 'base';
-    if (pace === 'guided') {
-      formatKey = 'guided';
-    } else if (pace === 'focused' && (hasLabs || goals.length <= 1)) {
-      formatKey = 'labs';
-    } else if (goals.length === 1 && hasLabs && pace !== 'guided') {
-      formatKey = 'labs';
-    } else if (goals.length >= 3 && hasComplex) {
-      formatKey = 'guided';
-    } else {
-      formatKey = 'base';
-    }
+    const codeEl = document.getElementById('inspectorCode');
+    const titleEl = document.getElementById('inspectorTitle');
+    const summaryEl = document.getElementById('inspectorSummary');
+    const priceEl = document.getElementById('inspectorPrice');
+    const durationEl = document.getElementById('inspectorDuration');
+    const artifactEl = document.getElementById('inspectorArtifact');
+    const listEl = document.getElementById('inspectorList');
+    const stepsEl = document.getElementById('inspectorSteps');
+    const bookBtn = document.getElementById('inspectorBookBtn');
 
-    const format = FORMATS[formatKey];
-    const readableGoals = goals.map((g) => GOAL_LABELS[g]).filter(Boolean);
+    if (codeEl) codeEl.textContent = data.code;
+    if (titleEl) titleEl.textContent = data.title;
+    if (summaryEl) summaryEl.textContent = data.summary;
+    if (priceEl) priceEl.textContent = data.price;
+    if (durationEl) durationEl.textContent = data.duration;
+    if (artifactEl) artifactEl.textContent = data.artifact;
 
-    let reason = '';
-    if (!readableGoals.length) {
-      reason = 'Базовая консультация подойдёт как спокойная точка входа: разберём ваш текущий рацион, образ жизни и при необходимости составим адресный список анализов.';
-    } else if (formatKey === 'labs') {
-      reason = `При фокусе на теме «${readableGoals.join(' и ')}» достаточно точечной встречи: спокойно разберём бланки, отсечём лишние добавки и наметим приоритеты без переплаты за лишний объём.`;
-    } else if (formatKey === 'guided') {
-      reason = `Вы отметили комплексный запрос (${readableGoals.join(', ')}). Формат 6-недельного сопровождения позволит внедрять изменения постепенно и корректировать рацион по живому самочувствию.`;
-    } else {
-      reason = `Оптимальное решение под ваш запрос (${readableGoals.join(', ')}): соединим оценку анализов с пересборкой ежедневной тарелки, чтобы вы сразу получили ясный план действий.`;
-    }
-
-    return { format, reason, readableGoals };
-  }
-
-  function initQuiz(openDrawer) {
-    const goalButtons = Array.from(document.querySelectorAll('.quiz-chip'));
-    const paceButtons = Array.from(document.querySelectorAll('.pace-pill'));
-    const counterEl = document.getElementById('quizCounter');
-    const limitHintEl = document.getElementById('quizLimitHint');
-    const resetBtn = document.getElementById('quizReset');
-    const resultTitle = document.getElementById('resultTitle');
-    const resultPrice = document.getElementById('resultPrice');
-    const resultDuration = document.getElementById('resultDuration');
-    const resultReason = document.getElementById('resultReason');
-    const resultList = document.getElementById('resultList');
-    const bookBtn = document.getElementById('quizBookBtn');
-
-    if (!goalButtons.length || !resultTitle || !resultList || !bookBtn) {
-      return;
-    }
-
-    const renderQuiz = () => {
-      goalButtons.forEach((btn) => {
-        const selected = state.selectedGoals.includes(btn.dataset.goal);
-        btn.classList.toggle('is-selected', selected);
-        btn.setAttribute('aria-pressed', String(selected));
-      });
-
-      paceButtons.forEach((btn) => {
-        const selected = btn.dataset.pace === state.pace;
-        btn.classList.toggle('is-selected', selected);
-        btn.setAttribute('aria-checked', String(selected));
-      });
-
-      if (counterEl) {
-        counterEl.textContent = `Выбрано: ${state.selectedGoals.length}`;
-      }
-      if (limitHintEl) {
-        limitHintEl.textContent = state.selectedGoals.length >= 3
-          ? 'Выбрано максимум 3 запроса — снимите один, чтобы заменить'
-          : 'Можно выбрать до 3 запросов';
-      }
-
-      const { format, reason } = buildRecommendation(state.selectedGoals, state.pace);
-      state.recommendedFormat = format.name;
-
-      resultTitle.textContent = format.name;
-      if (resultPrice) resultPrice.textContent = format.price;
-      if (resultDuration) resultDuration.textContent = format.duration;
-      if (resultReason) resultReason.textContent = reason;
-
-      resultList.innerHTML = '';
-      format.deliverables.forEach((item) => {
+    if (listEl) {
+      listEl.innerHTML = '';
+      data.deliverables.forEach((item) => {
         const li = document.createElement('li');
         li.textContent = item;
-        resultList.appendChild(li);
+        listEl.appendChild(li);
       });
+    }
+
+    if (stepsEl) {
+      stepsEl.innerHTML = '';
+      data.steps.forEach((step, idx) => {
+        const li = document.createElement('li');
+        const num = document.createElement('span');
+        num.textContent = String(idx + 1).padStart(2, '0');
+        li.appendChild(num);
+        li.appendChild(document.createTextNode(step));
+        stepsEl.appendChild(li);
+      });
+    }
+
+    if (bookBtn) {
+      bookBtn.setAttribute('data-open-drawer', data.drawerValue);
+    }
+  }
+
+  function initProgramShelf() {
+    document.querySelectorAll('[data-program-tile]').forEach((tile) => {
+      tile.addEventListener('click', (event) => {
+        const key = tile.getAttribute('data-program-tile');
+        if (!key) return;
+        renderProgramInspector(key);
+        if (event.target.closest('[data-inspect-program]')) {
+          const inspector = document.getElementById('program-inspector');
+          if (inspector) {
+            inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-program-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-program-tab');
+        if (key) renderProgramInspector(key);
+      });
+    });
+
+    document.querySelectorAll('[data-jump-program]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const key = link.getAttribute('data-jump-program');
+        if (key) renderProgramInspector(key);
+      });
+    });
+
+    renderProgramInspector(state.activeProgram);
+  }
+
+  /* ========================================================================
+     3. Interactive Symptom Quiz & Personal Recommendation
+     ======================================================================== */
+
+  function computeRecommendation() {
+    const goals = state.quizGoals;
+    const pace = state.quizPace;
+    const hasLabs = state.quizLabs === 'ready';
+
+    let programKey = 'base';
+    let badgeText = 'Оптимальный старт';
+    let reason =
+      'Оптимальная точка входа: соединим оценку базовых маркеров с пересборкой завтраков, обедов и режима дня, чтобы вернуть ровный тонус без жёстких запретов.';
+
+    if (pace === 'guided' || goals.length >= 3 || (goals.includes('weight') && goals.includes('cravings'))) {
+      programKey = 'mentoring';
+      badgeText = 'Системный результат';
+      reason =
+        'При комплексном запросе или желании двигаться с регулярной обратной связью 6-недельное сопровождение даёт самый устойчивый результат: мы адаптируем рацион к реальной жизни каждую неделю.';
+    } else if (pace === 'focused' || (goals.length === 1 && goals[0] === 'labs')) {
+      programKey = 'labs';
+      badgeText = 'Точечный разбор';
+      reason =
+        'Не нужно переплачивать за полную программу: за 60 минут разберём лабораторные маркеры по оптимумам, оставим только нужные позиции и составим план контрольной пересдачи.';
+    } else if (goals.includes('digestion')) {
+      programKey = 'base';
+      badgeText = 'Рацион + ЖКТ';
+      reason =
+        'Для спокойного пищеварения важно увидеть связь между интервалами еды, составом тарелки и симптомами. Базовая система даст мягкий план без жёстких исключений.';
+    } else if (goals.includes('recovery')) {
+      programKey = 'base';
+      badgeText = 'Восстановление';
+      reason =
+        'Начнём с бережной оценки ресурса, белкового баланса и режима сна, чтобы возвращать силы постепенно и без дополнительного стресса от строгих правил.';
+    }
+
+    const program = PROGRAMS[programKey];
+
+    const customDeliverables = goals
+      .map((goal) => GOAL_DELIVERABLES[goal])
+      .filter(Boolean)
+      .slice(0, 3);
+
+    while (customDeliverables.length < 3) {
+      const fallback = program.deliverables[customDeliverables.length];
+      if (fallback && !customDeliverables.includes(fallback)) {
+        customDeliverables.push(fallback);
+      } else {
+        break;
+      }
+    }
+
+    const labsNote = hasLabs
+      ? 'Отлично — прикрепите свежие бланки к анкете до созвона, чтобы мы сразу разобрали показатели на встрече.'
+      : 'Сдавать анализы заранее не нужно — после оценки анкеты вы получите короткий адресный список показателей без лишних трат.';
+
+    return {
+      programKey,
+      program,
+      badgeText,
+      reason,
+      deliverables: customDeliverables,
+      labsNote
     };
+  }
 
-    goalButtons.forEach((btn) => {
+  function syncQuizToForms() {
+    const summaryText =
+      state.quizGoals.length > 0
+        ? state.quizGoals.map((g) => GOAL_LABELS[g]).join(' · ') +
+          (state.quizLabs === 'ready' ? ' · Анализы на руках' : ' · Без свежих анализов')
+        : '';
+
+    document.querySelectorAll('[data-quiz-summary]').forEach((box) => {
+      const textEl = box.querySelector('[data-quiz-summary-text]');
+      if (!textEl) return;
+      if (summaryText) {
+        textEl.textContent = summaryText;
+        box.hidden = false;
+      } else {
+        textEl.textContent = '';
+        box.hidden = true;
+      }
+    });
+  }
+
+  function renderQuiz() {
+    const counterEl = document.getElementById('quizCounter');
+    const limitHint = document.getElementById('quizLimitHint');
+
+    if (counterEl) {
+      counterEl.textContent = `ВЫБРАНО: ${state.quizGoals.length} / 3`;
+    }
+
+    if (limitHint) {
+      limitHint.textContent =
+        state.quizGoals.length >= 3
+          ? 'ВЫБРАНО МАКСИМУМ (3) — СНИМИТЕ ПУНКТ, ЧТОБЫ ЗАМЕНИТЬ'
+          : 'МАКСИМУМ 3 СИМПТОМА ДЛЯ ТОЧНОГО ПОДБОРА';
+    }
+
+    document.querySelectorAll('#quizGoalOptions .symptom-capsule').forEach((btn) => {
+      const goal = btn.getAttribute('data-goal');
+      const selected = state.quizGoals.includes(goal);
+      btn.classList.toggle('is-selected', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+
+    document.querySelectorAll('[data-pace]').forEach((btn) => {
+      const selected = btn.getAttribute('data-pace') === state.quizPace;
+      btn.classList.toggle('is-selected', selected);
+      btn.setAttribute('aria-checked', String(selected));
+    });
+
+    document.querySelectorAll('[data-labs]').forEach((btn) => {
+      const selected = btn.getAttribute('data-labs') === state.quizLabs;
+      btn.classList.toggle('is-selected', selected);
+      btn.setAttribute('aria-checked', String(selected));
+    });
+
+    const rec = computeRecommendation();
+    state.recommendedFormat = rec.program.drawerValue;
+
+    const codeEl = document.getElementById('resultCode');
+    const tagEl = document.getElementById('resultTag');
+    const titleEl = document.getElementById('resultTitle');
+    const priceEl = document.getElementById('resultPrice');
+    const durationEl = document.getElementById('resultDuration');
+    const reasonEl = document.getElementById('resultReason');
+    const listEl = document.getElementById('resultList');
+    const labsNoteEl = document.getElementById('resultLabsNote');
+
+    if (codeEl) codeEl.textContent = `• РЕКОМЕНДАЦИЯ · ${rec.program.code.split('·')[0].replace('• ПРОТОКОЛ', '').trim()}`;
+    if (tagEl) tagEl.textContent = rec.badgeText;
+    if (titleEl) titleEl.textContent = rec.program.title;
+    if (priceEl) priceEl.textContent = rec.program.price;
+    if (durationEl) durationEl.textContent = rec.program.duration;
+    if (reasonEl) reasonEl.textContent = rec.reason;
+    if (labsNoteEl) labsNoteEl.textContent = rec.labsNote;
+
+    if (listEl) {
+      listEl.innerHTML = '';
+      rec.deliverables.forEach((item) => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+    }
+
+    syncQuizToForms();
+  }
+
+  function initQuiz() {
+    document.querySelectorAll('#quizGoalOptions .symptom-capsule').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const goal = btn.dataset.goal;
-        if (!goal) {
-          return;
+        const goal = btn.getAttribute('data-goal');
+        if (!goal) return;
+
+        if (state.quizGoals.includes(goal)) {
+          if (state.quizGoals.length > 1) {
+            state.quizGoals = state.quizGoals.filter((item) => item !== goal);
+          }
+        } else if (state.quizGoals.length < 3) {
+          state.quizGoals = [...state.quizGoals, goal];
+        } else {
+          // Replace the oldest selected goal to keep flow frictionless
+          state.quizGoals = [...state.quizGoals.slice(1), goal];
         }
-        const idx = state.selectedGoals.indexOf(goal);
-        if (idx >= 0) {
-          state.selectedGoals.splice(idx, 1);
-        } else if (state.selectedGoals.length < 3) {
-          state.selectedGoals.push(goal);
-        }
+
         renderQuiz();
       });
     });
 
-    paceButtons.forEach((btn) => {
+    document.querySelectorAll('[data-pace]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (!btn.dataset.pace) {
-          return;
-        }
-        state.pace = btn.dataset.pace;
+        const pace = btn.getAttribute('data-pace');
+        if (!pace) return;
+        state.quizPace = pace;
         renderQuiz();
       });
     });
 
+    document.querySelectorAll('[data-labs]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const labs = btn.getAttribute('data-labs');
+        if (!labs) return;
+        state.quizLabs = labs;
+        renderQuiz();
+      });
+    });
+
+    const resetBtn = document.getElementById('quizReset');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        state.selectedGoals = [];
-        state.pace = 'plan';
+        state.quizGoals = ['energy'];
+        state.quizPace = 'plan';
+        state.quizLabs = 'none';
         renderQuiz();
       });
     }
 
-    bookBtn.addEventListener('click', () => {
-      const labels = state.selectedGoals.map((g) => GOAL_LABELS[g]).filter(Boolean);
-      openDrawer({
-        format: state.recommendedFormat,
-        quizSummary: labels.length ? labels.join('; ') : ''
+    const quizBookBtn = document.getElementById('quizBookBtn');
+    if (quizBookBtn) {
+      quizBookBtn.addEventListener('click', () => {
+        openDrawer(state.recommendedFormat);
       });
-    });
+    }
 
     renderQuiz();
   }
 
-  function initFaq() {
-    const triggers = Array.from(document.querySelectorAll('.faq-trigger'));
-    if (!triggers.length) {
-      return;
-    }
+  /* ========================================================================
+     4. Interactive Frosted Exhibit Mechanism Layers
+     ======================================================================== */
+
+  function initMechanismExhibit() {
+    const diagram = document.querySelector('.exhibit-diagram');
+    const explanation = document.getElementById('layerExplanation');
+    const buttons = document.querySelectorAll('.layer-pill[data-layer]');
+
+    if (!diagram || buttons.length === 0) return;
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const layer = btn.getAttribute('data-layer');
+        if (!layer || !MECHANISM_LAYERS[layer]) return;
+
+        diagram.setAttribute('data-active-layer', layer);
+        if (explanation) {
+          explanation.textContent = MECHANISM_LAYERS[layer];
+        }
+
+        buttons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-selected', String(active));
+        });
+      });
+    });
+  }
+
+  /* ========================================================================
+     5. Interactive 4-Stage Methodology Chapter
+     ======================================================================== */
+
+  function initMethodology() {
+    const tabs = document.querySelectorAll('.method-tab[data-stage]');
+    if (tabs.length === 0) return;
+
+    const eyebrowEl = document.getElementById('stageEyebrow');
+    const titleEl = document.getElementById('stageTitle');
+    const textEl = document.getElementById('stageText');
+    const checklistEl = document.getElementById('stageChecklist');
+    const artifactEl = document.getElementById('stageArtifact');
+    const outcomeEl = document.getElementById('stageOutcome');
+
+    const selectStage = (stageKey) => {
+      const data = METHODOLOGY_STAGES[stageKey];
+      if (!data) return;
+
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute('data-stage') === stageKey;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+
+      if (eyebrowEl) eyebrowEl.textContent = data.eyebrow;
+      if (titleEl) titleEl.textContent = data.title;
+      if (textEl) textEl.textContent = data.text;
+      if (artifactEl) artifactEl.textContent = data.artifact;
+      if (outcomeEl) outcomeEl.textContent = data.outcome;
+
+      if (checklistEl) {
+        checklistEl.innerHTML = '';
+        data.checklist.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          checklistEl.appendChild(li);
+        });
+      }
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-stage');
+        if (key) selectStage(key);
+      });
+    });
+  }
+
+  /* ========================================================================
+     6. Client Stories Filter
+     ======================================================================== */
+
+  function initStoryFilter() {
+    const filterButtons = document.querySelectorAll('[data-story-filter]');
+    const cards = document.querySelectorAll('#storiesGrid .story-card');
+
+    if (filterButtons.length === 0 || cards.length === 0) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const category = btn.getAttribute('data-story-filter');
+        if (!category) return;
+
+        filterButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-selected', String(active));
+        });
+
+        cards.forEach((card) => {
+          const cardCat = card.getAttribute('data-story-category');
+          const visible = category === 'all' || cardCat === category;
+          card.hidden = !visible;
+        });
+      });
+    });
+  }
+
+  /* ========================================================================
+     7. Ruled FAQ Accordion
+     ======================================================================== */
+
+  function initFaqAccordion() {
+    const triggers = document.querySelectorAll('#faqAccordion .accordion-trigger');
+    if (triggers.length === 0) return;
 
     triggers.forEach((trigger) => {
       trigger.addEventListener('click', () => {
-        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const expanded = trigger.getAttribute('aria-expanded') === 'true';
+        const panelId = trigger.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
 
-        triggers.forEach((other) => {
-          const panelId = other.getAttribute('aria-controls');
-          const panel = panelId ? document.getElementById(panelId) : null;
-          other.setAttribute('aria-expanded', 'false');
-          if (panel) {
-            panel.hidden = true;
-          }
-        });
-
-        if (!isExpanded) {
-          const panelId = trigger.getAttribute('aria-controls');
-          const panel = panelId ? document.getElementById(panelId) : null;
-          trigger.setAttribute('aria-expanded', 'true');
-          if (panel) {
-            panel.hidden = false;
-          }
+        trigger.setAttribute('aria-expanded', String(!expanded));
+        if (panel) {
+          panel.hidden = expanded;
         }
       });
     });
   }
 
-  function initBookingDrawer() {
+  /* ========================================================================
+     8. Booking Forms (Inline + Slide-Over Drawer) & Validation
+     ======================================================================== */
+
+  let lastFocusedTrigger = null;
+
+  function setSelectFormat(selectEl, formatValue) {
+    if (!selectEl || !formatValue) return;
+    const match = Array.from(selectEl.options).find((opt) => opt.value === formatValue);
+    if (match) {
+      selectEl.value = formatValue;
+    }
+  }
+
+  function openDrawer(formatValue) {
     const drawer = document.getElementById('bookingDrawer');
     const backdrop = document.getElementById('drawerBackdrop');
-    const closeBtn = document.getElementById('drawerClose');
-    const doneBtn = document.getElementById('drawerDoneBtn');
-    const form = document.getElementById('bookingForm');
-    const successView = document.getElementById('drawerSuccess');
-    const successSummary = document.getElementById('successSummary');
-    const formatSelect = document.getElementById('bookingFormat');
-    const quizSummaryBox = document.getElementById('drawerQuizSummary');
-    const quizSummaryText = document.getElementById('drawerQuizText');
-    const nameInput = document.getElementById('bookingName');
-    const contactInput = document.getElementById('bookingContact');
-    const slotInput = document.getElementById('bookingSlot');
-    const errorName = document.getElementById('errorName');
-    const errorContact = document.getElementById('errorContact');
-    const slotButtons = Array.from(document.querySelectorAll('.slot-btn'));
+    const drawerForm = document.getElementById('drawerBookingForm');
+    const drawerSuccess = drawer ? drawer.querySelector('[data-booking-success]') : null;
+    const drawerFormat = document.getElementById('drawerFormat');
 
-    if (!drawer || !backdrop || !form) {
-      return () => {};
+    if (!drawer || !backdrop) return;
+
+    lastFocusedTrigger = document.activeElement;
+
+    if (drawerForm && drawerSuccess) {
+      drawerForm.hidden = false;
+      drawerSuccess.hidden = true;
     }
 
-    const clearErrors = () => {
-      if (errorName) errorName.textContent = '';
-      if (errorContact) errorContact.textContent = '';
-      if (nameInput) nameInput.classList.remove('has-error');
-      if (contactInput) contactInput.classList.remove('has-error');
-    };
+    if (formatValue) {
+      setSelectFormat(drawerFormat, formatValue);
+      setSelectFormat(document.getElementById('inlineFormat'), formatValue);
+    }
 
-    const closeDrawer = () => {
-      drawer.classList.remove('is-open');
-      backdrop.classList.remove('is-open');
-      document.body.classList.remove('drawer-open');
-      window.setTimeout(() => {
-        if (!drawer.classList.contains('is-open')) {
-          drawer.hidden = true;
-          backdrop.hidden = true;
-        }
-      }, 280);
+    syncQuizToForms();
 
-      if (state.lastFocusedElement && typeof state.lastFocusedElement.focus === 'function') {
-        state.lastFocusedElement.focus();
-      }
-    };
+    backdrop.hidden = false;
+    drawer.hidden = false;
+    document.body.style.overflow = 'hidden';
 
-    const openDrawer = ({ format, quizSummary } = {}) => {
-      state.lastFocusedElement = document.activeElement;
-      clearErrors();
+    const focusTarget = document.getElementById('drawerName') || document.getElementById('drawerClose');
+    if (focusTarget) {
+      focusTarget.focus();
+    }
+  }
 
-      form.hidden = false;
-      if (successView) {
-        successView.hidden = true;
-      }
+  function closeDrawer() {
+    const drawer = document.getElementById('bookingDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    if (!drawer || !backdrop) return;
 
-      if (format && formatSelect) {
-        const matchingOption = Array.from(formatSelect.options).find((opt) => opt.value === format);
-        if (matchingOption) {
-          formatSelect.value = format;
-        }
-      }
+    drawer.hidden = true;
+    backdrop.hidden = true;
+    document.body.style.overflow = '';
 
-      if (quizSummaryBox && quizSummaryText) {
-        if (quizSummary) {
-          quizSummaryText.textContent = quizSummary;
-          quizSummaryBox.hidden = false;
-        } else {
-          quizSummaryText.textContent = '';
-          quizSummaryBox.hidden = true;
-        }
-      }
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+    }
+  }
 
-      drawer.hidden = false;
-      backdrop.hidden = false;
-      document.body.classList.add('drawer-open');
+  function validateContact(value) {
+    const cleaned = value.trim();
+    if (!cleaned) return false;
+    // Accept @telegram handle (min 4 chars) or phone with >= 10 digits or email
+    if (/^@[a-zA-Z0-9_]{3,}$/.test(cleaned)) return true;
+    const digits = cleaned.replace(/\D/g, '');
+    if (digits.length >= 10) return true;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) return true;
+    return false;
+  }
 
-      window.requestAnimationFrame(() => {
-        drawer.classList.add('is-open');
-        backdrop.classList.add('is-open');
-        if (nameInput) {
-          nameInput.focus();
-        }
-      });
-    };
+  function bindBookingForm(formEl) {
+    const container = formEl.parentElement;
+    if (!container) return;
 
-    document.querySelectorAll('[data-open-drawer]').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        openDrawer({
-          format: trigger.getAttribute('data-open-drawer') || FORMATS.base.name,
-          quizSummary: ''
-        });
-      });
-    });
+    const successPanel = container.querySelector('[data-booking-success]');
+    const summaryEl = container.querySelector('[data-success-summary]');
+    const slotButtons = formEl.querySelectorAll('.slot-capsule[data-slot]');
+    const slotInput = formEl.querySelector('input[name="slot"]');
 
     slotButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const value = btn.dataset.slot || '';
+        const value = btn.getAttribute('data-slot');
+        if (!value) return;
+
         slotButtons.forEach((other) => {
           const active = other === btn;
           other.classList.toggle('is-selected', active);
           other.setAttribute('aria-checked', String(active));
         });
-        if (slotInput) {
-          slotInput.value = value;
-        }
+
+        if (slotInput) slotInput.value = value;
       });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-    if (doneBtn) doneBtn.addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
+    const clearError = (fieldName) => {
+      const input = formEl.querySelector(`[name="${fieldName}"]`);
+      const errorEl = formEl.querySelector(`[data-error="${fieldName}"]`);
+      if (input) input.classList.remove('is-invalid');
+      if (errorEl) errorEl.textContent = '';
+    };
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
-        closeDrawer();
+    const setError = (fieldName, message) => {
+      const input = formEl.querySelector(`[name="${fieldName}"]`);
+      const errorEl = formEl.querySelector(`[data-error="${fieldName}"]`);
+      if (input) input.classList.add('is-invalid');
+      if (errorEl) errorEl.textContent = message;
+    };
+
+    ['name', 'contact'].forEach((fieldName) => {
+      const input = formEl.querySelector(`[name="${fieldName}"]`);
+      if (input) {
+        input.addEventListener('input', () => clearError(fieldName));
       }
     });
 
-    if (nameInput) {
-      nameInput.addEventListener('input', () => {
-        if (errorName) errorName.textContent = '';
-        nameInput.classList.remove('has-error');
-      });
-    }
-
-    if (contactInput) {
-      contactInput.addEventListener('input', () => {
-        if (errorContact) errorContact.textContent = '';
-        contactInput.classList.remove('has-error');
-      });
-    }
-
-    form.addEventListener('submit', (event) => {
+    formEl.addEventListener('submit', (event) => {
       event.preventDefault();
-      clearErrors();
+
+      const nameInput = formEl.querySelector('input[name="name"]');
+      const contactInput = formEl.querySelector('input[name="contact"]');
+      const formatSelect = formEl.querySelector('select[name="format"]');
 
       const nameVal = nameInput ? nameInput.value.trim() : '';
       const contactVal = contactInput ? contactInput.value.trim() : '';
-      let valid = true;
+      const formatVal = formatSelect ? formatSelect.value : PROGRAMS.base.drawerValue;
+      const slotVal = slotInput ? slotInput.value : 'День (13:00–17:00)';
+
+      let firstInvalid = null;
 
       if (nameVal.length < 2) {
-        if (errorName) errorName.textContent = 'Укажите, пожалуйста, как к вам обращаться.';
-        if (nameInput) nameInput.classList.add('has-error');
-        valid = false;
+        setError('name', 'Пожалуйста, укажите имя (минимум 2 символа).');
+        firstInvalid = firstInvalid || nameInput;
+      } else {
+        clearError('name');
       }
 
-      if (contactVal.length < 4) {
-        if (errorContact) errorContact.textContent = 'Оставьте Telegram @username или номер телефона для связи.';
-        if (contactInput) contactInput.classList.add('has-error');
-        valid = false;
+      if (!validateContact(contactVal)) {
+        setError('contact', 'Укажите корректный Telegram (@username) или номер телефона.');
+        firstInvalid = firstInvalid || contactInput;
+      } else {
+        clearError('contact');
       }
 
-      if (!valid) {
-        const firstInvalid = form.querySelector('.has-error');
-        if (firstInvalid) firstInvalid.focus();
+      if (firstInvalid) {
+        firstInvalid.focus();
         return;
       }
 
-      const selectedFormat = formatSelect ? formatSelect.value : FORMATS.base.name;
-      const selectedSlot = slotInput ? slotInput.value : 'День';
-
-      if (successSummary) {
-        successSummary.textContent = `${nameVal}, заявка на «${selectedFormat}» (${selectedSlot}) сохранена. Свяжусь с вами по контакту ${contactVal}.`;
+      if (summaryEl) {
+        const goalsText =
+          state.quizGoals.length > 0
+            ? ` Запросы из самопроверки: ${state.quizGoals.map((g) => GOAL_LABELS[g]).join(', ')}.`
+            : '';
+        summaryEl.textContent = `${nameVal}, заявка на программу «${formatVal}» принята. Удобное окно: ${slotVal}. Свяжусь с вами по контакту ${contactVal}.${goalsText}`;
       }
 
-      form.reset();
-      if (slotInput) {
-        slotInput.value = 'День (13:00–17:00)';
-      }
-      slotButtons.forEach((btn) => {
-        const isDefault = btn.dataset.slot === 'День (13:00–17:00)';
-        btn.classList.toggle('is-selected', isDefault);
-        btn.setAttribute('aria-checked', String(isDefault));
-      });
-
-      form.hidden = true;
-      if (successView) {
-        successView.hidden = false;
+      formEl.hidden = true;
+      if (successPanel) {
+        successPanel.hidden = false;
       }
     });
 
-    return openDrawer;
+    const resetBtn = container.querySelector('[data-reset-form]');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        formEl.reset();
+        formEl.hidden = false;
+        if (successPanel) successPanel.hidden = true;
+        const firstInput = formEl.querySelector('input[name="name"]');
+        if (firstInput) firstInput.focus();
+      });
+    }
   }
+
+  function initBooking() {
+    document.querySelectorAll('[data-booking-form]').forEach(bindBookingForm);
+
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-open-drawer]');
+      if (!trigger) return;
+      const formatValue = trigger.getAttribute('data-open-drawer');
+      openDrawer(formatValue);
+    });
+
+    const drawerClose = document.getElementById('drawerClose');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerDoneBtn = document.getElementById('drawerDoneBtn');
+
+    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+    if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+    if (drawerDoneBtn) drawerDoneBtn.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', (event) => {
+      const drawer = document.getElementById('bookingDrawer');
+      if (event.key === 'Escape' && drawer && !drawer.hidden) {
+        closeDrawer();
+      }
+    });
+  }
+
+  /* ========================================================================
+     9. Footer Newsletter Form
+     ======================================================================== */
+
+  function initNewsletter() {
+    const form = document.getElementById('newsletterForm');
+    const emailInput = document.getElementById('newsletterEmail');
+    const feedback = document.getElementById('newsletterFeedback');
+
+    if (!form || !emailInput || !feedback) return;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = emailInput.value.trim();
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        feedback.textContent = 'Проверьте формат адреса — например, name@domain.ru';
+        emailInput.focus();
+        return;
+      }
+
+      feedback.textContent = `Готово: ${value} добавлен в список заметок о питании.`;
+      emailInput.value = '';
+    });
+  }
+
+  /* ========================================================================
+     Bootstrap
+     ======================================================================== */
 
   document.addEventListener('DOMContentLoaded', () => {
     initHeader();
-    initReveal();
+    initProgramShelf();
+    initQuiz();
+    initMechanismExhibit();
     initMethodology();
-    initFaq();
-    const openDrawer = initBookingDrawer();
-    initQuiz(openDrawer);
+    initStoryFilter();
+    initFaqAccordion();
+    initBooking();
+    initNewsletter();
   });
 })();
