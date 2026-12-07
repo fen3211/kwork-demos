@@ -751,8 +751,8 @@ dt {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: 28px;
-  padding-bottom: 24px;
+  padding-top: 20px;
+  padding-bottom: 18px;
 }
 
 .hero-top-meta {
@@ -760,26 +760,24 @@ dt {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--color-rule);
 }
 
-/* Calibrated Hero Object — Photoreal Inspection Loupe */
+/* Hero Specimen Card (metic. object presentation) */
 .hero-object-stage {
   position: relative;
   display: flex;
   justify-content: flex-end;
-  align-items: center;
-  min-height: 340px;
-  margin-top: 12px;
-  margin-bottom: -36px;
-  padding-right: 48px;
+  align-items: flex-start;
+  margin-top: 18px;
+  margin-bottom: 16px;
 }
 
-.loupe-annotations {
+.hero-annotations {
   position: absolute;
   left: 0;
-  top: 24px;
+  top: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -794,180 +792,44 @@ dt {
   color: var(--color-measure);
 }
 
-.loupe-assembly {
-  position: relative;
-  width: 390px;
-  height: 360px;
-  flex-shrink: 0;
-  transition: transform 0.35s var(--ease-metic);
-}
-
-.loupe-shadow {
-  position: absolute;
-  left: 34px;
-  top: 26px;
-  width: 292px;
-  height: 292px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 46% 46%, rgba(18, 18, 20, 0.24) 0%, rgba(18, 18, 20, 0.14) 58%, rgba(18, 18, 20, 0) 76%);
-  filter: blur(18px);
-  pointer-events: none;
-}
-
-.loupe-handle {
-  position: absolute;
-  right: 26px;
-  bottom: -14px;
-  width: 30px;
-  height: 168px;
-  border-radius: 999px;
-  transform: rotate(-32deg);
-  transform-origin: top center;
-  background: linear-gradient(90deg, #2b2b30 0%, #121214 45%, #0a0a0c 100%);
-  box-shadow: 10px 14px 26px rgba(18, 18, 20, 0.24);
+.hero-specimen {
+  margin: 0;
+  width: 480px;
+  max-width: 100%;
+  border: 1px solid var(--color-rule);
+  border-radius: 16px;
   overflow: hidden;
+  background-color: #e9e9e6;
 }
 
-.loupe-collar {
-  position: absolute;
-  top: 18px;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background-color: var(--color-signal);
-}
-
-.loupe-grip {
-  position: absolute;
-  top: 34px;
-  bottom: 18px;
-  left: 4px;
-  right: 4px;
-  border-radius: 999px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(244, 244, 242, 0.2) 0px,
-    rgba(244, 244, 242, 0.2) 1px,
-    transparent 1px,
-    transparent 7px
-  );
-}
-
-.loupe-rim {
-  position: relative;
-  width: 306px;
-  height: 306px;
-  border-radius: 50%;
-  padding: 9px;
-  background: linear-gradient(135deg, #ecece9 0%, #c8c8c5 38%, #8f8f96 72%, #d8d8d5 100%);
-  box-shadow:
-    0 22px 44px -18px rgba(18, 18, 20, 0.34),
-    inset 0 1px 1px rgba(255, 255, 255, 0.85);
-}
-
-.loupe-dial {
-  position: absolute;
-  inset: 7px;
-  border-radius: 50%;
-  background:
-    repeating-conic-gradient(
-      from 0deg,
-      rgba(244, 244, 242, 0.55) 0deg 0.8deg,
-      transparent 0.8deg 6deg
-    ),
-    radial-gradient(circle, #18181b 0%, #121214 100%);
-  box-shadow: inset 0 0 0 1px rgba(244, 244, 242, 0.14);
-}
-
-.loupe-red-ring {
-  position: absolute;
-  inset: 22px;
-  border-radius: 50%;
-  border: 1px solid var(--color-signal);
-  pointer-events: none;
-  z-index: 4;
-}
-
-.loupe-glass {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 15px solid transparent;
+.hero-specimen-media {
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background-clip: padding-box;
-  box-shadow: inset 0 8px 24px rgba(18, 18, 20, 0.38);
+  background-color: #e9e9e6;
 }
 
-.loupe-photo {
+.specimen-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 52%;
-  transform: scale(1.18);
-  filter: contrast(1.04) saturate(0.88);
+  object-position: 36% 45%;
+  display: block;
 }
 
-.loupe-glass-tint {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(18, 18, 20, 0.22) 100%);
-  box-shadow: inset 0 0 28px rgba(18, 18, 20, 0.28);
-  pointer-events: none;
-}
-
-.loupe-crosshair {
-  position: absolute;
-  inset: 0;
+.hero-specimen-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  pointer-events: none;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-paper);
+  border-top: 1px solid var(--color-rule);
 }
 
-.loupe-crosshair .ch-h {
-  position: absolute;
-  width: 56px;
-  height: 1px;
-  background-color: rgba(244, 244, 242, 0.72);
-}
-
-.loupe-crosshair .ch-v {
-  position: absolute;
-  width: 1px;
-  height: 56px;
-  background-color: rgba(244, 244, 242, 0.72);
-}
-
-.loupe-crosshair .ch-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-signal);
-  box-shadow: 0 0 0 3px rgba(244, 244, 242, 0.85);
-}
-
-.loupe-caption {
-  position: absolute;
-  left: 50%;
-  bottom: 22px;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
+.specimen-label {
+  display: inline-flex;
   align-items: center;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background-color: rgba(18, 18, 20, 0.78);
-  color: var(--color-paper);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  line-height: 1.25;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
+  gap: 8px;
 }
 
 /* Hero Bottom-Anchored 8/4 Split */
@@ -976,7 +838,7 @@ dt {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--grid-gap);
   align-items: end;
-  padding-bottom: 56px;
+  padding-bottom: 32px;
 }
 
 .hero-headline-col {
@@ -2438,9 +2300,22 @@ dt {
   }
 
   .hero-object-stage {
-    min-height: 300px;
-    margin-bottom: 12px;
-    padding-right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-top: 20px;
+    margin-bottom: 28px;
+  }
+
+  .hero-annotations {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero-specimen {
+    width: 100%;
   }
 
   .hero-grid {
@@ -2594,52 +2469,19 @@ dt {
   }
 
   .hero-object-stage {
-    justify-content: center;
-    min-height: 260px;
-    margin-top: 20px;
-    margin-bottom: 16px;
+    margin-top: 16px;
+    margin-bottom: 24px;
   }
 
-  .loupe-annotations {
+  .hero-annotations {
     display: none;
   }
 
-  .loupe-assembly {
-    width: 260px;
-    height: 256px;
-  }
-
-  .loupe-rim {
-    width: 224px;
-    height: 224px;
-    padding: 7px;
-  }
-
-  .loupe-shadow {
-    width: 210px;
-    height: 210px;
-    left: 20px;
-    top: 18px;
-  }
-
-  .loupe-handle {
-    width: 22px;
-    height: 118px;
-    right: 16px;
-    bottom: -4px;
-  }
-
-  .loupe-glass {
-    border-width: 11px;
-  }
-
-  .loupe-red-ring {
-    inset: 16px;
-  }
-
-  .loupe-caption {
-    bottom: 14px;
-    font-size: 8.5px;
+  .hero-specimen-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 14px;
   }
 
   .hero-actions {

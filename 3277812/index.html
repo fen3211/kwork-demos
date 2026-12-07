@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261207-2">
+  <link rel="stylesheet" href="./styles.css?v=20261207-3">
 </head>
 <body>
 
@@ -103,43 +103,31 @@
           <span class="mono-meta">ЗАЗОР ЧЕЛНОКА 0.05 ММ · ТЕСТ-ПРОШИВКА</span>
         </div>
 
-        <!-- Calibrated hero object: photoreal inspection loupe over textile seam specimen -->
-        <div class="hero-object-stage" aria-label="Калиброванная лупа контроля строчки на дениме и трикотаже">
-          <div class="loupe-annotations" aria-hidden="true">
-            <span class="anno-tag anno-tl">ОБЪЕКТ 01 · ДЕНИМ / ТРИКОТАЖ</span>
-            <span class="anno-tag anno-bl">ДОПУСК ±0.05 ММ</span>
+        <!-- Clean workshop specimen frame -->
+        <div class="hero-object-stage">
+          <div class="hero-annotations" aria-hidden="true">
+            <span class="anno-tag">ОБЪЕКТ 01 · ЧЕЛНОЧНЫЙ УЗЕЛ</span>
+            <span class="anno-tag">ДОПУСК ±0.05 ММ</span>
           </div>
 
-          <div class="loupe-assembly" id="heroLoupe">
-            <div class="loupe-shadow" aria-hidden="true"></div>
-            <div class="loupe-handle" aria-hidden="true">
-              <span class="loupe-collar"></span>
-              <span class="loupe-grip"></span>
+          <figure class="hero-specimen">
+            <div class="hero-specimen-media">
+              <img
+                src="./img/hero.jpg?v=20261207-3"
+                alt="Швейная машина JUKI на верстаке мастера перед настройкой челнока и игловодителя"
+                width="1920"
+                height="1285"
+                class="specimen-photo"
+              >
             </div>
-            <div class="loupe-rim">
-              <div class="loupe-dial" aria-hidden="true"></div>
-              <div class="loupe-red-ring" aria-hidden="true"></div>
-              <div class="loupe-glass">
-                <img
-                  src="./img/hero.jpg"
-                  alt="Плотный деним и трикотаж под контрольной лупой — тест-прошивка после настройки швейной машины"
-                  width="1400"
-                  height="900"
-                  class="loupe-photo"
-                >
-                <div class="loupe-glass-tint" aria-hidden="true"></div>
-                <div class="loupe-crosshair" aria-hidden="true">
-                  <span class="ch-h"></span>
-                  <span class="ch-v"></span>
-                  <span class="ch-dot"></span>
-                </div>
-                <div class="loupe-caption" aria-hidden="true">
-                  <span>0.05 мм · контроль</span>
-                  <span>натяжения строчки</span>
-                </div>
-              </div>
-            </div>
-          </div>
+            <figcaption class="hero-specimen-bar">
+              <span class="specimen-label">
+                <i class="label-dot" aria-hidden="true"></i>
+                <span class="mono-meta">НАСТРОЙКА ЧЕЛНОКА И ИГЛОВОДИТЕЛЯ</span>
+              </span>
+              <span class="mono-meta">±0.05 ММ · ТЕСТ-ПРОШИВКА</span>
+            </figcaption>
+          </figure>
         </div>
 
         <!-- Bottom-anchored 8 / 4 editorial split -->
@@ -1372,6 +1360,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261207-2"></script>
+  <script src="./app.js?v=20261207-3"></script>
 </body>
 </html>

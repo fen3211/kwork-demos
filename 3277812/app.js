@@ -231,27 +231,6 @@
   window.addEventListener('resize', buildBenchRuler, { passive: true });
   window.addEventListener('scroll', updateScrollChrome, { passive: true });
 
-  // Subtle physical tilt on the hero calibration loupe (desktop fine pointer only)
-  const heroLoupe = document.getElementById('heroLoupe');
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-
-  if (heroLoupe && !prefersReducedMotion && hasFinePointer) {
-    const heroSection = heroLoupe.closest('.hero');
-    if (heroSection) {
-      heroSection.addEventListener('mousemove', (event) => {
-        const rect = heroSection.getBoundingClientRect();
-        const nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-        const ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-        heroLoupe.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0)`;
-      }, { passive: true });
-
-      heroSection.addEventListener('mouseleave', () => {
-        heroLoupe.style.transform = 'translate3d(0, 0, 0)';
-      });
-    }
-  }
-
   // ---------------------------------------------------------------------------
   // Split Masthead Navigation Drawer
   // ---------------------------------------------------------------------------
