@@ -6,762 +6,995 @@
   <title>Переплёт — Онлайн-студия персональных книг</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261207-1">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207-2">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Studio Header -->
-    <header class="studio-header">
-      <div class="header-left">
-        <a href="#spreads" class="brand-mark" id="brandHomeLink" aria-label="Переплёт — главная">
-          <span class="brand-glyph" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/>
-              <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
+  <!-- Floating Granola Capsule Navigation -->
+  <div class="nav-floating-wrap">
+    <header class="floating-nav" id="floatingNav">
+      <div class="nav-brand-group">
+        <a href="#top" class="brand-mark" id="brandHomeLink" aria-label="Переплёт — наверх">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="#b2c248"/>
+              <path d="M7 7.5C7 6.95 7.45 6.5 8 6.5H12V17.5H8C7.45 17.5 7 17.05 7 16.5V7.5Z" stroke="#292929" stroke-width="1.6"/>
+              <path d="M17 7.5C17 6.95 16.55 6.5 16 6.5H12V17.5H16C16.55 17.5 17 17.05 17 16.5V7.5Z" stroke="#292929" stroke-width="1.6"/>
             </svg>
           </span>
-          <span class="brand-text">
-            <span class="brand-name">Переплёт</span>
-            <span class="brand-sub">Издательская студия</span>
-          </span>
+          <span class="brand-word">Переплёт</span>
         </a>
-
-        <div class="header-divider" aria-hidden="true"></div>
-
-        <button type="button" class="project-pill-btn" id="headerProjectTrigger" title="Перейти к проектам">
-          <span class="project-pill-title" id="headerProjectTitle">Лето у большой воды</span>
-          <span class="project-pill-meta" id="headerProjectPages">16 стр.</span>
+        <button type="button" class="active-project-chip" id="headerProjectTrigger" title="Перейти в кабинет проектов">
+          <span class="project-chip-dot" aria-hidden="true"></span>
+          <span class="project-chip-title" id="headerProjectTitle">Лето у большой воды</span>
+          <span class="project-chip-pages" id="headerProjectPages">16 стр.</span>
         </button>
       </div>
 
-      <nav class="studio-nav" role="tablist" aria-label="Разделы студии">
-        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-tab="spreads" id="tab-spreads">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 6h8a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H2V6Z"/>
-            <path d="M22 6h-8a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h8V6Z"/>
-          </svg>
-          <span>Развороты</span>
-        </button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="questionnaire" id="tab-questionnaire">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 20h9"/>
-            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-          </svg>
-          <span>Анкета</span>
-        </button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="cover" id="tab-cover">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="4" y="3" width="16" height="18" rx="2"/>
-            <path d="M8 3v18"/>
-            <path d="M12 8h4"/>
-            <path d="M12 12h4"/>
-          </svg>
-          <span>Обложка и печать</span>
-        </button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="projects" id="tab-projects">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-          </svg>
-          <span>Проекты</span>
-        </button>
-        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="admin" id="tab-admin">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="14" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-          </svg>
-          <span>Админка</span>
-        </button>
+      <nav class="capsule-nav-links" role="tablist" aria-label="Режимы студии">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" data-tab="spreads" id="tab-spreads">Развороты</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="questionnaire" id="tab-questionnaire">Анкета</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="ai" id="tab-ai">AI-редактор</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="cover" id="tab-cover">Обложка и PDF</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" data-tab="projects" id="tab-projects">Проекты и заказы</button>
       </nav>
 
-      <div class="header-right">
-        <div class="autosave-status" id="globalSaveStatus" aria-live="polite">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 6 9 17l-5-5"/>
-          </svg>
+      <div class="nav-actions-group">
+        <div class="save-indicator" id="globalSaveStatus" aria-live="polite">
+          <span class="save-dot" aria-hidden="true"></span>
           <span id="globalSaveText">Сохранено</span>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="quickPrintBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 9V2h12v7"/>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-            <rect x="6" y="14" width="12" height="8"/>
-          </svg>
-          <span>В печать</span>
-        </button>
+        <button type="button" class="btn-capsule-action" id="quickPrintBtn">В печать</button>
       </div>
     </header>
+  </div>
 
-    <!-- Main Workspace Area -->
-    <main class="studio-main">
-      <!-- TAB 1: SPREADS EDITOR (Slate-Indigo #2E364F Studio + Right Inspector) -->
+  <!-- FIRST SCREEN: Asymmetric Tactile Editorial Opening (1440×900) -->
+  <section class="hero-stage" id="top">
+    <div class="editorial-container hero-grid">
+      <div class="hero-copy-col">
+        <button type="button" class="announcement-pill" id="heroAnnouncementBtn">
+          <span class="announcement-badge">300 DPI</span>
+          <span class="announcement-label">Печатный PDF FOGRA39 и ручной переплёт</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m13 6 6 6-6 6"/>
+          </svg>
+        </button>
+
+        <h1 class="hero-display">Семейные книги, собранные как живой журнал</h1>
+
+        <p class="hero-lead">
+          Развороты, анкета истории и бережный AI-редактор на одном рабочем столе.
+          Готовый макет в твёрдом переплёте — без верстальщика и сложных программ.
+        </p>
+
+        <div class="hero-cta-group">
+          <button type="button" class="btn-primary-olive" id="heroStartStudioBtn">
+            <span>Открыть студию</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"/>
+              <path d="m6 13 6 6 6-6"/>
+            </svg>
+          </button>
+          <button type="button" class="btn-outline" id="heroOpenQuizBtn">Заполнить анкету</button>
+        </div>
+
+        <p class="hero-caption">Автосохранение в браузере · 5 режимов работы · Вылеты 3 мм и CMYK FOGRA39</p>
+      </div>
+
+      <!-- Right Stage: Granola Printed Collage + Floating Cream Paper Application Window -->
+      <div class="hero-visual-col" aria-label="Предпросмотр активного разворота книги">
+        <div class="printed-collage-stage">
+          <!-- Scrap 1: Printed Chartreuse Sheet with Diagram Arcs & Cropped Ink Letter -->
+          <div class="collage-scrap scrap-chartreuse" aria-hidden="true">
+            <svg class="scrap-diagram-svg" viewBox="0 0 320 420" fill="none" preserveAspectRatio="none">
+              <circle cx="40" cy="80" r="140" stroke="#292929" stroke-opacity="0.22" stroke-width="1"/>
+              <circle cx="290" cy="340" r="110" stroke="#292929" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 6"/>
+              <line x1="0" y1="210" x2="320" y2="210" stroke="#292929" stroke-opacity="0.16" stroke-width="1"/>
+              <text x="16" y="388" fill="#292929" fill-opacity="0.14" font-family="Source Serif 4, Georgia, serif" font-size="220">П</text>
+            </svg>
+          </div>
+
+          <!-- Scrap 2: Charcoal Registration Scrap with Fine Dots -->
+          <div class="collage-scrap scrap-charcoal" aria-hidden="true">
+            <span class="scrap-mono-mark">FOGRA39 · 300 DPI · 210×260 MM</span>
+          </div>
+
+          <!-- Scrap 3: Sunlit Landscape Photo Print Backing -->
+          <div class="collage-scrap scrap-photo" aria-hidden="true">
+            <img src="./img/spread3.jpg" alt="" loading="eager">
+          </div>
+
+          <!-- Foreground: Warm Paper Application Window (Granola signature surface) -->
+          <div class="hero-paper-window">
+            <div class="paper-window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="paper-window-title" id="heroWindowProjectName">Лето у большой воды · стр. 2–3</span>
+              <span class="paper-window-mono">LIVE STUDIO</span>
+            </div>
+
+            <div class="hero-mini-spread">
+              <div class="hero-mini-page">
+                <span class="hero-mini-kicker" id="heroPreviewKicker">Глава «Утро в долине»</span>
+                <h2 class="hero-mini-heading" id="heroPreviewHeading">Свет, который держится до заката</h2>
+                <p class="hero-mini-text" id="heroPreviewBody">Мы вышли к реке раньше шести, пока над гранитными стенами ещё стояла розовая дымка...</p>
+                <div class="hero-mini-photo">
+                  <img src="./img/spread1.jpg" alt="Утро у горной реки" id="heroPreviewPhotoLeft">
+                </div>
+              </div>
+              <div class="hero-mini-page hero-mini-page-right">
+                <div class="hero-mini-photo hero-mini-photo-tall">
+                  <img src="./img/spread2.jpg" alt="Семья на закате у океана" id="heroPreviewPhotoRight">
+                </div>
+                <p class="hero-mini-quote" id="heroPreviewQuote">«Самые тёплые дни не требуют спешки: достаточно тихого озера и голосов близких рядом.»</p>
+              </div>
+            </div>
+
+            <div class="hero-window-footer">
+              <div class="hero-quick-modes">
+                <button type="button" class="mini-mode-chip" data-jump-tab="spreads">Редактор разворота</button>
+                <button type="button" class="mini-mode-chip" data-jump-tab="ai">AI-редактор</button>
+                <button type="button" class="mini-mode-chip" data-jump-tab="cover">Обложка и PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detached Floating Prompt Card Overlapping Lower Edge -->
+          <button type="button" class="hero-floating-pill" id="heroFloatingStatusBtn">
+            <span class="floating-pill-text" id="heroFloatingStatusText">4 разворота · автосохранение включено</span>
+            <span class="floating-pill-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"/>
+                <path d="m5 12 7-7 7 7"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE STUDIO WORKSPACE (5 Full Modes) -->
+  <main class="studio-section" id="studioWorkspace">
+    <div class="editorial-container">
+      <!-- Studio Mode Bar (Synced with Floating Capsule Nav) -->
+      <div class="studio-header-strip">
+        <div class="studio-title-block">
+          <span class="eyebrow-serif">Рабочий стол издания</span>
+          <h2 class="section-heading-serif" id="studioActiveHeading">Студия книжного разворота</h2>
+        </div>
+
+        <div class="studio-mode-pills" role="tablist" aria-label="Переключатель режимов студии">
+          <button type="button" class="mode-pill is-active" data-tab="spreads">
+            <span class="mode-num">01</span>
+            <span>Развороты</span>
+          </button>
+          <button type="button" class="mode-pill" data-tab="questionnaire">
+            <span class="mode-num">02</span>
+            <span>Анкета</span>
+          </button>
+          <button type="button" class="mode-pill" data-tab="ai">
+            <span class="mode-num">03</span>
+            <span>AI-редактор</span>
+          </button>
+          <button type="button" class="mode-pill" data-tab="cover">
+            <span class="mode-num">04</span>
+            <span>Обложка и PDF</span>
+          </button>
+          <button type="button" class="mode-pill" data-tab="projects">
+            <span class="mode-num">05</span>
+            <span>Проекты и заказы</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           MODE 1: SPREADS STUDIO (Interactive 2-Page Spread + Live Editing)
+           ===================================================================== -->
       <section class="workspace-panel is-active" id="panel-spreads" role="tabpanel" aria-labelledby="tab-spreads">
         <div class="spread-workspace-grid">
-          <!-- Left / Main Slate-Indigo Canvas -->
-          <div class="spread-stage" id="spreadStage">
-            <div class="stage-topbar">
-              <div class="stage-topbar-left">
-                <button type="button" class="stage-icon-btn is-active" id="viewSingleSpreadBtn" title="Режим разворота" aria-label="Режим разворота">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 6h8a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H2V6Z"/>
-                    <path d="M22 6h-8a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h8V6Z"/>
-                  </svg>
-                </button>
-                <button type="button" class="stage-icon-btn" id="viewAllSpreadsBtn" title="Сетка всех разворотов" aria-label="Сетка всех разворотов">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="7" height="6" rx="1"/>
-                    <rect x="14" y="4" width="7" height="6" rx="1"/>
-                    <rect x="3" y="14" width="7" height="6" rx="1"/>
-                    <rect x="14" y="14" width="7" height="6" rx="1"/>
-                  </svg>
-                </button>
-              </div>
-
-              <div class="stage-book-heading">
-                <h1 class="stage-book-title" id="stageBookTitle">Лето у большой воды</h1>
-                <div class="stage-book-counter">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="m9 12 2 2 4-4"/>
-                  </svg>
-                  <span id="stagePageCounter">Разворот 1 из 4 · 16 страниц</span>
+          <!-- Left Main Paper Desk Stage -->
+          <div class="paper-desk-stage" id="spreadStage">
+            <div class="desk-toolbar">
+              <div class="desk-toolbar-left">
+                <div class="segmented-pill-group">
+                  <button type="button" class="seg-pill is-active" id="viewSingleSpreadBtn">Разворот</button>
+                  <button type="button" class="seg-pill" id="viewAllSpreadsBtn">Все развороты</button>
                 </div>
+                <span class="mono-tag" id="stagePageCounter">Разворот 1 из 4 · 16 стр.</span>
               </div>
 
-              <div class="stage-topbar-right">
-                <button type="button" class="stage-icon-btn" id="stageExportPdfBtn" title="Предпросмотр PDF (300 DPI)" aria-label="Предпросмотр PDF">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="7 10 12 15 17 10"/>
-                    <line x1="12" y1="15" x2="12" y2="3"/>
-                  </svg>
-                </button>
-                <button type="button" class="stage-icon-btn" id="stageFullscreenBtn" title="Сфокусировать холст" aria-label="Сфокусировать холст">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 3 21 3 21 9"/>
-                    <polyline points="9 21 3 21 3 15"/>
-                    <line x1="21" y1="3" x2="14" y2="10"/>
-                    <line x1="3" y1="21" x2="10" y2="14"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Interactive 2-Page Spread + Fanned Stack Viewport -->
-            <div class="book-stage-viewport" id="bookStageViewport">
-              <div class="book-fan-assembly" id="bookFanAssembly">
-                <!-- Left fanned pages (clickable to go previous) -->
-                <div class="fan-stack fan-stack-left" id="fanStackLeft" title="Предыдущий разворот">
-                  <div class="fan-card fan-l4"></div>
-                  <div class="fan-card fan-l3"></div>
-                  <div class="fan-card fan-l2"></div>
-                  <div class="fan-card fan-l1"></div>
-                </div>
-
-                <!-- Active Crisp Warm-White Rounded 2-Page Spread -->
-                <article class="active-spread" id="activeSpread" aria-label="Активный разворот книги">
-                  <div class="spread-gutter" aria-hidden="true"></div>
-                  <div class="spread-content-root" id="spreadContentRoot">
-                    <!-- Rendered dynamically by app.js, with initial SSR fallback below -->
-                    <div class="spread-layout layout-collage">
-                      <div class="spread-page spread-page-left">
-                        <div class="page-header-meta">
-                          <span class="page-chapter-label">Глава «Утро в долине»</span>
-                          <span class="page-number">2</span>
-                        </div>
-                        <div class="collage-left-grid">
-                          <figure class="photo-slot" data-slot="0">
-                            <img src="./img/spread1.jpg" alt="Туманное утро у горной реки">
-                            <button type="button" class="photo-swap-overlay" data-swap-slot="0">Заменить фото</button>
-                          </figure>
-                          <div class="editorial-note-block">
-                            <h2 class="spread-editable-heading" contenteditable="true" data-field="heading">Свет, который держится до заката</h2>
-                            <p class="spread-editable-body" contenteditable="true" data-field="body">Мы вышли к реке раньше шести, пока над гранитными стенами ещё стояла розовая дымка. Вода была настолько спокойной, что отражала хвойный берег как матовое стекло — именно в такие минуты понимаешь, ради чего стоило собрать всю семью в дорогу.</p>
-                          </div>
-                          <figure class="photo-slot photo-slot-wide" data-slot="1">
-                            <img src="./img/spread2.jpg" alt="Семья на закате у океана">
-                            <button type="button" class="photo-swap-overlay" data-swap-slot="1">Заменить фото</button>
-                          </figure>
-                        </div>
-                      </div>
-                      <div class="spread-page spread-page-right">
-                        <div class="page-header-meta">
-                          <span class="page-chapter-label">Память в оттенках</span>
-                          <span class="page-number">3</span>
-                        </div>
-                        <div class="collage-right-grid">
-                          <figure class="photo-slot photo-slot-tall" data-slot="2">
-                            <img src="./img/spread3.jpg" alt="Деревянная лодка на изумрудном озере">
-                            <button type="button" class="photo-swap-overlay" data-swap-slot="2">Заменить фото</button>
-                          </figure>
-                          <div class="page-caption-card">
-                            <p class="spread-editable-quote" contenteditable="true" data-field="quote">«Самые тёплые дни не требуют спешки: достаточно лодки, тихого озера и голосов близких рядом.»</p>
-                            <div class="chapter-palette-row">
-                              <span class="palette-swatches" aria-label="Палитра разворота">
-                                <span style="background:#8FA6BA"></span>
-                                <span style="background:#E6B39A"></span>
-                                <span style="background:#3C5D55"></span>
-                                <span style="background:#B5733A"></span>
-                                <span style="background:#2E364F"></span>
-                              </span>
-                              <span class="palette-caption">Палитра главы</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Right fanned pages (clickable to go next) -->
-                <div class="fan-stack fan-stack-right" id="fanStackRight" title="Следующий разворот">
-                  <div class="fan-card fan-r1"></div>
-                  <div class="fan-card fan-r2"></div>
-                  <div class="fan-card fan-r3"></div>
-                  <div class="fan-card fan-r4"></div>
-                </div>
-              </div>
-
-              <!-- Grid Overview Mode (toggled via top-left button) -->
-              <div class="spreads-grid-overview" id="spreadsGridOverview" hidden>
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-
-            <!-- Floating Circular Action Dock Below Spread -->
-            <div class="stage-bottom-bar">
-              <div class="spread-pager-dots" id="spreadPagerDots" aria-label="Переключение разворотов"></div>
-
-              <div class="floating-dock" role="toolbar" aria-label="Быстрые действия разворота">
-                <button type="button" class="dock-btn" id="dockPrevBtn" title="Предыдущий разворот" aria-label="Предыдущий разворот">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"/>
-                  </svg>
-                </button>
-                <button type="button" class="dock-btn" id="dockLayoutBtn" title="Сменить шаблон разворота" aria-label="Сменить шаблон разворота">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <line x1="12" y1="3" x2="12" y2="21"/>
-                    <line x1="12" y1="12" x2="21" y2="12"/>
-                  </svg>
-                </button>
-                <button type="button" class="dock-btn" id="dockSwapPhotoBtn" title="Поменять главное фото" aria-label="Поменять главное фото">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <polyline points="21 15 16 10 5 21"/>
-                  </svg>
-                </button>
-                <button type="button" class="dock-btn" id="dockAiBtn" title="AI-редактура текста" aria-label="AI-редактура текста">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>
-                    <path d="M5 3v4"/>
-                    <path d="M19 17v4"/>
-                    <path d="M3 5h4"/>
-                    <path d="M17 19h4"/>
-                  </svg>
-                </button>
-                <button type="button" class="dock-btn" id="dockAddSpreadBtn" title="Добавить разворот" aria-label="Добавить разворот">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <div class="desk-toolbar-right">
+                <button type="button" class="icon-pill-btn" id="dockAddSpreadBtn" title="Добавить разворот">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <line x1="12" y1="5" x2="12" y2="19"/>
                     <line x1="5" y1="12" x2="19" y2="12"/>
                   </svg>
+                  <span>Новый разворот</span>
                 </button>
-                <button type="button" class="dock-btn" id="dockNextBtn" title="Следующий разворот" aria-label="Следующий разворот">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button type="button" class="icon-pill-btn" id="stageExportPdfBtn" title="Допечатный PDF 300 DPI">
+                  <span class="mono-inline">PDF 300 DPI</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Book Spread Viewport -->
+            <div class="book-stage-viewport" id="bookStageViewport">
+              <div class="book-desk-assembly" id="bookFanAssembly">
+                <button type="button" class="page-edge-trigger edge-left" id="fanStackLeft" aria-label="Предыдущий разворот" title="Предыдущий разворот">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                </button>
+
+                <!-- Active 2-Page Physical Book Spread -->
+                <article class="active-spread" id="activeSpread" aria-label="Активный двухстраничный разворот">
+                  <div class="spread-spine-shadow" aria-hidden="true"></div>
+                  <div class="spread-content-root" id="spreadContentRoot">
+                    <!-- Populated dynamically by app.js -->
+                  </div>
+                </article>
+
+                <button type="button" class="page-edge-trigger edge-right" id="fanStackRight" aria-label="Следующий разворот" title="Следующий разворот">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6"/>
                   </svg>
                 </button>
               </div>
+
+              <!-- Grid Overview of All Spreads -->
+              <div class="spreads-grid-overview" id="spreadsGridOverview" hidden></div>
+            </div>
+
+            <!-- Bottom Spread Pager & Quick Actions Bar -->
+            <div class="desk-bottom-bar">
+              <div class="spread-pager-dots" id="spreadPagerDots" aria-label="Навигация по разворотам"></div>
+              <div class="desk-quick-actions">
+                <button type="button" class="quiet-btn" id="dockPrevBtn">← Назад</button>
+                <button type="button" class="quiet-btn" id="dockLayoutBtn">Сменить сетку</button>
+                <button type="button" class="quiet-btn" id="dockSwapPhotoBtn">Сменить фото</button>
+                <button type="button" class="quiet-btn quiet-btn-olive" id="dockAiBtn">Открыть в AI-редакторе</button>
+                <button type="button" class="quiet-btn" id="dockNextBtn">Вперёд →</button>
+              </div>
             </div>
           </div>
 
-          <!-- Right Editorial Inspector Panel -->
-          <aside class="spread-inspector" aria-label="Инспектор разворота">
-            <div class="inspector-scroll">
-              <div class="inspector-section">
-                <div class="inspector-head">
-                  <h2 class="inspector-title">Шаблон разворота</h2>
-                  <span class="inspector-hint" id="inspectorSpreadTag">Стр. 2–3</span>
-                </div>
-                <div class="template-picker" id="templatePicker">
-                  <button type="button" class="template-card is-active" data-template="collage">
-                    <span class="tpl-wireframe tpl-wire-collage" aria-hidden="true">
-                      <span></span><span></span><span></span><span></span>
-                    </span>
-                    <span class="tpl-name">Коллаж</span>
-                  </button>
-                  <button type="button" class="template-card" data-template="editorial">
-                    <span class="tpl-wireframe tpl-wire-editorial" aria-hidden="true">
-                      <span></span><span></span>
-                    </span>
-                    <span class="tpl-name">История</span>
-                  </button>
-                  <button type="button" class="template-card" data-template="gallery">
-                    <span class="tpl-wireframe tpl-wire-gallery" aria-hidden="true">
-                      <span></span><span></span><span></span>
-                    </span>
-                    <span class="tpl-name">Галерея</span>
-                  </button>
-                </div>
+          <!-- Right Editorial Inspector -->
+          <aside class="paper-inspector" aria-label="Инспектор разворота">
+            <div class="inspector-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Макет разворота</h3>
+                <span class="mono-tag" id="inspectorSpreadTag">Стр. 2–3</span>
+              </div>
+              <div class="template-picker" id="templatePicker">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="inspector-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Текст на странице</h3>
+                <span class="mono-tag" id="wordCountLabel">41 слово</span>
+              </div>
+              <p class="inspector-tip">Редактируйте поля ниже или кликните прямо по тексту на развороте.</p>
+
+              <label class="field-label" for="inspectorHeadingInput">Заголовок главы</label>
+              <input type="text" class="paper-input" id="inspectorHeadingInput" value="">
+
+              <label class="field-label" for="inspectorBodyInput">Основной текст</label>
+              <textarea class="paper-textarea" id="inspectorBodyInput" rows="4"></textarea>
+
+              <label class="field-label" for="inspectorQuoteInput">Выносная цитата</label>
+              <input type="text" class="paper-input" id="inspectorQuoteInput" value="">
+
+              <div class="inline-ai-bar">
+                <button type="button" class="chip-action-btn" data-quick-ai="improve">Выровнять стиль</button>
+                <button type="button" class="chip-action-btn" data-quick-ai="shorter">Короче</button>
+                <button type="button" class="chip-action-btn" data-quick-ai="warmer">Теплее</button>
+              </div>
+            </div>
+
+            <div class="inspector-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Фотографии разворота</h3>
+                <label class="upload-pill-label" for="photoUploadInput">
+                  <span>+ Своё фото</span>
+                </label>
+                <input type="file" id="photoUploadInput" accept="image/*" hidden>
               </div>
 
-              <div class="inspector-section" id="aiEditorSection">
-                <div class="inspector-head">
-                  <h2 class="inspector-title">AI-редактор текста</h2>
-                  <span class="inspector-hint" id="wordCountLabel">41 слово</span>
-                </div>
-
-                <label class="field-label" for="inspectorHeadingInput">Заголовок разворота</label>
-                <input type="text" class="studio-input" id="inspectorHeadingInput" value="Свет, который держится до заката">
-
-                <label class="field-label" for="inspectorBodyInput">Основной текст</label>
-                <textarea class="studio-textarea" id="inspectorBodyInput" rows="5"></textarea>
-
-                <div class="ai-actions-row" role="group" aria-label="Стили AI-редактуры">
-                  <button type="button" class="ai-chip-btn" data-ai-mode="improve">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>
-                    </svg>
-                    <span>Улучшить</span>
-                  </button>
-                  <button type="button" class="ai-chip-btn" data-ai-mode="shorter">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 12h16"/>
-                      <path d="M8 6h8"/>
-                      <path d="M10 18h4"/>
-                    </svg>
-                    <span>Короче</span>
-                  </button>
-                  <button type="button" class="ai-chip-btn" data-ai-mode="warmer">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/>
-                    </svg>
-                    <span>Теплее</span>
-                  </button>
-                </div>
-
-                <div class="ai-status-bar" id="aiStatusBar">
-                  <span id="aiStatusText">Редактируйте текст на странице или выберите стиль AI</span>
-                  <button type="button" class="text-link-btn" id="aiUndoBtn" hidden>Вернуть</button>
-                </div>
-
-                <label class="field-label" for="inspectorQuoteInput">Выносная цитата</label>
-                <input type="text" class="studio-input" id="inspectorQuoteInput">
+              <div class="slot-selector-row" id="slotSelectorRow">
+                <button type="button" class="slot-pill is-active" data-active-slot="0">Слот A</button>
+                <button type="button" class="slot-pill" data-active-slot="1">Слот B</button>
+                <button type="button" class="slot-pill" data-active-slot="2">Слот C</button>
               </div>
 
-              <div class="inspector-section">
-                <div class="inspector-head">
-                  <h2 class="inspector-title">Фотографии разворота</h2>
-                  <label class="upload-inline-btn" for="photoUploadInput">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="17 8 12 3 7 8"/>
-                      <line x1="12" y1="3" x2="12" y2="15"/>
-                    </svg>
-                    <span>Загрузить</span>
-                  </label>
-                  <input type="file" id="photoUploadInput" accept="image/*" hidden>
-                </div>
-
-                <div class="slot-selector-row" id="slotSelectorRow">
-                  <button type="button" class="slot-pill is-active" data-active-slot="0">Слот A</button>
-                  <button type="button" class="slot-pill" data-active-slot="1">Слот B</button>
-                  <button type="button" class="slot-pill" data-active-slot="2">Слот C</button>
-                </div>
-
-                <div class="photo-library-grid" id="photoLibraryGrid">
-                  <!-- Populated dynamically with spread1, spread2, spread3 + uploaded -->
-                </div>
+              <div class="photo-library-grid" id="photoLibraryGrid">
+                <!-- Populated dynamically -->
               </div>
             </div>
           </aside>
         </div>
       </section>
 
-      <!-- TAB 2: QUESTIONNAIRE (Guided Questions + Auto-Save + Live Sync to Spread) -->
+      <!-- =====================================================================
+           MODE 2: AUTHOR QUESTIONNAIRE (Step-by-step + Autosave + Live Preview)
+           ===================================================================== -->
       <section class="workspace-panel" id="panel-questionnaire" role="tabpanel" aria-labelledby="tab-questionnaire" hidden>
-        <div class="page-container questionnaire-layout">
+        <div class="questionnaire-grid">
           <div class="questionnaire-main">
-            <div class="section-intro-row">
-              <div>
-                <h1 class="editorial-h1">Анкета для истории</h1>
-                <p class="editorial-lead">Ответьте на вопросы в свободной форме — ответы сохраняются автоматически и сразу подставляются в развороты и посвящение книги.</p>
-              </div>
-              <div class="questionnaire-meta-box">
-                <div class="autosave-card" id="questionnaireSaveBadge">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="paper-status-banner">
+              <div class="banner-left">
+                <div class="save-badge-olive" id="questionnaireSaveBadge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5"/>
                   </svg>
-                  <span id="questionnaireSaveText">Автосохранение активно</span>
+                  <span id="questionnaireSaveText">Автосохранение в localStorage активно</span>
                 </div>
-                <div class="progress-track-wrap">
-                  <div class="progress-labels">
-                    <span>Заполнено ответов</span>
-                    <strong id="questionnaireProgressCount">5 из 5</strong>
-                  </div>
-                  <div class="progress-bar">
-                    <div class="progress-bar-fill" id="questionnaireProgressBar" style="width:100%"></div>
-                  </div>
+                <p class="banner-sub">Каждый ответ сразу сохраняется на вашем устройстве и подставляется в развороты и посвящение на обложке.</p>
+              </div>
+
+              <div class="banner-progress">
+                <div class="progress-head-row">
+                  <span>Заполнено вопросов</span>
+                  <strong class="mono-inline" id="questionnaireProgressCount">5 из 5</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="questionnaireProgressBar" style="width:100%"></div>
                 </div>
               </div>
             </div>
 
+            <!-- Step Filter Bar -->
+            <div class="quiz-step-bar">
+              <div class="quiz-steps-nav" id="quizStepPills" role="tablist" aria-label="Шаги анкеты">
+                <!-- Rendered dynamically -->
+              </div>
+              <button type="button" class="quiet-btn" id="quizToggleAllBtn">Показать все вопросы</button>
+            </div>
+
+            <!-- Questions Container -->
             <div class="questions-list" id="questionsList">
-              <!-- Rendered dynamically from state.questions -->
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Stepper Footer -->
+            <div class="quiz-step-footer" id="quizStepFooter">
+              <button type="button" class="btn-outline btn-sm-pill" id="quizPrevStepBtn">← Предыдущий вопрос</button>
+              <span class="mono-tag" id="quizStepCounter">Шаг 1 из 5</span>
+              <button type="button" class="btn-charcoal btn-sm-pill" id="quizNextStepBtn">Следующий вопрос →</button>
             </div>
           </div>
 
-          <aside class="questionnaire-preview-rail">
-            <div class="sticky-preview-card">
-              <div class="preview-card-header">
-                <h2 class="preview-card-title">Живой предпросмотр в книге</h2>
-                <span class="preview-card-meta">Синхронизация с разворотами</span>
+          <!-- Sticky Live Book Preview -->
+          <aside class="questionnaire-preview-col">
+            <div class="sticky-paper-panel">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Живой предпросмотр главы</h3>
+                <span class="mono-tag">Синхронизация</span>
               </div>
               <div class="mini-spread-sheet" id="questionnaireLivePreview">
-                <!-- Live synchronized spread preview -->
+                <!-- Populated dynamically -->
               </div>
-              <div class="preview-card-actions">
-                <button type="button" class="btn btn-primary btn-full" id="compileAnswersToBookBtn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/>
-                  </svg>
-                  <span>Собрать главы и открыть разворот</span>
-                </button>
-                <p class="preview-footnote">Каждое изменение сразу обновляет текст соответствующей главы без перезагрузки.</p>
+              <div class="preview-footer-actions">
+                <button type="button" class="btn-primary-olive btn-full" id="compileAnswersToBookBtn">Собрать главы и открыть разворот</button>
+                <p class="helper-caption">Изменения синхронизированы с разворотами 1 и 3, а также с обложкой издания.</p>
               </div>
             </div>
           </aside>
         </div>
       </section>
 
-      <!-- TAB 3: COVER & PRINT (Gallery-White Showcase inspired by 3277841_cover.png) -->
-      <section class="workspace-panel" id="panel-cover" role="tabpanel" aria-labelledby="tab-cover" hidden>
-        <div class="cover-showcase-shell">
-          <div class="cover-showcase-card">
-            <!-- Top editorial gallery bar inside showcase -->
-            <div class="cover-gallery-bar">
-              <span class="cover-bar-brand">Коллекционное издание</span>
-              <span class="cover-bar-center">Настройка переплёта и предпечатная подготовка</span>
-              <button type="button" class="cover-bar-cart" id="openOrderModalFromBar">
-                <span>Оформить тираж</span>
-                <strong id="coverHeaderPrice">4 900 ₽</strong>
-              </button>
+      <!-- =====================================================================
+           MODE 3: AI TEXT EDITOR (Interactive Transform + Diff + Apply to Spread)
+           ===================================================================== -->
+      <section class="workspace-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+        <div class="ai-studio-grid">
+          <!-- Left: Controls & Source Chapter Selector -->
+          <div class="ai-controls-col">
+            <div class="flat-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Выбор главы для редактуры</h3>
+                <span class="mono-tag" id="aiChapterPageBadge">Стр. 2–3</span>
+              </div>
+              <div class="ai-chapter-list" id="aiChapterList">
+                <!-- Populated dynamically -->
+              </div>
             </div>
 
-            <!-- 3-Column Gallery Layout: Left Studio Book Mockup | Center Serif Metadata & Controls | Right Edition Switcher -->
-            <div class="cover-showcase-grid">
-              <!-- Left Column: Studio Hardcover Book Mockup -->
-              <div class="cover-stage-col">
-                <div class="hardcover-studio-stage">
-                  <div class="hardcover-book" id="hardcoverBook" data-edition="terracotta" data-foil="gold">
-                    <div class="book-spine-crease" aria-hidden="true"></div>
-                    <div class="book-paper-edge" aria-hidden="true"></div>
-                    <div class="book-front-surface">
-                      <div class="cover-inset-frame" id="coverInsetFrame">
-                        <span class="cover-inset-kicker" id="coverPreviewDedication">Семейный архив · 2026</span>
-                        <h2 class="cover-inset-title" id="coverPreviewTitle">Лето у большой воды</h2>
-                        <p class="cover-inset-subtitle" id="coverPreviewSubtitle">Три берега, тихие утра и письма на память</p>
-                        <div class="cover-inset-photo-strip" id="coverPreviewPhotoWrap">
-                          <img src="./img/spread1.jpg" alt="Превью обложки" id="coverPreviewImg">
-                        </div>
-                        <span class="cover-inset-author" id="coverPreviewAuthor">Анна и Дмитрий Соколовы</span>
+            <div class="flat-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Операция AI-редактора</h3>
+                <span class="mono-tag">РУССКИЙ ЯЗЫК</span>
+              </div>
+
+              <div class="ai-ops-grid" id="aiOpsGrid">
+                <button type="button" class="ai-op-card is-active" data-ai-op="improve">
+                  <strong>Журнальный стиль</strong>
+                  <span>Убирает повторы и выравнивает печатный ритм</span>
+                </button>
+                <button type="button" class="ai-op-card" data-ai-op="warmer">
+                  <strong>Теплее и личнее</strong>
+                  <span>Добавляет живой семейный голос и чувственные детали</span>
+                </button>
+                <button type="button" class="ai-op-card" data-ai-op="shorter">
+                  <strong>Сократить под полосу</strong>
+                  <span>Сжимает объём на ~30% без потери смысла</span>
+                </button>
+                <button type="button" class="ai-op-card" data-ai-op="expand">
+                  <strong>Расширить сцену</strong>
+                  <span>Добавляет свет, детали обстановки и плавный финал</span>
+                </button>
+                <button type="button" class="ai-op-card" data-ai-op="rhythm">
+                  <strong>Исправить ритм</strong>
+                  <span>Настраивает тире, паузы и акценты в предложениях</span>
+                </button>
+              </div>
+
+              <div class="tone-row">
+                <span class="field-label">Тональность книги</span>
+                <div class="segmented-pill-group" id="aiToneGroup">
+                  <button type="button" class="seg-pill is-active" data-ai-tone="diary">Дневник</button>
+                  <button type="button" class="seg-pill" data-ai-tone="editorial">Редакция</button>
+                  <button type="button" class="seg-pill" data-ai-tone="letter">Письмо</button>
+                </div>
+              </div>
+
+              <button type="button" class="btn-primary-olive btn-full" id="aiRunTransformBtn">
+                <span>Сформировать редакцию главы</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Live Source vs Proposed Diff Workspace -->
+          <div class="ai-diff-col">
+            <div class="paper-window-panel">
+              <div class="paper-window-bar">
+                <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="paper-window-title" id="aiWorkspaceTitle">Сравнение версий · Разворот 1</span>
+                <div class="diff-view-toggle">
+                  <button type="button" class="seg-pill is-active" id="diffModeInlineBtn">Дифф</button>
+                  <button type="button" class="seg-pill" id="diffModeSplitBtn">Рядом</button>
+                </div>
+              </div>
+
+              <div class="ai-editor-body">
+                <!-- Editable Source Text -->
+                <div class="ai-source-block">
+                  <div class="ai-block-meta">
+                    <span class="field-label">Исходный текст главы</span>
+                    <span class="mono-tag" id="aiBeforeStats">41 слово</span>
+                  </div>
+                  <textarea class="paper-textarea ai-source-textarea" id="aiSourceTextarea" rows="4"></textarea>
+                </div>
+
+                <!-- Diff Visualization -->
+                <div class="ai-diff-stage" id="aiDiffStage">
+                  <div class="ai-block-meta">
+                    <span class="field-label" id="aiResultLabel">Предлагаемая редакция (подсветка правок)</span>
+                    <span class="mono-tag" id="aiAfterStats">38 слов · ритм +18%</span>
+                  </div>
+
+                  <!-- Inline Word Diff -->
+                  <div class="diff-paper-box" id="aiInlineDiffBox"></div>
+
+                  <!-- Split Comparison -->
+                  <div class="diff-split-grid" id="aiSplitDiffBox" hidden>
+                    <div class="diff-split-pane">
+                      <span class="mono-tag">Было</span>
+                      <p id="aiSplitBefore"></p>
+                    </div>
+                    <div class="diff-split-pane diff-split-pane-new">
+                      <span class="mono-tag">Стало</span>
+                      <p id="aiSplitAfter"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Editorial Notes & Apply Actions -->
+                <div class="ai-summary-strip" id="aiNotesStrip">
+                  <span class="ai-note-pill" id="aiChangeSummary">Заменены повторы, выровнена длина предложений под ширину книжной полосы.</span>
+                </div>
+
+                <div class="ai-apply-bar">
+                  <div class="ai-apply-left">
+                    <button type="button" class="btn-primary-olive btn-sm-pill" id="aiApplyToSpreadBtn">Применить в разворот</button>
+                    <button type="button" class="btn-outline btn-sm-pill" id="aiRevertSourceBtn">Откатить к исходнику</button>
+                  </div>
+                  <button type="button" class="quiet-btn" id="aiOpenSpreadAfterBtn">Посмотреть на развороте →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           MODE 4: COVER CONSTRUCTOR, 300 DPI PROOF & PRINT CALCULATOR
+           ===================================================================== -->
+      <section class="workspace-panel" id="panel-cover" role="tabpanel" aria-labelledby="tab-cover" hidden>
+        <div class="cover-studio-grid">
+          <!-- Left: Physical Hardcover + Spine + 300 DPI Print Spread Proof -->
+          <div class="cover-visual-stack">
+            <!-- Hardcover & Spine Stage -->
+            <div class="paper-desk-stage cover-desk">
+              <div class="desk-toolbar">
+                <span class="mono-tag" id="coverStageCaption">Оливковый холст · Тиснение золотом</span>
+                <span class="mono-tag" id="coverSpineWidthBadge">Корешок 14 мм</span>
+              </div>
+
+              <div class="hardcover-presentation">
+                <!-- Realistic Spine Preview -->
+                <div class="book-spine-preview" id="bookSpinePreview" data-edition="olive" data-foil="gold" aria-label="Предпросмотр корешка">
+                  <span class="spine-band-top"></span>
+                  <span class="spine-vertical-title" id="spinePreviewTitle">Лето у большой воды</span>
+                  <span class="spine-year">2026</span>
+                </div>
+
+                <!-- Front Hardcover Book -->
+                <div class="hardcover-book" id="hardcoverBook" data-edition="olive" data-foil="gold" data-paper="warm">
+                  <div class="book-hinge" aria-hidden="true"></div>
+                  <div class="book-page-block" aria-hidden="true"></div>
+                  <div class="book-cover-face">
+                    <div class="cover-inset-frame">
+                      <span class="cover-inset-kicker" id="coverPreviewDedication">Семейный архив · 2026</span>
+                      <h3 class="cover-inset-title" id="coverPreviewTitle">Лето у большой воды</h3>
+                      <p class="cover-inset-subtitle" id="coverPreviewSubtitle">Три берега, тихие утра и письма на память</p>
+                      <div class="cover-inset-photo">
+                        <img src="./img/spread1.jpg" alt="Фотография на обложке" id="coverPreviewImg">
+                      </div>
+                      <span class="cover-inset-author" id="coverPreviewAuthor">Анна и Дмитрий Соколовы</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live 300 DPI Print Proof with Crop Marks & Bleed -->
+            <div class="flat-card preflight-card">
+              <div class="inspector-head">
+                <div>
+                  <h3 class="inspector-title">Предпросмотр печатного разворота 300 DPI</h3>
+                  <p class="inspector-tip">Метки обреза, вылеты 3 мм и безопасное поле 12 мм по стандарту типографии</p>
+                </div>
+                <label class="inline-check-toggle">
+                  <input type="checkbox" id="toggleCropMarksCheck" checked>
+                  <span>Метки обреза</span>
+                </label>
+              </div>
+
+              <div class="dpi-proof-stage is-showing-marks" id="dpiProofStage">
+                <span class="crop-mark cm-tl" aria-hidden="true"></span>
+                <span class="crop-mark cm-tr" aria-hidden="true"></span>
+                <span class="crop-mark cm-bl" aria-hidden="true"></span>
+                <span class="crop-mark cm-br" aria-hidden="true"></span>
+
+                <div class="dpi-bleed-frame">
+                  <span class="bleed-label-top">BLEED 3 MM · CMYK FOGRA39 · 300 DPI</span>
+                  <div class="dpi-safe-zone">
+                    <div class="dpi-proof-spread" id="dpiProofSpread">
+                      <div class="dpi-proof-page">
+                        <img src="./img/spread1.jpg" alt="Допечатная проверка левая полоса" id="dpiProofImgLeft">
+                        <span class="dpi-proof-caption" id="dpiProofHeading">Свет, который держится до заката</span>
+                      </div>
+                      <div class="dpi-proof-page">
+                        <img src="./img/spread3.jpg" alt="Допечатная проверка правая полоса" id="dpiProofImgRight">
+                        <span class="dpi-proof-caption" id="dpiProofQuote">Стр. 2–3 · Безопасное поле 12 мм</span>
                       </div>
                     </div>
                   </div>
-                  <div class="book-floor-shadow" aria-hidden="true"></div>
+                  <span class="bleed-label-bottom" id="dpiFormatStamp">TRIM 210 × 260 MM · MUNKEN POLAR 170 GSM</span>
                 </div>
-                <div class="cover-stage-caption" id="coverStageCaption">Твёрдый тканевый переплёт · Тиснение золотом</div>
               </div>
 
-              <!-- Center Column: High-Contrast Serif Title, Controls & Editorial Metadata Grid -->
-              <div class="cover-details-col">
-                <h1 class="cover-editorial-title" id="coverMainHeading">Лето у большой воды</h1>
-                <p class="cover-editorial-author" id="coverMainAuthor">Авторы: Анна и Дмитрий Соколовы</p>
-                <p class="cover-editorial-blurb" id="coverMainBlurb">
-                  Персональное подарочное издание, собранное из живых фотографий и личных воспоминаний. Архивная матовая бумага с мягким раскрытием разворота на 180 градусов и ручным переплётом в тканевую обложку.
-                </p>
+              <div class="preflight-checks-row">
+                <span class="check-pill"><span class="check-dot"></span>300 DPI все фото</span>
+                <span class="check-pill"><span class="check-dot"></span>CMYK FOGRA39</span>
+                <span class="check-pill"><span class="check-dot"></span>Вылеты 3 мм</span>
+                <span class="check-pill"><span class="check-dot"></span>Шрифты в кривых</span>
+              </div>
+            </div>
+          </div>
 
-                <!-- Interactive Customization Controls -->
-                <div class="cover-controls-grid">
-                  <div class="control-block">
-                    <label class="field-label" for="coverTitleInput">Название на обложке</label>
-                    <input type="text" class="studio-input" id="coverTitleInput" value="Лето у большой воды">
-                  </div>
-                  <div class="control-block">
-                    <label class="field-label" for="coverAuthorInput">Подпись автора</label>
-                    <input type="text" class="studio-input" id="coverAuthorInput" value="Анна и Дмитрий Соколовы">
-                  </div>
+          <!-- Right: Binding Configurator + Cost Calculator -->
+          <div class="cover-config-col">
+            <div class="flat-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Конструктор переплёта</h3>
+                <span class="mono-tag" id="specIsbn">PR-2026-841-A</span>
+              </div>
+
+              <div class="two-col-inputs">
+                <div>
+                  <label class="field-label" for="coverTitleInput">Название на обложке</label>
+                  <input type="text" class="paper-input" id="coverTitleInput" value="Лето у большой воды">
                 </div>
-
-                <div class="cover-swatches-row">
-                  <div class="swatch-group">
-                    <span class="field-label">Материал переплёта</span>
-                    <div class="color-swatches" id="coverColorSwatches">
-                      <button type="button" class="cloth-swatch is-active" data-edition="terracotta" style="--swatch:#C8432B" title="Терракотовый холст" aria-label="Терракотовый холст"></button>
-                      <button type="button" class="cloth-swatch" data-edition="pine" style="--swatch:#28453B" title="Хвойный лён" aria-label="Хвойный лён"></button>
-                      <button type="button" class="cloth-swatch" data-edition="indigo" style="--swatch:#2E364F" title="Ночной индиго" aria-label="Ночной индиго"></button>
-                      <button type="button" class="cloth-swatch" data-edition="sand" style="--swatch:#D6C7B2" title="Тёплый песок" aria-label="Тёплый песок"></button>
-                      <button type="button" class="cloth-swatch" data-edition="bordeaux" style="--swatch:#6E2731" title="Винный бархат" aria-label="Винный бархат"></button>
-                    </div>
-                  </div>
-
-                  <div class="swatch-group">
-                    <span class="field-label">Тиснение</span>
-                    <div class="segmented-control" id="foilSelector">
-                      <button type="button" class="seg-btn is-active" data-foil="gold">Золото</button>
-                      <button type="button" class="seg-btn" data-foil="silver">Серебро</button>
-                      <button type="button" class="seg-btn" data-foil="blind">Слепое</button>
-                    </div>
-                  </div>
+                <div>
+                  <label class="field-label" for="coverAuthorInput">Подпись автора</label>
+                  <input type="text" class="paper-input" id="coverAuthorInput" value="Анна и Дмитрий Соколовы">
                 </div>
+              </div>
 
-                <!-- 2-Column Editorial Specification Grid (mirroring 3277841_cover.png) -->
-                <dl class="editorial-spec-grid">
-                  <div class="spec-item">
-                    <dt>Переплёт</dt>
-                    <dd id="specBinding">Тканевый, ручной</dd>
-                  </div>
-                  <div class="spec-item">
-                    <dt>Объём</dt>
-                    <dd id="specPages">Полноцвет, 16 страниц</dd>
-                  </div>
-                  <div class="spec-item">
-                    <dt>Формат</dt>
-                    <dd>
-                      <select class="inline-spec-select" id="specFormatSelect" aria-label="Формат книги">
-                        <option value="21 × 26 см" data-price="4900">21 × 26 см (классический)</option>
-                        <option value="24 × 30 см" data-price="6400">24 × 30 см (альбомный)</option>
-                        <option value="20 × 20 см" data-price="4200">20 × 20 см (квадрат)</option>
-                      </select>
-                    </dd>
-                  </div>
-                  <div class="spec-item">
-                    <dt>Бумага</dt>
-                    <dd id="specPaper">Munken Polar, 170 г/м²</dd>
-                  </div>
-                  <div class="spec-item">
-                    <dt>Подготовка PDF</dt>
-                    <dd>CMYK FOGRA39 · 300 DPI</dd>
-                  </div>
-                  <div class="spec-item">
-                    <dt>Артикул макета</dt>
-                    <dd id="specIsbn">PR-2026-841-A</dd>
-                  </div>
-                </dl>
+              <label class="field-label" for="coverSubtitleInput">Подзаголовок обложки</label>
+              <input type="text" class="paper-input" id="coverSubtitleInput" value="Три берега, тихие утра и письма на память">
 
-                <div class="cover-cta-row">
-                  <button type="button" class="btn btn-primary" id="openOrderModalBtn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-                      <line x1="3" y1="6" x2="21" y2="6"/>
-                      <path d="M16 10a4 4 0 0 1-8 0"/>
-                    </svg>
-                    <span>Заказать печать — <span id="orderBtnPrice">4 900 ₽</span></span>
+              <div class="config-group">
+                <span class="field-label">Материал и оттенок переплёта</span>
+                <div class="cloth-swatches" id="coverColorSwatches">
+                  <button type="button" class="cloth-swatch is-active" data-edition="olive" style="--swatch:#5b6f00" title="Оливковый холст" aria-label="Оливковый холст"></button>
+                  <button type="button" class="cloth-swatch" data-edition="terracotta" style="--swatch:#b84c35" title="Терракотовый лён" aria-label="Терракотовый лён"></button>
+                  <button type="button" class="cloth-swatch" data-edition="charcoal" style="--swatch:#292929" title="Угольный переплёт" aria-label="Угольный переплёт"></button>
+                  <button type="button" class="cloth-swatch" data-edition="pine" style="--swatch:#2d4739" title="Хвойный лён" aria-label="Хвойный лён"></button>
+                  <button type="button" class="cloth-swatch" data-edition="sand" style="--swatch:#d6ccb8" title="Тёплый песок" aria-label="Тёплый песок"></button>
+                </div>
+                <div class="material-pills" id="materialSelector">
+                  <button type="button" class="seg-pill is-active" data-material="linen">Натуральный лён</button>
+                  <button type="button" class="seg-pill" data-material="canvas">Тканевый холст</button>
+                  <button type="button" class="seg-pill" data-material="velvet">Бархат</button>
+                </div>
+              </div>
+
+              <div class="config-group">
+                <span class="field-label">Оттенок бумаги блока</span>
+                <div class="paper-shade-row" id="paperShadeSelector">
+                  <button type="button" class="shade-pill is-active" data-paper="warm">
+                    <span class="shade-dot" style="background:#f7f7f2"></span>
+                    <span>Тёплая бумага</span>
                   </button>
-                  <button type="button" class="btn btn-secondary" id="openPdfModalBtn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
-                      <polyline points="14 2 14 8 20 8"/>
-                      <line x1="12" y1="18" x2="12" y2="12"/>
-                      <polyline points="9 15 12 18 15 15"/>
-                    </svg>
-                    <span>Экспорт PDF для печати</span>
+                  <button type="button" class="shade-pill" data-paper="white">
+                    <span class="shade-dot" style="background:#ffffff"></span>
+                    <span>Архивный белый</span>
+                  </button>
+                  <button type="button" class="shade-pill" data-paper="ivory">
+                    <span class="shade-dot" style="background:#eee8d8"></span>
+                    <span>Слоновая кость</span>
                   </button>
                 </div>
               </div>
 
-              <!-- Right Column: Vertical Edition / Cover Switcher Sidebar (mirroring 3277841_cover.png) -->
-              <aside class="cover-edition-rail" aria-label="Выбор серии обложки">
-                <div class="edition-thumbs-list" id="editionThumbsList">
-                  <button type="button" class="edition-thumb-btn is-active" data-edition="terracotta">
-                    <span class="mini-book mini-terracotta">
-                      <span class="mini-book-card"></span>
-                    </span>
-                    <span class="edition-thumb-label">Терракота<br>Классика</span>
-                  </button>
-                  <button type="button" class="edition-thumb-btn" data-edition="pine">
-                    <span class="mini-book mini-pine">
-                      <span class="mini-book-card"></span>
-                    </span>
-                    <span class="edition-thumb-label">Хвойный<br>Лён</span>
-                  </button>
-                  <button type="button" class="edition-thumb-btn" data-edition="indigo">
-                    <span class="mini-book mini-indigo">
-                      <span class="mini-book-card"></span>
-                    </span>
-                    <span class="edition-thumb-label">Ночной<br>Индиго</span>
-                  </button>
-                  <button type="button" class="edition-thumb-btn" data-edition="sand">
-                    <span class="mini-book mini-sand">
-                      <span class="mini-book-card"></span>
-                    </span>
-                    <span class="edition-thumb-label">Тёплый<br>Песок</span>
-                  </button>
+              <div class="config-group">
+                <span class="field-label">Тиснение и фольга</span>
+                <div class="segmented-pill-group" id="foilSelector">
+                  <button type="button" class="seg-pill is-active" data-foil="gold">Золото</button>
+                  <button type="button" class="seg-pill" data-foil="silver">Серебро</button>
+                  <button type="button" class="seg-pill" data-foil="blind">Слепое</button>
+                  <button type="button" class="seg-pill" data-foil="ink">Уголь</button>
                 </div>
-                <div class="vertical-rail-label" aria-hidden="true">КОЛЛЕКЦИЯ ПЕРЕПЛЁТОВ</div>
-              </aside>
+              </div>
+
+              <div class="config-group">
+                <span class="field-label">Фотография на вставке обложки</span>
+                <div class="cover-photo-thumbs" id="coverPhotoPicker">
+                  <button type="button" class="cover-thumb is-active" data-cover-photo="./img/spread1.jpg"><img src="./img/spread1.jpg" alt="Утро у реки"></button>
+                  <button type="button" class="cover-thumb" data-cover-photo="./img/spread2.jpg"><img src="./img/spread2.jpg" alt="Закат у океана"></button>
+                  <button type="button" class="cover-thumb" data-cover-photo="./img/spread3.jpg"><img src="./img/spread3.jpg" alt="Лодка на озере"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Print Run & Cost Calculator -->
+            <div class="flat-card calc-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Расчёт тиража и печать</h3>
+                <span class="mono-tag" id="specPages">16 страниц</span>
+              </div>
+
+              <div class="calc-row">
+                <label class="field-label" for="specFormatSelect">Формат издания</label>
+                <select class="paper-select" id="specFormatSelect">
+                  <option value="21 × 26 см" data-price="4900" data-mm="210 × 260 MM">21 × 26 см — классический (4 900 ₽)</option>
+                  <option value="24 × 30 см" data-price="6400" data-mm="240 × 300 MM">24 × 30 см — альбомный (6 400 ₽)</option>
+                  <option value="20 × 20 см" data-price="4200" data-mm="200 × 200 MM">20 × 20 см — квадрат (4 200 ₽)</option>
+                </select>
+              </div>
+
+              <div class="calc-stepper-row">
+                <div>
+                  <span class="field-label">Тираж (экземпляров)</span>
+                  <p class="helper-caption" id="calcDiscountHint">От 2 экз. скидка 10%, от 5 экз. — 15%</p>
+                </div>
+                <div class="qty-stepper">
+                  <button type="button" class="qty-btn" id="calcQtyMinusBtn" aria-label="Уменьшить тираж">−</button>
+                  <span class="qty-val" id="calcQtyVal">1</span>
+                  <button type="button" class="qty-btn" id="calcQtyPlusBtn" aria-label="Увеличить тираж">+</button>
+                </div>
+              </div>
+
+              <div class="calc-addons">
+                <label class="addon-check">
+                  <input type="checkbox" id="calcGiftBoxCheck" checked>
+                  <span>Подарочный льняной футляр (+750 ₽ / экз.)</span>
+                </label>
+                <label class="addon-check">
+                  <input type="checkbox" id="calcExpressCheck">
+                  <span>Срочное производство за 48 часов (+1 200 ₽)</span>
+                </label>
+              </div>
+
+              <div class="calc-total-box">
+                <div>
+                  <span class="calc-total-label">Итого за тираж</span>
+                  <span class="calc-total-meta" id="calcSpecLine">Натуральный лён · Тёплая бумага · 1 экз.</span>
+                </div>
+                <strong class="calc-total-price" id="calcTotalPrice">5 650 ₽</strong>
+              </div>
+
+              <div class="cover-cta-stack">
+                <button type="button" class="btn-primary-olive btn-full" id="openOrderModalBtn">Оформить тираж в типографию</button>
+                <button type="button" class="btn-outline btn-full" id="openPdfModalBtn">Сформировать PDF 300 DPI</button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: PROJECTS LIBRARY -->
+      <!-- =====================================================================
+           MODE 5: PROJECTS CABINET & ORDERS ADMIN (Unified Studio Dashboard)
+           ===================================================================== -->
       <section class="workspace-panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
-        <div class="page-container">
-          <div class="section-intro-row">
-            <div>
-              <h1 class="editorial-h1">Мои книжные проекты</h1>
-              <p class="editorial-lead">Все черновики, заполненные анкеты и готовые к печати макеты в одном личном кабинете.</p>
-            </div>
-            <button type="button" class="btn btn-primary" id="createProjectBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19"/>
-                <line x1="5" y1="12" x2="19" y2="12"/>
-              </svg>
-              <span>Создать новую книгу</span>
-            </button>
+        <div class="cabinet-topbar">
+          <div class="segmented-pill-group" role="tablist" aria-label="Раздел кабинета">
+            <button type="button" class="seg-pill is-active" data-cabinet-view="books">Книжные проекты</button>
+            <button type="button" class="seg-pill" data-cabinet-view="orders">Заказы типографии</button>
+            <button type="button" class="seg-pill" data-cabinet-view="settings">Шаблоны и анкета</button>
           </div>
-
-          <div class="projects-grid" id="projectsGrid">
-            <!-- Populated dynamically by app.js -->
-          </div>
+          <button type="button" class="btn-primary-olive btn-sm-pill" id="createProjectBtn">+ Новая книга</button>
         </div>
-      </section>
 
-      <!-- TAB 5: ADMIN PANEL -->
-      <section class="workspace-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin" hidden>
-        <div class="page-container">
-          <div class="section-intro-row">
-            <div>
-              <h1 class="editorial-h1">Панель издательства</h1>
-              <p class="editorial-lead">Управление заказами на печать, активными шаблонами разворотов и банком вопросов анкеты.</p>
-            </div>
-            <div class="admin-subtabs" role="tablist" aria-label="Разделы админки">
-              <button type="button" class="seg-btn is-active" data-admin-view="orders">Заказы печати</button>
-              <button type="button" class="seg-btn" data-admin-view="templates">Шаблоны</button>
-              <button type="button" class="seg-btn" data-admin-view="questions">Вопросы анкеты</button>
-            </div>
-          </div>
+        <!-- Mini Analytics Stat Tiles (Granola 32px serif numeral tiles) -->
+        <div class="stat-tiles-grid" id="adminKpiStrip">
+          <!-- Populated dynamically -->
+        </div>
 
-          <!-- KPI Strip -->
-          <div class="kpi-strip" id="adminKpiStrip">
+        <!-- Subview 1: Books Cabinet -->
+        <div class="cabinet-subview is-active" id="cabinetView-books">
+          <div class="projects-grid" id="projectsGrid">
             <!-- Populated dynamically -->
           </div>
+        </div>
 
-          <!-- Admin View: Orders -->
-          <div class="admin-view-block is-active" id="adminView-orders">
-            <div class="table-card">
-              <div class="table-card-head">
-                <h2 class="table-card-title">Производственная очередь печати</h2>
-                <span class="table-card-note">Статусы синхронизируются с личным кабинетом заказчика</span>
+        <!-- Subview 2: Print Orders Admin + Production Pipeline -->
+        <div class="cabinet-subview" id="cabinetView-orders" hidden>
+          <div class="flat-card orders-card">
+            <div class="orders-card-head">
+              <div>
+                <h3 class="inspector-title">Производственная очередь заказов</h3>
+                <p class="inspector-tip">Новые заказы из калькулятора «Обложка и PDF» автоматически попадают в эту таблицу.</p>
               </div>
-              <div class="table-responsive">
-                <table class="studio-table">
-                  <thead>
-                    <tr>
-                      <th>Заказ</th>
-                      <th>Книга и клиент</th>
-                      <th>Параметры печати</th>
-                      <th>Сумма</th>
-                      <th>Статус производства</th>
-                    </tr>
-                  </thead>
-                  <tbody id="adminOrdersTbody">
-                    <!-- Populated dynamically -->
-                  </tbody>
-                </table>
+              <div class="orders-filter-row" id="ordersStatusFilter">
+                <button type="button" class="filter-chip is-active" data-order-filter="all">Все</button>
+                <button type="button" class="filter-chip" data-order-filter="Проверка макета">Проверка</button>
+                <button type="button" class="filter-chip" data-order-filter="В типографии">В типографии</button>
+                <button type="button" class="filter-chip" data-order-filter="Ручной переплёт">Переплёт</button>
+                <button type="button" class="filter-chip" data-order-filter="Доставлен">Доставлен</button>
               </div>
             </div>
-          </div>
 
-          <!-- Admin View: Templates -->
-          <div class="admin-view-block" id="adminView-templates" hidden>
-            <div class="table-card">
-              <div class="table-card-head">
-                <h2 class="table-card-title">Шаблоны 2-страничных разворотов</h2>
-                <span class="table-card-note">Отключённые шаблоны скрываются из инспектора редактора</span>
-              </div>
-              <div class="admin-templates-list" id="adminTemplatesList">
-                <!-- Populated dynamically -->
-              </div>
+            <!-- Visual Pipeline Bar -->
+            <div class="pipeline-strip" id="ordersPipelineStrip"></div>
+
+            <div class="table-responsive">
+              <table class="studio-table">
+                <thead>
+                  <tr>
+                    <th>Заказ</th>
+                    <th>Издание и получатель</th>
+                    <th>Спецификация</th>
+                    <th>Pre-flight</th>
+                    <th>Сумма</th>
+                    <th>Статус производства</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersTbody"></tbody>
+              </table>
             </div>
           </div>
+        </div>
 
-          <!-- Admin View: Questions Bank -->
-          <div class="admin-view-block" id="adminView-questions" hidden>
-            <div class="table-card">
-              <div class="table-card-head">
-                <h2 class="table-card-title">Банк вопросов анкеты</h2>
-                <form class="add-question-inline" id="adminAddQuestionForm">
-                  <input type="text" class="studio-input" id="adminNewQuestionInput" placeholder="Добавить новый вопрос в анкету..." required>
-                  <button type="submit" class="btn btn-primary btn-sm">Добавить</button>
-                </form>
+        <!-- Subview 3: Templates & Questionnaire Bank Management -->
+        <div class="cabinet-subview" id="cabinetView-settings" hidden>
+          <div class="settings-two-col">
+            <div class="flat-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Шаблоны разворотов</h3>
+                <span class="mono-tag">В редакторе</span>
               </div>
-              <div class="admin-questions-list" id="adminQuestionsList">
-                <!-- Populated dynamically -->
+              <p class="inspector-tip">Отключённые макеты скрываются из выбора в студии разворотов.</p>
+              <div class="admin-list" id="adminTemplatesList"></div>
+            </div>
+
+            <div class="flat-card">
+              <div class="inspector-head">
+                <h3 class="inspector-title">Банк вопросов анкеты</h3>
+                <span class="mono-tag">Синхронизация</span>
               </div>
+              <form class="add-question-row" id="adminAddQuestionForm">
+                <input type="text" class="paper-input" id="adminNewQuestionInput" placeholder="Добавить новый вопрос для автора..." required>
+                <button type="submit" class="btn-charcoal btn-sm-pill">Добавить</button>
+              </form>
+              <div class="admin-list" id="adminQuestionsList"></div>
             </div>
           </div>
         </div>
       </section>
-    </main>
-  </div>
+    </div>
+  </main>
 
-  <!-- MODAL: Print PDF Pre-flight & Export -->
+  <!-- GRANOLA CONCENTRATED CHARTREUSE CHAPTER BAND (#b2c248) -->
+  <section class="chartreuse-chapter">
+    <div class="editorial-container">
+      <div class="chapter-header-row">
+        <div>
+          <span class="eyebrow-serif">Как рождается издание</span>
+          <h2 class="chapter-display-serif">От заметки в телефоне до тома в твёрдом переплёте</h2>
+        </div>
+        <p class="chapter-desc">
+          Студия сама собирает вёрстку, проверяет разрешение фотографий и вылеты под обрез — вам остаётся только выбрать фотографии и живые слова.
+        </p>
+      </div>
+
+      <div class="landscape-feature-stage">
+        <img src="./img/spread2.jpg" alt="Семейный закат у океана" class="landscape-backdrop">
+        <div class="staged-paper-cards">
+          <div class="staged-step-card">
+            <span class="mono-tag">01 · АНКЕТА</span>
+            <h3>Ответьте на пять коротких вопросов</h3>
+            <p>Без страха чистого листа — подсказки помогают вспомнить запахи, свет и маленькие семейные фразы.</p>
+          </div>
+          <div class="staged-step-card">
+            <span class="mono-tag">02 · РЕДАКЦИЯ</span>
+            <h3>Подберите ритм в AI-редакторе</h3>
+            <p>Сравните правки по словам и перенесите текст прямо в двухстраничный разворот одним кликом.</p>
+          </div>
+          <div class="staged-step-card">
+            <span class="mono-tag">03 · ТИПОГРАФИЯ</span>
+            <h3>Проверьте 300 DPI и отправьте в печать</h3>
+            <p>Ручной тканевый переплёт, тиснение фольгой и архивная бумага Munken с раскрытием на 180°.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRANOLA DARK PROOF CHAPTER (#292929) -->
+  <section class="dark-proof-chapter">
+    <div class="editorial-container">
+      <div class="dark-proof-head">
+        <span class="crosshair-mark" aria-hidden="true">+</span>
+        <h2 class="proof-heading-serif">Книги, которые хранят на журнальном столике</h2>
+        <span class="crosshair-mark" aria-hidden="true">+</span>
+      </div>
+
+      <div class="proof-quotes-grid">
+        <blockquote class="proof-quote-card">
+          <span class="proof-edition-tag">Семейный архив · 24 × 30 см</span>
+          <p class="proof-quote-text">«Мы собрали фото из поездки по Карелии за один субботний вечер. AI-редактор бережно почистил повторы, но оставил наш собственный голос — бабушка перечитывает главы каждую неделю.»</p>
+          <footer class="proof-author">
+            <strong>Анна Соколова</strong>
+            <span>Москва · тираж 3 экземпляра</span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="proof-quote-card">
+          <span class="proof-edition-tag">Юбилейное издание · Хвойный лён</span>
+          <p class="proof-quote-text">«Больше всего порадовала допечатная проверка: сразу видно метки обреза и корешок. Привезли именно ту бумагу и то тиснение, которое мы видели в студии на экране.»</p>
+          <footer class="proof-author">
+            <strong>Алексей Орлов</strong>
+            <span>Санкт-Петербург · подарочный футляр</span>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRANOLA PAPER-WINDOW CLOSING INVITATION OVER PRINTED COLLAGE -->
+  <section class="closing-collage-section">
+    <div class="closing-collage-bg" aria-hidden="true">
+      <div class="closing-scrap-green"></div>
+      <div class="closing-scrap-dark"></div>
+      <img src="./img/spread1.jpg" alt="" class="closing-scrap-photo">
+    </div>
+
+    <div class="editorial-container closing-window-wrap">
+      <div class="closing-paper-window">
+        <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <h2 class="closing-display-serif">Соберите книгу, которую хочется держать в руках</h2>
+        <p class="closing-lead">Начните с бесплатного черновика в студии — все развороты, анкета и настройки переплёта сохраняются автоматически.</p>
+        <div class="closing-actions">
+          <button type="button" class="btn-charcoal" id="closingStartBtn">Открыть редактор разворотов</button>
+          <button type="button" class="btn-outline" id="closingNewBookBtn">Создать новую книгу</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRANOLA IDENTITY FOOTER ENDING + MONUMENTAL WORDMARK -->
+  <footer class="site-footer">
+    <div class="editorial-container">
+      <div class="footer-columns">
+        <div class="footer-col-brand">
+          <h3 class="footer-heading-serif">Переплёт</h3>
+          <p class="footer-brand-note">Онлайн-студия персональных книг, ручного переплёта и печати 300 DPI.</p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4 class="footer-heading-serif">Студия</h4>
+            <button type="button" class="footer-link-btn" data-jump-tab="spreads">Редактор разворотов</button>
+            <button type="button" class="footer-link-btn" data-jump-tab="questionnaire">Анкета автора</button>
+            <button type="button" class="footer-link-btn" data-jump-tab="ai">AI-редактор текста</button>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading-serif">Издание</h4>
+            <button type="button" class="footer-link-btn" data-jump-tab="cover">Обложка и тиснение</button>
+            <button type="button" class="footer-link-btn" id="footerOpenPdfBtn">Проверка PDF 300 DPI</button>
+            <button type="button" class="footer-link-btn" data-jump-tab="cover">Калькулятор тиража</button>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading-serif">Кабинет</h4>
+            <button type="button" class="footer-link-btn" data-jump-tab="projects">Мои проекты</button>
+            <button type="button" class="footer-link-btn" id="footerOpenOrdersBtn">Очередь типографии</button>
+            <button type="button" class="footer-link-btn" id="footerResetDemoBtn">Сбросить демо-данные</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-meta-row">
+        <span>© 2026 Переплёт · Издательская онлайн-студия</span>
+        <span class="mono-inline">CMYK FOGRA39 · MUNKEN 170 GSM · 300 DPI</span>
+      </div>
+
+      <!-- Monumental Full-Width Wordmark Artwork -->
+      <div class="monumental-wordmark" aria-hidden="true">
+        <svg viewBox="0 0 1200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="50%" y="172" text-anchor="middle" fill="#292929" font-family="'Source Serif 4', Georgia, serif" font-size="194" font-weight="400" letter-spacing="-6">ПЕРЕПЛЁТ</text>
+        </svg>
+      </div>
+    </div>
+    <div class="footer-chartreuse-strip" aria-hidden="true"></div>
+  </footer>
+
+  <!-- MODAL: Print PDF 300 DPI Pre-flight & Export -->
   <div class="modal-backdrop" id="pdfModal" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="pdfModalTitle">Экспорт печатного макета PDF</h2>
-          <p class="modal-subtitle">Автоматическая допечатная проверка (Pre-flight) для типографии</p>
+          <span class="mono-tag">PRE-FLIGHT · CMYK FOGRA39</span>
+          <h2 class="modal-title-serif" id="pdfModalTitle">Экспорт печатного макета 300 DPI</h2>
         </div>
-        <button type="button" class="icon-close-btn" data-close-modal="pdfModal" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
+        <button type="button" class="modal-close-btn" data-close-modal="pdfModal" aria-label="Закрыть">✕</button>
       </div>
       <div class="modal-body">
-        <div class="preflight-preview-box">
-          <div class="crop-marks-frame">
-            <span class="bleed-tag">Вылеты под обрез: 3 мм · CMYK FOGRA39</span>
-            <div class="preflight-mini-spread">
-              <img src="./img/spread1.jpg" alt="Превью печати 1">
-              <img src="./img/spread3.jpg" alt="Превью печати 2">
+        <div class="modal-preflight-preview">
+          <div class="modal-bleed-box">
+            <span class="mono-inline">Вылеты 3 мм · Безопасное поле 12 мм</span>
+            <div class="modal-spread-thumbs">
+              <img src="./img/spread1.jpg" alt="Превью разворота 1">
+              <img src="./img/spread3.jpg" alt="Превью разворота 2">
             </div>
           </div>
         </div>
-        <ul class="preflight-checklist">
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Все 3 фотографии проверены: разрешение ≥ 300 DPI без потерь резкости</span>
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span>Безопасные поля текста: 12 мм от линии сгиба и обреза соблюдены</span>
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span id="pdfSummaryLine">Обложка (выворотка + тиснение) и 4 разворота готовы к сборке</span>
-          </li>
+        <ul class="preflight-list">
+          <li>Все фотографии разворотов соответствуют 300 DPI без интерполяции</li>
+          <li>Вылеты под обрез 3 мм и отступы корешка рассчитаны автоматически</li>
+          <li id="pdfSummaryLine">Обложка и 4 разворота готовы к передаче в типографию</li>
         </ul>
-        <div class="pdf-export-progress" id="pdfExportProgress" hidden>
-          <div class="progress-labels">
-            <span id="pdfProgressStatus">Сборка CMYK-профиля и шрифтов...</span>
-            <strong id="pdfProgressPct">0%</strong>
+        <div class="pdf-progress-block" id="pdfExportProgress" hidden>
+          <div class="progress-head-row">
+            <span id="pdfProgressStatus">Подготовка профиля CMYK FOGRA39...</span>
+            <strong class="mono-inline" id="pdfProgressPct">0%</strong>
           </div>
-          <div class="progress-bar">
-            <div class="progress-bar-fill" id="pdfProgressBarFill" style="width:0%"></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="pdfProgressBarFill" style="width:0%"></div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close-modal="pdfModal">Закрыть</button>
-        <button type="button" class="btn btn-primary" id="startPdfExportBtn">Сформировать PDF (300 DPI)</button>
+        <button type="button" class="btn-outline btn-sm-pill" data-close-modal="pdfModal">Закрыть</button>
+        <button type="button" class="btn-primary-olive btn-sm-pill" id="startPdfExportBtn">Сформировать PDF (300 DPI)</button>
       </div>
     </div>
   </div>
@@ -771,57 +1004,50 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="orderModalTitle">Заказ печати книги</h2>
-          <p class="modal-subtitle" id="orderBookSummary">«Лето у большой воды» · 21 × 26 см · Терракотовый холст</p>
+          <span class="mono-tag">ТИПОГРАФИЯ · РУЧНОЙ ПЕРЕПЛЁТ</span>
+          <h2 class="modal-title-serif" id="orderModalTitle">Оформление тиража</h2>
+          <p class="inspector-tip" id="orderBookSummary">«Лето у большой воды» · 21 × 26 см</p>
         </div>
-        <button type="button" class="icon-close-btn" data-close-modal="orderModal" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
+        <button type="button" class="modal-close-btn" data-close-modal="orderModal" aria-label="Закрыть">✕</button>
       </div>
       <form id="orderCheckoutForm">
         <div class="modal-body">
-          <div class="order-form-grid">
-            <div class="control-block">
+          <div class="two-col-inputs">
+            <div>
               <label class="field-label" for="orderCustomerName">Получатель</label>
-              <input type="text" class="studio-input" id="orderCustomerName" value="Анна Соколова" required>
+              <input type="text" class="paper-input" id="orderCustomerName" value="Анна Соколова" required>
             </div>
-            <div class="control-block">
+            <div>
               <label class="field-label" for="orderCity">Город доставки</label>
-              <input type="text" class="studio-input" id="orderCity" value="Москва" required>
+              <input type="text" class="paper-input" id="orderCity" value="Москва" required>
             </div>
           </div>
 
-          <div class="order-qty-row">
+          <div class="calc-stepper-row">
             <div>
               <span class="field-label">Тираж (экземпляров)</span>
-              <p class="field-hint">От 2 экземпляров действует скидка 10%</p>
+              <p class="helper-caption">Скидка 10% от 2 экз., 15% от 5 экз.</p>
             </div>
             <div class="qty-stepper">
-              <button type="button" class="qty-btn" id="qtyMinusBtn" aria-label="Уменьшить количество">−</button>
-              <span class="qty-value" id="orderQtyValue">1</span>
-              <button type="button" class="qty-btn" id="qtyPlusBtn" aria-label="Увеличить количество">+</button>
+              <button type="button" class="qty-btn" id="qtyMinusBtn" aria-label="Уменьшить">−</button>
+              <span class="qty-val" id="orderQtyValue">1</span>
+              <button type="button" class="qty-btn" id="qtyPlusBtn" aria-label="Увеличить">+</button>
             </div>
           </div>
 
-          <label class="checkbox-card">
+          <label class="addon-check">
             <input type="checkbox" id="orderGiftBoxCheck" checked>
-            <span class="checkbox-card-body">
-              <strong>Подарочный футляр из плотного льна</strong>
-              <span>Ручная упаковка с лентой и открыткой (+750 ₽)</span>
-            </span>
+            <span>Подарочный футляр из плотного льна (+750 ₽ / экз.)</span>
           </label>
 
-          <div class="order-total-strip">
-            <span>Итого к оплате (производство 4–5 дней)</span>
-            <strong id="orderTotalAmount">5 650 ₽</strong>
+          <div class="calc-total-box">
+            <span class="calc-total-label">Итого к оплате</span>
+            <strong class="calc-total-price" id="orderTotalAmount">5 650 ₽</strong>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="orderModal">Отмена</button>
-          <button type="submit" class="btn btn-primary">Подтвердить заказ в печать</button>
+          <button type="button" class="btn-outline btn-sm-pill" data-close-modal="orderModal">Отмена</button>
+          <button type="submit" class="btn-primary-olive btn-sm-pill">Отправить в типографию</button>
         </div>
       </form>
     </div>
@@ -832,26 +1058,21 @@
     <div class="modal-dialog modal-dialog-sm" role="dialog" aria-modal="true" aria-labelledby="newProjectModalTitle">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="newProjectModalTitle">Новая персональная книга</h2>
-          <p class="modal-subtitle">Выберите повод — мы подготовим стартовые главы и анкету</p>
+          <span class="mono-tag">НОВОЕ ИЗДАНИЕ</span>
+          <h2 class="modal-title-serif" id="newProjectModalTitle">Создать персональную книгу</h2>
         </div>
-        <button type="button" class="icon-close-btn" data-close-modal="newProjectModal" aria-label="Закрыть">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
+        <button type="button" class="modal-close-btn" data-close-modal="newProjectModal" aria-label="Закрыть">✕</button>
       </div>
       <form id="newProjectForm">
         <div class="modal-body">
           <label class="field-label" for="newProjectTitleInput">Название книги</label>
-          <input type="text" class="studio-input" id="newProjectTitleInput" placeholder="Например: Письма к нашему десятилетию" required>
+          <input type="text" class="paper-input" id="newProjectTitleInput" placeholder="Например: Письма к нашему десятилетию" required>
 
-          <label class="field-label" for="newProjectAuthorInput">Автор / семья</label>
-          <input type="text" class="studio-input" id="newProjectAuthorInput" placeholder="Например: Семья Морозовых" required>
+          <label class="field-label" for="newProjectAuthorInput">Автор или семья</label>
+          <input type="text" class="paper-input" id="newProjectAuthorInput" placeholder="Например: Семья Морозовых" required>
 
           <label class="field-label" for="newProjectThemeSelect">Тематика анкеты</label>
-          <select class="studio-input" id="newProjectThemeSelect">
+          <select class="paper-select" id="newProjectThemeSelect">
             <option value="Семейный архив">Семейный архив и путешествия</option>
             <option value="Годовщина">История пары и годовщина</option>
             <option value="Книга о маме">Книга благодарности для мамы</option>
@@ -859,16 +1080,16 @@
           </select>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-close-modal="newProjectModal">Отмена</button>
-          <button type="submit" class="btn btn-primary">Открыть в редакторе</button>
+          <button type="button" class="btn-outline btn-sm-pill" data-close-modal="newProjectModal">Отмена</button>
+          <button type="submit" class="btn-primary-olive btn-sm-pill">Открыть в студии</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast Region -->
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
-  <script src="app.js?v=20261207-1"></script>
+  <script src="app.js?v=20261207-2"></script>
 </body>
 </html>
