@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail Mailer Master · 10 аккаунтов — Google Sheets + Apps Script</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261208-1">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Компактная верхняя панель Google Sheets Master -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="sheets-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="2" width="18" height="20" rx="2.5" fill="#188038"/>
+            <path d="M7 8.5H17M7 12.5H17M7 16.5H17M11.5 8.5V16.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Gmail Mailer Master · 10 аккаунтов</h1>
+            <span class="sheet-pill" id="sync-indicator">
+              <span class="dot-live" aria-hidden="true"></span>
+              Apps Script Ready
+            </span>
+          </div>
+          <p class="brand-subtitle">Мастер-таблица рассылки · Master.gs + 10× Agent.gs · Google Drive вложения и автоответчик</p>
+        </div>
+      </div>
+
+      <div class="topbar-metrics" aria-label="Ключевые показатели рассылки">
+        <div class="metric-chip">
+          <span class="metric-label">Отправлено</span>
+          <strong class="metric-value mono" id="metric-sent">0</strong>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Дневной лимит</span>
+          <strong class="metric-value mono" id="metric-limit">0 / 1 000</strong>
+        </div>
+        <div class="metric-chip metric-chip--info">
+          <span class="metric-label">Входящие</span>
+          <strong class="metric-value mono" id="metric-inbound">0</strong>
+        </div>
+        <div class="metric-chip metric-chip--accent">
+          <span class="metric-label">Автоответы</span>
+          <strong class="metric-value mono" id="metric-autoreplies">0</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary" id="btn-run-campaign">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.2 3.1L12.8 8L4.2 12.9V3.1Z" fill="currentColor"/>
+          </svg>
+          <span>Запустить рассылку (+15 писем)</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-sim-inbound">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 4.25C2.5 3.56 3.06 3 3.75 3H12.25C12.94 3 13.5 3.56 13.5 4.25V11.75C13.5 12.44 12.94 13 12.25 13H3.75C3.06 13 2.5 12.44 2.5 11.75V4.25Z" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M3 4.5L8 8.5L13 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Симулировать входящий ответ</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-open-script">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5.5 4.5L2 8L5.5 11.5M10.5 4.5L14 8L10.5 11.5M9 3.5L7 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Код Apps Script и инструкция</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Строка формул в стиле Google Sheets -->
+    <div class="formula-bar" role="status" aria-live="polite">
+      <div class="formula-cell-ref mono" id="cell-ref">Аккаунты!A1:H11</div>
+      <div class="formula-fx" aria-hidden="true">fx</div>
+      <div class="formula-expression mono" id="formula-summary"></div>
+    </div>
+
+    <!-- Панель 6 листов (вкладки Google Sheets) -->
+    <nav class="sheet-tabs-bar" aria-label="Листы Google Таблицы">
+      <div class="sheet-tabs-list" role="tablist">
+        <button type="button" class="sheet-tab is-active" role="tab" aria-selected="true" aria-controls="panel-accounts" id="tab-accounts" data-sheet="accounts">
+          <span class="sheet-tab-dot sheet-tab-dot--green" aria-hidden="true"></span>
+          <span>Аккаунты (10)</span>
+          <span class="tab-counter mono" id="badge-accounts">9/10</span>
+        </button>
+        <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="panel-contacts" id="tab-contacts" data-sheet="contacts">
+          <span class="sheet-tab-dot sheet-tab-dot--slate" aria-hidden="true"></span>
+          <span>База контактов</span>
+          <span class="tab-counter mono" id="badge-contacts">0</span>
+        </button>
+        <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="panel-templates" id="tab-templates" data-sheet="templates">
+          <span class="sheet-tab-dot sheet-tab-dot--amber" aria-hidden="true"></span>
+          <span>Шаблоны и ротация</span>
+          <span class="tab-counter mono" id="badge-rotation">шаг 10</span>
+        </button>
+        <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="panel-inbound" id="tab-inbound" data-sheet="inbound">
+          <span class="sheet-tab-dot sheet-tab-dot--blue" aria-hidden="true"></span>
+          <span>Входящие и автоответы</span>
+          <span class="tab-counter mono" id="badge-inbound">0</span>
+        </button>
+        <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="panel-logs" id="tab-logs" data-sheet="logs">
+          <span class="sheet-tab-dot sheet-tab-dot--slate" aria-hidden="true"></span>
+          <span>Логи</span>
+          <span class="tab-counter mono" id="badge-logs">0</span>
+        </button>
+        <button type="button" class="sheet-tab" role="tab" aria-selected="false" aria-controls="panel-stats" id="tab-stats" data-sheet="stats">
+          <span class="sheet-tab-dot sheet-tab-dot--green" aria-hidden="true"></span>
+          <span>Статистика</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Основная рабочая область листов -->
+    <main class="workspace">
+      <!-- ЛИСТ 1: АККАУНТЫ (10) -->
+      <section class="sheet-panel is-active" id="panel-accounts" role="tabpanel" aria-labelledby="tab-accounts">
+        <div class="sheet-toolbar">
+          <div class="toolbar-info">
+            <h2>Подключённые ящики Gmail (Master → 10× Agent Web App)</h2>
+            <p>Мастер-скрипт равномерно распределяет рассылку между активными аккаунтами с учётом дневного лимита 100 писем на ящик и собирает входящие ответы.</p>
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-acc-enable-all">Активировать все</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-acc-toggle-att">Вложения: переключить все</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-acc-toggle-auto">Автоответ: переключить все</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sheet-table" id="accounts-table">
+            <thead>
+              <tr class="col-letters" aria-hidden="true">
+                <th class="col-rownum"></th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+                <th>E</th>
+                <th>F</th>
+                <th>G</th>
+              </tr>
+              <tr>
+                <th class="col-rownum">#</th>
+                <th>Аккаунт Gmail</th>
+                <th>Web App Agent</th>
+                <th>Дневной лимит</th>
+                <th>Активен</th>
+                <th>Вложения (PDF/IMG)</th>
+                <th>Режим входящих</th>
+                <th>Вход. / Автоответ</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ЛИСТ 2: БАЗА КОНТАКТОВ -->
+      <section class="sheet-panel" id="panel-contacts" role="tabpanel" aria-labelledby="tab-contacts" hidden>
+        <div class="sheet-toolbar">
+          <div class="toolbar-info">
+            <h2>База контактов для рассылки</h2>
+            <p>Флаги вложений и автоответа можно задать индивидуально для каждой строки. Нажмите «Запустить рассылку (+15 писем)», чтобы отправить следующую партию.</p>
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-seed-contacts">+ Добавить 15 контактов в очередь</button>
+          </div>
+        </div>
+
+        <!-- Быстрая строка добавления нового email -->
+        <form class="quick-add-bar" id="add-contact-form" novalidate>
+          <div class="quick-add-fields">
+            <div class="field-group">
+              <label for="input-email">Email получателя</label>
+              <input type="email" id="input-email" placeholder="director@company.ru" required autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="input-name">Имя</label>
+              <input type="text" id="input-name" placeholder="Алексей" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="input-company">Компания</label>
+              <input type="text" id="input-company" placeholder="ООО Вектор" autocomplete="off">
+            </div>
+            <label class="checkbox-inline" for="input-attachments">
+              <input type="checkbox" id="input-attachments" checked>
+              <span>Вложения</span>
+            </label>
+            <label class="checkbox-inline" for="input-autoreply">
+              <input type="checkbox" id="input-autoreply" checked>
+              <span>Автоответ</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Добавить строку</button>
+        </form>
+
+        <!-- Фильтры таблицы контактов -->
+        <div class="filter-bar">
+          <div class="filter-chips" id="contacts-status-filters" role="group" aria-label="Фильтр статуса контактов">
+            <button type="button" class="chip is-active" data-contact-filter="all">Все</button>
+            <button type="button" class="chip" data-contact-filter="queued">В очереди</button>
+            <button type="button" class="chip" data-contact-filter="sent">Отправлено</button>
+            <button type="button" class="chip" data-contact-filter="replied">Входящий ответ</button>
+            <button type="button" class="chip" data-contact-filter="autoreplied">Автоответ отправлен</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="contacts-search" placeholder="Поиск по email, имени, компании..." aria-label="Поиск контактов">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sheet-table" id="contacts-table">
+            <thead>
+              <tr class="col-letters" aria-hidden="true">
+                <th class="col-rownum"></th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+                <th>E</th>
+                <th>F</th>
+                <th>G</th>
+                <th>H</th>
+              </tr>
+              <tr>
+                <th class="col-rownum">#</th>
+                <th>Email</th>
+                <th>Контакт и компания</th>
+                <th>Вложения</th>
+                <th>Режим ответа</th>
+                <th>Статус</th>
+                <th>Шаблон</th>
+                <th>Отправитель</th>
+                <th>Файлы / Время</th>
+              </tr>
+            </thead>
+            <tbody id="contacts-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ЛИСТ 3: ШАБЛОНЫ И РОТАЦИЯ -->
+      <section class="sheet-panel" id="panel-templates" role="tabpanel" aria-labelledby="tab-templates" hidden>
+        <div class="sheet-toolbar">
+          <div class="toolbar-info">
+            <h2>Ротация текстов писем и вложения Google Drive</h2>
+            <p>Настройте шаг смены шаблона (каждые 5, 10, 15 или 20 писем) и управляйте прикреплением презентации и изображений.</p>
+          </div>
+        </div>
+
+        <div class="templates-grid">
+          <!-- Левая колонка: управление ротацией и вложениями -->
+          <div class="templates-sidebar">
+            <div class="card">
+              <div class="card-header">
+                <h3>Шаг ротации текстов</h3>
+                <span class="badge badge-amber mono" id="rotation-step-badge">Каждые 10 писем</span>
+              </div>
+              <p class="card-desc">Скрипт автоматически переключает вариант письма после заданного количества отправок для защиты от спам-фильтров.</p>
+              <div class="step-selector" id="rotation-step-selector" role="group" aria-label="Шаг ротации писем">
+                <button type="button" class="step-btn" data-step="5">5 писем</button>
+                <button type="button" class="step-btn is-active" data-step="10">10 писем</button>
+                <button type="button" class="step-btn" data-step="15">15 писем</button>
+                <button type="button" class="step-btn" data-step="20">20 писем</button>
+              </div>
+            </div>
+
+            <div class="card" id="next-rotation-box">
+              <div class="card-header">
+                <h3>Какой шаблон уйдёт следующим</h3>
+                <span class="badge badge-green mono" id="next-template-badge">Вариант B</span>
+              </div>
+              <div class="next-rotation-meta">
+                <div class="next-rotation-row">
+                  <span>Следующее письмо по счёту:</span>
+                  <strong class="mono" id="next-mail-index">#1</strong>
+                </div>
+                <div class="next-rotation-row">
+                  <span>До смены текста осталось:</span>
+                  <strong class="mono" id="next-switch-left">10 писем</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-fill--amber" id="rotation-progress-bar" style="width: 0%"></div>
+                </div>
+              </div>
+              <div class="rotation-preview-block">
+                <span class="preview-caption">План ближайших 15 отправок при текущем шаге:</span>
+                <div class="rotation-queue-strip" id="rotation-queue-preview"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Вложения Google Drive</h3>
+                <label class="switch" title="Глобально включить или отключить вложения">
+                  <input type="checkbox" id="global-attachments-toggle" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <p class="card-desc" id="attachments-status-hint">Глобально включено. Файлы прикрепляются, если вложения активны у аккаунта и у строки контакта.</p>
+              <div class="drive-files-list" id="drive-files-list"></div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: редактируемые варианты A / B / C / D -->
+          <div class="templates-editor-column">
+            <div class="templates-editor-head">
+              <h3>Варианты текстов для ротации (редактируемые)</h3>
+              <span class="muted-note mono">Переменные: {{name}}, {{company}}</span>
+            </div>
+            <div class="template-cards" id="template-cards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЛИСТ 4: ВХОДЯЩИЕ И АВТООТВЕТЫ -->
+      <section class="sheet-panel" id="panel-inbound" role="tabpanel" aria-labelledby="tab-inbound" hidden>
+        <div class="sheet-toolbar">
+          <div class="toolbar-info">
+            <h2>Обработка входящих ответов и база автоответов</h2>
+            <p>Скрипт опрашивает все 10 ящиков каждые 5 минут, сохраняет входящее письмо и текст в лист «Логи» и при включённом режиме отвечает клиенту из базы.</p>
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" class="btn btn-sm btn-secondary" id="btn-sim-inbound-inline">Симулировать входящий ответ</button>
+          </div>
+        </div>
+
+        <!-- Глобальный переключатель режима входящих -->
+        <div class="inbound-mode-banner">
+          <div class="inbound-mode-copy">
+            <strong>Глобальный режим обработки входящих писем</strong>
+            <span id="global-inbound-desc">Режим 2 активен: скрипт пишет входящее в Логи и отправляет автоответ, если он включён у аккаунта и у контакта.</span>
+          </div>
+          <div class="segmented-control" id="global-inbound-mode" role="group" aria-label="Глобальный режим входящих">
+            <button type="button" class="seg-btn" data-inbound-mode="log_only">Режим 1: Только лог</button>
+            <button type="button" class="seg-btn is-active" data-inbound-mode="auto_reply">Режим 2: Автоответ из базы</button>
+          </div>
+        </div>
+
+        <div class="inbound-layout">
+          <!-- База автоответов -->
+          <div class="card">
+            <div class="card-header">
+              <h3>База заготовленных автоответов</h3>
+              <span class="badge badge-slate">Подбор по ключевым словам</span>
+            </div>
+            <p class="card-desc">Отредактируйте любой текст — при следующей симуляции входящего ответа скрипт подставит обновлённый шаблон.</p>
+            <div class="autoreply-list" id="autoreply-list"></div>
+          </div>
+
+          <!-- Лента последних входящих -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Лента последних входящих писем</h3>
+              <span class="badge badge-blue mono" id="inbound-feed-count">0 писем</span>
+            </div>
+            <p class="card-desc">Все входящие сообщения автоматически дублируются в лист «Логи» с датой, ящиком, клиентом и полным текстом.</p>
+            <div class="inbound-feed" id="inbound-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЛИСТ 5: ЛОГИ -->
+      <section class="sheet-panel" id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" hidden>
+        <div class="sheet-toolbar">
+          <div class="toolbar-info">
+            <h2>Журнал событий (лист «Логи»)</h2>
+            <p>Полная история всех исходящих писем, входящих ответов с текстом клиента и отправленных автоответов по всем 10 аккаунтам.</p>
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" class="btn btn-sm btn-outline" id="btn-export-csv">Экспорт CSV</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-chips" id="logs-type-filters" role="group" aria-label="Фильтр типа логов">
+            <button type="button" class="chip is-active" data-log-filter="all">Все</button>
+            <button type="button" class="chip" data-log-filter="outbound">Исходящие</button>
+            <button type="button" class="chip" data-log-filter="inbound">Входящие</button>
+            <button type="button" class="chip" data-log-filter="autoreply">Автоответы</button>
+          </div>
+          <div class="filter-right-controls">
+            <select id="logs-account-filter" class="select-input mono" aria-label="Фильтр по аккаунту">
+              <option value="all">Все 10 аккаунтов</option>
+            </select>
+            <div class="search-box">
+              <input type="search" id="logs-search" placeholder="Поиск по тексту письма, email..." aria-label="Поиск по логам">
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sheet-table" id="logs-table">
+            <thead>
+              <tr class="col-letters" aria-hidden="true">
+                <th class="col-rownum"></th>
+                <th>A</th>
+                <th>B</th>
+                <th>C</th>
+                <th>D</th>
+                <th>E</th>
+                <th>F</th>
+              </tr>
+              <tr>
+                <th class="col-rownum">#</th>
+                <th>Дата и время</th>
+                <th>Тип</th>
+                <th>Аккаунт Gmail</th>
+                <th>Клиент</th>
+                <th>Шаблон / Вложение</th>
+                <th>Текст входящего письма / Детали</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ЛИСТ 6: СТАТИСТИКА -->
+      <section class="sheet-panel" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+        <div class="sheet-toolbar">
+          <div class="toolbar-info">
+            <h2>Статистика рассылки и ответов</h2>
+            <p>Живые показатели загрузки 10 аккаунтов, эффективности вариантов ротации и работы автоответчика.</p>
+          </div>
+        </div>
+
+        <div class="stats-kpi-grid" id="stats-kpi-grid"></div>
+
+        <div class="stats-main-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Загрузка 10 аккаунтов Gmail (лимит X / 100)</h3>
+              <span class="badge badge-green mono" id="stats-pool-usage">0 / 1 000</span>
+            </div>
+            <div class="account-bars-list" id="stats-accounts-bars"></div>
+          </div>
+
+          <div class="stats-right-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Отправки и ответы по вариантам ротации</h3>
+                <span class="badge badge-amber mono" id="stats-step-label">Шаг 10</span>
+              </div>
+              <div class="template-bars-list" id="stats-templates-bars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Сводка статусов базы и вложений</h3>
+                <span class="badge badge-slate mono" id="stats-total-contacts">0 строк</span>
+              </div>
+              <div class="status-breakdown-list" id="stats-status-bars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно: Код Apps Script и инструкция -->
+  <div class="modal-backdrop" id="script-modal" role="dialog" aria-modal="true" aria-labelledby="script-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="script-modal-title">Код Google Apps Script и инструкция (10 аккаунтов)</h2>
+          <p class="modal-subtitle">Готовая архитектура: один Master.gs в Google Таблице + мини-скрипт Agent.gs на каждом из 10 Gmail-ящиков.</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Закрыть окно">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs-bar">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="modal-tab is-active" role="tab" aria-selected="true" data-code-tab="master">Master.gs (Мастер-таблица)</button>
+          <button type="button" class="modal-tab" role="tab" aria-selected="false" data-code-tab="agent">Agent.gs (Для 10 ящиков)</button>
+          <button type="button" class="modal-tab" role="tab" aria-selected="false" data-code-tab="guide">Пошаговая инструкция</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-copy-code">Скопировать код</button>
+      </div>
+
+      <div class="modal-body">
+        <pre class="code-viewer mono" id="code-viewer"></pre>
+        <div class="guide-viewer" id="guide-viewer" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast-уведомления -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js?v=20261208-1"></script>
+</body>
+</html>

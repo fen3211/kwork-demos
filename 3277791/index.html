@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIPPO — Проставки для увеличения клиренса | Российское производство</title>
+  <meta name="description" content="Проставки для увеличения дорожного просвета RIPPO. Собственное производство на станках ЧПУ в России, точность ±0,05 мм, оплата при получении, гарантия 5 лет.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261208-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <!-- Charcoal Announcement Strip (SIGMA signature 44-48px) -->
+  <div class="announcement-bar" role="region" aria-label="Производство и отправка">
+    <span class="announcement-text">Российское производство — фрезеровка на станках ЧПУ с допуском ±0,05 мм</span>
+    <a class="announcement-link" href="#clearance-table">Таблица заводского клиренса</a>
+  </div>
+
+  <!-- Persistent Utility Header (SIGMA 48px+) -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <nav class="nav-group nav-left" aria-label="Основная навигация">
+        <a class="nav-link" href="#picker">Подбор</a>
+        <a class="nav-link" href="#before-after">До / После</a>
+        <a class="nav-link" href="#clearance-table">Заводской клиренс</a>
+      </nav>
+
+      <a class="brand-lockup" href="#top" aria-label="RIPPO — Российское производство проставок">
+        <span class="brand-wordmark">RIPPO</span>
+        <span class="brand-origin">Российское производство</span>
+      </a>
+
+      <div class="nav-group nav-right">
+        <nav class="nav-links-right" aria-label="Дополнительные разделы">
+          <a class="nav-link" href="#materials">Материалы</a>
+          <a class="nav-link" href="#faq">Вопросы</a>
+          <a class="nav-link" href="#reviews">Отзывы</a>
+        </nav>
+        <button class="nav-action-btn" id="header-order-btn" type="button">Заказать</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню">
+          Меню
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Мобильное меню">
+        <a class="mobile-nav-link" href="#picker">Подбор комплекта</a>
+        <a class="mobile-nav-link" href="#before-after">До / После установки</a>
+        <a class="mobile-nav-link" href="#clearance-table">Таблица заводского клиренса</a>
+        <a class="mobile-nav-link" href="#materials">Материалы и ЧПУ</a>
+        <a class="mobile-nav-link" href="#faq">Ответы на вопросы</a>
+        <a class="mobile-nav-link" href="#reviews">Отзывы владельцев</a>
+        <button class="btn-charcoal mobile-order-btn" id="mobile-order-btn" type="button">Оформить выбранный комплект</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- FIRST SCREEN: Cohesive Engineering Catalog Opening (1440x900) -->
+    <section class="hero-stage" id="picker" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <!-- Left Column: Product Promise, Two Guarantees, Compact Picker & Instant Kits -->
+        <div class="hero-controls-col">
+          <div class="hero-intro">
+            <p class="eyebrow-mono">Инженерный каталог · 8 марок · более 240 кузовов</p>
+            <h1 class="hero-title" id="hero-title">Проставки для увеличения клиренса</h1>
+            <p class="hero-lead">
+              Компенсируют просадку пружин и поднимают кузов на 20, 30 или 40&nbsp;мм без вмешательства в геометрию рычагов и потери курсовой устойчивости. Ставятся в штатные точки опоры стойки.
+            </p>
+          </div>
+
+          <!-- Two Compact Benefits in Unified SIGMA Ruled Strip -->
+          <div class="hero-guarantees" aria-label="Условия покупки и гарантия">
+            <div class="guarantee-item">
+              <span class="guarantee-index">01</span>
+              <div class="guarantee-copy">
+                <strong class="guarantee-title">Оплата проставок при получении</strong>
+                <span class="guarantee-note">Проверка комплекта на пункте СДЭК или Почты РФ до оплаты</span>
+              </div>
+            </div>
+            <div class="guarantee-item">
+              <span class="guarantee-index">02</span>
+              <div class="guarantee-copy">
+                <strong class="guarantee-title">Гарантия 5 лет</strong>
+                <span class="guarantee-note">На геометрию корпуса, резьбу шпилек и коррозионную стойкость</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Interactive Vehicle Selector (Zero Duplicate Labels) -->
+          <div class="picker-shell" aria-label="Подбор проставок по автомобилю">
+            <div class="picker-header">
+              <span class="picker-kicker">Подбор комплекта по автомобилю</span>
+              <div class="axis-switch" role="group" aria-label="Выбор оси">
+                <button class="axis-btn is-active" type="button" data-axis="full">Полный</button>
+                <button class="axis-btn" type="button" data-axis="front">Перед</button>
+                <button class="axis-btn" type="button" data-axis="rear">Зад</button>
+              </div>
+            </div>
+
+            <div class="picker-selects">
+              <div class="field-group">
+                <label class="field-label" for="select-brand">Марка</label>
+                <select class="field-select" id="select-brand" name="brand"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="select-model">Модель</label>
+                <select class="field-select" id="select-model" name="model"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="select-generation">Поколение / год</label>
+                <select class="field-select" id="select-generation" name="generation"></select>
+              </div>
+            </div>
+
+            <div class="picker-meta-bar">
+              <span class="picker-vehicle-summary" id="picker-vehicle-summary"></span>
+              <span class="picker-clearance-pill" id="picker-clearance-summary"></span>
+            </div>
+
+            <!-- Instant Matched Kits (+20 / +30 / +40 mm) in SIGMA Ruled Matrix -->
+            <div class="kit-matrix" id="kit-results" aria-live="polite"></div>
+          </div>
+
+          <!-- Noticeable Jump to FAQ for Hesitant Buyers + Table Shortcut -->
+          <div class="hero-discovery-strip">
+            <a class="faq-jump-link" href="#faq">
+              <span class="faq-jump-label">Сомневаетесь перед установкой?</span>
+              <span class="faq-jump-cta">Ответы про сход-развал, ресурс ШРУС и ТО &rarr;</span>
+            </a>
+            <a class="table-jump-link" href="#clearance-table">
+              Заводской клиренс авто &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Monumental Real Photography Stage -->
+        <div class="hero-media-col">
+          <figure class="hero-figure">
+            <img
+              class="hero-photo"
+              src="./img/hero-suv.jpg"
+              alt="Автомобиль с установленным комплектом проставок RIPPO — увеличенный дорожный просвет переднего бампера и колёсной арки"
+              width="1280"
+              height="768"
+            >
+            <figcaption class="hero-caption">
+              <span class="caption-spec" id="hero-caption-vehicle">KIA SPORTAGE III (SL) · 2010–2016</span>
+              <span class="caption-mono" id="hero-caption-clearance">ШТАТНО 165 ММ &rarr; +30 ММ = 195 ММ</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive Before / After Simulator -->
+    <section class="chapter-sheet" id="before-after" aria-labelledby="ba-title">
+      <div class="edge-container">
+        <header class="chapter-header">
+          <p class="section-label">01 · Геометрия и дорожный просвет</p>
+          <h2 class="display-title" id="ba-title">До и после установки</h2>
+          <p class="intro-copy">
+            Переключите высоту проставок, чтобы увидеть реальное изменение клиренса, угла въезда и запаса над колейностью для выбранного автомобиля.
+          </p>
+        </header>
+
+        <div class="ba-toolbar">
+          <div class="ba-car-context">
+            <span class="utility-muted">Расчёт для автомобиля</span>
+            <strong class="ba-car-name" id="ba-car-name">Kia Sportage III (SL, 2010–2016)</strong>
+          </div>
+          <div class="height-tabs" role="tablist" aria-label="Выбор высоты проставок">
+            <button class="height-tab" type="button" role="tab" aria-selected="false" data-lift="20">+20 мм</button>
+            <button class="height-tab is-active" type="button" role="tab" aria-selected="true" data-lift="30">+30 мм</button>
+            <button class="height-tab" type="button" role="tab" aria-selected="false" data-lift="40">+40 мм</button>
+          </div>
+        </div>
+
+        <div class="paired-panels">
+          <!-- Left Panel: Technical Geometric Diagram + Live Telemetry -->
+          <div class="ba-diagram-panel">
+            <div class="diagram-stage" aria-label="Схема изменения дорожного просвета">
+              <svg class="clearance-svg" id="clearance-svg" viewBox="0 0 640 340" role="img" aria-labelledby="svg-clearance-title">
+                <title id="svg-clearance-title">Геометрическая схема увеличения клиренса автомобиля</title>
+
+                <!-- Faint engineering grid -->
+                <g stroke="#eaeae9" stroke-width="1">
+                  <line x1="24" y1="60" x2="616" y2="60" />
+                  <line x1="24" y1="120" x2="616" y2="120" />
+                  <line x1="24" y1="180" x2="616" y2="180" />
+                  <line x1="24" y1="240" x2="616" y2="240" />
+                  <line x1="160" y1="28" x2="160" y2="288" />
+                  <line x1="320" y1="28" x2="320" y2="288" />
+                  <line x1="480" y1="28" x2="480" y2="288" />
+                </g>
+
+                <!-- Road level & obstacle (curb / winter rut) -->
+                <line x1="24" y1="286" x2="616" y2="286" stroke="#333333" stroke-width="1.5" />
+                <rect x="40" y="256" width="54" height="30" fill="#faf7ef" stroke="#707070" stroke-width="1" stroke-dasharray="3 2" />
+                <text x="67" y="275" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#707070">150 мм</text>
+
+                <!-- Ghost baseline chassis silhouette (stock height) -->
+                <g id="svg-chassis-stock" opacity="0.28">
+                  <path d="M122 222 L134 176 L206 164 L274 126 L448 126 L516 166 L552 178 L556 222 L512 222 A42 42 0 0 0 428 222 L236 222 A42 42 0 0 0 152 222 Z" fill="none" stroke="#707070" stroke-width="1.2" stroke-dasharray="4 4" />
+                  <line x1="236" y1="222" x2="428" y2="222" stroke="#707070" stroke-width="1" stroke-dasharray="3 3" />
+                </g>
+
+                <!-- Dynamic lifted chassis group -->
+                <g id="svg-chassis-lifted" transform="translate(0, -18)">
+                  <!-- Body profile -->
+                  <path d="M122 222 L134 176 L206 164 L274 126 L448 126 L516 166 L552 178 L556 222 L512 222 A42 42 0 0 0 428 222 L236 222 A42 42 0 0 0 152 222 Z" fill="#fefefd" stroke="#333333" stroke-width="1.8" />
+                  <!-- Greenhouse / windows -->
+                  <path d="M220 163 L278 134 L366 134 L366 163 Z" fill="none" stroke="#333333" stroke-width="1.1" />
+                  <path d="M376 134 L442 134 L496 163 L376 163 Z" fill="none" stroke="#333333" stroke-width="1.1" />
+                  <!-- Strut tower & highlighted RIPPO spacer -->
+                  <rect id="svg-spacer-front" x="184" y="168" width="20" height="12" fill="#333333" />
+                  <rect id="svg-spacer-rear" x="460" y="168" width="20" height="12" fill="#333333" />
+                  <!-- Strut coil line -->
+                  <line x1="194" y1="180" x2="194" y2="224" stroke="#707070" stroke-width="1.5" stroke-dasharray="2 2" />
+                  <line x1="470" y1="180" x2="470" y2="224" stroke="#707070" stroke-width="1.5" stroke-dasharray="2 2" />
+                  <!-- Approach angle line -->
+                  <line id="svg-approach-line" x1="122" y1="222" x2="152" y2="286" stroke="#333333" stroke-width="1" stroke-dasharray="3 3" />
+                </g>
+
+                <!-- Fixed wheels touching ground (y=286) -->
+                <g stroke="#333333" fill="#ffffff">
+                  <circle cx="194" cy="248" r="37" stroke-width="2" />
+                  <circle cx="194" cy="248" r="21" stroke-width="1.2" />
+                  <circle cx="194" cy="248" r="4" fill="#333333" />
+                  <circle cx="470" cy="248" r="37" stroke-width="2" />
+                  <circle cx="470" cy="248" r="21" stroke-width="1.2" />
+                  <circle cx="470" cy="248" r="4" fill="#333333" />
+                </g>
+
+                <!-- Clearance vertical measurement line -->
+                <g id="svg-measure-group">
+                  <line id="svg-measure-line" x1="332" y1="204" x2="332" y2="286" stroke="#333333" stroke-width="1.4" />
+                  <line id="svg-measure-top" x1="324" y1="204" x2="340" y2="204" stroke="#333333" stroke-width="1.4" />
+                  <line x1="324" y1="286" x2="340" y2="286" stroke="#333333" stroke-width="1.4" />
+                  <rect id="svg-measure-box" x="346" y="232" width="102" height="24" fill="#333333" />
+                  <text id="svg-measure-text" x="397" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#ffffff">195 мм</text>
+                </g>
+
+                <!-- Spacer callout -->
+                <g>
+                  <line x1="194" y1="150" x2="194" y2="66" stroke="#707070" stroke-width="1" />
+                  <line x1="194" y1="66" x2="236" y2="66" stroke="#707070" stroke-width="1" />
+                  <text id="svg-spacer-label" x="242" y="70" font-family="IBM Plex Mono, monospace" font-size="11" fill="#333333">ПРОСТАВКА RIPPO +30 ММ (ВЕРХНЯЯ ОПОРА)</text>
+                </g>
+
+                <!-- Stock vs Lifted legend -->
+                <text id="svg-stock-label" x="596" y="314" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#707070">ПУНКТИР: ШТАТНЫЙ 165 ММ · КОНТУР: С ПРОСТАВКОЙ +30 ММ</text>
+              </svg>
+            </div>
+
+            <!-- 4-Cell Ruled Engineering Telemetry -->
+            <div class="ba-metrics-grid" aria-live="polite">
+              <div class="metric-cell">
+                <span class="metric-label">Штатный клиренс</span>
+                <span class="metric-value mono" id="ba-stock-mm">165 мм</span>
+              </div>
+              <div class="metric-cell metric-cell-emphasis">
+                <span class="metric-label">Итоговый клиренс</span>
+                <span class="metric-value mono" id="ba-result-mm">195 мм</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Угол въезда</span>
+                <span class="metric-value mono" id="ba-angle">16,2° &rarr; 19,2°</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Запас над колейностью</span>
+                <span class="metric-value mono" id="ba-delta">+30 мм</span>
+              </div>
+            </div>
+
+            <div class="ba-verdict">
+              <p class="ba-verdict-text" id="ba-verdict-text"></p>
+              <button class="btn-charcoal btn-compact" id="ba-order-btn" type="button">Оформить комплект +30 мм</button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Real Suspension Macro Photography (SIGMA Editorial Interruption) -->
+          <div class="ba-photo-panel">
+            <figure class="panel-figure">
+              <img
+                class="panel-photo"
+                src="./img/suspension.jpg"
+                alt="Узел подвески и амортизационной стойки — заводская кинематика при установке проставок"
+                width="1280"
+                height="853"
+              >
+              <figcaption class="panel-caption">
+                <span class="section-label-inline">Сохранение хода подвески</span>
+                <p class="panel-caption-copy" id="ba-tech-note">
+                  Проставка устанавливается между кузовом и верхней опорой амортизационной стойки. Пружина не пережимается, энергоёмкость и работа отбойника остаются в заводском диапазоне.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Materials & Russian CNC Production -->
+    <section class="chapter-sheet chapter-canvas" id="materials" aria-labelledby="materials-title">
+      <div class="edge-container">
+        <header class="chapter-header">
+          <p class="section-label">02 · Материалы и производство</p>
+          <h2 class="display-title" id="materials-title">Точность ЧПУ и ресурс материалов</h2>
+          <p class="intro-copy">
+            Каждый чертёж снимается с оригинальной опоры методом 3D-сканирования. Фрезеровка и литьё выполняются на собственном производстве в России с контролем посадочных отверстий.
+          </p>
+        </header>
+
+        <!-- Paired Process Feature: CNC Macro Photo + Narrow Editorial Column -->
+        <div class="process-feature">
+          <figure class="process-media">
+            <img
+              class="process-photo"
+              src="./img/cnc-part.jpg"
+              alt="Фрезеровка алюминиевой заготовки Д16Т на станке с ЧПУ — собственное производство RIPPO в России"
+              width="1280"
+              height="853"
+            >
+            <figcaption class="process-caption">
+              <span>ЦЕХ МЕХАНООБРАБОТКИ · РОССИЯ</span>
+              <span class="mono">ДОПУСК ±0,05 ММ · ШПИЛЬКИ КЛАССА 10.9</span>
+            </figcaption>
+          </figure>
+
+          <div class="process-editorial">
+            <h3 class="editorial-subheading">Заводская посадка без доработки напильником</h3>
+            <p class="editorial-body">
+              Точность межосевых расстояний выдерживается в пределах ±0,05&nbsp;мм — опора садится на штатные места без расточки стакана и перекоса шпилек.
+            </p>
+            <p class="editorial-body">
+              В каждый комплект уже входят удлинённые калёные шпильки класса прочности 10.9 с оцинковкой или крепёжные болты, соответствующие конкретному кузову.
+            </p>
+            <dl class="process-specs">
+              <div class="process-spec-row">
+                <dt>Контроль партии</dt>
+                <dd class="mono">100% проверка калибром</dd>
+              </div>
+              <div class="process-spec-row">
+                <dt>Защита от коррозии</dt>
+                <dd class="mono">Анодирование / полимер</dd>
+              </div>
+              <div class="process-spec-row">
+                <dt>Температурный режим</dt>
+                <dd class="mono">−60 °C … +120 °C</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- SIGMA 3-Column Ruled Catalog Matrix (gap: 0, 1px hairline dividers) -->
+        <div class="materials-matrix" aria-label="Сравнение материалов проставок">
+          <!-- Material 1: Aluminum D16T -->
+          <article class="catalog-cell">
+            <div class="cell-top">
+              <span class="cell-flag">Рекомендуем</span>
+              <span class="cell-code mono">Д16Т · ГОСТ 4784</span>
+            </div>
+            <div class="specimen-stage" aria-hidden="true">
+              <svg class="specimen-svg" viewBox="0 0 220 160" fill="none">
+                <circle cx="110" cy="80" r="54" stroke="#333333" stroke-width="1.6" />
+                <circle cx="110" cy="80" r="30" stroke="#333333" stroke-width="1.4" />
+                <circle cx="110" cy="80" r="42" stroke="#eaeae9" stroke-width="1" stroke-dasharray="3 3" />
+                <circle cx="110" cy="38" r="5" stroke="#333333" stroke-width="1.5" fill="#ffffff" />
+                <circle cx="74" cy="101" r="5" stroke="#333333" stroke-width="1.5" fill="#ffffff" />
+                <circle cx="146" cy="101" r="5" stroke="#333333" stroke-width="1.5" fill="#ffffff" />
+                <line x1="168" y1="26" x2="188" y2="26" stroke="#707070" stroke-width="1" />
+                <text x="192" y="30" font-family="IBM Plex Mono, monospace" font-size="9" fill="#707070">±0,05</text>
+              </svg>
+            </div>
+            <h3 class="cell-title">Авиационный алюминий Д16Т</h3>
+            <p class="cell-desc">
+              Цельнофрезерованные проставки повышенной жёсткости. Не деформируются под весом кроссовера и сохраняют геометрию десятилетиями.
+            </p>
+            <dl class="cell-specs">
+              <div><dt>Точность ЧПУ</dt><dd class="mono">±0,05 мм</dd></div>
+              <div><dt>Твёрдость</dt><dd class="mono">105 HB</dd></div>
+              <div><dt>Рабочий диапазон</dt><dd class="mono">−60…+120 °C</dd></div>
+              <div><dt>Назначение</dt><dd>Передняя и задняя ось, кроссоверы</dd></div>
+            </dl>
+            <button class="discovery-link material-select-btn" type="button" data-material="alu">Выбрать алюминий Д16Т &rarr;</button>
+          </article>
+
+          <!-- Material 2: Polyurethane -->
+          <article class="catalog-cell">
+            <div class="cell-top">
+              <span class="cell-flag">Комфорт</span>
+              <span class="cell-code mono">ТПУ · 90 SHORE A</span>
+            </div>
+            <div class="specimen-stage" aria-hidden="true">
+              <svg class="specimen-svg" viewBox="0 0 220 160" fill="none">
+                <ellipse cx="110" cy="90" rx="56" ry="26" stroke="#333333" stroke-width="1.6" />
+                <ellipse cx="110" cy="70" rx="56" ry="26" fill="#fefefd" stroke="#333333" stroke-width="1.6" />
+                <ellipse cx="110" cy="70" rx="28" ry="12" stroke="#333333" stroke-width="1.4" />
+                <line x1="54" y1="70" x2="54" y2="90" stroke="#333333" stroke-width="1.6" />
+                <line x1="166" y1="70" x2="166" y2="90" stroke="#333333" stroke-width="1.6" />
+                <line x1="170" y1="70" x2="188" y2="70" stroke="#707070" stroke-width="1" />
+                <line x1="170" y1="90" x2="188" y2="90" stroke="#707070" stroke-width="1" />
+                <text x="192" y="83" font-family="IBM Plex Mono, monospace" font-size="9" fill="#707070">90A</text>
+              </svg>
+            </div>
+            <h3 class="cell-title">Литьевой полиуретан</h3>
+            <p class="cell-desc">
+              Упругий эластомер, дополнительно гасящий высокочастотные вибрации от дороги. Абсолютно не подвержен коррозии и дорожным реагентам.
+            </p>
+            <dl class="cell-specs">
+              <div><dt>Точность литья</dt><dd class="mono">±0,15 мм</dd></div>
+              <div><dt>Твёрдость</dt><dd class="mono">90 Shore A</dd></div>
+              <div><dt>Рабочий диапазон</dt><dd class="mono">−50…+80 °C</dd></div>
+              <div><dt>Назначение</dt><dd>Задние пружины, городские авто</dd></div>
+            </dl>
+            <button class="discovery-link material-select-btn" type="button" data-material="pu">Выбрать полиуретан &rarr;</button>
+          </article>
+
+          <!-- Material 3: ABS Plastic -->
+          <article class="catalog-cell">
+            <div class="cell-top">
+              <span class="cell-flag">Оптимум</span>
+              <span class="cell-code mono">АБС · УСИЛЕННЫЙ</span>
+            </div>
+            <div class="specimen-stage" aria-hidden="true">
+              <svg class="specimen-svg" viewBox="0 0 220 160" fill="none">
+                <polygon points="110,28 164,58 164,112 110,142 56,112 56,58" stroke="#333333" stroke-width="1.5" />
+                <circle cx="110" cy="85" r="28" stroke="#333333" stroke-width="1.4" />
+                <circle cx="110" cy="44" r="4" stroke="#333333" stroke-width="1.3" />
+                <circle cx="145" cy="106" r="4" stroke="#333333" stroke-width="1.3" />
+                <circle cx="75" cy="106" r="4" stroke="#333333" stroke-width="1.3" />
+                <text x="172" y="136" font-family="IBM Plex Mono, monospace" font-size="9" fill="#707070">±0,20</text>
+              </svg>
+            </div>
+            <h3 class="cell-title">Ударопрочный АБС-пластик</h3>
+            <p class="cell-desc">
+              Лёгкий технический полимер с рёбрами жёсткости. Оптимальный выбор для седанов и хэтчбеков при умеренном подъёме на +20&nbsp;мм.
+            </p>
+            <dl class="cell-specs">
+              <div><dt>Точность формы</dt><dd class="mono">±0,20 мм</dd></div>
+              <div><dt>Плотность</dt><dd class="mono">1,08 г/см³</dd></div>
+              <div><dt>Рабочий диапазон</dt><dd class="mono">−40…+75 °C</dd></div>
+              <div><dt>Назначение</dt><dd>Лёгкие седаны, высота +20 мм</dd></div>
+            </dl>
+            <button class="discovery-link material-select-btn" type="button" data-material="abs">Выбрать АБС-пластик &rarr;</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Noticeable Entry & Interactive Factory Clearance Table -->
+    <section class="chapter-sheet" id="clearance-table" aria-labelledby="table-title">
+      <div class="edge-container">
+        <div class="table-callout-band">
+          <div class="table-callout-copy">
+            <p class="section-label-left">03 · Справочник заводских параметров</p>
+            <h2 class="directory-title" id="table-title">Заводской клиренс автомобилей</h2>
+          </div>
+          <p class="table-callout-note">
+            Сравните штатный дорожный просвет вашего автомобиля с рекомендуемым подъёмом RIPPO. Нажмите на нужную модель — она сразу загрузится в калькулятор подбора.
+          </p>
+        </div>
+
+        <!-- Catalog Filter Toolbar -->
+        <div class="table-toolbar">
+          <div class="brand-filters" id="brand-filters" role="group" aria-label="Фильтр по марке автомобиля">
+            <button class="filter-btn is-active" type="button" data-brand="all">Все марки</button>
+            <button class="filter-btn" type="button" data-brand="Toyota">Toyota</button>
+            <button class="filter-btn" type="button" data-brand="Kia">Kia</button>
+            <button class="filter-btn" type="button" data-brand="Hyundai">Hyundai</button>
+            <button class="filter-btn" type="button" data-brand="Lada">Lada</button>
+            <button class="filter-btn" type="button" data-brand="Volkswagen">Volkswagen</button>
+            <button class="filter-btn" type="button" data-brand="Skoda">Skoda</button>
+            <button class="filter-btn" type="button" data-brand="Geely">Geely</button>
+            <button class="filter-btn" type="button" data-brand="Haval">Haval</button>
+          </div>
+          <div class="table-search-wrap">
+            <label class="sr-only" for="table-search">Поиск по модели или кузову</label>
+            <input class="table-search-input" id="table-search" type="search" placeholder="Модель или кузов (например, XV70)">
+            <span class="table-count mono" id="table-count">24 модели</span>
+          </div>
+        </div>
+
+        <div class="clearance-table-wrap">
+          <table class="clearance-table" aria-describedby="table-title">
+            <thead>
+              <tr>
+                <th scope="col">Марка и модель</th>
+                <th scope="col">Кузов / годы</th>
+                <th scope="col">Штатный клиренс</th>
+                <th scope="col">Рекомендация</th>
+                <th scope="col">Итоговый клиренс</th>
+                <th scope="col"><span class="sr-only">Действие</span></th>
+              </tr>
+            </thead>
+            <tbody id="clearance-tbody"></tbody>
+          </table>
+          <p class="table-empty" id="table-empty" hidden>По вашему запросу модели не найдены. Сбросьте фильтр или выберите марку из списка.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Technical FAQ Accordion -->
+    <section class="chapter-sheet chapter-canvas" id="faq" aria-labelledby="faq-title">
+      <div class="edge-container">
+        <header class="chapter-header">
+          <p class="section-label">04 · Ответы на вопросы</p>
+          <h2 class="display-title" id="faq-title">Вопросы перед установкой</h2>
+          <p class="intro-copy">
+            Прямые инженерные ответы о влиянии проставок на ходовую часть, техосмотр, углы установки колёс и условия гарантии.
+          </p>
+        </header>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span class="faq-num mono">01</span>
+              <span class="faq-question">Нужен ли сход-развал после установки проставок?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-answer-inner">
+                <p>
+                  При установке проставок высотой +20 или +30&nbsp;мм мы рекомендуем проверить углы установки колёс (сход-развал) через 200–300&nbsp;км пробега после усадки опор. На большинстве автомобилей с подвеской McPherson углы остаются в пределах заводских допусков и требуют лишь минимальной корректировки схождения.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span class="faq-num mono">02</span>
+              <span class="faq-question">Не сократят ли проставки ресурс ШРУСов, стоек и сайлентблоков?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+              <div class="faq-answer-inner">
+                <p>
+                  Подъём до +30&nbsp;мм оставляет углы работы приводов (ШРУС) в штатном рабочем секторе — фактически проставка просто компенсирует усталостную просадку пружин. Важный момент при монтаже: сайлентблоки рычагов необходимо ослабить и затянуть заново на опущенной на колёса машине, чтобы резина не работала на скручивание.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span class="faq-num mono">03</span>
+              <span class="faq-question">Пройдёт ли автомобиль техосмотр и будут ли вопросы со стороны ГИБДД?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+              <div class="faq-answer-inner">
+                <p>
+                  Установка проставок в пределах +20…+30&nbsp;мм не является внесением изменений в конструкцию силовых элементов или рулевого управления. Визуально автомобиль выглядит как машина на свежих заводских пружинах, поэтому техосмотр и постановка на учёт проходят в обычном порядке.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4" id="faq-btn-4">
+              <span class="faq-num mono">04</span>
+              <span class="faq-question">Как действует гарантия 5 лет и что делать, если комплект не подойдёт?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+              <div class="faq-answer-inner">
+                <p>
+                  На все комплекты RIPPO распространяется гарантия 5&nbsp;лет на отсутствие трещин, расслоения, коррозии и срыва резьбы крепёжных шпилек. Если при получении или на СТО выяснится, что на вашем авто стоит нестандартная подвеска, мы обменяем комплект или вернём оплату за свой счёт.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-5" id="faq-btn-5">
+              <span class="faq-num mono">05</span>
+              <span class="faq-question">Алюминий Д16Т или полиуретан — что лучше выбрать?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+              <div class="faq-answer-inner">
+                <p>
+                  Для передних опор стоек McPherson и тяжёлых кроссоверов оптимален авиационный алюминий Д16Т — он держит точный момент затяжки и не проседает со временем. Для задних пружин с разнесённой установкой амортизатора часто выбирают полиуретан 90A: он одновременно поднимает корму и снижает передачу мелких дорожных шумов.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-6" id="faq-btn-6">
+              <span class="faq-num mono">06</span>
+              <span class="faq-question">Что входит в комплект и как работает оплата при получении?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6" hidden>
+              <div class="faq-answer-inner">
+                <p>
+                  В коробке находятся сами проставки (пара на ось или 4&nbsp;шт. в полном комплекте), весь необходимый удлинённый крепёж класса 10.9, паспорт изделия и гарантийный талон. Вы оплачиваете заказ в отделении СДЭК или Почты России только после того, как откроете посылку и проверите комплектность.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Owner Reviews (SIGMA Editorial 3-Column Grid) -->
+    <section class="chapter-sheet" id="reviews" aria-labelledby="reviews-title">
+      <div class="edge-container">
+        <header class="chapter-header">
+          <p class="section-label">05 · Опыт эксплуатации</p>
+          <h2 class="display-title" id="reviews-title">Отзывы владельцев</h2>
+          <p class="intro-copy">
+            Реальные установки на автомобилях с пробегом от 10&nbsp;до 45&nbsp;тысяч километров после монтажа комплекта RIPPO.
+          </p>
+        </header>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-car">KIA SPORTAGE III (SL)</span>
+              <span class="review-spec mono">+30 ММ · Д16Т</span>
+            </div>
+            <blockquote class="review-quote">
+              «За пять лет задние пружины ощутимо просели, зимой цеплял защитой колею во дворе. Поставил полный комплект Д16Т +30&nbsp;мм. На стенде развал вышел в зелёную зону, управляемость на трассе не изменилась, клиренс под защитой ровно 195&nbsp;мм.»
+            </blockquote>
+            <footer class="review-footer">
+              <span class="review-author">Алексей Морозов, Пермь</span>
+              <span class="review-mileage mono">ПРОБЕГ 24 000 КМ</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-car">TOYOTA CAMRY XV70</span>
+              <span class="review-spec mono">+20 ММ · Д16Т</span>
+            </div>
+            <blockquote class="review-quote">
+              «Главная боль XV70 — длинный передний свес. Выбрал аккуратные +20&nbsp;мм вкруг, чтобы не портить силуэт. Парковка у стандартных бордюров перестала быть лотереей, шпильки из комплекта встали в опору с заводским натягом.»
+            </blockquote>
+            <footer class="review-footer">
+              <span class="review-author">Дмитрий Соколов, Казань</span>
+              <span class="review-mileage mono">ПРОБЕГ 31 500 КМ</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-car">SKODA OCTAVIA A7</span>
+              <span class="review-spec mono">+20 ММ · ПОЛИУРЕТАН</span>
+            </div>
+            <blockquote class="review-quote">
+              «Сразу понравилось, что отправили СДЭКом с оплатой при получении — открыл коробку, проверил толщину и крепёж. Задняя ось стала заметно собраннее, при полной загрузке багажника на дачу брызговики больше не чиркают.»
+            </blockquote>
+            <footer class="review-footer">
+              <span class="review-author">Сергей Власов, Екатеринбург</span>
+              <span class="review-mileage mono">ПРОБЕГ 18 200 КМ</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-car">HYUNDAI SOLARIS II (HC)</span>
+              <span class="review-spec mono">+30 ММ · Д16Т</span>
+            </div>
+            <blockquote class="review-quote">
+              «Езжу по области, где весенняя грунтовка проверяет подвеску каждый день. Комплект +30&nbsp;мм с удлинителями задних амортизаторов решил проблему полностью. Фрезеровка аккуратная, фаски сняты, никакого колхоза.»
+            </blockquote>
+            <footer class="review-footer">
+              <span class="review-author">Игорь Кравченко, Воронеж</span>
+              <span class="review-mileage mono">ПРОБЕГ 27 000 КМ</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-car">GEELY COOLRAY SX11</span>
+              <span class="review-spec mono">+20 ММ · Д16Т</span>
+            </div>
+            <blockquote class="review-quote">
+              «Сомневался, подойдут ли на китайский кроссовер, поэтому заказал подбор через таблицу. Менеджер сверил опору по фото за 10 минут. Встали без единой подрезки, машина приподнялась ровно на 2&nbsp;см, руль остался острым.»
+            </blockquote>
+            <footer class="review-footer">
+              <span class="review-author">Андрей Тихонов, Самара</span>
+              <span class="review-mileage mono">ПРОБЕГ 14 800 КМ</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <div class="review-meta">
+              <span class="review-car">LADA VESTA SW</span>
+              <span class="review-spec mono">+30 ММ · ПОЛИУРЕТАН</span>
+            </div>
+            <blockquote class="review-quote">
+              «Брал перед алюминий и зад полиуретан, оба +30&nbsp;мм. Прошёл уже две зимы с реагентами — на осмотре подвески детали выглядят как новые. Ощутимо спокойнее заезжать в нечищеные дворы.»
+            </blockquote>
+            <footer class="review-footer">
+              <span class="review-author">Николай Громов, Нижний Новгород</span>
+              <span class="review-mileage mono">ПРОБЕГ 39 400 КМ</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Warm Paper Closing Row (SIGMA Drawing Paper #faf7ef + 400px Form) -->
+    <section class="chapter-sheet" id="consultation" aria-labelledby="consult-title">
+      <div class="edge-container">
+        <div class="closing-row">
+          <!-- Warm Drawing Paper Panel (2/3 width) -->
+          <div class="paper-panel">
+            <div class="paper-panel-top">
+              <span class="section-label-left">Проверка применяемости по VIN</span>
+              <span class="mono paper-code">ЧЕРТЁЖ RIPPO · СЕРИЯ 04</span>
+            </div>
+            <svg class="paper-ink-svg" viewBox="0 0 720 300" fill="none" role="img" aria-label="Инженерный эскиз опоры амортизационной стойки с проставкой">
+              <!-- Loose technical ink drawing on drawing paper (#faf7ef) -->
+              <path d="M120 74 C210 66, 360 66, 480 74" stroke="#333333" stroke-width="2" stroke-linecap="round" />
+              <path d="M148 74 L148 110 L452 110 L452 74" stroke="#333333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Hatching inside spacer -->
+              <path d="M172 110 L196 74 M212 110 L236 74 M252 110 L276 74 M292 110 L316 74 M332 110 L356 74 M372 110 L396 74 M412 110 L436 74" stroke="#333333" stroke-width="1.2" opacity="0.45" />
+              <!-- Mounting studs -->
+              <path d="M192 74 L192 38 M408 74 L408 38" stroke="#333333" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M184 48 L200 48 M400 48 L416 48" stroke="#333333" stroke-width="1.8" stroke-linecap="round" />
+              <!-- Strut coil spring below -->
+              <path d="M232 114 C232 134, 368 126, 368 148 C368 170, 232 162, 232 184 C232 206, 368 198, 368 220 C368 242, 232 234, 232 254" stroke="#333333" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Center damper rod -->
+              <line x1="300" y1="112" x2="300" y2="270" stroke="#333333" stroke-width="1.6" stroke-dasharray="6 4" />
+              <!-- Dimension callouts -->
+              <path d="M510 74 L554 74 M510 110 L554 110 M538 74 L538 110" stroke="#333333" stroke-width="1.3" />
+              <text x="568" y="96" font-family="IBM Plex Mono, monospace" font-size="13" fill="#333333">+20 / 30 / 40 ММ</text>
+              <text x="568" y="116" font-family="Inter, sans-serif" font-size="11" fill="#707070">ШТАТНАЯ ПОСАДКА</text>
+              <!-- Motion / precision strokes -->
+              <path d="M62 246 C106 232, 134 226, 174 222" stroke="#333333" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+              <path d="M524 236 C568 226, 612 220, 658 216" stroke="#333333" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+            </svg>
+            <div class="paper-panel-bottom">
+              <span>Не нашли редкий кузов или комплектацию в каталоге?</span>
+              <span class="mono">ОТПРАВКА В ДЕНЬ ПОДТВЕРЖДЕНИЯ · ОПЛАТА ПРИ ПОЛУЧЕНИИ</span>
+            </div>
+          </div>
+
+          <!-- 400px Utility Form Column -->
+          <div class="consult-form-col">
+            <h2 class="consult-title" id="consult-title">Бесплатная проверка по&nbsp;VIN или модели</h2>
+            <p class="consult-copy">
+              Инженер производства проверит тип опор, порекомендует безопасную высоту подъёма и рассчитает стоимость доставки с оплатой при получении.
+            </p>
+            <form class="consult-form" id="consult-form" novalidate>
+              <div class="form-field">
+                <label class="field-label" for="consult-car">Автомобиль, год или VIN</label>
+                <input class="text-input" id="consult-car" name="car" type="text" placeholder="Например: Toyota RAV4 XA40, 2016" required>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="consult-phone">Телефон для связи</label>
+                <input class="text-input" id="consult-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
+              </div>
+              <label class="checkbox-row">
+                <input id="consult-consent" type="checkbox" checked required>
+                <span>Согласен на обработку данных для подбора комплекта</span>
+              </label>
+              <button class="btn-charcoal btn-full" type="submit">Проверить применяемость</button>
+              <p class="form-status" id="consult-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 8: Exploration & Seal Footer (SIGMA Closing Signature) -->
+  <footer class="site-footer">
+    <div class="edge-container">
+      <!-- Isolated 80x80px Circular Outlined Emblem -->
+      <div class="footer-emblem-wrap">
+        <svg class="closing-emblem" width="80" height="80" viewBox="0 0 80 80" fill="none" role="img" aria-label="Эмблема RIPPO — Российское производство">
+          <circle cx="40" cy="40" r="38.5" stroke="#333333" stroke-width="1.2" />
+          <circle cx="40" cy="40" r="24" stroke="#333333" stroke-width="0.9" stroke-dasharray="2 3" />
+          <circle cx="40" cy="16" r="2.2" fill="#333333" />
+          <circle cx="19.2" cy="52" r="2.2" fill="#333333" />
+          <circle cx="60.8" cy="52" r="2.2" fill="#333333" />
+          <text x="40" y="46" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="22" fill="#333333">R</text>
+        </svg>
+        <span class="emblem-caption">RIPPO · РОССИЙСКОЕ ПРОИЗВОДСТВО</span>
+      </div>
+
+      <!-- 4 Equal Utility Columns -->
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3 class="footer-heading">Каталог</h3>
+          <ul class="footer-links">
+            <li><a href="#picker">Подбор по автомобилю</a></li>
+            <li><a href="#clearance-table">Таблица клиренса</a></li>
+            <li><a href="#materials">Алюминий Д16Т</a></li>
+            <li><a href="#materials">Полиуретан 90A</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Инженерия</h3>
+          <ul class="footer-links">
+            <li><a href="#before-after">Симулятор До / После</a></li>
+            <li><a href="#materials">ЧПУ производство</a></li>
+            <li><a href="#faq">Сход-развал и ШРУС</a></li>
+            <li><a href="#faq">Техосмотр и допуски</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Покупателям</h3>
+          <ul class="footer-links">
+            <li><a href="#picker">Оплата при получении</a></li>
+            <li><a href="#faq">Гарантия 5 лет</a></li>
+            <li><a href="#reviews">Отзывы владельцев</a></li>
+            <li><a href="#consultation">Проверка по VIN</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Производство</h3>
+          <ul class="footer-links">
+            <li><span class="footer-static">Российская Федерация</span></li>
+            <li><span class="footer-static mono">+7 (800) 550-79-10</span></li>
+            <li><span class="footer-static">Пн–Сб, 09:00–19:00 МСК</span></li>
+            <li><span class="footer-static">СДЭК · Почта России</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 RIPPO — Российское производство проставок для увеличения клиренса</span>
+        <span class="mono">Демо редизайна главной страницы rippo.ru</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Kit Order Modal -->
+  <div class="modal-backdrop" id="order-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-mono">Оформление комплекта · Оплата при получении</span>
+          <h2 class="modal-title" id="modal-title">Заказ проставок RIPPO</h2>
+        </div>
+        <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть окно">&times;</button>
+      </div>
+
+      <div class="modal-summary" id="modal-summary">
+        <div class="modal-summary-row">
+          <span class="summary-k">Автомобиль</span>
+          <strong class="summary-v" id="modal-car-val"></strong>
+        </div>
+        <div class="modal-summary-row">
+          <span class="summary-k">Артикул</span>
+          <span class="summary-v mono" id="modal-sku-val"></span>
+        </div>
+        <div class="modal-summary-row">
+          <span class="summary-k">Параметры</span>
+          <span class="summary-v" id="modal-spec-val"></span>
+        </div>
+        <div class="modal-summary-row modal-summary-total">
+          <span class="summary-k">Итого при получении</span>
+          <strong class="summary-v mono" id="modal-price-val"></strong>
+        </div>
+      </div>
+
+      <form class="modal-form" id="order-form" novalidate>
+        <div class="modal-controls-grid">
+          <div class="form-field">
+            <label class="field-label" for="modal-material">Материал</label>
+            <select class="field-select" id="modal-material" name="material">
+              <option value="alu">Алюминий Д16Т (ЧПУ)</option>
+              <option value="pu">Литьевой полиуретан 90A</option>
+              <option value="abs">Усиленный АБС-пластик</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="modal-delivery">Доставка</label>
+            <select class="field-select" id="modal-delivery" name="delivery">
+              <option value="cdek">СДЭК — оплата при получении</option>
+              <option value="post">Почта РФ — оплата при получении</option>
+              <option value="pickup">Самовывоз с производства</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-controls-grid">
+          <div class="form-field">
+            <label class="field-label" for="modal-name">Имя</label>
+            <input class="text-input" id="modal-name" name="name" type="text" placeholder="Алексей" required>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="modal-phone">Телефон</label>
+            <input class="text-input" id="modal-phone" name="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="modal-city">Город доставки</label>
+          <input class="text-input" id="modal-city" name="city" type="text" placeholder="Москва, Санкт-Петербург, Казань..." required>
+        </div>
+
+        <div class="modal-guarantees">
+          <span>&#10003; Оплата после осмотра комплекта</span>
+          <span>&#10003; Гарантия 5 лет в комплекте</span>
+        </div>
+
+        <button class="btn-charcoal btn-full" type="submit">Подтвердить заказ без предоплаты</button>
+        <p class="form-status" id="modal-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261208-1" defer></script>
+</body>
+</html>
