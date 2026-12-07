@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МаршрутБот — Telegram-бот и Mini App с ИИ для планирования путешествий</title>
+  <meta name="description" content="Интерактивный MVP Telegram-бота и Mini App с ИИ для путешествий: адаптивная анкета, маршрут по дням, валютный калькулятор и контекстный ИИ-помощник.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261207-1">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">МаршрутБот</span>
+          <span class="brand-handle">@marshrut_travel_bot</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="top-btn top-btn-ghost" id="btn-open-saved" aria-label="Открыть сохранённые поездки">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Мои поездки</span>
+          <span class="count-badge" id="header-saved-count">3</span>
+        </button>
+
+        <button type="button" class="top-btn top-btn-primary" id="btn-toggle-arch" aria-expanded="false" aria-controls="arch-drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <span>Стек Python</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="stage-intro">
+      <div class="intro-copy">
+        <h1>ИИ-планировщик путешествий в Telegram</h1>
+        <p>Mini App с маршрутом по дням и валютным калькулятором работает в связке с контекстным ботом — правки из чата сразу обновляют план и смету.</p>
+      </div>
+      <div class="mobile-screen-switch" role="tablist" aria-label="Переключение экранов">
+        <button type="button" class="mobile-tab is-active" data-mobile-pane="planner" role="tab" aria-selected="true">Маршрут и бюджет</button>
+        <button type="button" class="mobile-tab" data-mobile-pane="copilot" role="tab" aria-selected="false">ИИ-помощник</button>
+      </div>
+    </section>
+
+    <div class="dual-phones" id="dual-phones">
+      <!-- LEFT PHONE: MINI APP (ITINERARY + QUIZ + BUDGET + SAVED) -->
+      <section class="phone-column is-mobile-active" data-pane="planner" aria-label="Telegram Mini App: маршрут и бюджет">
+        <div class="phone-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="3"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Telegram Mini App · Анкета, маршрут и бюджет</span>
+        </div>
+
+        <div class="phone-shell phone-shell-lime">
+          <div class="phone-screen">
+            <div class="phone-statusbar" aria-hidden="true">
+              <span class="status-time">12:40</span>
+              <span class="dynamic-island"></span>
+              <span class="status-icons">
+                <svg width="15" height="11" viewBox="0 0 18 12" fill="currentColor">
+                  <rect x="0" y="7" width="3" height="5" rx="0.8"/>
+                  <rect x="4.5" y="5" width="3" height="7" rx="0.8"/>
+                  <rect x="9" y="2.5" width="3" height="9.5" rx="0.8"/>
+                  <rect x="13.5" y="0" width="3" height="12" rx="0.8"/>
+                </svg>
+                <svg width="20" height="11" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="1" y="1.5" width="18" height="9" rx="2.5"/>
+                  <rect x="3.2" y="3.5" width="12.5" height="5" rx="1" fill="currentColor" stroke="none"/>
+                  <path d="M21 4.2v3.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="app-header">
+              <button type="button" class="icon-circle-btn" id="btn-prev-trip" aria-label="Предыдущее направление" title="Переключить направление">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <div class="app-header-center">
+                <h2 id="planner-title">Стамбул</h2>
+                <span class="app-header-sub" id="planner-subtitle">4 дня · Гастрономия и история</span>
+              </div>
+              <button type="button" class="icon-circle-btn" id="btn-save-trip" aria-label="Сохранить поездку" title="Сохранить поездку">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+              </button>
+            </div>
+
+            <nav class="mini-tabs" role="tablist" aria-label="Разделы Mini App">
+              <button type="button" class="mini-tab is-active" data-view="itinerary" role="tab" aria-selected="true">Маршрут</button>
+              <button type="button" class="mini-tab" data-view="quiz" role="tab" aria-selected="false">Анкета</button>
+              <button type="button" class="mini-tab" data-view="budget" role="tab" aria-selected="false">Бюджет</button>
+              <button type="button" class="mini-tab" data-view="saved" role="tab" aria-selected="false">Поездки</button>
+            </nav>
+
+            <div class="phone-body" id="planner-body">
+              <!-- VIEW: ITINERARY -->
+              <div class="mini-view is-active" id="view-itinerary">
+                <div class="dest-strip" id="dest-strip" aria-label="Выбор поездки">
+                  <button type="button" class="dest-card is-active" data-trip="istanbul">
+                    <img src="./img/dest1.jpg" alt="Стамбул, башня Галата на закате" width="320" height="214">
+                    <div class="dest-card-overlay">
+                      <span class="dest-card-name">Стамбул</span>
+                      <span class="dest-card-meta">4 дн</span>
+                    </div>
+                  </button>
+                  <button type="button" class="dest-card" data-trip="tokyo">
+                    <img src="./img/dest2.jpg" alt="Япония, традиционная улица с пагодой вечером" width="320" height="214">
+                    <div class="dest-card-overlay">
+                      <span class="dest-card-name">Токио</span>
+                      <span class="dest-card-meta">5 дн</span>
+                    </div>
+                  </button>
+                  <button type="button" class="dest-card" data-trip="lisbon">
+                    <img src="./img/dest3.jpg" alt="Лиссабон, панорама реки и моста на закате" width="320" height="214">
+                    <div class="dest-card-overlay">
+                      <span class="dest-card-name">Лиссабон</span>
+                      <span class="dest-card-meta">4 дн</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="day-pills" id="day-pills" role="tablist" aria-label="Дни маршрута"></div>
+
+                <article class="summary-card" id="day-summary-card">
+                  <div class="summary-top">
+                    <div>
+                      <h3 class="summary-title" id="summary-title">День 1: Исторический центр</h3>
+                      <p class="summary-meta" id="summary-meta">Пн, 12 мая · 4 активности</p>
+                    </div>
+                    <span class="weather-pill" id="summary-weather">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                      </svg>
+                      <span id="summary-temp">22°</span>
+                    </span>
+                  </div>
+                  <div class="summary-stats">
+                    <div class="summary-stat">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                      <span id="summary-distance">9.4 км</span>
+                    </div>
+                    <div class="summary-stat">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                      </svg>
+                      <span id="summary-duration">7.5 ч</span>
+                    </div>
+                    <div class="summary-stat">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                      </svg>
+                      <span id="summary-day-cost">14 800 ₽</span>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="inline-fx-bar">
+                  <div class="inline-fx-total">
+                    <span class="fx-label">Весь трип:</span>
+                    <strong id="inline-trip-total">96 400 ₽</strong>
+                  </div>
+                  <div class="currency-pills" id="inline-currency-pills" role="group" aria-label="Валюта отображения">
+                    <button type="button" class="curr-pill is-active" data-currency="RUB">RUB</button>
+                    <button type="button" class="curr-pill" data-currency="EUR">EUR</button>
+                    <button type="button" class="curr-pill" data-currency="USD">USD</button>
+                    <button type="button" class="curr-pill" data-currency="TRY">TRY</button>
+                    <button type="button" class="curr-pill" data-currency="JPY">JPY</button>
+                  </div>
+                </div>
+
+                <div class="timeline-list" id="timeline-list"></div>
+
+                <div class="add-activity-wrap">
+                  <button type="button" class="btn-add-toggle" id="btn-toggle-add-form">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19"/>
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    <span>Добавить активность в день</span>
+                  </button>
+
+                  <form class="add-form is-hidden" id="add-activity-form" novalidate>
+                    <div class="add-form-quick" id="quick-suggestions"></div>
+                    <div class="add-form-grid">
+                      <label class="field">
+                        <span>Название</span>
+                        <input type="text" id="input-act-title" placeholder="Например: Паром через Босфор" required maxlength="70">
+                      </label>
+                      <label class="field">
+                        <span>Время</span>
+                        <input type="time" id="input-act-time" value="16:30" required>
+                      </label>
+                      <label class="field">
+                        <span>Категория</span>
+                        <select id="input-act-category">
+                          <option value="sight">Локация</option>
+                          <option value="food">Еда и кафе</option>
+                          <option value="transit">Транспорт</option>
+                          <option value="stay">Отель</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span>Бюджет (<span id="input-act-curr-label">RUB</span>)</span>
+                        <input type="number" id="input-act-cost" value="2500" min="0" step="100" required>
+                      </label>
+                    </div>
+                    <label class="field">
+                      <span>Заметка</span>
+                      <input type="text" id="input-act-note" placeholder="Короткое описание или адрес" maxlength="110">
+                    </label>
+                    <div class="add-form-actions">
+                      <button type="button" class="btn-secondary-sm" id="btn-cancel-add">Отмена</button>
+                      <button type="submit" class="btn-primary-sm">Добавить в план</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- VIEW: ADAPTIVE QUIZ -->
+              <div class="mini-view" id="view-quiz">
+                <div class="quiz-card">
+                  <div class="quiz-head">
+                    <div>
+                      <h3>Адаптивная анкета бота</h3>
+                      <p>Выберите параметры кнопками — ИИ подберёт направление, темп и расчёт бюджета.</p>
+                    </div>
+                    <span class="quiz-progress-text" id="quiz-progress-text">Шаг 1 из 4</span>
+                  </div>
+                  <div class="quiz-progress-track" aria-hidden="true">
+                    <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                  </div>
+
+                  <div class="quiz-step-body" id="quiz-step-body"></div>
+
+                  <div class="quiz-nav">
+                    <button type="button" class="btn-secondary-sm" id="quiz-prev" disabled>Назад</button>
+                    <button type="button" class="btn-primary-sm" id="quiz-next">Далее</button>
+                  </div>
+                </div>
+
+                <div class="quiz-preview-note">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                  </svg>
+                  <span id="quiz-live-summary">Текущий выбор: Стамбул · Пара · 4 дня · Комфорт</span>
+                </div>
+              </div>
+
+              <!-- VIEW: BUDGET & CURRENCY CALCULATOR -->
+              <div class="mini-view" id="view-budget">
+                <div class="budget-hero-card">
+                  <div class="budget-hero-row">
+                    <span class="budget-hero-label">Смета поездки</span>
+                    <span class="budget-trip-tag" id="budget-trip-name">Стамбул · 4 дня</span>
+                  </div>
+                  <div class="budget-hero-amount" id="budget-total-display">96 400 ₽</div>
+                  <div class="budget-hero-sub" id="budget-per-day">В среднем 24 100 ₽ в день</div>
+                </div>
+
+                <div class="calc-card">
+                  <div class="calc-head">
+                    <h3>Валютный калькулятор</h3>
+                    <div class="calc-presets">
+                      <button type="button" class="preset-chip is-active" data-calc-preset="trip">Весь трип</button>
+                      <button type="button" class="preset-chip" data-calc-preset="day">День</button>
+                    </div>
+                  </div>
+
+                  <div class="calc-input-row">
+                    <input type="number" id="calc-amount" value="96400" min="0" step="100" aria-label="Сумма для конвертации">
+                    <select id="calc-base-currency" aria-label="Исходная валюта">
+                      <option value="RUB" selected>RUB ₽</option>
+                      <option value="EUR">EUR €</option>
+                      <option value="USD">USD $</option>
+                      <option value="TRY">TRY ₺</option>
+                      <option value="JPY">JPY ¥</option>
+                    </select>
+                  </div>
+
+                  <div class="fx-grid" id="fx-grid"></div>
+                </div>
+
+                <div class="breakdown-card">
+                  <h3>Структура расходов</h3>
+                  <div class="breakdown-list" id="breakdown-list"></div>
+                </div>
+              </div>
+
+              <!-- VIEW: SAVED TRIPS -->
+              <div class="mini-view" id="view-saved">
+                <div class="saved-head">
+                  <div>
+                    <h3>Сохранённые поездки</h3>
+                    <p>Хранятся в профиле Telegram-бота и доступны офлайн.</p>
+                  </div>
+                  <button type="button" class="btn-primary-sm" id="btn-new-from-saved">Новая анкета</button>
+                </div>
+                <div class="saved-list" id="saved-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PHONE: CONTEXTUAL AI TRAVEL COPILOT IN TELEGRAM -->
+      <section class="phone-column" data-pane="copilot" aria-label="Контекстный ИИ-помощник в Telegram">
+        <div class="phone-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Telegram Чат · Контекстный ИИ-помощник</span>
+        </div>
+
+        <div class="phone-shell">
+          <div class="phone-screen phone-screen-chat">
+            <div class="phone-statusbar" aria-hidden="true">
+              <span class="status-time">12:40</span>
+              <span class="dynamic-island"></span>
+              <span class="status-icons">
+                <svg width="15" height="11" viewBox="0 0 18 12" fill="currentColor">
+                  <rect x="0" y="7" width="3" height="5" rx="0.8"/>
+                  <rect x="4.5" y="5" width="3" height="7" rx="0.8"/>
+                  <rect x="9" y="2.5" width="3" height="9.5" rx="0.8"/>
+                  <rect x="13.5" y="0" width="3" height="12" rx="0.8"/>
+                </svg>
+                <svg width="20" height="11" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="1" y="1.5" width="18" height="9" rx="2.5"/>
+                  <rect x="3.2" y="3.5" width="12.5" height="5" rx="1" fill="currentColor" stroke="none"/>
+                  <path d="M21 4.2v3.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="chat-header">
+              <div class="chat-avatar" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+              </div>
+              <div class="chat-header-info">
+                <h2>МаршрутБот · ИИ</h2>
+                <span class="chat-status" id="chat-context-status">Контекст: Стамбул · День 1 · 96 400 ₽</span>
+              </div>
+              <button type="button" class="icon-circle-btn" id="btn-reset-chat" aria-label="Очистить историю чата" title="Сбросить диалог">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10"/>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="chat-context-bar">
+              <span class="ctx-chip" id="ctx-chip-trip">Стамбул</span>
+              <span class="ctx-chip" id="ctx-chip-day">День 1</span>
+              <span class="ctx-chip ctx-chip-lime" id="ctx-chip-budget">96 400 ₽</span>
+            </div>
+
+            <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+
+            <div class="chat-composer-area">
+              <div class="prompt-chips" id="prompt-chips" aria-label="Быстрые команды ИИ">
+                <button type="button" class="prompt-chip" data-prompt="budget_dinner">Замени ужин на бюджетный</button>
+                <button type="button" class="prompt-chip" data-prompt="add_viewpoint">Добавь смотровую на День 2</button>
+                <button type="button" class="prompt-chip" data-prompt="transport_estimate">Сколько заложить на транспорт?</button>
+              </div>
+
+              <form class="chat-form" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Спросите про маршрут, еду или бюджет..." autocomplete="off" maxlength="180">
+                <button type="submit" class="chat-send-btn" aria-label="Отправить сообщение">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="19" x2="12" y2="5"/>
+                    <polyline points="5 12 12 5 19 12"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- COLLAPSIBLE PYTHON ARCHITECTURE DRAWER -->
+  <div class="drawer-backdrop is-hidden" id="drawer-backdrop"></div>
+  <aside class="arch-drawer is-hidden" id="arch-drawer" aria-label="Архитектура стека Python">
+    <div class="drawer-header">
+      <div>
+        <h2>Модульная архитектура на Python</h2>
+        <p>Готовая структура для production-запуска Telegram-бота и Mini App</p>
+      </div>
+      <button type="button" class="icon-circle-btn" id="btn-close-arch" aria-label="Закрыть панель архитектуры">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="arch-grid">
+        <article class="arch-card">
+          <h3>Telegram Bot &amp; Mini App</h3>
+          <p><code>Aiogram 3.x</code> обрабатывает пошаговую FSM-анкету с inline-кнопками, командами и запуском WebApp. Синхронизация состояния с Mini App идёт через <code>FastAPI</code> с проверкой <code>initData</code> HMAC.</p>
+        </article>
+        <article class="arch-card">
+          <h3>Контекстный LLM-оркестратор</h3>
+          <p><code>OpenAI / Claude API</code> получает JSON-снимок активной поездки и вызывает строгие инструменты: <code>replace_activity</code>, <code>add_poi_to_day</code>, <code>estimate_transport</code> — без галлюцинаций по цифрам.</p>
+        </article>
+        <article class="arch-card">
+          <h3>Travel &amp; Currency API</h3>
+          <p>Интеграция с <code>Amadeus / Aviasales</code> (рейсы), <code>Google Places / Geoapify</code> (координаты, дистанция пешком), <code>OpenExchangeRates / ЦБ РФ</code> (кэшируемые курсы RUB, EUR, USD, TRY, JPY).</p>
+        </article>
+        <article class="arch-card">
+          <h3>Хранилище и кэш</h3>
+          <p><code>PostgreSQL + SQLAlchemy 2.0</code> хранит профили, поездки и дневные блоки; <code>Redis</code> держит FSM-шаги анкеты и кэш валютных курсов (TTL 30 мин).</p>
+        </article>
+      </div>
+
+      <div class="arch-code-block">
+        <div class="arch-code-head">
+          <span>bot/handlers/copilot.py</span>
+          <span>Python 3.12 · Aiogram 3</span>
+        </div>
+        <pre><code>@router.message(TripStates.active)
+async def handle_copilot_prompt(
+    msg: Message, repo: TripRepo, llm: TravelLLM
+):
+    trip = await repo.get_active_trip(msg.from_user.id)
+    result = await llm.run_with_tools(
+        prompt=msg.text,
+        context=trip.to_context_dict(),
+        tools=[
+            replace_dinner_tool,
+            add_day_poi_tool,
+            transport_calc_tool,
+        ],
+    )
+    if result.mutations:
+        await repo.apply_mutations(trip.id, result.mutations)
+    await msg.answer(
+        result.reply_text,
+        reply_markup=open_miniapp_kb(trip.id),
+    )</code></pre>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js?v=20261207-1"></script>
+</body>
+</html>

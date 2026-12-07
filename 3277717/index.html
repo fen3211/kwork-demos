@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ДОМ 08 — Коллекция из восьми квартир для посуточной аренды</title>
+  <meta name="description" content="Восемь архитектурных квартир в Санкт-Петербурге для посуточной аренды. Строгая сетка, прозрачные сезонные тарифы, прямая заявка в Telegram без онлайн-оплаты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261207-1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalog" class="brand-mark" id="brandHomeLink">
+        <span>ДОМ 08</span>
+        <span class="brand-sub">Санкт-Петербург</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#catalog" data-nav="catalog">Каталог</a>
+        <a href="#rules" data-nav="rules">Условия</a>
+        <a href="#location" data-nav="location">Карта</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cms-toggle" id="cmsToggleBtn" aria-expanded="false" aria-controls="cmsDrawer">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" />
+            <circle cx="8" cy="6" r="2" fill="currentColor" />
+            <line x1="3" y1="14" x2="17" y2="14" />
+            <circle cx="13" cy="14" r="2" fill="currentColor" />
+          </svg>
+          <span>Режим CMS</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CATALOG VIEW -->
+    <div id="catalogView">
+      <section class="masthead">
+        <div class="container">
+          <h1 class="masthead-word">апартаменты</h1>
+
+          <div class="masthead-meta">
+            <div class="masthead-lead">
+              <span class="masthead-index mono">Коллекция 01 — 08 · Санкт-Петербург</span>
+              <p>Восемь квартир с продуманной архитектурой и чистой планировкой. Прямое бронирование по заявке без предоплаты на сайте и мгновенное уведомление владельцу в Telegram.</p>
+            </div>
+
+            <form class="booking-bar" id="heroFilterForm" novalidate>
+              <div class="bar-field">
+                <label class="bar-label" for="filterCheckIn">Заезд</label>
+                <input class="bar-input tabular" type="date" id="filterCheckIn" name="checkIn">
+              </div>
+              <div class="bar-field">
+                <label class="bar-label" for="filterCheckOut">Выезд</label>
+                <input class="bar-input tabular" type="date" id="filterCheckOut" name="checkOut">
+              </div>
+              <div class="bar-field">
+                <label class="bar-label" for="filterGuests">Гости</label>
+                <select class="bar-input" id="filterGuests" name="guests">
+                  <option value="0">Все квартиры (8)</option>
+                  <option value="2">От 2 гостей</option>
+                  <option value="3">От 3 гостей</option>
+                  <option value="4">От 4 гостей</option>
+                  <option value="5">От 5 гостей</option>
+                  <option value="6">До 6 гостей</option>
+                </select>
+              </div>
+              <button type="submit" class="bar-submit">Подобрать</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalogHeading">
+        <div class="container">
+          <div class="section-bar">
+            <h2 class="section-title" id="catalogHeading">Восемь квартир</h2>
+            <div class="section-controls">
+              <label class="season-readout" for="catalogSeasonSelect">
+                Сезонный тариф:
+                <select id="catalogSeasonSelect" class="season-select-inline">
+                  <option value="base">Базовый (весна / осень)</option>
+                  <option value="high">Высокий (белые ночи)</option>
+                  <option value="low">Низкий (зима)</option>
+                </select>
+              </label>
+              <button type="button" class="reset-filter-btn view-hidden" id="resetFilterBtn">Сбросить фильтр</button>
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalogGrid"></div>
+          <div class="catalog-empty view-hidden" id="catalogEmpty">
+            <p>Под выбранное число гостей нет доступных квартир.</p>
+            <button type="button" class="reset-filter-btn" id="emptyResetBtn">Показать все 8 квартир</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-section" id="rules" aria-labelledby="rulesHeading">
+        <div class="container">
+          <div class="section-bar">
+            <h2 class="section-title" id="rulesHeading">Условия проживания</h2>
+            <span class="season-readout mono">Стандарт коллекции</span>
+          </div>
+
+          <div class="rules-grid">
+            <article class="rule-item">
+              <span class="rule-num mono">01</span>
+              <h3>Заезд и выезд</h3>
+              <p>Заезд с 15:00, выезд до 12:00. Раннее заселение или поздний выезд согласовываются напрямую при подтверждении заявки.</p>
+            </article>
+            <article class="rule-item">
+              <span class="rule-num mono">02</span>
+              <h3>Бесконтактный доступ</h3>
+              <p>Электронный замок с индивидуальным кодом, который действует ровно на период проживания. Без ожидания ключей.</p>
+            </article>
+            <article class="rule-item">
+              <span class="rule-num mono">03</span>
+              <h3>Заявка без предоплаты</h3>
+              <p>На сайте нет онлайн-эквайринга: заявка сразу приходит владельцу в Telegram, оплата производится при заселении или по счёту.</p>
+            </article>
+            <article class="rule-item">
+              <span class="rule-num mono">04</span>
+              <h3>Подготовка к заезду</h3>
+              <p>Хлопковое сатиновое бельё, свежие полотенца, базовый набор для кухни, высокоскоростной Wi-Fi и финальная уборка включены в тариф.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="editorial-section" id="location" aria-labelledby="locationHeading">
+        <div class="container">
+          <div class="section-bar">
+            <h2 class="section-title" id="locationHeading">Расположение в городе</h2>
+            <span class="season-readout mono">Петроградская · Острова · Центр</span>
+          </div>
+
+          <div class="location-grid">
+            <div class="location-map-col">
+              <div class="city-map-frame">
+                <div id="overviewMapContainer"></div>
+                <div class="map-caption">
+                  <span>Схема Санкт-Петербурга · 8 адресов коллекции</span>
+                  <span class="mono">59.93° N, 30.31° E</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-list-col">
+              <ul class="directory-list" id="overviewDirectory"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- APARTMENT DETAIL VIEW -->
+    <section id="detailView" class="detail-view view-hidden" aria-live="polite">
+      <div class="container">
+        <div class="detail-topbar">
+          <button type="button" class="back-btn" id="backToCatalogBtn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M13 8H3M7 4L3 8l4 4" />
+            </svg>
+            <span>Все восемь квартир</span>
+          </button>
+
+          <div class="detail-pager">
+            <button type="button" class="pager-btn" id="prevAptBtn">Предыдущая</button>
+            <span class="mono" id="detailCounter">01 / 08</span>
+            <button type="button" class="pager-btn" id="nextAptBtn">Следующая</button>
+          </div>
+        </div>
+
+        <div class="detail-head">
+          <div class="detail-title-col">
+            <div class="detail-kicker mono" id="detailKicker"></div>
+            <h1 class="detail-title" id="detailTitle"></h1>
+            <p class="detail-address" id="detailAddress"></p>
+          </div>
+          <div class="detail-price-col">
+            <div class="detail-price-main tabular" id="detailPriceMain"></div>
+            <div class="detail-price-sub" id="detailPriceSub"></div>
+          </div>
+        </div>
+
+        <div class="detail-gallery">
+          <div class="gallery-stage">
+            <img id="detailMainPhoto" src="./img/apt1.jpg" alt="">
+          </div>
+          <div class="gallery-thumbs" id="detailThumbs"></div>
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-info-col">
+            <div>
+              <h2 class="detail-block-title">О пространстве</h2>
+              <p class="detail-description" id="detailDescription"></p>
+            </div>
+
+            <div>
+              <h2 class="detail-block-title">Характеристики</h2>
+              <table class="spec-table">
+                <tbody id="detailSpecsBody"></tbody>
+              </table>
+            </div>
+
+            <div>
+              <h2 class="detail-block-title">Сезонные тарифы</h2>
+              <div class="season-table" id="detailSeasonTable"></div>
+            </div>
+
+            <div>
+              <h2 class="detail-block-title">Правила заселения</h2>
+              <ul class="house-rules-list" id="detailRulesList"></ul>
+            </div>
+
+            <div>
+              <h2 class="detail-block-title">Расположение на карте</h2>
+              <div class="city-map-frame">
+                <div id="detailMapContainer"></div>
+                <div class="map-caption">
+                  <span id="detailMapCaption"></span>
+                  <span class="mono" id="detailMapCoords"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="detail-booking-col">
+            <div class="booking-card">
+              <div class="booking-card-head">
+                <h2>Заявка на бронирование</h2>
+                <p>Без онлайн-оплаты. Владелец получает уведомление в Telegram и подтверждает даты.</p>
+              </div>
+
+              <form id="bookingForm" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="bookCheckIn">Заезд</label>
+                    <input class="tabular" type="date" id="bookCheckIn" required>
+                  </div>
+                  <div class="field">
+                    <label for="bookCheckOut">Выезд</label>
+                    <input class="tabular" type="date" id="bookCheckOut" required>
+                  </div>
+                  <div class="field field-full">
+                    <label for="bookGuests">Количество гостей</label>
+                    <select id="bookGuests"></select>
+                  </div>
+                  <div class="field field-full">
+                    <label for="bookName">Ваше имя</label>
+                    <input type="text" id="bookName" placeholder="Анна Соколова" autocomplete="name" required>
+                  </div>
+                  <div class="field field-full">
+                    <label for="bookContact">Телефон или Telegram</label>
+                    <input type="text" id="bookContact" placeholder="+7 921 000-00-00 или @username" autocomplete="tel" required>
+                  </div>
+                  <div class="field field-full">
+                    <label for="bookComment">Пожелания к заезду</label>
+                    <textarea id="bookComment" placeholder="Ориентировочное время приезда, нужна ли отчётная документация"></textarea>
+                  </div>
+                </div>
+
+                <div class="form-error" id="bookingError" role="alert"></div>
+
+                <div class="calc-summary tabular" id="bookingCalc"></div>
+
+                <button type="submit" class="primary-btn">
+                  <span>Отправить заявку в Telegram</span>
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </button>
+                <p class="booking-footnote">Оплата не списывается на сайте. Условия залога и код доступа направляются после подтверждения дат.</p>
+              </form>
+
+              <div class="booking-confirmed view-hidden" id="bookingConfirmed"></div>
+
+              <div class="tg-preview" aria-label="Предпросмотр уведомления в Telegram">
+                <div class="tg-preview-head">
+                  <span class="tg-preview-head-title">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                      <path d="M14.5 2L1.5 7.2l4.2 1.6L12 4.5 7.6 10l4.6 3.5L14.5 2z" />
+                    </svg>
+                    <span>Telegram Bot · Уведомление</span>
+                  </span>
+                  <span class="tg-status mono" id="tgStatusText">Черновик</span>
+                </div>
+                <pre class="tg-payload" id="tgPayload"></pre>
+                <div class="tg-preview-foot">
+                  <span>Канал: @dom08_bookings_bot</span>
+                  <button type="button" class="text-action" id="copyTgBtn">Скопировать текст</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="related-section">
+          <div class="section-bar">
+            <h2 class="section-title">Другие квартиры коллекции</h2>
+            <button type="button" class="reset-filter-btn" id="relatedAllBtn">Открыть весь каталог</button>
+          </div>
+          <div class="related-grid" id="relatedGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CMS LIVE EDITOR DRAWER -->
+  <div class="cms-backdrop" id="cmsBackdrop" aria-hidden="true"></div>
+  <aside class="cms-drawer" id="cmsDrawer" aria-label="Режим CMS — управление тарифами и описанием" aria-hidden="true">
+    <div class="cms-head">
+      <h2>Режим CMS · Управление объектами</h2>
+      <button type="button" class="cms-close" id="cmsCloseBtn" aria-label="Закрыть панель CMS">
+        <span>Закрыть</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cms-body">
+      <p class="cms-intro">Редактируйте сезонные цены, размер акции и описание любой из восьми квартир. Изменения мгновенно отражаются в каталоге, на странице объекта и в расчёте заявки.</p>
+
+      <div class="field">
+        <label for="cmsAptSelect">Выберите квартиру (01 — 08)</label>
+        <select id="cmsAptSelect"></select>
+      </div>
+
+      <div class="cms-group">
+        <h3 class="cms-group-title">Активный сезон на витрине</h3>
+        <div class="cms-season-tabs" id="cmsSeasonTabs" role="tablist" aria-label="Выбор сезона">
+          <button type="button" class="cms-season-tab" data-season="low">Низкий</button>
+          <button type="button" class="cms-season-tab" data-season="base">Базовый</button>
+          <button type="button" class="cms-season-tab" data-season="high">Высокий</button>
+        </div>
+      </div>
+
+      <div class="cms-group">
+        <h3 class="cms-group-title">Сезонные цены (₽ / ночь)</h3>
+        <div class="cms-price-grid">
+          <div class="field">
+            <label for="cmsPriceLow">Низкий</label>
+            <input class="tabular" type="number" id="cmsPriceLow" min="2000" max="90000" step="100">
+          </div>
+          <div class="field">
+            <label for="cmsPriceBase">Базовый</label>
+            <input class="tabular" type="number" id="cmsPriceBase" min="2000" max="90000" step="100">
+          </div>
+          <div class="field">
+            <label for="cmsPriceHigh">Высокий</label>
+            <input class="tabular" type="number" id="cmsPriceHigh" min="2000" max="90000" step="100">
+          </div>
+        </div>
+      </div>
+
+      <div class="cms-group">
+        <h3 class="cms-group-title">Акция и сезонная скидка</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cmsPromoPercent">Скидка, %</label>
+            <input class="tabular" type="number" id="cmsPromoPercent" min="0" max="50" step="1">
+          </div>
+          <div class="field">
+            <label for="cmsPromoLabel">Название акции</label>
+            <input type="text" id="cmsPromoLabel" placeholder="Например: Раннее бронирование">
+          </div>
+        </div>
+      </div>
+
+      <div class="cms-group">
+        <h3 class="cms-group-title">Описание квартиры</h3>
+        <div class="field">
+          <label for="cmsDescription">Текст для карточки и страницы объекта</label>
+          <textarea id="cmsDescription" rows="5"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="cms-foot">
+      <span class="cms-saved-note" id="cmsSavedNote">Синхронизировано с витриной</span>
+      <button type="button" class="cms-reset-btn" id="cmsResetBtn">Сбросить изменения</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">ДОМ 08 · Коллекция из восьми квартир</div>
+      <div class="footer-contacts">
+        <span class="tabular">+7 (812) 409-08-08</span>
+        <span>Telegram: @dom08_spb</span>
+      </div>
+      <div class="footer-note">Санкт-Петербург · Прямая бронь</div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261207-1"></script>
+</body>
+</html>
