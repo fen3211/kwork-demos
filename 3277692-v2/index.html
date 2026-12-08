@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Всего Одна Привычка — Похудение через идентичность</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@350;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="site.js" defer></script>
+</head>
+<body>
+
+  <!-- Верхняя полоса анонса (40px, #bae6fd) -->
+  <div class="announcement-strip" role="region" aria-label="Набор на курс">
+    <a class="announcement-link" href="low-insulin-diet.html">
+      <span>Открыт набор на флагманский курс НИД 100 · Минус 2 размера за 100 дней →</span>
+    </a>
+  </div>
+
+  <header class="floating-header" id="siteHeader">
+    <div class="floating-header-inner">
+      <div class="nav-capsule">
+        <a class="brand-mark" href="index.html">Всего Одна<span>Привычка</span></a>
+        <nav class="primary-nav" aria-label="Основная навигация">
+          <a href="index.html#courses">Курсы</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+      </div>
+      <div class="nav-capsule nav-capsule-right">
+        <a href="contacts.html" class="nav-action-pill">Написать Роману</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu-panel">
+        <nav class="mobile-nav">
+          <a href="index.html#courses">Курсы</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="contacts.html" class="btn btn-sky" style="width:100%">Написать Роману</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Полноширинный редакционный Hero (композиция 3277692 + реальное фото владельца Романа) -->
+    <section class="hero-opening" id="top">
+      <div class="hero-stage">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="exhibit-label">• БЕЗЛЕКАРСТВЕННЫЙ СПОСОБ ИЗМЕНИТЬ СУДЬБУ</span>
+            <h1 class="opening-headline" style="margin-top:14px;">
+              Похудение через<br/>идентичность
+            </h1>
+            <p class="hero-support">
+              Как за 100 дней создать новые привычки, стать другим человеком и обрести свой "идеальный" вес
+            </p>
+            <p class="hero-subline">
+              Пошаговая инструкция по формированию новых привычек
+            </p>
+
+            <div class="hero-pills">
+              <span class="pill-tag">Онлайн курс</span>
+              <span class="pill-tag">Еда</span>
+              <span class="pill-tag">Активности</span>
+              <span class="pill-tag">Эмоции</span>
+              <span class="pill-tag">МЭД</span>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#levels" class="btn btn-sky">Узнать Подробнее →</a>
+              <a href="#courses" class="link-arrow">Выбрать курс →</a>
+            </div>
+          </div>
+
+          <div class="hero-owner-col">
+            <img class="hero-owner-img" src="assets/1928ed__DSC0134_2-no-bg-pre.png" alt="Роман Ольховский"/>
+          </div>
+
+          <div class="hero-meta-strip">
+            <span class="exhibit-label">• РОМАН ОЛЬХОВСКИЙ</span>
+            <span class="exhibit-label">• УДЕРЖАНИЕ ВЕСА 15+ ЛЕТ</span>
+            <span class="exhibit-label">• МЭД: 5% УСИЛИЙ — 60% РЕЗУЛЬТАТА</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Плашки преимуществ Hero -->
+      <div class="hero-points-band">
+        <div class="container hero-points-grid">
+          <div class="hero-point-item">
+            <strong>Минимально эффективная доза:</strong>
+            5% усилий - 60% результата
+          </div>
+          <div class="hero-point-item">
+            Меню, отключающее дикий голод
+          </div>
+          <div class="hero-point-item">
+            Жиросжигающие тренировки на каждый день
+          </div>
+          <div class="hero-point-item">
+            Практики для защиты от стресса и заедания
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Тёмная контрастная секция: Вам с нами / Вам мимо -->
+    <section class="band-dark">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="exhibit-label text-ivory-muted">• ЧЕСТНЫЙ ФИЛЬТР</span>
+            <h2 class="section-lead text-ivory" style="margin-top:10px;">
+              Этот курс не для тех, кто хочет «похудеть к лету». Он для тех, кто застрял
+            </h2>
+          </div>
+          <p class="body-copy text-ivory-soft">
+            Жизнь слишком коротка, чтобы тратить её на вечные диеты. Но если есть что попало, жизнь станет еще короче и невыносимее. Проверьте себя по пунктам ниже, чтобы понять, совпадает ли наш подход с Вашими реалиями.
+          </p>
+        </div>
+
+        <div class="dark-cards-grid">
+          <div class="dark-card">
+            <h3 class="card-title text-ivory">Вам с нами, если:</h3>
+            <ul class="dark-list">
+              <li>
+                <strong>Окружность талии больше половины роста.</strong>
+                Это анатомический маркер. Дело не в эстетике, а в скрытом ожирении внутренних органов. Измерьте сейчас.
+              </li>
+              <li>
+                <strong>Сыты по горло КБЖУ и БАДами.</strong>
+                Знаете калорийность каждого огурца, пьете "спирулины и хлореллы" ведрами, а весы стоят.
+              </li>
+              <li>
+                <strong>Верите в биологию, а не в хирургию.</strong>
+                Понимаете, что молодость начинается с тарелки, а не с «оземпиков», уколов красоты и лазерных коррекций.
+              </li>
+              <li>
+                <strong>Поняли, что жизнь — классная штука.</strong>
+                И если не заботиться о своем теле, то где вы вообще собираетесь обитать?
+              </li>
+            </ul>
+
+            <div class="crisis-toggle-wrap">
+              <button type="button" class="crisis-btn" aria-expanded="false" onclick="toggleCrisis(this)">
+                <span>Вы на пороге одного из трех экзистенциальных кризисов возраста (30+/ 40+/ 60+)</span>
+                <span class="accordion-plus">+</span>
+              </button>
+              <div class="crisis-panel" id="crisisPanel" hidden>
+                <p><strong>30+ лет:</strong> Смена приоритетов в жизни. И, время, когда тело перестает прощать ночные зажоры, запои, загулы.</p>
+                <p><strong>40–50 лет:</strong> Классический средний возраст. Время, когда «старая» модель жизни уже не работает, а новая еще не сформировалась.</p>
+                <p><strong>60+ лет:</strong> Кризис старости у женщин и невостребованности у мужчин. Период, когда нужно срочно пересобрать себя, чтобы оставаться в строю.</p>
+                <p>Кризис — это не приговор, это время сверхвозможностей. Самый удачный момент, чтобы полностью сменить идентичность.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dark-card">
+            <h3 class="card-title text-ivory">Вам мимо, если:</h3>
+            <ul class="dark-list dark-list-muted">
+              <li>
+                <strong>Ищете «волшебную таблетку».</strong>
+                Если вы ждете, что мы выдадим вам секретную ягоду или чудо-рецепт, от которых жир сгорит сам — уходите сразу. Временами будет тяжело. Но преодолимо.
+              </li>
+              <li>
+                <strong>Нужен авторитетный блогер для поклонения.</strong>
+                Я неизвестный практик. У меня нет миллиона подписчиков, и я не собираюсь плодить фанатов, которые ловят каждый мой выдох. Если вам нужен «звездный кумир», которому хочется слепо верить — Вам не ко мне. Ко мне приходят делать.
+              </li>
+              <li>
+                <strong>Нужны фитнес-марафоны с прыжками.</strong>
+                Мы не будем заставлять вас упахиваться в зале по 2 часа и скакать дома под музыку. Наш эффективный тренинг длится 15 минут. Если вам нужен надсмотрщик с плеткой — это не к нам.
+              </li>
+              <li>
+                <strong>Зависите от чужого мнения.</strong>
+                Если вы боитесь, что окружение (муж/жена/знакомые) не одобрят Вашу новую тарелку, и Вы из-за этого всё бросите на полпути — Вы еще просто не готовы менять свою судьбу. Приходите позже.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Практик. Не советчик. Не мыслитель -->
+    <section class="band-light" id="about">
+      <div class="container author-grid">
+        <div class="editorial-photo-frame">
+          <img src="assets/e311d9_photo_11.jpg" alt="Роман Ольховский на пробежке"/>
+        </div>
+        <div class="author-story">
+          <span class="exhibit-label">• ОБ АВТОРЕ</span>
+          <h2 class="section-lead">Практик. Не советчик. Не мыслитель</h2>
+          <p class="body-copy">
+            Меня зовут Роман Ольховский. Живу и наблюдаю с 10 апреля 1977 года. Я не собираюсь читать Вам нотации и учить жизни. Если вы ищете тренера-нутрициолога с идеальным прессом из соцсетей, который никогда не срывался — Вы ошиблись сайтом.
+          </p>
+          <p class="body-copy">
+            Я не святой. В свое время я в совершенстве овладел двумя самыми сильными человеческими привычками — <strong style="color:var(--color-ink);">курить и обжираться</strong>. К 35 годам успешно заслужил одышку, а весы уверенно показывали 120 кг. А потом мне как надоело! Сегодня я — <strong style="color:var(--color-ink);">«активно ленивый» нутрициолог</strong>, любитель триатлона и городской монах, который ежедневно практикует цигун.
+          </p>
+          <p class="body-copy">
+            Я превратил себя в машину по исследованию и накоплению привычек. Я ищу лучшие идеи в мире, тестирую их на себе и оставляю только то, что требует минимум усилий, но дает максимум результата (МЭД - минимально эффективная доза). На этом сайте про то, как <strong style="color:var(--color-ink);">Делать</strong>. Если Вы хотите очередную порцию «секретных знаний» с манящими заголовками или ищете видео с миллионом просмотров в надежде на чудо — Вам не сюда. Теоретиков и без меня предостаточно. Хватит Вам уже знаний. Но знать и делать — это абсолютно разные вещи. Смотреть, как другие худеют, еще никому не уменьшило талию.
+          </p>
+          <p class="body-copy" style="color:var(--color-ink);font-weight:500;">
+            Я хочу помочь Вам сбросить лишнее так, как когда-то сделал это сам. И главное — я хочу научить Вас удерживать этот вес. Просто потому, что я сам удерживаю его уже более 15 лет. Я знаю каждый подводный камень на этом пути. И я покажу Вам самую короткую дорогу.
+          </p>
+          <div style="padding-top:8px;">
+            <a href="about.html" class="btn btn-outline">Подробнее обо мне →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Мы бьем по лишнему весу сразу с трех уровней -->
+    <section class="band-stone" id="levels">
+      <div class="container">
+        <div class="section-header-split" style="margin-bottom:0;">
+          <div>
+            <span class="exhibit-label">• СИСТЕМНЫЙ ПОДХОД</span>
+            <h2 class="section-lead" style="margin-top:10px;">Мы бьем по лишнему весу сразу с трех уровней</h2>
+          </div>
+          <div>
+            <p class="secondary-lead text-accent" style="margin-bottom:10px;">Тело. Эмоции. Разум.</p>
+            <p class="body-copy">Где-то система сработает больше, где-то меньше. Вы найдете свое, особенное воздействие, и привычки станут автоматическими.</p>
+          </div>
+        </div>
+
+        <div class="levels-grid">
+          <div class="level-card">
+            <span class="exhibit-label">01 / ПЕРВЫЙ УРОВЕНЬ</span>
+            <h3 class="card-title">Физическое тело</h3>
+            <p class="body-small">Диетическая индустрия приучила нас к насилию над собой: меньше жрать, больше бегать. Наш МЭД-подход отменяет эту глупость. Мы настраиваем биологию тела без борьбы с организмом:</p>
+            <div class="level-sublist">
+              <div><strong>Рацион без паранойи.</strong>Никаких кухонных весов и рабского подсчета КБЖУ. Любая из моих программ строится на простой еде, которая выключает дикий волчий голод естественным путем.</div>
+              <div><strong>МЭД-активность.</strong>Функциональный тренинг, ВИИТ или пилатес — не важно. Эффективная нагрузка длится от 5 до 25 минут. Всё, что дольше — изнуряющее упахивание.</div>
+              <div><strong>Циркадный ремонт.</strong>Синхронизация сна, графиков питания и периодов расслабления. Если гормоны стресса и восстановления разбалансированы — Вы обречены добирать энергию из сахара.</div>
+            </div>
+            <p class="level-quote">Ваше тело — это не топка для сжигания калорий. Это химическая лаборатория.</p>
+          </div>
+
+          <div class="level-card level-card-accent">
+            <span class="exhibit-label">02 / ВТОРОЙ УРОВЕНЬ</span>
+            <h3 class="card-title">Эмоциональное поведение</h3>
+            <p class="body-small">Современный человек стрессует от всего: нагрубили в инфополе, косо посмотрел начальник, сорвался близкий. Тело зажимается, аккумулирует этот яд, а вечером мозг требует понятного утешения — углеводного взрыва. Мы полностью перестроим эту схему:</p>
+            <div class="level-sublist">
+              <div><strong>Новое реагирование.</strong>Вы не сможете убрать раздражители из этого безумного мира, но вы начнете реагировать на них совершенно иначе. Мы научим тело мягко и плавно пропускать стресс сквозь себя, не паркуя его в виде лишних килограммов.</div>
+              <div><strong>Сила уязвимости.</strong>Мы патологически боимся попросить о помощи, таща всё на себе. Вы научитесь находить поддержку у близких, друзей или единомышленников. Иногда, чтобы спастись от срыва, достаточно просто вовремя выговориться.</div>
+              <div><strong>Мотивация.</strong>На чистой силе воли далеко не уехать — она быстро истощается. Вы создадите для себя персональную систему «кнута и пряника»: жесткие внешние условия, при которых невозможно не делать, и честное, экологичное вознаграждение за результат.</div>
+            </div>
+            <p class="level-quote">Эмоция живет в теле. И если Вы не умеете её сбрасывать, Вы будете её заедать.</p>
+          </div>
+
+          <div class="level-card">
+            <span class="exhibit-label">03 / ТРЕТИЙ УРОВЕНЬ</span>
+            <h3 class="card-title">Мышление и образ «Я»</h3>
+            <p class="body-small">Похудение начинается и заканчивается в головах. Бессмысленно менять тарелку, оставляя прежним мышление. Любой волевой рывок разобьется о подсознание. Мы спускаемся на максимальную глубину и полностью пересобираем образ вашего «Я»:</p>
+            <div class="level-sublist">
+              <div><strong>Двойной удар по привычкам.</strong>Мы меняем идентичность сразу с двух сторон. Изнутри — через ревизию ценностей и их приоритетов на уровне подсознания. Снаружи — через помещение себя в принципиально новое окружение.</div>
+              <div><strong>Укрощение праздности.</strong>Мы находим честный ответ на экзистенциальный вопрос: «Зачем мне всё это и ради чего я живу?». Мы учимся находить хитрые уловки разума, который будет пытаться вернуть Вас в виртуальный мир и сытый паразитизм.</div>
+              <div><strong>Эффект домино.</strong>Вам не нужно менять всё и сразу — вы сорветесь. Мы внедрим Всего Одну Привычку с околонулевыми усилиями. Но она проложит новые нейронные рельсы, которые автоматически перестроят абсолютно все сферы жизни: от тарелки до личности. Вес уйдет навсегда не потому, что Вы терпите. А потому, что Вы стали другим человеком.</div>
+            </div>
+            <p class="level-quote">Идентичность — это ансамбль Ваших привычек. Ваши лишние килограммы — это лишь отражение того, как Вы привыкли думать.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Тёмная полка курсов: Выберите свой курс -->
+    <section class="band-dark" id="courses">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="exhibit-label text-ivory-muted">• ПРОГРАММЫ</span>
+            <h2 class="section-lead text-ivory" style="margin-top:10px;">Выберите свой курс</h2>
+            <p class="body-copy text-ivory-soft" style="margin-top:12px;max-width:600px;">
+              Идеальной диеты для всех не существует. Все эффективные мировые системы уже придуманы. Проблема не в знании диеты, а в её внедрении в жизнь.
+            </p>
+          </div>
+          <div class="shelf-controls">
+            <button type="button" class="circle-arrow-btn" onclick="slideCourses(-1)" aria-label="Предыдущий курс">←</button>
+            <button type="button" class="circle-arrow-btn" onclick="slideCourses(1)" aria-label="Следующий курс">→</button>
+          </div>
+        </div>
+
+        <div class="courses-track" id="coursesTrack">
+          <!-- НИД 100 -->
+          <article class="course-card course-card-featured">
+            <div>
+              <div class="course-thumb"><img src="assets/751d01_GoldenRingUltraTrail.jpg" alt="НИД 100"/></div>
+              <div class="course-body">
+                <div class="course-badges">
+                  <span class="status-badge">Флагман</span>
+                  <span class="status-badge">ОТКРЫТ НАБОР</span>
+                </div>
+                <h3 class="card-title text-ivory">НИД 100: Низкоинсулиновый протокол</h3>
+                <p class="exhibit-label" style="color:var(--color-accent);">Минус 2 размера за 100 дней</p>
+                <p class="body-small text-ivory-soft">
+                  Максимально быстрое сжигание самого опасного жира — абдоминального (на животе и вокруг органов). Полностью отключает гормональный голод. Вы будете сыты и начнете худеть с первых дней. Без подсчета калорий.
+                </p>
+              </div>
+            </div>
+            <div class="course-foot">
+              <a href="low-insulin-diet.html" class="btn btn-sky" style="width:100%;">Подробнее →</a>
+            </div>
+          </article>
+
+          <!-- РИД 100 -->
+          <article class="course-card">
+            <div>
+              <div class="course-thumb"><img src="assets/27c277___2022-08-30__141518.png" alt="РИД 100"/></div>
+              <div class="course-body">
+                <div class="course-badges">
+                  <span class="status-badge status-badge-muted">Идет Подготовка курса</span>
+                  <span class="status-badge status-badge-muted">БЕЗ СМЕНЫ РАЦИОНА</span>
+                </div>
+                <h3 class="card-title text-ivory">РИД 100: Разгрузочно-интервальный протокол</h3>
+                <p class="body-small text-ivory-soft">
+                  Система для тех, кто не хочет менять рацион каждый день. Плавно управляем весом через чередование обычных дней и коротких циклов глубокой разгрузки. Учим организм использовать собственный жир как главный источник энергии.
+                </p>
+              </div>
+            </div>
+            <div class="course-foot">
+              <span class="btn" style="width:100%;background:rgba(252,252,247,0.08);color:var(--color-ivory-muted);cursor:default;">В разработке</span>
+            </div>
+          </article>
+
+          <!-- БГ 100 -->
+          <article class="course-card">
+            <div>
+              <div class="course-thumb"><img src="assets/2dfbd0_IMG_2990_3.JPG" alt="БГ 100"/></div>
+              <div class="course-body">
+                <div class="course-badges"><span class="status-badge status-badge-muted">В разработке</span></div>
+                <h3 class="card-title text-ivory">БГ 100: Безглютеновый протокол</h3>
+                <p class="exhibit-label text-ivory-muted">Очистка от воспалений</p>
+                <p class="body-small text-ivory-soft">
+                  Курс на стыке неврологии и биохимии по протоколам доктора Перлмуттера. Глютен и сахар запускают в организме невидимое системное воспаление, которое годами тихо разрушает сосуды, кишечник и клетки мозга. Мы уберем этот внутренний пожар. Программа вернет вам здоровье, иммунитет, чистоту в теле и ясную голову без вечной усталости.
+                </p>
+              </div>
+            </div>
+            <div class="course-foot">
+              <span class="btn" style="width:100%;background:rgba(252,252,247,0.08);color:var(--color-ivory-muted);cursor:default;">В разработке</span>
+            </div>
+          </article>
+
+          <!-- ВЕГ 100 -->
+          <article class="course-card">
+            <div>
+              <div class="course-thumb"><img src="assets/751d01_GoldenRingUltraTrail.jpg" alt="ВЕГ 100"/></div>
+              <div class="course-body">
+                <div class="course-badges"><span class="status-badge">Протестирован</span></div>
+                <h3 class="card-title text-ivory">ВЕГ 100: Веганский протокол</h3>
+                <p class="exhibit-label text-ivory-muted">безупречная чистота</p>
+                <p class="body-small text-ivory-soft">
+                  100 дневный растительный рацион — это мировой стандарт биохакинга. Крупнейшие медицинские исследования доказывают: веганский пост блокирует рост раковых клеток, очищает артерии от бляшек и снижает биологический маркер старения. Это радикальный ремонт сосудов и тотальный детокс клеток. Очистите тарелку — и ваше тело, разум и совесть придут в абсолютную гармонию.
+                </p>
+              </div>
+            </div>
+            <div class="course-foot">
+              <span class="btn" style="width:100%;background:rgba(252,252,247,0.08);color:var(--color-ivory-muted);cursor:default;">В разработке</span>
+            </div>
+          </article>
+
+          <!-- Идеальная диета -->
+          <article class="course-card">
+            <div>
+              <div class="course-thumb"><img src="assets/b9bce7_IMG_3111.JPG" alt="Идеальная диета"/></div>
+              <div class="course-body">
+                <div class="course-badges"><span class="status-badge status-badge-muted">Созревает</span></div>
+                <h3 class="card-title text-ivory">Идеальная диета на всю жизнь</h3>
+                <p class="exhibit-label text-ivory-muted">Обретение антихрупкости</p>
+                <p class="body-small text-ivory-soft">
+                  Финальный авторский курс-конструктор. Мы ломаем миф о том, что нужно круглый год питаться одинаково — это делает тело хрупким. По принципу штанги Нассима Талеба мы соединим древний анализ Бацзи и климатическую реальность России. Вы получите годовой маятник питания: от радикального веганства летом до плотного мясного пира суровой зимой. Это автоматическая модель жизни в полной гармонии с вашей врожденной картой и природой.
+                </p>
+              </div>
+            </div>
+            <div class="course-foot">
+              <span class="btn" style="width:100%;background:rgba(252,252,247,0.08);color:var(--color-ivory-muted);cursor:default;">В разработке</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Правила игры. На чем стоит наша система -->
+    <section class="band-stone" id="rules">
+      <div class="container rules-layout">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <span class="exhibit-label">• ПРИНЦИПЫ</span>
+          <h2 class="section-lead">Правила игры. На чем стоит наша система</h2>
+          <p class="body-copy">Наша цель — внедрить принципы, которые останутся с Вами на всю жизнь естественным путем.</p>
+          <div class="editorial-photo-frame" style="margin-top:8px;">
+            <img src="assets/559700_photo.jpg" alt="Автор системы"/>
+          </div>
+        </div>
+
+        <div>
+          <div class="rules-track">
+            <article class="rule-card">
+              <div class="rule-img"><img src="assets/e2b8b0___.jpg" alt="Сытость без паранойи"/></div>
+              <h3 class="card-title">Сытость без паранойи</h3>
+              <p class="body-small">Вы будете наедаться. Мы принципиально не считаем калории и не взвешиваем огурцы. Если диета заставляет вас систематически быть голодным — это плохая диета, которая закончится ночным зажором.</p>
+            </article>
+            <article class="rule-card">
+              <div class="rule-img"><img src="assets/1c3c0a_Bezmyasa100dnei.jpg" alt="Кулинарный прагматизм"/></div>
+              <h3 class="card-title">Кулинарный прагматизм</h3>
+              <p class="body-small">Вам не нужно любить готовку. Все блюда в наших программах сытные, состоят из доступных продуктов без экзотики и готовятся за 20 минут. Жизнь слишком коротка, чтобы проводить её у плиты.</p>
+            </article>
+            <article class="rule-card">
+              <div class="rule-img"><img src="assets/233a85_photo.jpg" alt="МЭД-движение"/></div>
+              <h3 class="card-title">МЭД-движение вместо каторги</h3>
+              <p class="body-small">Мы противники двухчасовых истязаний в зале. Эффективная жиросжигающая активность длится от 5 до 25 минут. Все, что дольше — попытка отработать съеденное через чувство вины.</p>
+            </article>
+            <article class="rule-card">
+              <div class="rule-img"><img src="assets/a35e29_100___.jpg" alt="Укрощение стресса"/></div>
+              <h3 class="card-title">Укрощение стресса и праздности</h3>
+              <p class="body-small">Эмоции живут в теле. Вместо того чтобы «заедать» каждый косой взгляд начальника или скуку, мы учим тело мягко пропускать стресс через короткие ежедневные практики.</p>
+            </article>
+            <article class="rule-card">
+              <div class="rule-img"><img src="assets/a35e29_100___.jpg" alt="Уважение к сезонам"/></div>
+              <h3 class="card-title">Уважение к сезонам (Принцип маятника)</h3>
+              <p class="body-small">Глупо веганить в России в январе на пластиковых помидорах, как и жрать стейки в тридцатиградусную летнюю жару. Наше тело требует разной еды в разное время года. Мы качаем маятник питания под суровый климат России: даем организму легкий растительный рацион летом и плотный, согревающий мясной пир зимой. Это естественно и убирает насилие над биологией.</p>
+            </article>
+            <article class="rule-card">
+              <div class="rule-img"><img src="assets/51ab04_01722_Vlad.jpg" alt="Своя стая"/></div>
+              <h3 class="card-title">Сила неуязвимости: Своя стая</h3>
+              <p class="body-small">В одиночку изменить многолетние привычки почти невозможно — система старого окружения всегда будет затягивать Вас обратно в болото. Но в нашем клубе «За Жор» Вы обретаете свою стаю. Когда рядом те, кто разделяет ваши ценности, Вы становитесь неуязвимы для внешнего давления, критики и срывов. Мы — люди, и нам нужна опора.</p>
+            </article>
+            <article class="rule-card">
+              <div class="rule-img"><img src="assets/7d9847_1_3.jpg" alt="Новая идентичность"/></div>
+              <h3 class="card-title">Новая идентичность через Всего Одну Привычку</h3>
+              <p class="body-small">Похудение начинается и заканчивается в головах. Бессмысленно просто менять тарелку, оставаясь в душе «человеком с лишним весом на вечной каторжной диете». Мы не заставляем Вас менять всё и сразу. Мы берем МЭД-минимум и внедряем Всего Одну микро-привычку с околонулевыми усилиями. Она проложит новые нейронные рельсы в мозге, изменит образ вашего «Я» и автоматически перестроит всё тело навсегда.</p>
+            </article>
+          </div>
+          <p class="exhibit-label" style="margin-top:8px;">Листайте карточки вправо →</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Что ожидать хорошего от программы -->
+    <section class="band-light">
+      <div class="container">
+        <div style="text-align:center;max-width:700px;margin-inline:auto;">
+          <span class="exhibit-label">• РЕЗУЛЬТАТЫ</span>
+          <h2 class="section-lead" style="margin-top:10px;">Что ожидать хорошего от программы:</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-stack">
+            <div class="benefit-card">
+              <h3>Здоровье +100</h3>
+              <p class="body-small">Гормональный баланс<br/>Регулярный стул<br/>Полноценный сон<br/>Уйдут лишние: Вес, Отеки, Объемы</p>
+            </div>
+            <div class="benefit-card">
+              <h3>Время +2ч на себя и близких</h3>
+              <p class="body-small">Сократятся походы по врачам<br/>Готовка сытных блюд 20 минут<br/>Эффективный тренинг 15 минут</p>
+            </div>
+            <div class="benefit-card">
+              <h3>Авторитет +100500 и повод гордиться</h3>
+              <p class="body-small">Войдете в 3% населения, которые смогли изменить пищевые привычки<br/>Возьмете под контроль свою жизнь<br/>Измените судьбу без лекарств</p>
+            </div>
+          </div>
+
+          <div class="center-figure-box">
+            <div class="center-figure-img">
+              <img src="assets/03d310_eggert-process-02_1-.png" alt="Многорукий человек"/>
+            </div>
+            <div class="center-questions-card">
+              <strong style="display:block;margin-bottom:8px;">Получите ответ на 1 главный и 3 второстепенных вопроса:</strong>
+              Зачем “ВОТ ЭТО ВСЁ” Вам надо?<br/>
+              Что есть, чтобы худеть<br/>
+              Что есть, чтобы не хотелось есть<br/>
+              Что ещё сделать, чтобы худеть.
+            </div>
+          </div>
+
+          <div class="benefit-stack">
+            <div class="benefit-card">
+              <h3>Энергия +500</h3>
+              <p class="body-small">Стабильный ровный тонус в течение всего дня без послеобеденного упадка сил и постоянной тяги взбодриться сладким или кофе.</p>
+            </div>
+            <div class="benefit-card">
+              <h3>Эстетика "хо-хо": восторг и удивление</h3>
+              <p class="body-small">Носить обтягивающую футболку<br/>Красиво убежать от стаи собак<br/>Притягивать восторженные взгляды противоположного пола</p>
+            </div>
+            <div class="benefit-card">
+              <h3>Деньги Плюс-Минус</h3>
+              <p class="body-small">Убавятся расходы на аптеку, бесполезные БАДы, дорогие процедуры, косметику<br/>Прибавятся деньги на путешествия и что-то очень нужное</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Что может случиться плохого (редакционный 1px аккордеон) -->
+    <section class="band-stone" id="faq">
+      <div class="container" style="max-width:860px;">
+        <span class="exhibit-label">• ПРОЗРАЧНОСТЬ</span>
+        <h2 class="section-lead" style="margin:10px 0 36px;">ЧТО МОЖЕТ СЛУЧИТЬСЯ ПЛОХОГО:</h2>
+
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Что-то я сомневаюсь! Расписано так, будто совсем нет изъянов в Вашей программе!</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              Поддерживаю и одобряю сомнения! Если Вы думаете, что эта система работает для кого-то, а не для Вас - пожалуйста, Сомневайтесь. НО! Проверяйте. У Вас есть такая возможность. Сомнение это не повод бездействовать. Пусть это будет повод найти более действенное решение. Рекомендации проверены, работают. "Делать", - вот мой девиз, и Ваш, в этому курсе. Заходите в курс, каждый день выполняйте задания, внедряйте привычки. И по ходу дела разбирайтесь, копайте в теорию, перепроверяйте, экспериментируйте на себе. Тем более, что у Вас есть Гарантия и Вы ничем не рискуете. Я любезно верну деньги, если Вам не зайдет мой курс.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Я перепробовал (-ла) уже кучу диет! Мне ничего не помогает!</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              Я Вас прекрасно понимаю. Я протестировал на себе так же невероятное количество диет и стилей питания. И понял, что проблема не в диете! А в голове. Точнее, в нашей Идентичности. Если сказать проще - в ответе на вопрос - Кто я? “Здоровый человек, подающий пример своим детям и окружающим” или “Потребитель всего, что мне насовала за день реклама фастфуда?” На курсе Вы найдете ответ на этот вопрос.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Что означает "Гарантия до середины курса"?</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              Вы можете спокойно проходить курс до половины (50 дней). Чтобы точно понять, подходит ли Вам мой стиль обучения, мои материалы, мой опыт. Если не понравится, Вы можете без объяснения причины написать мне, что хотите выйти с курса. И я без лишних вопросов верну Вам деньги. Можно сказать, половина курса бесплатно.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>А если я не люблю готовить?</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              Вам и не нужно любить готовить. Просто готовьте, и всё. При большом желании изменить свою жизнь, за 10-15 минут готовки завтрака или ужина на кухне, с Вами ничего плохого не случится. Этого времени достаточно, чтобы соорудить нечто приличное из еды. Вместо мусорных полуфабрикатов и разрушающей выпечки.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>У меня нет времени на готовку</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              На самом деле возражение звучит так - Я не хочу готовить. Я всегда спрашиваю у таких людей: А на что ты хочешь тратить своё время? Как ты хочешь, чтобы было? Какие ты видишь варианты выхода из этой ситуации? Напишите мне в личку, если у Вас такая сложность, мы обязательно “размотаем” ситуацию. Вдруг, у Вас уже есть гениальное решение, применимое к Вашей ситуации.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Чем не является курс?</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>
+              Это не курс многочасовых "прыгалок" с тренером. У Вас будут базовые эффективные упражнения. Простое работает также как и сложное. Курс не является онлайн фитнес клубом, марафоном похудения, марафоном желаний и прочее. Этот курс - Система Изменения Привычек, в первую очередь (читай - жизни).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Никаких рисков для вас -->
+    <section class="band-light">
+      <div class="container">
+        <span class="exhibit-label">• ГАРАНТИЯ</span>
+        <h2 class="section-lead" style="margin:10px 0 36px;max-width:680px;">Никаких рисков для вас. Но получится не у всех</h2>
+
+        <div class="two-col-grid">
+          <div class="editorial-card">
+            <span class="exhibit-label">01 / ПРЕДУПРЕЖДЕНИЕ</span>
+            <h3 class="card-title">Честное предупреждение:</h3>
+            <p class="body-copy">Похудение — не самоцель. Слово "похудение" я использую, чтобы привлечь Ваше внимание. Настоящая цель - сделать Вас Здоровее. Помочь научиться жить по-новому, стать другим человеком, приобрести новые привычки. Похудение - естественный результат перестройки жизни.</p>
+            <p class="body-copy">Получится не у всех. Но Вы 100% скинете лишнее. Станете счастливее, активнее, здоровее после прохождения любого предложенного курса. Изменения зависят от Вашего исходного веса, дисциплины, качества прохождения программы, индивидуальных особенностей организма и еще какие-то факторы (только Богу известные). Я даю инструменты и методы, но действовать придётся Вам. Если вы ищете волшебную таблетку, чтобы лежать на диване и худеть — закройте этот сайт. Мы не торгуем иллюзиями.</p>
+          </div>
+
+          <div class="editorial-card editorial-card-sky">
+            <span class="exhibit-label">02 / 50 ДНЕЙ</span>
+            <h3 class="card-title">Железная 50-дневная гарантия:</h3>
+            <p class="body-copy">Я знаю, как сложно решиться на длительную 100-дневную программу, особенно если Вы уже обжигались на пустых обещаниях, блогерских марафонах и диетах. Поэтому я полностью убираю для Вас любой финансовый риск.</p>
+            <p class="body-copy">Заходите на курс, начинайте учиться, пробуйте меню и внедряйте практики. Если в течение первых 50 дней Вы поймете, что Вам не подходит мой формат, не нравится подача или Вы просто передумали — я верну Вам 100% оплаченных средств. Без каверзных вопросов, долгих проверок и попыток Вас переубедить. Для возврата будет достаточно одного Вашего заявления. Возможно, удержание комиссии за эквайринг (зависит от способа оплаты). Всё максимально честно и прозрачно.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Конец чтения. Время делать -->
+    <section class="band-stone" id="cta">
+      <div class="container">
+        <div style="text-align:center;max-width:600px;margin-inline:auto;">
+          <span class="exhibit-label">• ИТОГ</span>
+          <h2 class="section-lead" style="margin-top:10px;text-transform:uppercase;">конец чтения. время делать</h2>
+          <p class="body-copy" style="margin-top:10px;">Подведем итог - коротко и по делу.</p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <span class="exhibit-label">предлагаю:</span>
+            <p class="body-small" style="color:var(--color-ink);">Выбрать и пройти программу реструктуризации тела, эмоций, разума</p>
+          </div>
+          <div class="summary-card">
+            <span class="exhibit-label">получить:</span>
+            <p class="body-small" style="color:var(--color-ink);">Во-первых: Стройное молодое тело<br/>Во-вторых: Приподнятое эмоциональное настроение<br/>В-третьих: Стабильное психическое состояние</p>
+          </div>
+          <div class="summary-card">
+            <span class="exhibit-label">создать:</span>
+            <p class="body-small" style="color:var(--color-ink);">Любимые здоровые привычки<br/>Новую Сильную Личность (идентичность)<br/>И разобраться зачем Вам “вот это всё” нужно</p>
+          </div>
+          <div class="summary-card">
+            <span class="exhibit-label">не обещаю:</span>
+            <p class="body-small">Раскрыть секретный секрет (не существует)<br/>Выдать “волшебную таблетку” (не существует)<br/>Что будет легко<br/>Что получится у всех</p>
+          </div>
+          <div class="summary-card">
+            <span class="exhibit-label">гарантирую:</span>
+            <p class="body-small" style="color:var(--color-ink);">Понятность и простоту действий<br/>Адекватную поддержку<br/>Любезно вернуть деньги если Вам “не зайдет”</p>
+          </div>
+          <div class="summary-card editorial-card-sky">
+            <span class="exhibit-label">что делать сейчас:</span>
+            <p class="body-small" style="color:var(--color-ink);margin-bottom:8px;">Хотите досконально разобраться, посмотреть темы модулей и узнать, как устроено обучение? Переходите на страницу нашего флагманского курса.</p>
+            <p class="body-small">Сомневаетесь, подойдет ли формат именно под ваш рабочий график, возраст или образ жизни? Давайте не будем гадать. Напишите мне в личку.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+          <a href="low-insulin-diet.html" class="btn btn-sky">Изучить детали →</a>
+          <button type="button" class="btn btn-outline" onclick="openModal('contact-modal')">Написать Роману</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="font-size:18px;color:var(--color-canvas);">
+            Всего Одна<span style="color:var(--color-accent);">Привычка</span>
+          </div>
+          <p class="body-small text-ivory-muted" style="margin-top:12px;max-width:340px;">
+            Система изменения привычек и устойчивого снижения веса. Роман Ольховский.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Разделы</span>
+          <a href="index.html">Главная</a>
+          <a href="low-insulin-diet.html">Курс НИД 100</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Документы</span>
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <a href="consent.html">Согласие на обработку ПДн</a>
+          <a href="offer.html">Публичная оферта</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Роман Ольховский · Всего Одна Привычка</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="Наверх">↑</button>
+
+  <!-- Модалки -->
+  <div id="contact-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('contact-modal')" aria-label="Закрыть">×</button>
+      <h3 class="card-title">Написать Роману</h3>
+      <p class="body-small" style="margin-top:6px;">Оставьте контакты и вопрос, либо перейдите сразу в раздел Контакты.</p>
+      <form class="form-stack" onsubmit="handleFormSubmit(event, 'contact-fb')">
+        <input class="form-field" type="text" required placeholder="Ваше имя"/>
+        <input class="form-field" type="text" required placeholder="Telegram (@username) или телефон"/>
+        <textarea class="form-field" rows="3" placeholder="Ваш вопрос"></textarea>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--color-ink-muted);">
+          <input type="checkbox" required style="margin-top:2px;"/>
+          <span>Согласен с <a href="privacy.html" style="text-decoration:underline;color:var(--color-ink);">политикой конфиденциальности</a> и <a href="consent.html" style="text-decoration:underline;color:var(--color-ink);">обработкой ПДн</a></span>
+        </label>
+        <button type="submit" class="btn btn-sky">Отправить сообщение</button>
+        <p id="contact-fb" hidden style="font-size:13px;color:var(--color-accent-strong);font-weight:500;">Сообщение отправлено (демо прототипа).</p>
+      </form>
+    </div>
+  </div>
+
+
+</body>
+</html>

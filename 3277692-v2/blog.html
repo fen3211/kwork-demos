@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Блог Ленивого Нутрициолога — Всего Одна Привычка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@350;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="site.js" defer></script>
+</head>
+<body>
+
+  <div class="announcement-strip" role="region" aria-label="Набор на курс">
+    <a class="announcement-link" href="low-insulin-diet.html">
+      <span>Открыт набор на флагманский курс НИД 100 · Минус 2 размера за 100 дней →</span>
+    </a>
+  </div>
+
+  <header class="floating-header" id="siteHeader">
+    <div class="floating-header-inner">
+      <div class="nav-capsule">
+        <a class="brand-mark" href="index.html">Всего Одна<span>Привычка</span></a>
+        <nav class="primary-nav" aria-label="Основная навигация">
+          <a href="index.html#courses">Курсы</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html" class="is-active">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+      </div>
+      <div class="nav-capsule nav-capsule-right">
+        <a href="contacts.html" class="nav-action-pill">Написать Роману</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu-panel">
+        <nav class="mobile-nav">
+          <a href="index.html#courses">Курсы</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="contacts.html" class="btn btn-sky" style="width:100%">Написать Роману</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-top-spacer">
+    <section class="band-light" style="padding-top:36px;">
+      <div class="container" style="max-width:1040px;">
+        <span class="exhibit-label">• ПОТОК ТИЛЬДЫ №907708144881</span>
+        <h1 class="opening-headline" style="margin:12px 0 14px;">Блог Ленивого Нутрициолога</h1>
+        <p class="body-copy" style="max-width:660px;">Категории дублируются вверху ленты и внутри каждой статьи (как в blog.tilda.cc).</p>
+
+        <div class="filter-pills">
+          <button type="button" class="filter-pill is-active" onclick="filterPosts('all')">Все</button>
+          <button type="button" class="filter-pill" onclick="filterPosts('Активности')">Активности</button>
+          <button type="button" class="filter-pill" onclick="filterPosts('Веганское меню')">Веганское меню</button>
+        </div>
+
+        <div class="two-col-grid" style="margin-top:36px;">
+          <article class="editorial-card post-card" data-cats="Активности,Веганское меню" style="padding:0;overflow:hidden;justify-content:space-between;">
+            <div>
+              <div style="height:240px;overflow:hidden;background:var(--color-stone);">
+                <img src="assets/e3565e_may7.JPG" alt="Тестовый блок" style="width:100%;height:100%;object-fit:cover;"/>
+              </div>
+              <div style="padding:24px;display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="status-badge" onclick="filterPosts('Активности')">Активности</button>
+                  <button type="button" class="status-badge" onclick="filterPosts('Веганское меню')">Веганское меню</button>
+                </div>
+                <h2 class="card-title">Тестовый блок</h2>
+                <p class="body-small">Я научу Вас всего лишь одной привычке, которая изменит всю систему питания, тренировок, духовных практик и тд. Привычку которую будет легко встроить в вашу жизнь. Она перевернет все ваши представления о питании. Фокус на процессе, на привычке, а не на тем, что хочу.</p>
+              </div>
+            </div>
+            <div style="padding:0 24px 24px;display:flex;justify-content:space-between;align-items:center;">
+              <span class="exhibit-label">20.08.2026</span>
+              <button type="button" class="link-arrow" onclick="openArticle('Тестовый блок', ['Активности', 'Веганское меню'], 'assets/e3565e_may7.JPG', 'Я научу Вас всего лишь одной привычке, которая изменит всю систему питания, тренировок, духовных практик и тд. Привычку которую будет легко встроить в вашу жизнь. Она перевернет все ваши представления о питании. Фокус на процессе, на привычке, а не на тем, что хочу.')">Читать →</button>
+            </div>
+          </article>
+
+          <article class="editorial-card post-card" data-cats="Активности" style="padding:0;overflow:hidden;justify-content:space-between;">
+            <div>
+              <div style="height:240px;overflow:hidden;background:var(--color-stone);">
+                <img src="assets/8fba08_room-CvITb1xAj4I-uns.jpg" alt="There is a first post headline" style="width:100%;height:100%;object-fit:cover;"/>
+              </div>
+              <div style="padding:24px;display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="status-badge" onclick="filterPosts('Активности')">Активности</button>
+                </div>
+                <h2 class="card-title">There is a first post headline</h2>
+                <p class="body-small">A text for a new post. Add text here as a discription. It will be shown only in the description of a news card.</p>
+              </div>
+            </div>
+            <div style="padding:0 24px 24px;display:flex;justify-content:space-between;align-items:center;">
+              <span class="exhibit-label">20.08.2026</span>
+              <button type="button" class="link-arrow" onclick="openArticle('There is a first post headline', ['Активности'], 'assets/8fba08_room-CvITb1xAj4I-uns.jpg', 'Демо-пост из Потока Тильды 907708144881.')">Читать →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="article-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" style="max-width:680px;">
+      <button type="button" class="modal-close" onclick="closeModal('article-modal')" aria-label="Закрыть">×</button>
+      <div id="art-cats" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;"></div>
+      <h2 id="art-title" class="secondary-lead" style="margin-bottom:16px;"></h2>
+      <img id="art-img" src="assets/e3565e_may7.JPG" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:14px;margin-bottom:16px;"/>
+      <p id="art-body" class="body-copy"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="font-size:18px;color:var(--color-canvas);">
+            Всего Одна<span style="color:var(--color-accent);">Привычка</span>
+          </div>
+          <p class="body-small text-ivory-muted" style="margin-top:12px;max-width:340px;">
+            Система изменения привычек и устойчивого снижения веса. Роман Ольховский.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Разделы</span>
+          <a href="index.html">Главная</a>
+          <a href="low-insulin-diet.html">Курс НИД 100</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Документы</span>
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <a href="consent.html">Согласие на обработку ПДн</a>
+          <a href="offer.html">Публичная оферта</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Роман Ольховский · Всего Одна Привычка</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="Наверх">↑</button>
+
+  <script>
+    function filterPosts(cat) {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = (cat === 'all' && btn.textContent.trim() === 'Все') || btn.textContent.trim() === cat;
+        btn.classList.toggle('is-active', active);
+      });
+      document.querySelectorAll('.post-card').forEach(card => {
+        const cats = card.dataset.cats.split(',').filter(Boolean);
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+      });
+    }
+    function openArticle(title, cats, img, body) {
+      document.getElementById('art-title').textContent = title;
+      document.getElementById('art-img').src = img;
+      document.getElementById('art-body').textContent = body;
+      document.getElementById('art-cats').innerHTML = cats.map(c => `<button type="button" class="status-badge" onclick="closeModal('article-modal');filterPosts('${c}')">${c}</button>`).join('');
+      openModal('article-modal');
+    }
+  </script>
+</body>
+</html>

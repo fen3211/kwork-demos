@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>НИД 100. Флагманский курс — Всего Одна Привычка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@350;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="site.js" defer></script>
+</head>
+<body>
+
+  <div class="announcement-strip" role="region" aria-label="Набор на курс">
+    <a class="announcement-link" href="low-insulin-diet.html">
+      <span>Открыт набор на флагманский курс НИД 100 · Минус 2 размера за 100 дней →</span>
+    </a>
+  </div>
+
+  <header class="floating-header" id="siteHeader">
+    <div class="floating-header-inner">
+      <div class="nav-capsule">
+        <a class="brand-mark" href="index.html">Всего Одна<span>Привычка</span></a>
+        <nav class="primary-nav" aria-label="Основная навигация">
+          <a href="index.html#courses" class="is-active">Курсы</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+      </div>
+      <div class="nav-capsule nav-capsule-right">
+        <a href="contacts.html" class="nav-action-pill">Написать Роману</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu-panel">
+        <nav class="mobile-nav">
+          <a href="index.html#courses">Курсы</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="contacts.html" class="btn btn-sky" style="width:100%">Написать Роману</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Типографический Hero без дубля фото (по ТЗ) -->
+    <section class="hero-opening">
+      <div class="hero-stage" style="height:auto;min-height:0;padding-bottom:64px;">
+        <div class="hero-inner" style="grid-template-columns:1fr;padding-top:116px;">
+          <div class="hero-copy" style="max-width:860px;">
+            <span class="exhibit-label">• НИД 100. ФЛАГМАНСКИЙ КУРС</span>
+            <h1 class="opening-headline" style="margin-top:14px;text-transform:uppercase;">
+              минус 2 размера за 100 дней
+            </h1>
+            <p class="hero-support" style="max-width:680px;">
+              Пошаговый практический курс по пересборке пищевого поведения, физической активности и антистресс-практик
+            </p>
+            <div class="hero-pills">
+              <span class="pill-tag">Онлайн курс обучения 15 недель</span>
+              <span class="pill-tag">Низкоинсулиновое меню</span>
+              <span class="pill-tag">День обжорства</span>
+              <span class="pill-tag">5-20 минутные жсж тренировки</span>
+              <span class="pill-tag">Практики дыхания и медитаций</span>
+              <span class="pill-tag">Формирование привычки</span>
+              <span class="pill-tag">Экспресс-результат</span>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-sky" onclick="openModal('signup-modal')">Записаться →</button>
+              <a href="#program" class="link-arrow">Программа курса →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как устроен курс НИД 100 -->
+    <section class="band-light">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="exhibit-label">• МЕХАНИКА ОБУЧЕНИЯ</span>
+            <h2 class="section-lead" style="margin-top:10px;text-transform:uppercase;">как устроен курс НИД 100</h2>
+          </div>
+          <p class="body-copy">
+            После оплаты Вы получаете персональный доступ в <strong style="color:var(--color-ink);">личный кабинет</strong>, где пошагово развернута вся 100-дневная программа. Здесь нельзя остаться просто «слушателем» — здесь нужно <strong style="color:var(--color-ink);">Делать</strong>.
+          </p>
+        </div>
+
+        <div class="three-col-grid">
+          <div class="editorial-card">
+            <span class="exhibit-label">01 / ТЕОРИЯ</span>
+            <h3 class="card-title">Теория</h3>
+            <p class="body-small">Вы смотрите 20–40–60 минутные видеоинструкции. Никакой академической воды и заумной терминологии. Каждая лекция — это точный ответ на три главных вопроса: <strong style="color:var(--color-ink);">Зачем, Что и Как</strong> Вам нужно делать прямо сейчас.</p>
+          </div>
+          <div class="editorial-card editorial-card-sky">
+            <span class="exhibit-label">02 / ПРАКТИКА</span>
+            <h3 class="card-title">Практика</h3>
+            <p class="body-small">Вы получаете готовые списки продуктов, рецептов и пошаговые видеоразборы МЭД-активностей и других практик. Всё показано наглядно — Вам нужно просто повторить правильную технику за тренером.</p>
+          </div>
+          <div class="editorial-card">
+            <span class="exhibit-label">03 / КОНТРОЛЬ</span>
+            <h3 class="card-title">Домашние Задания</h3>
+            <p class="body-small">Каждый шаг подразумевает домашнее практическое задание. Выполняете задание, отправляете отчет - получаете обратную связь. Пока задание не проверено и не принято — доступ к следующей лекции закрыт. Халтурить не получится.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Программа курса (15 недель) -->
+    <section class="band-stone" id="program">
+      <div class="container" style="max-width:900px;">
+        <span class="exhibit-label">• 15 НЕДЕЛЬ</span>
+        <h2 class="section-lead" style="margin:10px 0 12px;text-transform:uppercase;">программа курса</h2>
+        <p class="body-copy" style="margin-bottom:32px;">Программа курса про Питание, Активности, Эмоции, Разум, Привычки</p>
+
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 1. Принципы питания. Список продуктов №1</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Ключевые принципы питания по системе НИД 100 (питание)<br/>Три корзины продуктов для приготовления (питание)</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 2. Похудение или Здоровье? С чего начинать день</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Что такое Здоровье? (общее)<br/>Стартовые измерения. Необходимы анализы (общее)<br/>Все дело в Завтраках (питание)</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 3. Почему Вы не худеете. Причина первая</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Хаос или распорядок (питание)</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 4. Архитектура сытости. Смерть классического фитнеса. МЭД</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Новый взгляд на очередность приема пищи.<br/>Почему меньше тренировок значит выше эффективность?</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 5. Бобовый бунт. Микробиом. ВИИТ. Митохондрии. Кортизол</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Неочивидный способ похудения. Генетика жсж - Как развивать</div>
+          </div>
+          <div class="accordion-item"><div class="accordion-trigger" style="cursor:default;"><span>Неделя 6. Протокол безопасного зажора. Пилатес по энергетическим меридианам.</span></div></div>
+          <div class="accordion-item"><div class="accordion-trigger" style="cursor:default;"><span>Неделя 7. Правила зажора. Отдых. Пари. Стратегия городского монаха</span></div></div>
+          <div class="accordion-item"><div class="accordion-trigger" style="cursor:default;"><span>Неделя 8. Реальные нутрицевтки. Офисный план тренировок. Дыхание это питание</span></div></div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 9. Ошибки. Разочарование. Пороговое состояние. Срыв. Медитации</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Что можно сделать не так?<br/>Как достичь и исользовать порог?<br/>Срыв не приговор. Как поступать дальше?</div>
+          </div>
+          <div class="accordion-item"><div class="accordion-trigger" style="cursor:default;"><span>Неделя 10. Пищевые вольности. Намерение. Самогипноз</span></div></div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 11. Неограниченный доступ к еде. Ценности. Альтернатива чревоугодию.</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Шведский стол и поход в гости - как не убить себя едой?<br/>Ценности это во, что мы верим по умолчанию<br/>Где брать дофамин кроме еды?</div>
+          </div>
+          <div class="accordion-item"><div class="accordion-trigger" style="cursor:default;"><span>Неделя 12. Выбор еды. Идентичность.</span></div></div>
+          <div class="accordion-item"><div class="accordion-trigger" style="cursor:default;"><span>Неделя 13. Еще раз про белки, травы и популярные заблуждения</span></div></div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 14. Принципы готовки</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Как готовить быстро и безопасно</div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>Неделя 15. Расширяем границы дозволенного. Список продуктов №2</span>
+              <span class="accordion-plus">+</span>
+            </button>
+            <div class="accordion-panel" hidden>Расширяем рацион<br/>Курс завершен - Что делать дальше?</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Тарифы (Тёмная секция #0f293a) -->
+    <section class="band-dark" id="tariffs">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="exhibit-label text-ivory-muted">• СТОИМОСТЬ</span>
+            <h2 class="section-lead text-ivory" style="margin-top:10px;text-transform:uppercase;">тарифы. Выберите ваш формат пересборки</h2>
+          </div>
+          <p class="body-copy text-ivory-soft">
+            Мы не продаем записи лекций «навсегда». Мы продаем пошаговое ведение до результата. Вы платите за ежемесячный доступ к платформе, проверку ваших домашних заданий и контроль привычек.
+          </p>
+        </div>
+
+        <div class="dark-cards-grid">
+          <div class="dark-card" style="justify-content:space-between;">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <span class="status-badge" style="align-self:flex-start;">основной</span>
+              <div style="font-size:34px;font-weight:500;color:var(--color-white);">7000 руб/месяц</div>
+              <p class="body-small text-ivory-soft">Для тех, кто готов дисциплинированно двигаться по системе в общей группе</p>
+              <ul class="dark-list" style="margin-top:8px;">
+                <li>Доступ к платформе обучения</li>
+                <li>Закрытый чат</li>
+                <li>Проверка домашних заданий в течение 24 часов</li>
+                <li>Обратная связь</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-sky" style="width:100%;" onclick="openModal('signup-modal')">ЗАПИСАТЬСЯ</button>
+          </div>
+
+          <div class="dark-card" style="justify-content:space-between;border-color:var(--color-accent);">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <span class="status-badge" style="align-self:flex-start;">персональный</span>
+              <div style="font-size:34px;font-weight:500;color:var(--color-white);">Индивидуально</div>
+              <p class="body-small text-ivory-soft">Для тех, кому нужен индивидуальный подход, глубокая диагностика и наставничество</p>
+              <ul class="dark-list" style="margin-top:8px;">
+                <li>Персональная диагностика</li>
+                <li>Индивидуальный подбор продуктов, активностей и медитаций</li>
+                <li>Встраивание новых привычек в Ваш ритм жизни</li>
+                <li>Прямая связь и регулярные разборы лично</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-inverse" style="width:100%;" onclick="openModal('signup-modal')">ЗАПИСАТЬСЯ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как попасть на курс -->
+    <section class="band-light">
+      <div class="container">
+        <div style="max-width:740px;margin-bottom:36px;">
+          <span class="exhibit-label">• ПРОСТОЙ СТАРТ</span>
+          <h2 class="section-lead" style="margin-top:10px;text-transform:uppercase;">как попасть на курс</h2>
+          <p class="body-copy" style="margin-top:10px;">Мы не берем на курс всех подряд. Нам важна Ваша вовлеченность и готовность работать на результат. Весь процесс выстроен максимально честно и безопасно для вас:</p>
+        </div>
+
+        <div class="five-col-grid">
+          <div class="summary-card">
+            <h3 class="card-title" style="font-size:17px;margin-bottom:10px;">1. Оставляете заявку</h3>
+            <p class="body-small">Заполните короткую форму на сайте. Это займет ровно 1 минуту. Укажите ваши настоящие контакты для связи</p>
+          </div>
+          <div class="summary-card">
+            <h3 class="card-title" style="font-size:17px;margin-bottom:10px;">2. Обсуждаем детали</h3>
+            <p class="body-small">Я свяжусь с Вами для небольшого личного интервью в формате видеоконференции. Без занудства и продаж по скриптам. Задача этого созвона — честно определить, подходит ли Вам мой формат, и находимся ли мы с Вами на одной волне</p>
+          </div>
+          <div class="summary-card">
+            <h3 class="card-title" style="font-size:17px;margin-bottom:10px;">3. Сначала бесплатный тест-драйв</h3>
+            <p class="body-small">Если мы поняли, что подходим друг другу, Вы получаете бесплатный доступ к личному кабинету и первой лекции курса. Вы сможете вживую оценить платформу, мою подачу, качество видео и понять, готовы ли вы идти дальше</p>
+          </div>
+          <div class="summary-card">
+            <h3 class="card-title" style="font-size:17px;margin-bottom:10px;">4. Оплата и на старт</h3>
+            <p class="body-small">Вам всё нравится. Вы оплачиваете первый месяц и включаетесь в полноценную работу. Получаете доступ к платформе на 30 дней. Изучаете материалы. Движетесь по структуре курса</p>
+          </div>
+          <div class="summary-card editorial-card-sky">
+            <h3 class="card-title" style="font-size:17px;margin-bottom:10px;">5. с нами или без нас</h3>
+            <p class="body-small" style="color:var(--color-ink);">Нравится - продлеваете доступ еще на 30 дней. Работаем дальше вместе. Если в течение 50 дней с момента регистрации Вы передумаете — я верну деньги. Значит, дальше Вы самостоятельно. Но без права восстановления.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Конец чтения. Время делать -->
+    <section class="band-stone">
+      <div class="container" style="max-width:780px;text-align:center;">
+        <h2 class="section-lead" style="text-transform:uppercase;margin-bottom:24px;">конец чтения. время делать</h2>
+        <blockquote class="editorial-card" style="text-align:center;">
+          <p class="body-copy" style="font-style:italic;color:var(--color-ink);">
+            «Идеальное время никогда не наступит. Вы всегда либо слишком молоды, либо слишком стары, либо слишком заняты, либо слишком устали, либо ещё что-нибудь. Если вы постоянно беспокоитесь о выборе идеального момента, он никогда не наступит. Поэтому действуйте сейчас и не откладывайте всё на потом»
+          </p>
+          <footer class="exhibit-label" style="margin-top:8px;">Д. Фрайд, Д. Х. Хенссон. "Rework"</footer>
+        </blockquote>
+        <div style="margin-top:28px;">
+          <button type="button" class="btn btn-sky" onclick="openModal('signup-modal')">Оставить заявку сейчас →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="font-size:18px;color:var(--color-canvas);">
+            Всего Одна<span style="color:var(--color-accent);">Привычка</span>
+          </div>
+          <p class="body-small text-ivory-muted" style="margin-top:12px;max-width:340px;">
+            Система изменения привычек и устойчивого снижения веса. Роман Ольховский.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Разделы</span>
+          <a href="index.html">Главная</a>
+          <a href="low-insulin-diet.html">Курс НИД 100</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Документы</span>
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <a href="consent.html">Согласие на обработку ПДн</a>
+          <a href="offer.html">Публичная оферта</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Роман Ольховский · Всего Одна Привычка</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="Наверх">↑</button>
+
+  <div id="signup-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" onclick="closeModal('signup-modal')" aria-label="Закрыть">×</button>
+      <h3 class="card-title">Заявка на курс НИД 100</h3>
+      <form class="form-stack" onsubmit="handleFormSubmit(event, 'signup-fb')">
+        <input class="form-field" type="text" required placeholder="Ваше имя"/>
+        <input class="form-field" type="text" required placeholder="Telegram (@username) или телефон"/>
+        <select class="form-field">
+          <option>Основной (7000 руб/месяц)</option>
+          <option>Персональный (Индивидуально)</option>
+        </select>
+        <button type="submit" class="btn btn-sky">Оставить заявку</button>
+        <p id="signup-fb" hidden style="font-size:13px;color:var(--color-accent-strong);font-weight:500;">Заявка отправлена (демо прототипа).</p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

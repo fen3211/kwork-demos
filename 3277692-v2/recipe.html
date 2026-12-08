@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Рецепты Блюд — Всего Одна Привычка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@350;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="site.js" defer></script>
+</head>
+<body>
+
+  <div class="announcement-strip" role="region" aria-label="Набор на курс">
+    <a class="announcement-link" href="low-insulin-diet.html">
+      <span>Открыт набор на флагманский курс НИД 100 · Минус 2 размера за 100 дней →</span>
+    </a>
+  </div>
+
+  <header class="floating-header" id="siteHeader">
+    <div class="floating-header-inner">
+      <div class="nav-capsule">
+        <a class="brand-mark" href="index.html">Всего Одна<span>Привычка</span></a>
+        <nav class="primary-nav" aria-label="Основная навигация">
+          <a href="index.html#courses">Курсы</a>
+          <a href="recipe.html" class="is-active">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+      </div>
+      <div class="nav-capsule nav-capsule-right">
+        <a href="contacts.html" class="nav-action-pill">Написать Роману</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu-panel">
+        <nav class="mobile-nav">
+          <a href="index.html#courses">Курсы</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="contacts.html" class="btn btn-sky" style="width:100%">Написать Роману</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-top-spacer">
+    <section class="band-light" style="padding-top:36px;">
+      <div class="container" style="max-width:1040px;">
+        <span class="exhibit-label">• ПОТОК ТИЛЬДЫ №934374380941</span>
+        <h1 class="opening-headline" style="margin:12px 0 14px;">Рецепты Блюд</h1>
+        <p class="body-copy" style="max-width:660px;">Категории дублируются вверху страницы и внутри карточки рецепта.</p>
+
+        <div class="filter-pills">
+          <button type="button" class="filter-pill is-active" onclick="filterRecipes('all')">Все</button>
+          <button type="button" class="filter-pill" onclick="filterRecipes('Веган')">Веган</button>
+        </div>
+
+        <div class="two-col-grid" style="margin-top:36px;">
+          <article class="editorial-card rec-card" data-cats="Веган" style="padding:0;overflow:hidden;">
+            <div style="height:260px;overflow:hidden;background:var(--color-stone);">
+              <img src="assets/d2cdda__.jpeg" alt="Печенье из нутовой муки" style="width:100%;height:100%;object-fit:cover;"/>
+            </div>
+            <div style="padding:24px;display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <button type="button" class="status-badge" onclick="filterRecipes('Веган')">Веган</button>
+              </div>
+              <h2 class="card-title">Печенье из нутовой муки</h2>
+              <p class="body-small">На хорошо разогретую сковороду высыпать нутовую муку и обжарить до золотистого цвета, постоянно помешивая. Это необходимо для того, чтобы тесто после добавления воды было однородным. Муку остудить.</p>
+              <blockquote style="border-left:3px solid var(--color-accent-strong);padding:10px 14px;background:var(--color-accent-soft);border-radius:0 10px 10px 0;font-size:14px;">
+                В блендере соединить сахар, миндаль, цедру лимона, корицу и измельчить.
+              </blockquote>
+              <span class="exhibit-label">26.08.2026</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="font-size:18px;color:var(--color-canvas);">
+            Всего Одна<span style="color:var(--color-accent);">Привычка</span>
+          </div>
+          <p class="body-small text-ivory-muted" style="margin-top:12px;max-width:340px;">
+            Система изменения привычек и устойчивого снижения веса. Роман Ольховский.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Разделы</span>
+          <a href="index.html">Главная</a>
+          <a href="low-insulin-diet.html">Курс НИД 100</a>
+          <a href="recipe.html">Рецепты</a>
+          <a href="blog.html">Блог</a>
+          <a href="about.html">Об авторе</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+
+        <div class="footer-links">
+          <span class="exhibit-label text-ivory-muted" style="margin-bottom:4px;">Документы</span>
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <a href="consent.html">Согласие на обработку ПДн</a>
+          <a href="offer.html">Публичная оферта</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Роман Ольховский · Всего Одна Привычка</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" type="button" class="scroll-top-btn" aria-label="Наверх">↑</button>
+
+  <script>
+    function filterRecipes(cat) {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = (cat === 'all' && btn.textContent.trim() === 'Все') || btn.textContent.trim() === cat;
+        btn.classList.toggle('is-active', active);
+      });
+      document.querySelectorAll('.rec-card').forEach(card => {
+        const cats = card.dataset.cats.split(',').filter(Boolean);
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
