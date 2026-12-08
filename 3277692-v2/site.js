@@ -22,12 +22,52 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollTopBtn.classList.toggle("is-visible", window.scrollY > 500);
   }
 
+  // Scroll-driven horizontal track for Screen 6 (#rules) on desktop (> 1080px)
+  const rulesSection = document.getElementById("rules");
+  const rulesTrack = document.getElementById("rulesTrack");
+  const rulesViewport = document.getElementById("rulesViewport");
+  const rulesProgressBar = document.getElementById("rulesProgressBar");
+  let rulesMaxTranslate = 0;
+
+  function setupRulesScroll() {
+    if (!rulesSection || !rulesTrack || !rulesViewport) return;
+    if (window.innerWidth <= 1080) {
+      rulesSection.style.height = "";
+      rulesTrack.style.transform = "";
+      rulesMaxTranslate = 0;
+      return;
+    }
+    rulesMaxTranslate = Math.max(0, rulesTrack.scrollWidth - rulesViewport.clientWidth);
+    if (rulesMaxTranslate > 0) {
+      rulesSection.style.height = `${window.innerHeight + rulesMaxTranslate}px`;
+    } else {
+      rulesSection.style.height = "";
+    }
+    updateRulesScroll();
+  }
+
+  function updateRulesScroll() {
+    if (!rulesSection || !rulesTrack || window.innerWidth <= 1080 || rulesMaxTranslate <= 0) return;
+    const rect = rulesSection.getBoundingClientRect();
+    const totalScrollable = rulesSection.offsetHeight - window.innerHeight;
+    if (totalScrollable <= 0) return;
+    const progress = Math.min(1, Math.max(0, -rect.top / totalScrollable));
+    rulesTrack.style.transform = `translate3d(${-progress * rulesMaxTranslate}px, 0, 0)`;
+    if (rulesProgressBar) {
+      rulesProgressBar.style.width = `${progress * 100}%`;
+    }
+  }
+
   window.addEventListener("scroll", () => {
     updateHeaderTone();
     updateScrollTop();
+    updateRulesScroll();
   }, { passive: true });
+  window.addEventListener("resize", setupRulesScroll);
+  window.addEventListener("load", setupRulesScroll);
   updateHeaderTone();
   updateScrollTop();
+  setupRulesScroll();
 
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener("click", () => {

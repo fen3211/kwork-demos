@@ -27,7 +27,7 @@
           <a href="index.html#courses">Курсы</a>
           <a href="recipe.html">Рецепты</a>
           <a href="blog.html">Блог</a>
-          <a href="about.html">Об авторе</a>
+          <a href="index.html#about">Об авторе</a>
           <a href="contacts.html">Контакты</a>
         </nav>
       </div>
@@ -45,7 +45,7 @@
           <a href="index.html#courses">Курсы</a>
           <a href="recipe.html">Рецепты</a>
           <a href="blog.html">Блог</a>
-          <a href="about.html">Об авторе</a>
+          <a href="index.html#about">Об авторе</a>
           <a href="contacts.html">Контакты</a>
         </nav>
         <a href="contacts.html" class="btn btn-sky" style="width:100%">Написать Роману</a>
@@ -234,7 +234,7 @@
           </div>
         </div>
 
-        <div class="levels-grid">
+        <div class="levels-stack">
           <div class="level-card">
             <span class="exhibit-label">01 / ПЕРВЫЙ УРОВЕНЬ</span>
             <h3 class="card-title">Физическое тело</h3>
@@ -390,20 +390,22 @@
       </div>
     </section>
 
-    <!-- 6. Правила игры. На чем стоит наша система -->
-    <section class="band-stone" id="rules">
-      <div class="container rules-layout">
-        <div style="display:flex;flex-direction:column;gap:16px;">
-          <span class="exhibit-label">• ПРИНЦИПЫ</span>
-          <h2 class="section-lead">Правила игры. На чем стоит наша система</h2>
-          <p class="body-copy">Наша цель — внедрить принципы, которые останутся с Вами на всю жизнь естественным путем.</p>
-          <div class="editorial-photo-frame" style="margin-top:8px;">
-            <img src="assets/559700_photo.jpg" alt="Автор системы"/>
+    <!-- 6. Правила игры. На чем стоит наша система (горизонтальный скролл от вертикального) -->
+    <section class="rules-scroll-section" id="rules">
+      <div class="rules-sticky-stage">
+        <div class="container rules-layout">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <span class="exhibit-label">• ПРИНЦИПЫ</span>
+            <h2 class="section-lead">Правила игры. На чем стоит наша система</h2>
+            <p class="body-copy">Наша цель — внедрить принципы, которые останутся с Вами на всю жизнь естественным путем.</p>
+            <div class="editorial-photo-frame" style="margin-top:6px;max-height:360px;">
+              <img src="assets/559700_photo.jpg" alt="Автор системы"/>
+            </div>
           </div>
-        </div>
 
-        <div>
-          <div class="rules-track">
+          <div>
+            <div class="rules-track-viewport" id="rulesViewport">
+              <div class="rules-track" id="rulesTrack">
             <article class="rule-card">
               <div class="rule-img"><img src="assets/e2b8b0___.jpg" alt="Сытость без паранойи"/></div>
               <h3 class="card-title">Сытость без паранойи</h3>
@@ -439,8 +441,12 @@
               <h3 class="card-title">Новая идентичность через Всего Одну Привычку</h3>
               <p class="body-small">Похудение начинается и заканчивается в головах. Бессмысленно просто менять тарелку, оставаясь в душе «человеком с лишним весом на вечной каторжной диете». Мы не заставляем Вас менять всё и сразу. Мы берем МЭД-минимум и внедряем Всего Одну микро-привычку с околонулевыми усилиями. Она проложит новые нейронные рельсы в мозге, изменит образ вашего «Я» и автоматически перестроит всё тело навсегда.</p>
             </article>
+              </div>
+            </div>
+            <div class="rules-progress-track">
+              <div class="rules-progress-bar" id="rulesProgressBar"></div>
+            </div>
           </div>
-          <p class="exhibit-label" style="margin-top:8px;">Листайте карточки вправо →</p>
         </div>
       </div>
     </section>
@@ -456,22 +462,18 @@
         <div class="benefits-grid">
           <div class="benefit-stack">
             <div class="benefit-card">
-              <h3>Здоровье +100</h3>
+              <h3>Здоровье +100 · Энергия +500</h3>
               <p class="body-small">Гормональный баланс<br/>Регулярный стул<br/>Полноценный сон<br/>Уйдут лишние: Вес, Отеки, Объемы</p>
             </div>
             <div class="benefit-card">
               <h3>Время +2ч на себя и близких</h3>
               <p class="body-small">Сократятся походы по врачам<br/>Готовка сытных блюд 20 минут<br/>Эффективный тренинг 15 минут</p>
             </div>
-            <div class="benefit-card">
-              <h3>Авторитет +100500 и повод гордиться</h3>
-              <p class="body-small">Войдете в 3% населения, которые смогли изменить пищевые привычки<br/>Возьмете под контроль свою жизнь<br/>Измените судьбу без лекарств</p>
-            </div>
           </div>
 
           <div class="center-figure-box">
             <div class="center-figure-img">
-              <img src="assets/03d310_eggert-process-02_1-.png" alt="Многорукий человек"/>
+              <img src="assets/roman-multiarmed.png" alt="Многорукий Роман"/>
             </div>
             <div class="center-questions-card">
               <strong style="display:block;margin-bottom:8px;">Получите ответ на 1 главный и 3 второстепенных вопроса:</strong>
@@ -484,8 +486,8 @@
 
           <div class="benefit-stack">
             <div class="benefit-card">
-              <h3>Энергия +500</h3>
-              <p class="body-small">Стабильный ровный тонус в течение всего дня без послеобеденного упадка сил и постоянной тяги взбодриться сладким или кофе.</p>
+              <h3>Авторитет +100500 и повод гордиться</h3>
+              <p class="body-small">Войдете в 3% населения, которые смогли изменить пищевые привычки<br/>Возьмете под контроль свою жизнь<br/>Измените судьбу без лекарств</p>
             </div>
             <div class="benefit-card">
               <h3>Эстетика "хо-хо": восторг и удивление</h3>
