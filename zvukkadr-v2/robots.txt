@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /studio
+Allow: /faq
+Disallow: /admin
+Disallow: /account
+Disallow: /api/
+
+Host: https://xitok.ru
+Sitemap: https://xitok.ru/sitemap.xml
